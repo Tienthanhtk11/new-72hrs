@@ -1,0 +1,243 @@
+{%- liquid
+  assign fixed_aspect_ratio = false
+  unless section.settings.image_size == 'natural'
+    assign fixed_aspect_ratio = true
+  endunless
+
+  assign show_section = true
+  if template == 'index' and section.settings.hide_homepage
+    assign show_section = false
+  endif
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .mh-footer-promotion {
+    background-color: {{ section.settings.bg_color }};
+  }
+</style>
+
+{%- if show_section -%}
+  {%- if section.blocks.size > 0 -%}
+    {%- liquid
+      assign grid_item_width = 'medium-up--one-half'
+      assign view-data = "large"
+      if section.blocks.size == 3
+        assign grid_item_width = 'medium-up--one-third'
+        assign view-data = "3-1"
+      elsif  section.blocks.size == 4
+        assign grid_item_width = 'medium-up--one-quarter'
+        assign view-data = "small"
+      endif
+    -%}
+
+    <div class="mh-footer-promotion">
+      <div class="{% if section.settings.devider %}section--divider{% endif %}">
+        <div class="page-width footer-promotions">
+          <div class="new-grid new-grid--center" data-view="{{view-data}}">
+            {%- for block in section.blocks -%}
+              <div class="grid-item mh-promo-grid__item {{ grid_item_width }}" {{ block.shopify_attributes }}>
+                <div class="footer-promotion color-scheme-{{ block.settings.color_scheme }}">
+                  {%- if block.settings.color_scheme != 'none' -%}
+                    {%- render 'color-scheme-texture', color_scheme: block.settings.color_scheme -%}
+                  {%- endif -%}
+                  {%- if block.settings.enable_image -%}
+                    <span {% comment %} href="{{ block.settings.button_link }}" {% endcomment %} class="footer__grid-image" role="img" aria-label="{{ block.settings.title | escape }}">
+                      {%- if block.settings.image != blank -%}
+                        {%- if fixed_aspect_ratio -%}
+                          <div class="image-wrap">
+                            <div
+                              class="grid__image-ratio grid__image-ratio--{{ section.settings.image_size }}">
+                              {% assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' %}
+                              <img class="lazyload grid__image-cover"
+                                  data-src="{{ img_url }}"
+                                  data-widths="[360, 540, 720, 900, 1080]"
+                                  data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                                  data-sizes="auto"
+                                  alt="{{ block.settings.image.alt | escape }}">
+                              <noscript>
+                                <img class="lazyloaded" src="{{ block.settings.image | img_url: '400x' }}" alt="{{ block.settings.title | escape }}">
+                              </noscript>
+                            </div>
+                          </div>
+                        {%- else -%}
+                          <div class="image-wrap" style="height: 0; padding-bottom: {{ 100 | divided_by: block.settings.image.aspect_ratio }}%;">
+                            {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                            <img alt="{{ block.settings.image.alt | escape }}" class="lazyload" height="40" src="{{ block.settings.image | img_url: '100' }}" width="40"/>
+                            <noscript>
+                              <img class="lazyloaded" src="{{ block.settings.image | img_url: '400x' }}" alt="{{ block.settings.title | escape }}">
+                            </noscript>
+                          </div>
+                        {%- endif -%}
+                      {%- else -%}
+                        {%- if fixed_aspect_ratio -%}
+                          <div class="image-wrap">
+                            <div
+                              class="grid__image-ratio grid__image-ratio--{{ section.settings.image_size }}">
+                              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+                            </div>
+                          </div>
+                        {%- else -%}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+                        {%- endif -%}
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+
+                  {% if block.settings.title != blank or block.settings.text != blank or block.settings.button_label != blank %}
+                  <div class="footer__grid-content">
+                    {%- if block.settings.title != blank -%}
+                      <div class="h3 rte--block">{{ block.settings.title }}</div>
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <div class="promo-content rte-setting rte--block text-spacing">{{ block.settings.text }}</div>
+                    {%- endif -%}
+                    {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+                      <a href="{{ block.settings.button_link }}" class="btn btn--secondary btn--small">
+                        {{ block.settings.button_label }}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer-promotions.name",
+  "max_blocks": 4,
+  "class": "index-section--footer",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#EEEEEF"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_homepage",
+      "label": "t:sections.footer-promotions.settings.hide_homepage.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "devider",
+      "label": "Section devider",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "t:sections.footer-promotions.settings.image_size.label",
+      "default": "square",
+      "options": [
+        {
+          "value": "natural",
+          "label": "t:sections.footer-promotions.settings.image_size.options.natural.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.footer-promotions.settings.image_size.options.square.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.footer-promotions.settings.image_size.options.landscape.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.footer-promotions.settings.image_size.options.portrait.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.footer-promotions.settings.image_size.options.wide.label"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promotion",
+      "name": "t:sections.footer-promotions.blocks.column.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_image",
+          "label": "t:sections.footer-promotions.blocks.column.settings.enable_image.label",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.footer-promotions.blocks.column.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.footer-promotions.blocks.column.settings.title.label",
+          "default": "Site-wide promotion"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer-promotions.blocks.column.settings.text.label",
+          "default": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.footer-promotions.blocks.column.settings.button_label.label",
+          "default": "Optional button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.footer-promotions.blocks.column.settings.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "label": "t:sections.footer-promotions.blocks.column.settings.color_scheme.label",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.footer-promotions.blocks.column.settings.color_scheme.options.none.label"
+            },
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "promotion"
+      },
+      {
+        "type": "promotion"
+      },
+      {
+        "type": "promotion"
+      }
+    ]
+  }
+}
+{% endschema %}

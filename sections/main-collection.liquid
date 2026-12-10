@@ -1,0 +1,899 @@
+{%- liquid
+  assign show_sidebar = true
+  assign total_tags = 0
+
+  if section.settings.enable_sidebar == false
+    assign show_sidebar = false
+  endif
+
+  assign is_collection_hub = false
+  assign collection_hub_modifier = ''
+  assign is_gloves_collection = false
+  assign has_gloves_category_cards = false
+  assign is_car_emergency_collection = false
+
+  if template.suffix == 'car-emergency-kit'
+    assign is_car_emergency_collection = true
+  endif
+
+  if collection and collection.handle contains 'gloves'
+    assign is_gloves_collection = true
+  elsif template.suffix == 'gloves' or template.suffix == 'gloves-generic' or template.suffix == 'gloves-nitrile' or template.suffix == 'gloves-vinyl'
+    assign is_gloves_collection = true
+  endif
+
+  if collection.handle == 'sale' or collection.handle == 'first-aid-kit-clearance' or collection.handle == 'slightly-defective-products' or collection.handle == 'blowout-sale' or collection.handle == 'black-friday-deals'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'sale'
+  elsif template.suffix == 'first-aid-kits-sub' or collection.handle == 'home-first-aid-kit' or collection.handle == 'travel-first-aid-kits' or collection.handle == 'molle-first-aid-kit' or collection.handle == 'csa-type-1' or collection.handle == 'csa-type-2' or collection.handle == 'csa-type-3' or collection.handle == 'csa-refill-kits' or collection.handle == 'csa-first-aid-kit' or collection.handle == 'federal-type-a-b-c-d-first-aid-kits-and-supplies' or collection.handle == 'provincial-first-aid-kits-1' or collection.handle == 'pet-emergency-kit'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-kits'
+  elsif collection.handle == 'british-columbia-regulation-first-aid-kit' or collection.handle == 'alberta-regulation-first-aid-kits' or collection.handle == 'saskatchewan-regulation-first-aid-kits' or collection.handle == 'manitoba-first-aid-kit-contents-requirements' or collection.handle == 'ontario-regulation-first-aid-kit-requirements-1' or collection.handle == 'quebec-first-aid-kit-contents-requirements' or collection.handle == 'new-brunswick-regulation-first-aid-kits' or collection.handle == 'prince-edward-island-first-aid-kit-contents-requirements' or collection.handle == 'nova-scotia-regulation-first-aid-kits-1' or collection.handle == 'yukon-and-nunavut-regulation-first-aid-kits' or collection.handle == 'northwest-territories-first-aid-kit-contents-requirements' or collection.handle == 'newfoundland-and-labrador-regulation-first-aid-kits'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'provincial-first-aid-kits'
+  elsif template.suffix == 'first-aid-supplies' or collection.handle == 'first-aid-supplies' or collection.handle == 'compact-first-aid-kits' or collection.handle == 'adhesive-bandages' or collection.handle == 'antiseptics-ointments-medicated-wipes-sanitizing-products' or collection.handle == 'elastic-support-compression-bandage' or collection.handle == 'empty-first-aid-storage-options' or collection.handle == 'eye-care' or collection.handle == 'first-aid-sundries' or collection.handle == 'gauze-and-absorbent-dressings' or collection.handle == 'triangular-bandages' or collection.handle == 'ice-packs' or collection.handle == 'sanitation-and-hygiene' or collection.handle == 'adhesive-medical-tapes' or collection.handle == 'hot-and-cold-therapy' or collection.handle == 'sports-tape-and-athletic-tape'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-supplies'
+  elsif template.suffix == 'first-aid-equipment' or collection.handle == 'cpr-masks-and-cpr-barrier-devices' or collection.handle == 'blankets' or collection.handle == 'instrument' or collection.handle == 'immobilization-devices' or collection.handle == 'splints' or collection.handle == 'tourniquet-1'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-equipment'
+  elsif collection.handle == 'camping' or collection.handle == 'camping-cot' or collection.handle == 'camping-toilet-from-72hours-ca' or collection.handle == 'utensils' or collection.handle == 'camping-shovel' or collection.handle == 'hiking-trekking' or collection.handle == 'backpack-1' or collection.handle == 'molle-bag'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'outdoor'
+  elsif template.suffix == 'by-brand'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'by-brand'
+  elsif collection.handle == 'pepper-spray' or collection.handle == 'safety-and-security-gear' or collection.handle == 'macks-ear-plugs'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'safety'
+  elsif collection.handle == 'mylar-bag-pouches' or collection.handle == 'packaging-1' or collection.handle == 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or collection.handle == 'open-end-mylar-bag' or collection.handle == 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or collection.handle == 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or collection.handle == 'oxygen-absorbers' or collection.handle == 'food-grade-bucket' or collection.handle == 'gamma-seal-lids'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'packaging'
+  elsif collection.handle == 'bird-feed' or collection.handle == 'fertilizers'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'garden'
+  endif
+
+  if is_gloves_collection
+    for blk in section.blocks
+      if blk.type == 'gloves_category_card'
+        assign has_gloves_category_cards = true
+        break
+      endif
+    endfor
+  endif
+-%}
+
+<div
+  id="CollectionAjaxResult"
+  class="collection-content"
+  data-section-id="{{ section.id }}"
+  data-section-type="collection-template"
+  data-collection-template="true"
+>
+
+  {%- if is_car_emergency_collection -%}
+    {%- comment -%}Category cards are rendered by the dedicated car-emergency-category-list section.{%- endcomment -%}
+  {%- elsif is_gloves_collection -%}
+  {%- if section.settings.enable_collection_category_button == true or section.settings.category_link_style != 'none' -%}
+  <style>
+    /* Match water/food: category bar padding-top 40px under top menu (desktop) */
+    @media screen and (min-width: 769px) {
+      .collection-gloves-category-bar {
+        padding-top: 40px !important;
+      }
+    }
+  </style>
+  <div class="page-width small--hide collection-gloves-category-bar">
+    <div class="collection-menu">
+      {% render 'collection-category-buttons', section: section, collection: collection, collection_menu: section.settings.category_list, default_collection_menu: settings.collection_category, style: section.settings.category_link_style %}
+    </div>
+  </div>
+  {%- endif -%}
+  {%- elsif template.suffix == 'food' -%}
+  {%- if section.settings.enable_collection_category_button == true or section.settings.category_link_style != 'none' -%}
+  <div class="page-width small--hide collection-food-category-bar">
+    <div class="collection-food-category-grid">
+      {% render 'collection-category-buttons', section: section, collection: collection, collection_menu: section.settings.category_list, default_collection_menu: settings.collection_category, style: section.settings.category_link_style %}
+    </div>
+  </div>
+  {%- endif -%}
+  {%- elsif is_collection_hub -%}
+  <div class="page-width{% unless collection_hub_modifier == 'by-brand' %} small--hide{% endunless %} collection-{{ collection_hub_modifier }}-category-bar{% if collection_hub_modifier == 'first-aid-supplies' or collection_hub_modifier == 'first-aid-equipment' %} collection-provincial-first-aid-kits-category-bar{% endif %}">
+    <div class="collection-{{ collection_hub_modifier }}-category-grid{% if collection_hub_modifier == 'first-aid-supplies' or collection_hub_modifier == 'first-aid-equipment' %} collection-provincial-first-aid-kits-category-grid{% endif %}{% if collection_hub_modifier == 'by-brand' %} small--hide{% endif %}">
+      {% render 'collection-category-buttons', section: section, collection: collection, collection_menu: section.settings.category_list, default_collection_menu: settings.collection_category, style: section.settings.category_link_style %}
+    </div>
+  </div>
+  {%- elsif is_collection_hub == false -%}
+  {%- if section.settings.enable_collection_category_button == true or section.settings.category_link_style != 'none' -%}
+  <div class="page-width small--hide">
+    <div class="grid">
+      <div class="grid__item">
+        <div class="collection-menu">
+          {% render 'collection-category-buttons', section: section, collection: collection, collection_menu: section.settings.category_list, default_collection_menu: settings.collection_category, style: section.settings.category_link_style %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+ {%- endif -%}
+
+  <div id="CollectionAjaxContent">
+    <div class="page-width">
+      {%- if collection.handle == 'first-aid-supplies' or collection.handle == 'csa-first-aid-kit' or collection.handle == 'british-columbia-regulation-first-aid-kit' -%}
+        <h1 class="h2 collection-grid__title">{{ collection.title | escape }}</h1>
+      {%- endif -%}
+      {%- liquid
+        assign paginate_by = 40
+
+        if collection.handle == 'emergency-supplies' or collection.handle == 'shop-all-emergency-supplies'
+          assign paginate_by = 250
+        endif
+
+        assign current_filter_size = 0
+        for filter in collection.filters
+          assign current_filter_size = current_filter_size | plus: filter.active_values.size
+        endfor
+      -%}
+
+
+      {%- paginate collection.products by paginate_by -%}
+        <div class="grid">
+          <div class="grid__item medium-up--one-fifth grid__item--sidebar">
+            <div class="grid__item--sidebar-wrapper">
+              {%- render 'collection-grid-filters',
+                collection_menu_title: section.settings.collection_menu_title,
+                enable_collection_category: section.settings.enable_collection_category,
+                collection_menu: section.settings.category_list,
+                default_collection_menu: settings.collection_category,
+                collection: collection,
+                enable_sidebar: show_sidebar,
+                enable_color_swatches: section.settings.enable_color_swatches,
+                tags_combine: section.settings.tags_combine,
+                enable_sort: section.settings.enable_sort,
+                collapse_filters: section.settings.collapse_filters
+              -%}
+            </div>
+          </div>
+          <div class="grid__item medium-up--four-fifths grid__item--content " id="CollectionAjaxContent">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'collection_description' -%}
+                  {%- if collection.description != blank and current_filter_size == 0 -%}
+                    <div class="rte rte--collection-desc rte--with-toggle rte--collection-toggle-desc{% if is_collection_hub %} rte--{{ collection_hub_modifier }}-desc{% elsif template.suffix == 'food' %} rte--food-desc{% elsif is_gloves_collection %} rte--gloves-desc{% endif %} is-collapsed" {{ block.shopify_attributes }}>
+                      <div class="enlarge-text">
+                        {{ collection.description }}
+                      </div>
+                      <button type="button" class="rte__toggle" aria-expanded="false">Show More</button>
+                    </div>
+                  {%- endif -%}
+                {%- when 'subcollections' -%}
+                  {%- if paginate.current_page == 1 and current_filter_size == 0 -%}
+                    <div {{ block.shopify_attributes }}>
+                      {%- render 'subcollections' -%}
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'product_grid' -%}
+
+                  <div {{ block.shopify_attributes }}>
+                    {%- render 'collection-grid',
+                      section: section,
+                      collection: collection,
+                            block: block,
+                      items: collection.products,
+                      grid_style: block.settings.grid_style,
+                      quick_shop_enable: settings.quick_shop_enable,
+                      grid_style_mobile: block.settings.grid_style_mobile,
+                      paginate_current_page: paginate.current_page,
+                            dropdown_menu: block.settings.menu,
+                            category_list: section.settings.category_list,
+                            default_collection_menu: settings.collection_category
+                    -%}
+                  </div>
+
+                  {% if paginate.next.is_link %}
+                    {% comment %}<hr class="collloadmore hr--clear" data-pgcnt="{{paginate.pages}}" data-nxt="2" data-url="{{request.path}}">&nbsp;</hr>{% endcomment %}
+                  {% endif %}
+
+                  <div id="Huratips-Pagination" class="center text-center">
+                    {% if paginate.next %}
+                      <a class="loading-more button btn" href="{{ paginate.next.url }}">Loading More</a>
+                    {% endif %}
+                  </div>
+
+                  {%- liquid
+                    comment
+                      if paginate.pages > 1
+
+
+                      render 'pagination', paginate: paginate
+
+
+                        endif
+                    endcomment
+                  -%}
+
+                {%- when 'img_text' -%}
+                  <div {{ block.shopify_attributes }}>
+                    {%- render 'collection-grid-img-text',
+                      img_heading: block.settings.img_heading,
+                      image: block.settings.image,
+                      text: block.settings.text,
+                      btn_link: block.settings.btn_link,
+                      btn_label: block.settings.btn_label
+                    -%}
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endpaginate -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var toggles = document.querySelectorAll('.rte--collection-toggle-desc .rte__toggle');
+    toggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var parent = btn.closest('.rte--with-toggle');
+        if (!parent) return;
+        parent.classList.toggle('is-collapsed');
+        var isCollapsed = parent.classList.contains('is-collapsed');
+        btn.textContent = isCollapsed ? 'Show More' : 'Show Less';
+        btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      });
+    });
+  })();
+</script>
+
+{%- if show_sidebar == false -%}
+  {% comment %}
+    Disable sidebar & filter features
+  {% endcomment %}
+  {%- style -%}
+    .collection-content .grid__item--sidebar {
+      display: none;
+    }
+    .collection-content .grid__item--content {
+      width: 100% !important;
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "CollectionPage",
+    {% if collection.description != blank %}
+      "description": {{ collection.description | strip_html | json }},
+    {% endif %}
+    {% if page_image %}
+      {% assign image_size = page_image.width | append: 'x' %}
+      "image": {
+        "@type": "ImageObject",
+        "height": {{ page_image.height | json }},
+        "url": {{ page_image | img_url: image_size | prepend: "https:" | json }},
+        "width": {{ page_image.width | json }}
+      },
+    {% endif %}
+    "name": {{ collection.title | json }}
+  }
+</script>
+
+{%- render 'seo-related-guides', collection: collection, section_id: section.id -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-collection.name",
+  "class": "main-collection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.main-collection.settings.header_filtering_and_sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sidebar",
+      "label": "t:sections.main-collection.settings.enable_sidebar.label",
+      "default": true,
+      "info": "t:sections.main-collection.settings.enable_sidebar.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_filters",
+      "label": "t:sections.main-collection.settings.collapse_filters.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_color_swatches",
+      "label": "t:sections.main-collection.settings.enable_color_swatches.label",
+      "info": "t:sections.main-collection.settings.enable_color_swatches.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sort",
+      "label": "t:sections.main-collection.settings.enable_sort.label",
+      "default": true
+    },
+
+    {
+      "type": "checkbox",
+      "id": "enable_collection_category",
+      "label": "Show collection category Menu",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Collection Links Above Product Grid"
+    },
+    {
+      "type": "select",
+      "id": "category_link_style",
+      "label": "Link Style",
+      "default": "buttons",
+      "options": [
+        {
+          "value": "buttons",
+          "label": "Buttons"
+        },
+        {
+          "value": "list",
+          "label": "List"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_collection_category_button",
+      "label": "Show collection category Buttons",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "category_list",
+      "label": "Category List"      
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_description",
+      "name": "t:sections.main-collection.blocks.collection_description.name",
+      "limit": 1
+    },
+    {
+      "limit": 1,
+      "type": "collection_review",
+      "name": "Collection review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "review_column",
+          "label": "Review column position",
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Review column radius",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 36,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color_background",
+          "id": "color_bg",
+          "label": "Background",
+          "default": "#D73630"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "product_grid",
+      "name": "t:sections.main-collection.blocks.products.name",
+      "settings": [
+        {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+        },
+        {
+          "type": "select",
+          "id": "grid_style",
+          "label": "t:sections.main-collection.blocks.products.settings.grid_style.label",
+          "default": "small",
+          "options": [
+            {
+              "value": "large",
+              "label": "t:sections.main-collection.blocks.products.settings.grid_style.options.large.label"
+            },
+            {
+              "value": "medium",
+              "label": "Medium grid"
+            },
+            {
+              "value": "small",
+              "label": "t:sections.main-collection.blocks.products.settings.grid_style.options.small.label"
+            },
+            {
+              "value": "list",
+              "label": "t:sections.main-collection.blocks.products.settings.grid_style.options.list.label"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "CSA 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "Title_1",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "Sub_1",
+          "label": "Sub title"
+        },
+        {
+          "type": "header",
+          "content": "CSA 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "Title_2",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "Sub_2",
+          "label": "Sub title"
+        },
+        {
+          "type": "header",
+          "content": "CSA 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "Title_3",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "Sub_3",
+          "label": "Sub title"
+        },
+        {
+          "type": "header",
+          "content": "Collection promo"
+        },
+        {
+          "type": "text",
+          "id": "name_collection",
+          "label": "Template handle",
+          "info": "Template handle is case sensitive"
+        },
+        {
+          "type": "number",
+          "id": "position",
+          "label": "Grid position",
+          "default": 4
+        },
+        {
+          "type": "html",
+          "id": "items_grid",
+          "label": "HTMl first"
+        },
+        {
+          "type": "html",
+          "id": "items_grid_1",
+          "label": "HTMl second"
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "subcollections",
+      "name": "t:sections.main-collection.blocks.subcollections.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-collection.blocks.subcollections.settings.content"
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "food_category_card",
+      "name": "Food category card",
+      "limit": 15,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Food collection template only. Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "sale_category_card",
+      "name": "Sale category card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Sale hub only (sale, first-aid-kit-clearance, slightly-defective-products, blowout-sale). 3 categories. Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "outdoor_category_card",
+      "name": "Outdoor category card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Outdoor hub only (camping, camping-cot, camping-toilet, utensils, camping-shovel, hiking-trekking, backpack-1, molle-bag). Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+
+    {
+      "type": "fak_category_card",
+      "name": "FAK category card",
+      "limit": 16,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "First aid kits hub. Add, edit, or reorder cards here — same as First aid supplies. Use Show with to put a card in the Home/Travel/Molle row or the CSA/Federal/Provincial row. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Show with",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto (from link)"
+            },
+            {
+              "value": "personal",
+              "label": "Home / Travel / Molle group"
+            },
+            {
+              "value": "workplace",
+              "label": "CSA / Federal / Provincial group"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pfak_category_card",
+      "name": "PFAK category card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Provincial first aid kits hub only (12 provinces/territories). Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "fas_category_card",
+      "name": "FAS category card",
+      "limit": 15,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "First aid supplies hub only (15 categories). Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "fae_category_card",
+      "name": "FAE category card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "First aid equipment hub only (6 categories). Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "gloves_category_card",
+      "name": "Gloves category card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Gloves collections only. Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "garden_category_card",
+      "name": "Garden category card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Garden hub only (fertilizers, bird-feed). 2 categories. Drag to reorder. Leave Image blank to auto-use the linked collection's image."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "brand_category_card",
+      "name": "Brand card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shop by Brand slider — drag to reorder. Set Image and Title to override the linked collection defaults."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Optional if Collection is set above."
+        }
+      ]
+    },
+    {
+      "type": "hub_category_card",
+      "name": "Category card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shared hub category card for Brand sub-categories, Safety, and Packaging. Set Image and Title to customize each card."
+        },
+        {
+          "type": "select",
+          "id": "hub",
+          "label": "Hub",
+          "default": "by-brand",
+          "options": [
+            {
+              "value": "by-brand",
+              "label": "By Brand"
+            },
+            {
+              "value": "safety",
+              "label": "Safety"
+            },
+            {
+              "value": "packaging",
+              "label": "Packaging"
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Optional if Collection is set above."
+        },
+        {
+          "type": "text",
+          "id": "additional_active_handles",
+          "label": "Additional active handles",
+          "info": "Comma-separated collection handles that should mark this card active, e.g. Mylar subcollections."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

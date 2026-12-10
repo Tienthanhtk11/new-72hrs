@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "black-friday-2026",
+      "settings": {
+        "show_source_header": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ],
+  "layout": "black-friday-2026"
+}

@@ -1,0 +1,37 @@
+{% schema %}
+{
+  "name": "Christmas Decorations",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "decor_image",
+      "label": "Desktop Decoration (PNG)"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_mobile",
+      "label": "Mobile Decoration (PNG)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas Decorations"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="christmas-decorations" style="position: fixed; bottom: 0; left: 0; width: 100%; z-index: 9999; pointer-events: none; overflow: hidden;">
+  {% if section.settings.decor_image %}
+    <img class="small--hide" src="{{ section.settings.decor_image | img_url: 'master' }}" alt="Christmas Decoration" style="width: 100%; height: auto; display: block;">
+  {% endif %}
+  
+  {% if section.settings.decor_image_mobile %}
+    <img class="medium-up--hide" src="{{ section.settings.decor_image_mobile | img_url: 'master' }}" alt="Christmas Decoration" style="width: 100%; height: auto; display: block;">
+  {% elsif section.settings.decor_image %}
+    <img class="medium-up--hide" src="{{ section.settings.decor_image | img_url: 'master' }}" alt="Christmas Decoration" style="width: 100%; height: auto; display: block;">
+  {% else %}
+    <!-- Placeholder -->
+    <div style="font-size: 50px; text-align: center; padding: 20px;">⛄❄️</div>
+  {% endif %}
+</div>

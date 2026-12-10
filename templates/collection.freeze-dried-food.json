@@ -1,0 +1,210 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "settings": {
+        "full_width": true,
+        "title": "FREEZE DRIED FOOD",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify:\/\/shop_images\/2_1500x_64f690c8-55d1-49b7-981b-8f6ad0e657d9.jpg",
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 10
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Sample_1st_image_v2.jpg",
+            "image_width": 650,
+            "title": "Mountain House",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/mountain-house"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Readywise_buckets_4_May_2022.jpg",
+            "image_width": 650,
+            "title": "ReadyWise",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/wise-long-term-food-kits"
+          }
+        }
+      },
+      "block_order": [
+        "1f41ca78-89d7-4ec7-9026-823a9e711124",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small"
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true
+      }
+    },
+    "1652971853909b858d": {
+      "type": "rich-text",
+      "blocks": {
+        "1652971853de0acf50-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Mountain House"
+          }
+        },
+        "1652971853de0acf50-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<p>For nearly 50 years, consumers have continued to choose Mountain House as their favourite brand of freeze dried food for on-the-go adventures, emergency preparedness, and survival. Mountain House Freed Dried Foods offers an extensive line of freeze-dried gourmet foods that taste superior to competitor products because of the ingredients used in the food-making process. Unlike other companies, Mountain House uses fresh or frozen foods, and then cooks and prepares them, with the final stage of freeze-drying. Thus, all the goodness, flavour, nutrition, and taste are locked in as if you had hand-made them from scratch. Mountain House #10 Cans taste as close to fresh, frozen, or better as you can get. Backpackers, for example, have consistently rated Mountain House #1 year after year as one of the best tasting foods and one of the easiest to prepare. <\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "1652971853de0acf50-0",
+        "1652971853de0acf50-1"
+      ],
+      "settings": {
+        "align_text": "left",
+        "narrow_column": false,
+        "color_scheme": "none",
+        "divider": false
+      }
+    },
+    "1654327612ba693644": {
+      "type": "text-and-image",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/How_to_Make_Mountain_House_Pouches.png",
+        "image_width": 500,
+        "subtitle": "",
+        "title": "",
+        "text": "<p><strong>How to Prepare a Mountain House Pouches?<\/strong><\/p><p>1. Get some water boiling.<\/p><p>2. Read the directions. It’s important to read the directions on each pouch, as the directions may be different for each pouch. Some will require more water than others and some may require longer cooking time.<\/p><p>3. Open Pouch.<\/p><p>4. Remove the oxygen absorber.**<\/p><p>5. Fill the pouch with indicated amount of boiling water.<\/p><p>6. Stir. This step we found rather important, as we have found that the contents of the pouch are dense. Sometimes water cannot penetrate the entire pouch, especially around the bottom corners. Stirring helps integrate all of the product so that everything is mixed thoroughly and rehydrated correctly.<\/p><p>7. Close and time. Each pouch will have there own cooking time indicated.<\/p><p>8. Open, stir and serve!<\/p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "align_text": "left",
+        "layout": "right",
+        "color_scheme": "none",
+        "divider": false
+      }
+    },
+    "16543276202cf51949": {
+      "type": "text-and-image",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/How_to_Make_Mountain_House_10_Can.png",
+        "image_width": 500,
+        "subtitle": "",
+        "title": "",
+        "text": "<p><strong>How to Prepare a Mountain House #10 Can?<\/strong><\/p><p>1. Get some water boiling.<\/p><p>2. Read the directions. It’s important to read the directions on each #10 Can, as the directions may be different for each #10 Can. Some will require more water than others and some may require longer cooking time.<\/p><p>3. Open #10 Can with any standard can opener. <\/p><p>4. Remove the oxygen absorber.**<\/p><p>5. Fill the #10 can with indicated amount of boiling water. The amount of water needed to prepare 1 serving and\/or entire #10 can is different. Be sure to read instructions on preparing 1 serving and entire #10 can thoroughly.<\/p><p>6. Stir.<\/p><p>7. Close and time. Each #10 can will have there own cooking time indicated.<\/p><p>8. Open, stir and serve!<\/p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "align_text": "left",
+        "layout": "left",
+        "color_scheme": "1",
+        "divider": false
+      }
+    },
+    "1654327749890ca54e": {
+      "type": "rich-text",
+      "blocks": {
+        "16543277495bc2dd91-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Benefits of Mountain House®"
+          }
+        },
+        "16543277495bc2dd91-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p><strong>Our Taste Guarantee<\/strong><\/p><p>The Mountain House Taste Guarantee was created to let you know that we stand behind our shelf-life promise. We guarantee your Mountain House meal, in our pouches or cans, will still taste good in 30 years!<\/p><p><strong>Longest Proven Shelf Life. Period<\/strong><br\/><br\/>Mountain House® takes pride in the shelf life of Mountain House freeze-dried foods. Our nearly 50-year history of using top-quality ingredients, the highest processing standards, and premium packaging materials allows for a shelf life that is unmatched.<br\/><br\/>Mountain House® is the only brand to fully cook our meals before freeze drying. Mountain House® food also doesn't sit in the warehouse forever either. This means when you buy our food from us, it will still have the longest proven shelf life in the freeze dried emergency food industry.<strong><br\/><br\/>Pouches — 30-Year Shelf Life * <\/strong><\/p><p>Mountain House products have raised the shelf-life on pouches to 30 years. Remember that the recommend storing of your pouches should be unopened and avoid prolonged exposure to temperatures above 75° (24°C) to maximize shelf life. <\/p><p><strong>#10 Cans — 30-Year Shelf LifeBest Survival, Long Term Emergency Food On The Market<\/strong><br\/><br\/>Specially packed in airtight #10 cans, Mountain House freeze-dried foods have the longest proven shelf life available. Period. Mountain House® canning process meets stringent U.S. Military (MilSpec) specifications. Your food is protected until you are ready to enjoy it.After opening, we recommend using the dry contents within one week for best results and taste, using the convenient resealable plastic lid between uses. After hydration, treat any leftover hydrated food as you would fresh food. Because we have the longest proven shelf life in the industry and the best flavor, it is easy to see why people consider Mountain House the best survival food money can buy.<br\/><br\/><strong>The rest is up to you:<\/strong> store food under dry, sanitary conditions, without prolonged exposure to extreme temperatures and avoiding any environment that could cause damage to the packaging, such as punctures, dents, or rust. Simply follow these common sense storage tips and you will have emergency food when you need it.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "16543277495bc2dd91-0",
+        "16543277495bc2dd91-1"
+      ],
+      "settings": {
+        "align_text": "left",
+        "narrow_column": false,
+        "color_scheme": "none",
+        "divider": false
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "main-collection",
+    "1652971853909b858d",
+    "1654327612ba693644",
+    "16543276202cf51949",
+    "1654327749890ca54e",
+    "recently-viewed"
+  ]
+}

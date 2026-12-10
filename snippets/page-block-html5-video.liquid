@@ -1,0 +1,88 @@
+{%- if block.settings.html5_video != blank -%}
+    {% assign getYouTubeLink = block.settings.html5_video %}
+    <div class="page-width hero--padded">
+        <div class="video-container">
+            <div class="review-video">
+                {% if block.settings.html5_video_poster %}
+                    <img
+                            src="{{ block.settings.html5_video_poster }}"
+                            alt="{{ block.settings.html5_video_poster.alt }}"
+                            width="auto"
+                            height="auto"
+                    >
+                {% else %}
+                    <img
+                            src="https://img.youtube.com/vi/{{ getYouTubeLink | split: 'v=' | last }}/maxresdefault.jpg"
+                            width="auto"
+                            height="auto"
+                            alt="Review Video Thumbnail"
+                    >
+                {% endif %}
+                <a href="javascript:void(0);" class="play-button" id="play-video">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+                        <circle cx="25" cy="25" r="25" fill="rgba(255, 255, 255, 0.7)"/>
+                        <polygon points="20,15 35,25 20,35" fill="#000"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="video-popup" id="video-popup" style="display: none">
+                <iframe id="video-frame" src="{{ getYouTubeLink }}" frameborder="0" allowfullscreen style="width: 100%; height: 100%"></iframe>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const playButton = document.getElementById('play-video');
+            const videoPopup = document.getElementById('video-popup');
+            const videoFrame = document.getElementById('video-frame');
+            const videoSrc = "https://www.youtube.com/embed/{{ getYouTubeLink | split: 'v=' | last }}?autoplay=1";
+
+            playButton.addEventListener('click', function () {
+                videoFrame.src = videoSrc;
+                playButton.style.display = "none";
+                videoPopup.style.display = "block";
+                document.querySelector('.review-video img').style.display = "none";
+            });
+        });
+    </script>
+    <style>
+        .video-popup iframe{
+            pointer-events: unset;
+        }
+        .video-popup {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+
+        }
+
+        /* Then style the iframe to fit in the container div with full height and width */
+        .video-popup iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .review-video {
+            position: relative;
+        }
+        .review-video .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            width: 10%;
+            height: 10%;
+        }
+        .review-video img{
+            width: 100%;
+            height: auto;
+        }
+
+    </style>
+{%- endif -%}

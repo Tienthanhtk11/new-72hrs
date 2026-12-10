@@ -1,0 +1,189 @@
+{{ 'component-rewards-points.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="rewards--points"
+  style="
+    --rewards-points-content: {{ section.settings.color_text }};
+    --rewards-points-background: {{ section.settings.color_bg }};
+  "
+>
+  <div class="rewards-points--inner page-width">
+    {% if section.settings.heading != blank or section.settings.content != blank %}
+      <div class="rewards-points--header{% if section.settings.content_centered %} text-center{% endif %}">
+        {% if section.settings.heading != blank %}
+          <h2 class="rewards-points--heading">
+            {% if section.settings.heading_user != blank and customer %}
+              {{ section.settings.heading_user }}
+            {% else %}
+              {{ section.settings.heading }}
+            {% endif %}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.content != blank %}
+          <div class="rewards-points--content rte">
+            {{ section.settings.content }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="rewards-points--box rewards-points--{{ section.settings.row_columns }}-col{% if section.settings.columns_content_centered %} text-center{% endif %}">
+        {% for block in section.blocks %}
+          <div class="rewards--col">
+            <div class="rewards-col--inner">
+              {% if block.settings.heading != blank %}
+                <h3 class="rewards-col--heading">{{ block.settings.heading }}</h3>
+              {% endif %}
+
+              {% if block.settings.image != blank %}
+                <div
+                  class="rewards-col--image"
+                  style="
+                    --rewards-points-img-width: {{ block.settings.image_width }}px;
+                    --rewards-points-img-width-mobile: {{ block.settings.image_width_mobile }}px;
+                  "
+                >
+                  <div class="rewards-col-image--wrap">
+                    <img alt="{{ block.settings.image.alt }}" class="lazyload" src="{{ block.settings.image | img_url: 'master' }}"/>
+                  </div>
+                </div>
+              {% endif %}
+
+              {% if block.settings.content != blank %}
+                <div class="rewards-col--content rte">
+                  {{ block.settings.content }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rewards points",
+  "class": "section--rewards-points",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "REWARDS"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_user",
+      "label": "Heading",
+      "info": "When user is logged in.",
+      "default": "YOUR REWARDS"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>EVERY $1 SPENT = 2 POINTS</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "content_centered",
+      "label": "Align contents center",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "row_columns",
+      "label": "Columns per row",
+      "info": "2 columns per row is default for mobile",
+      "default": 4,
+      "step": 1,
+      "max": 5,
+      "min": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "columns_content_centered",
+      "label": "Align columns content center",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#F2F2F2"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Background",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<p>Column heading</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "label": "Image width",
+          "default": 140,
+          "unit": "px",
+          "min": 120,
+          "max": 250,
+          "step": 2
+        },
+        {
+          "type": "range",
+          "id": "image_width_mobile",
+          "label": "Image width mobile",
+          "default": 100,
+          "unit": "px",
+          "min": 50,
+          "max": 140,
+          "step": 1
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rewards points",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

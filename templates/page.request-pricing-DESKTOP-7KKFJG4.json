@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "form": {
+      "type": "corporate-branding",
+      "settings": {
+        "title": "REQUEST PRICING",
+        "text": "<p>FOR IMMEDIATE ASSISTANCE, PLEASE CALL<\/p>",
+        "bg_image": "shopify:\/\/shop_images\/Group_4.jpg",
+        "show_phone": true,
+        "narrow_column": true,
+        "color_scheme": "2",
+        "text_note": "<p><strong>Customer Care<br\/><\/strong>Tel: 1.800.964.8699<br\/>(Mon to Fri   9:30am-5:00pm PST)<\/p><p><strong>Pickup<\/strong><br\/>Address:<br\/>8063 North Fraser Way<br\/>Burnaby, BC<br\/>V5J 5M8<\/p><p><strong>Hours of Operation:<\/strong><br\/>Mon to Fri    10:00am-4:00pm <\/p>",
+        "note_bg": "#eeeeef",
+        "note_text": "#000000",
+        "padding_top": 80
+      }
+    },
+    "40025f7c-3f5a-4436-a970-6923f9d3bdee": {
+      "type": "logo-list",
+      "blocks": {
+        "template--14209713274976__40025f7c-3f5a-4436-a970-6923f9d3bdee-1666794971df5f1d35-3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Bowen_Municipality_Logo_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14209713274976__40025f7c-3f5a-4436-a970-6923f9d3bdee-1666794971df5f1d35-4": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/bowne_island_fire_and_rescue_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14209713274976__40025f7c-3f5a-4436-a970-6923f9d3bdee-1666794971df5f1d35-5": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/welcome_home_brazeau_county_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "895516a2-eb04-41aa-ba5c-7f02745f0144": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_14.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        }
+      },
+      "block_order": [
+        "template--14209713274976__40025f7c-3f5a-4436-a970-6923f9d3bdee-1666794971df5f1d35-3",
+        "template--14209713274976__40025f7c-3f5a-4436-a970-6923f9d3bdee-1666794971df5f1d35-4",
+        "template--14209713274976__40025f7c-3f5a-4436-a970-6923f9d3bdee-1666794971df5f1d35-5",
+        "895516a2-eb04-41aa-ba5c-7f02745f0144"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width_section": false,
+        "title": "OUR CLIENTS",
+        "header_divider": false,
+        "divider": false,
+        "logo_align_auto": true,
+        "logo_custom_width": false,
+        "column_count": "6-3",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#333333"
+      }
+    },
+    "fb971f08-d058-47da-b9a1-6ae38a0645be": {
+      "type": "logo-list",
+      "blocks": {
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-0": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_23_f642e4fa-bc72-4742-a25a-b1546c2e0beb.png",
+            "text": "LOW MINIMUMS",
+            "link": "",
+            "custom_width": 90
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-1": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame.png",
+            "text": "FAST SHIPPING",
+            "link": "",
+            "custom_width": 90
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-2": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame1.png",
+            "text": "FREE SETUP NO HIDDEN CHARGES",
+            "link": "",
+            "custom_width": 80
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame2.png",
+            "text": "TRUSTED STORE",
+            "link": "",
+            "custom_width": 80
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-4": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_23_878a771c-876c-4206-b981-bdd5de866a32.png",
+            "text": "AMAZING LOW PRICES",
+            "link": "",
+            "custom_width": 90
+          }
+        }
+      },
+      "block_order": [
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-0",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-1",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-2",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-3",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-4"
+      ],
+      "settings": {
+        "full_width_section": true,
+        "title": "",
+        "header_divider": false,
+        "divider": false,
+        "logo_align_auto": true,
+        "logo_custom_width": true,
+        "column_count": "6-3",
+        "bg_color": "#8bc345",
+        "text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form",
+    "40025f7c-3f5a-4436-a970-6923f9d3bdee",
+    "fb971f08-d058-47da-b9a1-6ae38a0645be"
+  ]
+}

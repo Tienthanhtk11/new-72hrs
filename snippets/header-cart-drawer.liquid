@@ -1,0 +1,645 @@
+<div id="cartHeader" class="cartclose">
+  <h2>MY CART</h2>
+  <button type="button" class="site-nav__link site-nav__link--icon js-close-header-cart" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><defs><style>.cls-1{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="cls-1" d="M19 17.61l27.12 27.13m0-27.13L19 44.74"/></svg>
+  </button>
+  <div id="cartshipping" data-threshold="{{ settings.free_shipping_threshold | times: 100 }}">
+    <div id="free-shipping-enable" style="display: none">You're Eligible for Free Shipping!</div>
+    <div id="free-shipping-processing">You're only <strong class="text--uppercase">{{ cart.currency.iso_code }} <span id="free-shipping-adding"></span></strong> away from <strong class="text--uppercase">free shipping and free gift</strong></div>
+
+    <div class="cartshipping-progress--wrap" data-free-shipping-status="false">
+      <div class="cartshipping-progress">
+        <span id="progress-fix" data-shapping="30" data-shapping-price="100" style="width: 30%;"></span>
+      </div>
+      <div class="cartshipping-progress--label">
+        <span>{{ 0 | money_without_trailing_zeros }}</span>
+        <span>{{ settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form action="{{ routes.cart_url }}" method="post" novalidate data-location="header" class="cart__drawer-form">
+  <div class="cart__scrollable">
+    <div data-products></div>
+    {%- render 'cart-recommendations', location: 'drawer' -%}
+
+    {% if settings.cart_notes_enable %}
+      <div class="cart__item-row">
+        <label for="CartHeaderNote" class="add-note">
+          {{ 'cart.general.note' | t }}
+          <span class="note-icon note-icon--open" aria-hidden="true">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-pencil" viewBox="0 0 64 64"><defs><style>.cls-1,.cls-2{fill:none;stroke:#000;stroke-width:2px}.cls-1{stroke-miterlimit:10}</style></defs><path class="cls-1" d="M52 33.96V58H8V14h23.7"/><path class="cls-1" d="M18 47l13-5 24-24-8-8-24 24-5 13zM23 34l8 8"/><path id="svg_2" data-name="svg 2" class="cls-2" d="M47 10l1-1a5.44 5.44 0 0 1 7.82.18A5.52 5.52 0 0 1 56 17l-1 1"/></svg>
+          </span>
+          <span class="note-icon note-icon--close">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><defs><style>.cls-1{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="cls-1" d="M19 17.61l27.12 27.13m0-27.13L19 44.74"/></svg>
+            <span class="icon__fallback-text">{{ 'general.accessibility.close' | t }}</span>
+          </span>
+        </label>
+        <textarea name="note" class="input-full cart__note hide" id="CartHeaderNote">{{ cart.note }}</textarea>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="cart__footer">    
+    <div class="cart__footer-discount-bar">
+      <div data-discounts></div>
+      <div class="cart__item-sub cart__item-row cart__item--earned">
+        <div></div>
+        <div><span data-you-earned>{{ cart.total_price | money_without_trailing_zeros | times: 2 }}</span> </div>
+      </div>
+    </div>
+
+    <div class="cart__item-sub cart__item-row cart__item--subtotal">
+      <div>{{ 'cart.general.subtotal' | t }}</div>
+      <div data-subtotal>{{ cart.total_price | money }}</div>
+    </div>
+
+    {% if settings.cart_terms_conditions_enable %}
+      <div class="cart__item-row cart__terms">
+        <input type="checkbox" id="CartTermsHeader" class="cart__terms-checkbox">
+        <label for="CartTermsHeader" class="text-label">
+          <small>
+            {% if settings.cart_terms_conditions_page != blank %}
+              {{ 'cart.general.terms_html' | t: url: settings.cart_terms_conditions_page.url }}
+            {% else %}
+              {{ 'cart.general.terms' | t }}
+            {% endif %}
+          </small>
+        </label>
+      </div>
+    {% endif %}
+
+    {% comment %}
+    Redo Checkout+ cart option disabled on 2026-08-29.
+    Kept here temporarily so the integration can be restored if needed.
+    <div class="redo-cart-option" hidden>
+      <div class="redo-cart-option__label">
+        <input id="RedoCartCoverageHeader" class="redo-cart-option__input" type="checkbox">
+        <label class="redo-cart-option__check" for="RedoCartCoverageHeader" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+            <path d="M3.5 8.25 6.5 11l6-6"></path>
+          </svg>
+        </label>
+        <span class="redo-cart-option__copy">
+          <span class="redo-cart-option__heading">
+            <label for="RedoCartCoverageHeader"><strong>Checkout+</strong></label>
+            <button
+              type="button"
+              class="redo-cart-option__info"
+              aria-label="More information about Checkout+"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <path d="M12 10.75v6"></path>
+                <circle cx="12" cy="7.4" r=".8" class="redo-cart-option__info-dot"></circle>
+              </svg>
+            </button>
+          </span>
+          <label class="redo-cart-option__description" for="RedoCartCoverageHeader">Free returns + package protection</label>
+        </span>
+        <label class="redo-cart-option__price" for="RedoCartCoverageHeader" data-redo-cart-price></label>
+      </div>
+    </div>
+    {% endcomment %}
+
+    <div class="cart-ship-foot-group">
+      {%- render 'shipping-delay', type: 'foot' -%}
+      <div class="cart-gift-note">Free gifts are currently unavailable.</div>
+    </div>
+    <div class="cart__item-row cart__checkout-wrapper payment-buttons">
+      <button type="submit" name="checkout" data-terms-required="{{ settings.cart_terms_conditions_enable }}" class="btn cart__checkout">
+        Checkout
+      </button>
+
+      {% if additional_checkout_buttons %}
+        <div class="additional-checkout-buttons additional-checkout-buttons--drawer additional-checkout-buttons--vertical">
+          <div class="drawer-shop-pay-wrapper">
+            <div class="drawer-shop-pay-face" aria-hidden="true">
+              <img
+                src="{{ 'buy-with-shop-drawer-v2.png' | asset_url }}"
+                alt=""
+                width="955"
+                height="78"
+                loading="eager"
+              >
+            </div>
+            {{ content_for_additional_checkout_buttons }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <style>
+      /*
+       * Mobile Safari's 100vh includes the area behind its bottom toolbar.
+       * Keep the cart drawer inside the currently visible viewport so the
+       * final accelerated-checkout row cannot be clipped off-screen.
+       */
+      #HeaderCart.newdrawercart {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+      }
+      #HeaderCart.newdrawercart .cart__drawer-form,
+      #HeaderCart.newdrawercart .cart__scrollable {
+        min-height: 0;
+      }
+      #HeaderCart.newdrawercart .cart__drawer-form {
+        overflow: hidden;
+      }
+      #HeaderCart.newdrawercart .cart__footer {
+        flex: 0 0 auto;
+      }
+      {% comment %}
+      Redo Checkout+ presentation and checkout visibility overrides disabled on 2026-08-29.
+      .redo-cart-option {
+        margin: 0;
+        padding: 14px 20px;
+        border-top: 1px solid #e5e5e5;
+        background: #fff;
+      }
+      .redo-cart-option__label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+      }
+      .redo-cart-option__input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .redo-cart-option__check {
+        display: inline-flex;
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #222;
+        background: #fff;
+        cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease;
+      }
+      .redo-cart-option__check svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+        opacity: 0;
+      }
+      .redo-cart-option__input:checked + .redo-cart-option__check {
+        border-color: #df302c;
+        background: #df302c;
+      }
+      .redo-cart-option__input:checked + .redo-cart-option__check svg {
+        opacity: 1;
+      }
+      .redo-cart-option__input:focus-visible + .redo-cart-option__check {
+        outline: 2px solid #222;
+        outline-offset: 3px;
+      }
+      .redo-cart-option__copy {
+        display: flex;
+        min-width: 0;
+        flex: 1 1 auto;
+        flex-direction: column;
+        color: #111;
+        line-height: 1.25;
+      }
+      .redo-cart-option__heading {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .redo-cart-option__copy label {
+        margin: 0;
+        cursor: pointer;
+      }
+      .redo-cart-option__heading strong {
+        font-size: 17px;
+      }
+      .redo-cart-option__description {
+        margin-top: 2px;
+        font-size: 13px;
+      }
+      .redo-cart-option__info {
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #777;
+        cursor: pointer;
+      }
+      .redo-cart-option__info svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-width: 1.7;
+      }
+      .redo-cart-option__info-dot {
+        fill: currentColor;
+        stroke: none;
+      }
+      .redo-cart-option__info:focus-visible {
+        outline: 2px solid #222;
+        outline-offset: 2px;
+        border-radius: 50%;
+      }
+      .redo-cart-option__price {
+        flex: 0 0 auto;
+        margin: 0;
+        color: #111;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .cart__footer.redo-cart-customized redo-shopify-toggle[found-selector*="checkout"] {
+        display: none !important;
+      }
+      .cart__footer.redo-cart-customized .cart__checkout-wrapper.payment-buttons .cart__checkout {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+      {% endcomment %}
+
+      /*
+       * Redo can still inject its native Checkout+ web component while the app
+       * remains installed. Hide that component and restore the theme's native
+       * checkout button until Redo is uninstalled from Shopify Admin.
+       */
+      .cart__footer redo-shopify-toggle[found-selector*="checkout"] {
+        display: none !important;
+      }
+      .cart__footer .cart__checkout-wrapper.payment-buttons .cart__checkout {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      .cart__checkout-wrapper.payment-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        align-items: stretch !important;
+      }
+      .cart__checkout-wrapper.payment-buttons .cart__checkout {
+        margin: 0 !important;
+        width: 100%;
+        min-height: 48px;
+      }
+      .cart__checkout-wrapper.payment-buttons .additional-checkout-buttons--drawer,
+      .site-header__cart .cart__checkout-wrapper .additional-checkout-buttons--drawer,
+      .site-header__cart .additional-checkout-buttons--drawer {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+      }
+      .additional-checkout-buttons--drawer.additional-checkout-buttons--vertical .dynamic-checkout__content,
+      .additional-checkout-buttons--drawer.additional-checkout-buttons--vertical shopify-accelerated-checkout-cart,
+      .additional-checkout-buttons--drawer #dynamic-checkout-cart {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .drawer-shop-pay-wrapper {
+        position: relative;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        cursor: pointer;
+        overflow: hidden;
+        background: #5a31f4;
+        border-radius: 0;
+      }
+      .drawer-shop-pay-face {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        background: #5a31f4;
+        overflow: hidden;
+      }
+      .drawer-shop-pay-face img {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: 100%;
+        flex: none;
+        object-fit: cover;
+        object-position: center;
+      }
+      .drawer-shop-pay-wrapper shopify-accelerated-checkout-cart,
+      .drawer-shop-pay-wrapper shop-pay-wallet-button {
+        position: relative;
+        z-index: 2;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        opacity: 0 !important;
+        cursor: pointer;
+      }
+      .additional-checkout-buttons--drawer shopify-paypal-button,
+      .additional-checkout-buttons--drawer shopify-google-pay-button,
+      .additional-checkout-buttons--drawer shopify-apple-pay-button {
+        display: none !important;
+      }
+    </style>
+    <script>
+      (function() {
+        {% comment %}
+        Redo Checkout+ synchronization and custom Checkout button interception disabled on 2026-08-29.
+        The default theme Checkout submit button now handles checkout without Redo interception.
+        var redoOption = document.querySelector('.redo-cart-option');
+        var redoCheckbox = document.getElementById('RedoCartCoverageHeader');
+        var redoInfoButton = document.querySelector('.redo-cart-option__info');
+        var redoCheckoutButton = document.querySelector('.cart__checkout-wrapper.payment-buttons .cart__checkout');
+        var redoFooter = redoCheckoutButton && redoCheckoutButton.closest('.cart__footer');
+
+        function getRedoAction(root, withCoverage) {
+          var selector = withCoverage ? '[data-target="card-button"]' : '[data-target="non-coverage-button"]';
+          var action = root.querySelector(selector);
+          if (action) return action;
+
+          var candidates = root.querySelectorAll('button, a, [role="button"]');
+          for (var i = 0; i < candidates.length; i++) {
+            var text = (candidates[i].textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            if (withCoverage && text.indexOf('checkout+') !== -1 && text.indexOf('without') === -1) return candidates[i];
+            if (!withCoverage && text.indexOf('without free return') !== -1) return candidates[i];
+          }
+        }
+
+        function getRedoInfoAction(root) {
+          var action = root.querySelector('[data-target="info-button"], [data-target="info-icon"]');
+          if (action) return action;
+
+          var candidates = root.querySelectorAll('button, [role="button"]');
+          for (var i = 0; i < candidates.length; i++) {
+            var description = [
+              candidates[i].textContent,
+              candidates[i].getAttribute('aria-label'),
+              candidates[i].getAttribute('title')
+            ].join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+            if (description.indexOf('info') !== -1 ||
+                description.indexOf('learn more') !== -1 ||
+                description.indexOf('details') !== -1) return candidates[i];
+          }
+        }
+
+        function getRedoPrice(root) {
+          var priceElement = root.querySelector('[data-target="price-value"]');
+          var priceText = priceElement && (priceElement.textContent || '').trim();
+          if (priceText) return priceText;
+
+          var allText = root.textContent || '';
+          var matches = allText.match(/(?:CA\s*)?\$\s*\d+(?:[.,]\d{2})?/g);
+          return matches && matches.length ? matches[0].replace(/\s+/g, '') : '';
+        }
+
+        function activateRedoCartOption() {
+          if (!redoOption || !redoCheckbox || !redoCheckoutButton || !redoFooter) return;
+
+          var hosts = redoFooter.querySelectorAll('redo-shopify-toggle[data-redo-root-captured="true"]');
+          for (var i = 0; i < hosts.length; i++) {
+            var root = hosts[i].__redoCartRoot;
+            if (!root) continue;
+
+            if (redoCheckoutButton.__redoCartHost === hosts[i] &&
+                redoFooter.classList.contains('redo-cart-customized')) return;
+
+            var coverageAction = getRedoAction(root, true);
+            var noCoverageAction = getRedoAction(root, false);
+            if (!coverageAction || !noCoverageAction) continue;
+
+            redoCheckoutButton.__redoCoverageAction = coverageAction;
+            redoCheckoutButton.__redoNoCoverageAction = noCoverageAction;
+            redoCheckoutButton.__redoCartHost = hosts[i];
+            redoCheckoutButton.setAttribute('data-redo-actions-ready', 'true');
+            if (redoInfoButton) redoInfoButton.__redoInfoAction = getRedoInfoAction(root);
+
+            if (!redoOption.dataset.initialized) {
+              redoCheckbox.checked = false;
+              redoOption.dataset.initialized = 'true';
+            }
+
+            var price = getRedoPrice(root);
+            var priceOutput = redoOption.querySelector('[data-redo-cart-price]');
+            if (priceOutput && price) priceOutput.textContent = price;
+
+            redoOption.hidden = false;
+            redoFooter.classList.add('redo-cart-customized');
+            return;
+          }
+        }
+
+        if (redoInfoButton && !redoInfoButton.dataset.redoInfoBound) {
+          redoInfoButton.dataset.redoInfoBound = 'true';
+          redoInfoButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (redoInfoButton.__redoInfoAction) {
+              redoInfoButton.__redoInfoAction.click();
+            } else {
+              document.dispatchEvent(new CustomEvent('redo:open-info-modal'));
+            }
+          });
+
+          document.addEventListener('redo:open-info-modal', function() {
+            redoInfoButton.setAttribute('aria-expanded', 'true');
+          });
+          document.addEventListener('redo:close-info-modal', function() {
+            redoInfoButton.setAttribute('aria-expanded', 'false');
+          });
+        }
+
+        if (redoCheckoutButton && !redoCheckoutButton.dataset.redoCartBound) {
+          redoCheckoutButton.dataset.redoCartBound = 'true';
+          redoCheckoutButton.addEventListener('click', function(event) {
+            if (!redoFooter || !redoFooter.classList.contains('redo-cart-customized')) return;
+
+            var action = redoCheckbox.checked ?
+              redoCheckoutButton.__redoCoverageAction :
+              redoCheckoutButton.__redoNoCoverageAction;
+            if (!action) return;
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            redoCheckoutButton.disabled = true;
+            redoCheckoutButton.setAttribute('aria-busy', 'true');
+            redoCheckoutButton.setAttribute('data-redo-last-action', redoCheckbox.checked ? 'coverage' : 'without-coverage');
+            action.click();
+
+            window.setTimeout(function() {
+              redoCheckoutButton.disabled = false;
+              redoCheckoutButton.removeAttribute('aria-busy');
+            }, 8000);
+          }, true);
+        }
+        {% endcomment %}
+
+        function syncDrawerShopPayHeight() {
+          var checkoutBtn = document.querySelector('.cart__checkout-wrapper.payment-buttons .cart__checkout');
+          var wrapper = document.querySelector('.drawer-shop-pay-wrapper');
+          if (!checkoutBtn || !wrapper) return;
+
+          var checkoutHeight = Math.round(checkoutBtn.getBoundingClientRect().height);
+          if (!checkoutHeight) return;
+
+          wrapper.style.height = checkoutHeight + 'px';
+          wrapper.style.minHeight = checkoutHeight + 'px';
+
+          var acc = wrapper.querySelector('shopify-accelerated-checkout-cart');
+          var shopPay = wrapper.querySelector('shop-pay-wallet-button');
+          if (acc) {
+            acc.style.width = '100%';
+            acc.style.height = checkoutHeight + 'px';
+            acc.style.minHeight = checkoutHeight + 'px';
+            acc.style.setProperty('--shopify-accelerated-checkout-button-block-size', checkoutHeight + 'px');
+            acc.style.setProperty('--shopify-accelerated-checkout-button-border-radius', '0px');
+          }
+          if (shopPay) {
+            shopPay.style.width = '100%';
+            shopPay.style.height = checkoutHeight + 'px';
+            shopPay.style.minHeight = checkoutHeight + 'px';
+          }
+        }
+
+        function bindDrawerShopPayClick(wrapper) {
+          if (!wrapper || wrapper.dataset.clickBound) return;
+          wrapper.dataset.clickBound = '1';
+
+          wrapper.addEventListener('click', function(e) {
+            var shopPay = wrapper.querySelector('shop-pay-wallet-button');
+            if (!shopPay) return;
+
+            var rect = shopPay.getBoundingClientRect();
+            var insideShopPay = e.clientX >= rect.left && e.clientX <= rect.right &&
+              e.clientY >= rect.top && e.clientY <= rect.bottom;
+
+            if (!insideShopPay) {
+              e.preventDefault();
+              shopPay.click();
+            }
+          });
+        }
+
+        function patchDrawerShopPay() {
+          var drawer = document.querySelector('.additional-checkout-buttons--drawer');
+          var wrapper = drawer && drawer.querySelector('.drawer-shop-pay-wrapper');
+          if (!wrapper) return;
+
+          var acc = wrapper.querySelector('shopify-accelerated-checkout-cart');
+          if (acc && !acc.dataset.shopPayOnly) {
+            try {
+              var configs = JSON.parse(acc.getAttribute('wallet-configs') || '[]');
+              var shopOnly = configs.filter(function(config) {
+                return config.name === 'shop_pay';
+              });
+
+              var rebuilt = document.createElement('shopify-accelerated-checkout-cart');
+              Array.from(acc.attributes).forEach(function(attr) {
+                if (attr.name === 'wallet-configs' || attr.name === 'data-shop-pay-only') return;
+                rebuilt.setAttribute(attr.name, attr.value);
+              });
+              rebuilt.setAttribute('wallet-configs', JSON.stringify(shopOnly.length ? shopOnly : configs));
+              rebuilt.dataset.shopPayOnly = '1';
+              rebuilt.style.width = '100%';
+
+              acc.replaceWith(rebuilt);
+              acc = rebuilt;
+            } catch (error) {}
+          }
+
+          if (acc) {
+            wrapper.querySelectorAll('shopify-paypal-button, shopify-google-pay-button, shopify-apple-pay-button').forEach(function(button) {
+              button.remove();
+            });
+          }
+
+          var shopPay = wrapper.querySelector('shop-pay-wallet-button');
+          if (shopPay) {
+            shopPay.setAttribute('page-type', 'cart');
+            shopPay.style.width = '100%';
+          }
+
+          bindDrawerShopPayClick(wrapper);
+          syncDrawerShopPayHeight();
+
+          if (window.Shopify && Shopify.StorefrontExpressButtons) {
+            Shopify.StorefrontExpressButtons.initialize();
+          }
+        }
+
+        patchDrawerShopPay();
+        {% comment %} Redo disabled: activateRedoCartOption(); {% endcomment %}
+
+        document.addEventListener('DOMContentLoaded', function() {
+          patchDrawerShopPay();
+          {% comment %} Redo disabled: activateRedoCartOption(); {% endcomment %}
+          setTimeout(patchDrawerShopPay, 300);
+          setTimeout(patchDrawerShopPay, 1500);
+          {% comment %}
+          Redo disabled:
+          setTimeout(activateRedoCartOption, 300);
+          setTimeout(activateRedoCartOption, 1500);
+          {% endcomment %}
+        });
+
+        document.addEventListener('cart:updated', function() {
+          setTimeout(patchDrawerShopPay, 100);
+          {% comment %} Redo disabled: setTimeout(activateRedoCartOption, 100); {% endcomment %}
+        });
+
+        document.addEventListener('CartDrawer:open', function() {
+          patchDrawerShopPay();
+          {% comment %} Redo disabled: activateRedoCartOption(); {% endcomment %}
+        });
+
+        var target = document.getElementById('HeaderCart');
+        if (target) {
+          new MutationObserver(function() {
+            patchDrawerShopPay();
+            {% comment %} Redo disabled: activateRedoCartOption(); {% endcomment %}
+          }).observe(target, { childList: true, subtree: true });
+        }
+
+        window.addEventListener('resize', syncDrawerShopPayHeight);
+
+        var checkoutBtn = document.querySelector('.cart__checkout-wrapper.payment-buttons .cart__checkout');
+        if (checkoutBtn && typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(syncDrawerShopPayHeight).observe(checkoutBtn);
+        }
+      })();
+    </script>
+  </div>
+</form>
+
+<div class="site-header__cart-empty">{{ 'cart.general.empty' | t }}</div>

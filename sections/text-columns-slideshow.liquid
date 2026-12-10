@@ -1,0 +1,520 @@
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+
+<style>
+  text-columns-component{
+    display: block;
+    overflow: hidden;
+  }
+  .template-collection .grid--flush-bottom {
+  	display: -webkit-box;
+  	display: -ms-flexbox;
+  	display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+  }
+  .box-wrap-{
+    padding: 10px;
+    border: 1px solid #e8e8e1;
+    height: 100%;
+    font-size: 14px;
+  }
+  @media only screen and (min-width: 769px){
+    .text-columns-wrap .swiper-wrapper{
+      flex-direction: row;
+    }
+    .box-wrap-{
+      padding: 20px;
+    }
+    .medium-up--one-quarter {
+      width: {{ 100 | divided_by: section.settings.grid-width | append: "%" }};
+      min-width: {{ 100 | divided_by: section.settings.grid-width | append: "%" }};
+    }
+    .text-columns-wrap .swiper-wrapper,
+    .template-collection .grid--flush-bottom.text-columns-text-js {
+      min-width: 100%;
+      width: 100%;
+    }
+  }
+
+  @media only screen and (max-width: 768px){
+    .medium-up--one-quarter {
+      width: {{ 100 | divided_by: section.settings.grid-mobile-width }};
+    }
+    .custom_title{
+      font-size: 14px;
+    }
+    /* .text-columns-wrap::before {
+    content: '';
+    position: absolute;
+    right: -17px;
+    top: 0;
+    width: 30%;
+    height: 100%;
+    background: #fff;
+    z-index: 4;
+    filter: blur(20px);
+} */
+.arrow-fixing {
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px #0003;
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+}
+.arrow-fixing svg{
+  width: 20px;
+  height: 20px;
+}
+
+  }
+  .tt-multicolumn{
+    position: relative;
+  }
+
+  .box-wrap-:hover{
+  	transform: translateY(-3px);
+    box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
+  }
+  .col-button{
+  	font-weight:normal;
+  }
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+  .medium-hide {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .large-up-hide {
+    display: none !important;
+  }
+}
+text-columns-component .swiper-slide{
+  height: auto !important;
+}
+  @media screen and (max-width: 990px) {
+    text-columns-component .swiper-slide{
+      padding-left: 0;
+    }
+  }
+.custom-box-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.box-wrap-.custom-box-wrap .custom_title{
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+</style>
+<text-columns-component data-mobile-grid="{{ section.settings.grid-mobile-width }}">
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+    <div class="tt-multicolumn color-scheme-{{ section.settings.color_scheme }}
+text-columns-js-{{ section.id }} section-{{ section.id }}-padding"
+         data-section-id="{{ section.id }}"
+         data-section-type="text-columns-section">
+      {%- if section.settings.color_scheme != 'none' -%}
+        {%- render 'color-scheme-texture', color_scheme: section.settings.color_scheme -%}
+      {%- endif -%}
+
+      <div class="page-width">
+        {%- if section.settings.title != blank -%}
+          <div class="section-header inline-richtext text-{{ section.settings.align_text }}">
+            <h2>{{ section.settings.title }}</h2>
+          </div>
+        {%- endif -%}
+
+        <div class="{% if section.settings.enable_slideshow %}swiper text-columns-wrap {% else %} grid grid--flush-bottom{% endif %}"
+        {% if section.settings.enable_slideshow %}
+                  id="text-columns-js-{{ section.id }}"
+                {% endif %}
+        >
+          {%- liquid
+            assign grid_item_width = 'medium-up--one-quarter'
+            case section.blocks.size
+              when 1
+                assign grid_item_width = 'medium-up--one-quarter'
+              when 2
+                assign grid_item_width = 'medium-up--one-quarter'
+              when 4
+                assign grid_item_width = 'medium-up--one-quarter'
+            endcase
+          -%}
+        {% if section.settings.enable_slideshow %}
+          <div class="swiper-wrapper">
+            {% endif %}
+            {%- for block in section.blocks -%}
+
+              {% case  block.type %}
+                {% when 'html' %}
+                  {%- if section.blocks.size == 5 and forloop.index < 3 -%}
+                    {%- assign column_width = 'medium-up--one-quarter' -%}
+                  {%- else -%}
+                    {%- assign column_width = grid_item_width -%}
+                  {%- endif -%}
+
+                  <div
+                          data-index="{{ forloop.index0 }}"
+
+                          class="swiper-slide grid__item text-columns--{{ block.id }} {{ column_width }} text-{{ section.settings.align_text }}" {{ block.shopify_attributes }}>
+                    {{ block.settings.html }}
+                  </div>
+                {% when 'text_block' %}
+                  {%- if section.blocks.size == 5 and forloop.index < 3 -%}
+                    {%- assign column_width = 'medium-up--one-quarter' -%}
+                  {%- else -%}
+                    {%- assign column_width = grid_item_width -%}
+                  {%- endif -%}
+                  <div
+
+                          data-index="{{ forloop.index0 }}"
+
+                          class="swiper-slide  grid__item text-columns--{{ block.id }}  {{ column_width }} text-{{ section.settings.align_text }}" {{ block.shopify_attributes }}>
+                    <div class="{% if section.settings.enable_border %}box-wrap-{% endif %} custom-box-wrap">
+                      <div class="custom-box-content">
+                      {%- if block.settings.enable_image -%}
+                        <div style="{% if section.settings.align_text == 'center' %}margin: 0 auto;{% endif %} max-width: {{ block.settings.image_width }}px;">
+                        {%- if block.settings.button_link != blank -%}
+                          <a href="{{ block.settings.button_link }}">
+                            {%- endif -%}
+
+                            {%- if block.settings.title != blank and block.settings.title_top -%}
+                              <div class="h4 col-title-sticky">{{ block.settings.title }}</div>
+                            {%- endif -%}
+
+                            {%- if block.settings.image != blank -%}
+                              <div class="image-wrap text-spacing{% if block.settings.title != blank and block.settings.title_top %} image-title-sticky{% endif %}" style="height: 0; padding-bottom: {{ 100 | divided_by: block.settings.image.aspect_ratio }}%;">
+
+
+                                {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                                <img class="lazyload"
+                                     data-src="{{ img_url }}"
+                                     data-widths="[540, 720, 900, 1080]"
+                                     data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                                     data-sizes="auto"
+                                     alt="{{ block.settings.image.alt }}">
+
+                              </div>
+                            {%- else -%}
+                              <div class="image-wrap text-spacing">{{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}</div>
+                            {%- endif -%}
+                            {%- if block.settings.button_link != blank -%}
+                          </a>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+
+                      {%- if block.settings.title != blank and block.settings.title_top == false -%}
+                        <div class="h4 custom_title col-title-height rte--block">{{ block.settings.title }}</div>
+                      {%- endif -%}
+
+                      {%- if block.settings.text != blank -%}
+                        <div class="rte-setting col-des-height rte--block text-spacing">{{ block.settings.text }}</div>
+                      {%- endif -%}
+                      </div>
+                      {%- if block.settings.button_label != blank -%}
+                        <a href="{{ block.settings.button_link }}" class="btn btn--secondary btn--columns col-button ">
+                          {{ block.settings.button_label }}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+
+              {% endcase %}
+
+
+            {%- endfor -%}
+            {% if section.settings.enable_slideshow %}
+          </div>
+          {% endif %}
+          
+        </div>
+      </div>
+      {% if section.settings.enable_slideshow %}
+        <div class="swiper-button-next arrow-fixing medium-hide large-up-hide">
+          <svg width="22" height="35" viewBox="0 0 22 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 3L17 17.5L3 32" stroke="black" stroke-width="6"/>
+        </svg>
+        </div>
+       {% endif %}
+     {% if section.settings.enable_slideshow %}
+        <div class="swiper-button-prev arrow-fixing medium-hide large-up-hide">
+            <svg width="22" height="35" viewBox="0 0 22 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 32L5 17.5L19 3" stroke="black" stroke-width="6"/>
+          </svg>
+        </div>
+      {% endif %}
+
+    </div>
+    {%- if section.settings.divider -%}</div>{%- endif -%}
+</text-columns-component>
+{% schema %}
+{
+  "name": "Text columns slideshow",
+  "class": "section-text-columns",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:sections.text-columns.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "align_text",
+      "label": "t:sections.text-columns.settings.align_text.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.text-columns.settings.align_text.options.left.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.text-columns.settings.align_text.options.center.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.text-columns.settings.align_text.options.right.label"
+        }
+      ]
+    },
+    {
+      "type":"select",
+      "id":"grid-width",
+      "label":"Column Width",
+      "default": "4",
+      "options":[
+        {
+          "value":"8",
+          "label":"8 item"
+        },
+        {
+          "value":"7",
+          "label":"7 item"
+        },
+        {
+          "value":"6",
+          "label":"6 item"
+        },
+        {
+          "value":"5",
+          "label":"5 item"
+        },
+        {
+          "value":"4",
+          "label":"4 item"
+        },
+        {
+          "value":"2",
+          "label":"2 item"
+        },
+        {
+          "value":"1",
+          "label":"1 item"
+        }
+      ]
+    },
+    {
+      "type":"select",
+      "id":"grid-mobile-width",
+      "label":"Column Mobile Width",
+      "default": "1",
+      "options":[
+        {
+          "value":"3",
+          "label":"3"
+        },
+        {
+          "value":"2",
+          "label":"2"
+        },
+        {
+          "value":"1",
+          "label":"1"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "t:sections.text-columns.settings.divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.text-columns.settings.color_scheme.label",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.text-columns.settings.color_scheme.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_outline",
+      "label": "Show outline on hover",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slideshow",
+      "label": "Mobile slideshow",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "html",
+      "name": "HTML",
+      "settings": [
+        {
+          "type": "html",
+          "id": "html",
+          "label": "HTML"
+        }
+      ]
+    },
+    {
+      "type": "text_block",
+      "name": "t:sections.text-columns.blocks.column.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_image",
+          "label": "t:sections.text-columns.blocks.column.settings.enable_image.label",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.text-columns.blocks.column.settings.image.label"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "label": "t:sections.text-columns.blocks.column.settings.image_width.label",
+          "default": 650,
+          "min": 60,
+          "max": 650,
+          "step": 10,
+          "unit": "px"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.text-columns.blocks.column.settings.title.label",
+          "default": "Example title"
+        },
+        {
+          "type": "checkbox",
+          "id": "title_top",
+          "label": "Title on top",
+          "info": "Show title on top of image.",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.text-columns.blocks.column.settings.text.label",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.text-columns.blocks.column.settings.button_label.label",
+          "default": "Optional button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.text-columns.blocks.column.settings.button_link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text columns slideshow",
+      "blocks": [
+        {
+          "type": "text_block"
+        },
+        {
+          "type": "text_block"
+        },
+        {
+          "type": "text_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

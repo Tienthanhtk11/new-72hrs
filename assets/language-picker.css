@@ -1,0 +1,140 @@
+#shopify-section-promo-bar {
+  position: relative;
+  z-index: 30;
+}
+
+.promo-bar .toolbar__item-fix {
+  position: static;
+  flex: 0 0 auto;
+}
+
+.promo-bar .toolbar__item--language {
+  flex: 0 0 auto;
+  padding-left: 13px;
+  margin-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, .7);
+}
+
+.language-picker {
+  position: relative;
+  color: #fff;
+  text-transform: none;
+}
+
+.language-picker__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 57px;
+  min-height: 32px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.language-picker__toggle:focus-visible,
+.language-picker__option:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.language-picker__flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.language-picker__flag img {
+  display: block;
+  width: 30px;
+  height: 22px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.language-picker__chevron {
+  transition: transform .2s ease;
+}
+
+.language-picker__toggle[aria-expanded="true"] .language-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.language-picker__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 165px;
+  padding: 6px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  color: #1c2430;
+  z-index: 100;
+}
+
+.language-picker__menu[hidden] {
+  display: none;
+}
+
+.language-picker__option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-picker__option:hover,
+.language-picker__option:focus-visible {
+  background: #eef5e8;
+}
+
+.language-picker__check {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.language-picker__option[aria-checked="false"] .language-picker__check {
+  visibility: hidden;
+}
+
+.language-picker__engine {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* GTranslate's floating flags remain available to the script but are replaced
+   visually by the selector in the promo bar. */
+.gt_switcher_wrapper {
+  display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+  .promo-bar .toolbar__item--language {
+    padding-left: 8px;
+    margin-left: 4px;
+  }
+  .language-picker__toggle {
+    min-width: 47px;
+  }
+}

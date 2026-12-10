@@ -1,0 +1,10 @@
+.custom-breadcrumb{
+    text-transform: uppercase;
+    font-size: 13px;
+}
+.custom-breadcrumb a{
+    text-decoration: underline;
+}
+.custom-breadcrumb span{
+    font-weight: 700;
+}

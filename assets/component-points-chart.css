@@ -1,0 +1,263 @@
+
+.points__chart {
+  --progress-bar-height: 7.5px;
+  display: block;
+}
+
+.points__chart--heading {
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: var(--typeHeaderNavWeight);
+  text-transform: uppercase;
+}
+
+.points__chart--subheading {
+  font-size: 16px;
+  line-height: 1.12;
+  font-weight: var(--typeHeaderWeight);
+}
+
+.stamped__rewards-points {
+  cursor: pointer;
+}
+
+.points__chart-wrap {
+  margin: 15px 0 50px;
+}
+
+.points__chart-progress-wrap {
+  margin: 0 auto;
+  padding: 0 var(--progress-bar-height);
+  height: var(--progress-bar-height);
+  background-color: var(--points-progress-bar-color, #D9D9D9);
+}
+
+.points__chart--progress,
+.points__chart-progress-wrap {
+  border-radius: 11px;
+}
+
+.points__chart--progress {
+  position: relative;
+  height: var(--progress-bar-height);
+  background-color: var(--points-progress-bar-color, #D9D9D9);
+}
+
+.points__chart-active-progress {
+  position: relative;
+  height: var(--progress-bar-height);
+  top: calc(var(--progress-bar-height) * -1);
+}
+
+.points__chart-current-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: var(--progress-bar-height);
+  background-color: var(--points-progress-color, #000000);
+  transition: width 500ms ease;
+  -webkit-transition: width 500ms ease;
+  -moz-transition: width 500ms ease;
+  -ms-transition: width 500ms ease;
+  -o-transition: width 500ms ease;
+  border-radius: 11px;
+}
+
+.points__chart-updated .points__chart-current-progress {
+  width: var(--current-progress-points);
+}
+
+.points__chart-active-progress::before,
+.points__chart-active-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  background-color: var(--points-progress-color, #000000);
+  width: calc(var(--progress-bar-height) * 2);
+  height: var(--progress-bar-height);
+  border-radius: 11px;
+}
+
+.points__chart-active-progress::before {
+  left: calc(var(--progress-bar-height) * -1);
+}
+
+.points__chart-active-progress::after {
+  opacity: 0;
+  visibility: hidden;
+  right: calc(var(--progress-bar-height) * -1);
+  transition: all 150ms ease 500ms;
+  -webkit-transition: all 150ms ease 500ms;
+  -moz-transition: all 150ms ease 500ms;
+  -ms-transition: all 150ms ease 500ms;
+  -o-transition: all 150ms ease 500ms;
+}
+
+.points__chart-full .points__chart-active-progress::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.points__chart-step {
+  position: absolute;
+  top: 0;
+  width: var(--progress-bar-height);
+  height: var(--progress-bar-height);
+  background-color: var(--points-step-color, #D73630);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.chart__step-2,
+.chart__step-3,
+.chart__step-4,
+.chart__step-5 {
+  transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+  -moz-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  -o-transform: translateX(-50%);
+}
+
+.chart__step-1 {
+  left: 0;
+}
+
+.chart__step-2 {
+  left: 20%;
+}
+
+.chart__step-3 {
+  left: 40%;
+}
+
+.chart__step-4 {
+  left: 60%;
+}
+
+.chart__step-5 {
+  left: 80%;
+}
+
+.chart__step-6 {
+  right: 0;
+}
+
+.points__step {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: var(--typeHeaderNavWeight);
+  line-height: 1.12;
+}
+
+.points__chart-buttons {
+  --buttonRadius: 36px;
+  max-width: 405px;
+  margin: 0 auto;
+}
+
+.points__chart-buttons > a {
+  display: block;
+}
+
+.chart__btn-underline {
+  margin-top: 17px;
+  text-decoration: underline;
+  font-style: italic;
+}
+
+@media screen and (min-width: 769px) {
+  .points__chart--heading {
+    font-size: 40px;
+  }
+
+  .points__chart--subheading {
+    font-size: 18px;
+  }
+
+  .points__chart-wrap {
+    margin: 30px 0 70px;
+  }
+
+  .points__step {
+    font-size: 16px;
+    top: calc(100% + 20px);
+  }
+
+  .points__chart-progress-wrap {
+    max-width: 780px;
+    max-width: 679px;
+  }
+
+  .points__chart-buttons {
+    --typeBaseSize: 18px;
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .points__chart {
+    --progress-bar-height: 20px;
+  }
+
+  .points__chart--heading {
+    font-size: 50px;
+  }
+
+  .points__chart--subheading {
+    font-size: 24px;
+  }
+
+  .points__chart-buttons {
+    --typeBaseSize: 24px;
+    --btnPadding: 10px 20px;
+  }
+
+  .chart__btn-underline {
+    font-size: 18px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .points__chart--heading {
+    font-size: 48px;
+  }
+
+  .points__chart--subheading {
+    font-size: 32px;
+  }
+
+  .points__chart-wrap {
+    margin: 45px 0 100px;
+  }
+
+  .points__step {
+    font-size: 24px;
+    top: calc(100% + 34px);
+  }
+
+  .points__chart-buttons {
+    --typeBaseSize: 30px;
+    --btnPadding: 7px 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .points__chart-buttons {
+    --btnPadding: 7px 17px;
+    --typeBaseSize: 20px;
+    max-width: 174px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .points__chart-progress-wrap {
+    max-width: 240px;
+  }
+
+  .points__chart-step {
+   font-size: 10px;
+  }
+}

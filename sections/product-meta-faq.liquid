@@ -1,0 +1,137 @@
+{% liquid
+  assign is_real_meal_template = false
+  if template.suffix contains 'real-meal'
+    assign is_real_meal_template = true
+  endif
+%}
+
+{% if is_real_meal_template %}
+    <div id="{{ section.settings.scroll_id | handleize }}">
+      {% render 'product-faq-metadata', heading: section.settings.heading, secondery_heading: section.settings.secondery_font %}
+    </div>
+{%- elsif product.metafields.custom.product_faq != blank -%}
+    <style>
+        .product-meta-faq-block.page-width {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding-top: 64px;
+            padding-left: 80px;
+            padding-right: 80px;
+        }
+
+        .product-meta-faq__header {
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .product-meta-faq-block .section-header__title.product-meta-faq__title {
+            font-size: 32px;
+            line-height: 130%;
+            font-weight: 800;
+            text-align: left;
+        }
+
+        .product-meta-faq-block .product-faq-item h4 {
+            font-size: 16px;
+            line-height: 19.2px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #333333;
+        }
+
+        .product-meta-faq-block .product-faq-item h4 > span,
+        .product-meta-faq-block .product-faq-item h4 > span::before,
+        .product-meta-faq-block .product-faq-item h4 > span::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .product-meta-faq-block .product-faq-item > p,
+        .product-meta-faq-block .product-faq-item > ul,
+        .product-meta-faq-block .product-faq-item > ol,
+        .product-meta-faq-block .product-faq-item > div,
+        .product-meta-faq-block .product-faq-item > *:not(h4) {
+            font-size: 16px;
+            line-height: 24px;
+            font-weight: 400;
+            color: #333333;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .product-meta-faq-block.page-width {
+                padding-top: 48px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .product-meta-faq-block.page-width {
+                padding-top: 64px;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .product-meta-faq-block .section-header__title.product-meta-faq__title {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <div class="page-width product-meta-faq-block">
+        <header class="section-header product-meta-faq__header">
+            <div class="h1 section-header__title product-meta-faq__title small--hide">
+                Frequently Asked Questions
+            </div>
+        </header>
+        <div class="product-faq faq-section">
+            {{ product.metafields.custom.product_faq | metafield_tag }}
+        </div>
+    </div>
+    <script>
+        var faqBlock = document.currentScript.previousElementSibling;
+        var container = faqBlock && faqBlock.querySelector('.metafield-rich_text_field');
+
+        if (container && container.dataset.faqReady !== 'true') {
+            container.dataset.faqReady = 'true';
+            var h4Elements = Array.from(container.querySelectorAll('h4')).filter(function (heading) {
+                return !heading.closest('.product-faq-item');
+            });
+
+            // Loop through each <h4> element and insert a <div> after it with custom content
+            for (var i = 0; i < h4Elements.length; i++) {
+                var parentDiv = document.createElement('div');
+                parentDiv.className = 'product-faq-item collapsibles-wrapper faq-question'; // Add a class for the selector
+
+                if(i === 0){
+                    parentDiv.className += " has-active"
+                }
+
+                // Move the <h4> element and its siblings into the parent <div>
+                while (h4Elements[i].nextSibling && h4Elements[i].nextSibling.tagName !== 'H4') {
+                    parentDiv.appendChild(h4Elements[i].nextSibling);
+                }
+
+                h4Elements[i].parentNode.insertBefore(parentDiv, h4Elements[i].nextSibling);
+                parentDiv.insertBefore(h4Elements[i], parentDiv.firstChild);
+            }
+
+            var faqItems = container.querySelectorAll('.product-faq-item');
+            h4Elements.forEach(function (h4, index) {
+                h4.addEventListener('click', function () {
+                    var currentItem = faqItems[index];
+                    var isActive = currentItem.classList.contains('has-active');
+
+                    faqItems.forEach(function (item) {
+                        item.classList.remove('has-active');
+                    });
+
+                    if (!isActive) {
+                        currentItem.classList.add('has-active');
+                    }
+                });
+            });
+        }
+    </script>
+{%- endif -%}

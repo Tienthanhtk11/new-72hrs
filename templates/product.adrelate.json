@@ -1,0 +1,721 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "175399530713ac27c0": {
+      "type": "apps",
+      "blocks": {
+        "adrelate_staging_ad_func_card_c7BYbw": {
+          "type": "shopify://apps/adrelate-beta/blocks/ad-func-card/f2a62e29-0fb0-4634-ac06-a04dbc6b4d0a",
+          "settings": {
+            "desktop_media_position": "left",
+            "media_width": 50,
+            "max_images": 0,
+            "carousel_position": "left",
+            "light_box": false,
+            "autoplay_video": false,
+            "show_carousel_arrow": false,
+            "mobile_compact_view": false,
+            "product_sku": false,
+            "product_stock": false,
+            "product_rating": false,
+            "product_vendor": false,
+            "compare_at_price": false,
+            "variant_type": "dropdown",
+            "dynamic_checkout_button": false,
+            "custom_liquid": "",
+            "full_details_button_text": "See Full Product Details",
+            "show_arrow": false,
+            "ad_links": ""
+          }
+        }
+      },
+      "block_order": [
+        "adrelate_staging_ad_func_card_c7BYbw"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "1753995315782ee45e": {
+      "type": "apps",
+      "blocks": {
+        "adrelate_staging_product_recommendations_MLPEaw": {
+          "type": "shopify://apps/adrelate-beta/blocks/product-recommendations/f2a62e29-0fb0-4634-ac06-a04dbc6b4d0a",
+          "settings": {
+            "gullfoss_title": "Recommended products",
+            "rows_per_page": 4,
+            "columns_desktop": 4,
+            "columns_mobile": "2",
+            "scroll_type": "endless-scroll",
+            "collection_tabs_position": "top",
+            "collection_list": [
+              "4mil-nitrile-gloves",
+              "5mil-nitrile-gloves"
+            ],
+            "collection_list_concat": [],
+            "merged_title": "Mega Collection",
+            "enable_filtering": false,
+            "filter_type": "left",
+            "prefilter_tags": "",
+            "recently_viewed": false,
+            "show_secondary_image": false,
+            "compare_at_price": false,
+            "show_vendor": false,
+            "show_rating": false,
+            "custom_card": false,
+            "show_out_of_stock": false,
+            "enable_sorting": true
+          }
+        }
+      },
+      "block_order": [
+        "adrelate_staging_product_recommendations_MLPEaw"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "okendo_star_rating_UHpUhK": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "liquid_Fx4Xnt": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% render 'okendo-reviews-product-custom-rating-summary', product: product %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "additional_discount_text_gn63Ag": {
+          "type": "additional_discount_text",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "6a2e18f5-67ea-4b28-a343-b57460c7f430": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": false
+          }
+        },
+        "4ffa2073-f976-4f34-8e36-8e9a31ca2d33": {
+          "type": "earn_point",
+          "settings": {}
+        },
+        "subscriptions_app_block_78NkVR": {
+          "type": "shopify://apps/subscriptions/blocks/app-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+          "settings": {
+            "subscription_policy_url": "https://72hours.ca/pages/subscription-policy",
+            "color_text_body": "#000000",
+            "dividers_color": "#dddddd",
+            "border_thickness": 2,
+            "border_radius": 0,
+            "product": "{{product}}"
+          }
+        },
+        "icon_text_MwaTq3": {
+          "type": "icon_text",
+          "settings": {
+            "icon_1": "package",
+            "richtext_1": "<h4>1-YEAR <br/>WARRANTY</h4><p>on defects<br/><a href=\"/pages/warranty\" title=\"Warranty\"><strong>Warranty Policy</strong></a></p>",
+            "icon_2": "gift",
+            "richtext_2": "<h4>FREE SHIPPING</h4><h4></h4><p>on orders <br/>over <strong>$99.99</strong></p>",
+            "icon_3": "shield",
+            "richtext_3": "<h4>14 DAY<br/>RETURNS<br/><a href=\"/pages/privacy-policy\" title=\"Privacy Policy\"><strong>view policy</strong></a></h4>"
+          }
+        },
+        "key_features_HKGAiQ": {
+          "type": "keyFeatures",
+          "settings": {}
+        },
+        "social_icons_CNT3Yd": {
+          "type": "social_icons",
+          "settings": {
+            "heading": "Follow Us On",
+            "heading_uppercase": true,
+            "icon_fallback": true
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_UHpUhK",
+        "liquid_Fx4Xnt",
+        "price",
+        "additional_discount_text_gn63Ag",
+        "variant_picker",
+        "6a2e18f5-67ea-4b28-a343-b57460c7f430",
+        "buy_buttons",
+        "4ffa2073-f976-4f34-8e36-8e9a31ca2d33",
+        "subscriptions_app_block_78NkVR",
+        "icon_text_MwaTq3",
+        "key_features_HKGAiQ",
+        "social_icons_CNT3Yd"
+      ],
+      "settings": {
+        "sku_enable": true,
+        "image_position": "left",
+        "image_container_size": "large",
+        "product_image_size": "square",
+        "product_zoom_enable": true,
+        "thumbnail_position": "beside",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "partial",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "frequently-bought": {
+      "type": "product-frequently-bought",
+      "settings": {
+        "product_recommendations_heading": "BUY IT WITH"
+      }
+    },
+    "floating-cart": {
+      "type": "floating-add-to-cart",
+      "settings": {}
+    },
+    "productTabs": {
+      "type": "product-sections-template",
+      "blocks": {
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523": {
+          "type": "tabslist",
+          "settings": {
+            "list": "description,reviews & questions",
+            "tlistname": "description_tabs"
+          }
+        },
+        "f96efadd-49fd-4bf2-bb6e-1996df794264": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "overview",
+            "hide_seperator": true
+          }
+        },
+        "bb580d4c-5f90-47f2-b0f7-86b28ef0cd43": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "Overview title and brief description",
+            "mftitle": "brief_title",
+            "title": "",
+            "mftext": "overview_text",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": false,
+            "enlarge_text": false
+          }
+        },
+        "7129c520-fb28-4b22-9d05-4bbeb771eca8": {
+          "type": "hero-video",
+          "settings": {
+            "full_width": false,
+            "nousetitle": "Overview Video",
+            "title": "",
+            "title_size": 70,
+            "subheading": "",
+            "link_text": "",
+            "link": "",
+            "text_align": "vertical-center horizontal-center",
+            "mfvideo": "overview_video",
+            "video_url": "",
+            "overlay_opacity": 0,
+            "height": 650,
+            "height_mobile": 300
+          }
+        },
+        "e6a72d08-c409-451e-9699-32de8c1f4f6e": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "overview image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "overview_image",
+            "mfname_mobile": "overview_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "7cc50566-29d2-46b1-a977-09cb7b4f46bd": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "947a13bf-3277-4994-b16c-fd6fe027ccb5": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "What's Included",
+            "hide_seperator": true
+          }
+        },
+        "ab6ab9e0-4bf1-4bce-9568-af2f4c2b836d": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": true,
+            "full_width_color": "#eeeeee",
+            "nousetitle": "Features Image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "features_image",
+            "mfname_mobile": "features_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "b2629f12-34c4-46a4-96b3-e5564eaf9f39": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "58d8394a-5a7e-4fbe-873c-2b1a6b003e33": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "Features",
+            "hide_seperator": true
+          }
+        },
+        "e1b6cd7f-e1cc-4fda-9a06-5524abbb7998": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "whats included image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "included_image",
+            "mfname_mobile": "included_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "dfb264d7-38e3-4b3f-8af5-e1183ea62bcc": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image",
+            "mfname_html": "features_imgtxt_text",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "a10e0f94-bec2-45b2-9182-c03601e6b2c8": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image1",
+            "mfname_html": "features_imgtxt_text1",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "05db53aa-97f3-4ddc-ac66-3d23a55f04c1": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image2",
+            "mfname_html": "features_imgtxt_text2",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "1d86a99b-e370-43ac-ae3a-e024f3c72f8c": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": true,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "included_image_2",
+            "mfname_mobile": "included_image_2_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "271ef23e-28dc-426a-858d-257faa40f193": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "specifications text",
+            "mftitle": "",
+            "title": "",
+            "mftext": "",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": true,
+            "enlarge_text": false
+          }
+        },
+        "00d259c9-b124-4fc8-87af-e79087583dbc": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "specs image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "specs_image",
+            "mfname_mobile": "specs_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "96067d0e-6b87-4923-893e-db59b64afafc": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "c665b220-306c-4808-9309-e54d05a8a0f5": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "specifications",
+            "hide_seperator": true
+          }
+        },
+        "487c42d9-87da-4662-9827-bbe83b9df802": {
+          "type": "json-table",
+          "settings": {
+            "nousetitle": "spec json",
+            "mfjson": "spec_table"
+          }
+        },
+        "94ff8eef-8a26-42b2-ba34-3874129cac9a": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "Additional Specifications",
+            "mftitle": "",
+            "title": "",
+            "mftext": "further_details",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": false,
+            "enlarge_text": false
+          }
+        },
+        "5fd242c0-6c90-466d-95e9-6dccb0c8786b": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "specs_image_2",
+            "mfname_mobile": "specs_image_2_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "17d7c623-87ef-4528-b8f7-56898903d69e": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "b0220935-64cc-4a44-8784-88513c115600": {
+          "type": "prod-description",
+          "settings": {
+            "full_width": false,
+            "space_around": false,
+            "show_description_condition": "{%unless product.tags contains 'hidedescription'%}{{product.description  | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!'}}\n{%else%}\n{%endunless%}"
+          }
+        },
+        "f215441b-9ae4-4457-a946-e4c6091df9eb": {
+          "type": "seo-prod-description",
+          "settings": {
+            "seo_desc": false
+          }
+        },
+        "fc6a9479-a98c-4517-9920-c9658fbec1de": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "eff83cff-0086-43f8-bbe4-b03b8e44db72": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "FAQ",
+            "hide_seperator": true
+          }
+        },
+        "85fef535-ed67-4d91-83ac-b872f5a416e3": {
+          "type": "productFaq",
+          "settings": {}
+        },
+        "89a9ccd6-8ede-4ef7-8d26-a4de1d5ca45e": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "reviews & questions",
+            "hide_seperator": true
+          }
+        },
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a": {
+          "type": "product-reviews",
+          "settings": {}
+        },
+        "5f144264-fe7e-4f7e-9fd2-0a2058836285": {
+          "type": "tabend",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523",
+        "f96efadd-49fd-4bf2-bb6e-1996df794264",
+        "bb580d4c-5f90-47f2-b0f7-86b28ef0cd43",
+        "7129c520-fb28-4b22-9d05-4bbeb771eca8",
+        "e6a72d08-c409-451e-9699-32de8c1f4f6e",
+        "7cc50566-29d2-46b1-a977-09cb7b4f46bd",
+        "947a13bf-3277-4994-b16c-fd6fe027ccb5",
+        "ab6ab9e0-4bf1-4bce-9568-af2f4c2b836d",
+        "b2629f12-34c4-46a4-96b3-e5564eaf9f39",
+        "58d8394a-5a7e-4fbe-873c-2b1a6b003e33",
+        "e1b6cd7f-e1cc-4fda-9a06-5524abbb7998",
+        "dfb264d7-38e3-4b3f-8af5-e1183ea62bcc",
+        "a10e0f94-bec2-45b2-9182-c03601e6b2c8",
+        "05db53aa-97f3-4ddc-ac66-3d23a55f04c1",
+        "1d86a99b-e370-43ac-ae3a-e024f3c72f8c",
+        "271ef23e-28dc-426a-858d-257faa40f193",
+        "00d259c9-b124-4fc8-87af-e79087583dbc",
+        "96067d0e-6b87-4923-893e-db59b64afafc",
+        "c665b220-306c-4808-9309-e54d05a8a0f5",
+        "487c42d9-87da-4662-9827-bbe83b9df802",
+        "94ff8eef-8a26-42b2-ba34-3874129cac9a",
+        "5fd242c0-6c90-466d-95e9-6dccb0c8786b",
+        "17d7c623-87ef-4528-b8f7-56898903d69e",
+        "b0220935-64cc-4a44-8784-88513c115600",
+        "f215441b-9ae4-4457-a946-e4c6091df9eb",
+        "fc6a9479-a98c-4517-9920-c9658fbec1de",
+        "eff83cff-0086-43f8-bbe4-b03b8e44db72",
+        "85fef535-ed67-4d91-83ac-b872f5a416e3",
+        "89a9ccd6-8ede-4ef7-8d26-a4de1d5ca45e",
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd",
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a",
+        "5f144264-fe7e-4f7e-9fd2-0a2058836285"
+      ],
+      "settings": {}
+    },
+    "sub": {
+      "type": "product-full-width",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "is_tab": true
+          }
+        },
+        "tab": {
+          "type": "tab",
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.</p><p>Ex: Shipping and return policies, size guides, and other common questions.</p>",
+            "page": ""
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Ask a question",
+            "phone": false
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "tab",
+        "contact"
+      ],
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "more-products-vendor": {
+      "type": "more-products-vendor",
+      "disabled": true,
+      "settings": {}
+    },
+    "more-products-collection": {
+      "type": "more-products-collection",
+      "disabled": true,
+      "settings": {}
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "1728024253fb4edbbc": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_jRiVbK": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_jRiVbK"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "custom_liquid_fbKHQF": {
+      "type": "custom-liquid",
+      "settings": {
+        "liquid": "{% render 'okendo-reviews-widget', product: product %}"
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {
+        "title": "LOVED BY FAMILIES",
+        "subtitle": "ACROSS CANADA & USA"
+      }
+    }
+  },
+  "order": [
+    "175399530713ac27c0",
+    "1753995315782ee45e",
+    "main",
+    "frequently-bought",
+    "floating-cart",
+    "productTabs",
+    "sub",
+    "recommendations",
+    "more-products-vendor",
+    "more-products-collection",
+    "recently-viewed",
+    "1728024253fb4edbbc",
+    "custom_liquid_fbKHQF",
+    "collection-return"
+  ]
+}

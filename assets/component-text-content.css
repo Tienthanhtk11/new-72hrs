@@ -1,0 +1,29 @@
+
+.text--content::before,
+.text--content::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.text-content--section .text--content-heading {
+  font-family: var(--font-cooper-black);
+  font-family: var(--typeHeaderPrimary),var(--typeHeaderFallback);
+  text-transform: none;
+}
+
+@media screen and (min-width: 769px) {
+  .text--content-content {
+    font-size: 18px;
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .text--content-content {
+    font-size: 22px;
+  }
+
+  .text-content--section .text--content-heading {
+    font-size: 48px;
+  }
+}

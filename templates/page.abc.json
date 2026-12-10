@@ -1,0 +1,98 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "difference_section_KtrBEB": {
+      "type": "difference-section",
+      "blocks": {
+        "new_product_badge_mQWG6M": {
+          "type": "new_product_badge",
+          "settings": {
+            "image": "shopify://shop_images/Wool_Fire_Blanket.png",
+            "title": "Wool Fire Blanket",
+            "sub_title": "Ideal For:",
+            "description": "<p>Wrapping around individuals to protect them from flames; ideal for labs, welding, and industrial use.</p>"
+          }
+        },
+        "new_product_badge_A7RidK": {
+          "type": "new_product_badge",
+          "settings": {
+            "image": "shopify://shop_images/instant_deployment_1_1.png",
+            "title": "Standard Fire Blanket",
+            "sub_title": "Ideal For:",
+            "description": "<p>Smothering small kitchen or office fires.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "new_product_badge_mQWG6M",
+        "new_product_badge_A7RidK"
+      ],
+      "settings": {
+        "main_heading": "What is the Difference?",
+        "sub_heading": "Between 72HRS Fire Blanket and 72HRS Wool Fire Blanket?",
+        "background_color": "#e22b19",
+        "text_color": "#ffffff"
+      }
+    },
+    "comparison_table_3kzJaD": {
+      "type": "comparison-table",
+      "blocks": {
+        "row_DyebQh": {
+          "type": "row",
+          "settings": {
+            "icon": "shopify://shop_images/Gas.png",
+            "row_title": "Heat Tolerance",
+            "left_column_content": "<p>Naturally flame resistant <br/><strong>PASS FLAME TEST</strong></p>",
+            "right_column_content": "<p>Heat Tolerance up to <br/><strong>550°C (1022°F)</strong></p>"
+          }
+        },
+        "row_JV6MJH": {
+          "type": "row",
+          "settings": {
+            "icon": "shopify://shop_images/Recieve.png",
+            "row_title": "Skin Contact",
+            "left_column_content": "<p>Safe; <br/><strong>no irritation</strong></p>",
+            "right_column_content": "<p><strong>NOT RECOMMENDED<br/></strong>For prolonged skin contact<br/></p>"
+          }
+        },
+        "row_UBUCAF": {
+          "type": "row",
+          "settings": {
+            "icon": "shopify://shop_images/Broom.png",
+            "row_title": "Cleaning",
+            "left_column_content": "<p><strong>Minimal mess, <br/></strong>gentle wash if needed</p>",
+            "right_column_content": "<p><strong>Residue-free<br/></strong>easy to fold minimal mess, gentle wash if need</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_DyebQh",
+        "row_JV6MJH",
+        "row_UBUCAF"
+      ],
+      "settings": {
+        "left_column_heading": "",
+        "center_column_heading": "72HRS Wool Blanket",
+        "right_column_heading": "72HRS Blanket"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "difference_section_KtrBEB",
+    "comparison_table_3kzJaD"
+  ]
+}

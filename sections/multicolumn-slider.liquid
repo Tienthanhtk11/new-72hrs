@@ -1,0 +1,246 @@
+{{ 'section-multicolumn-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'swiper-multicolumn.js' | asset_url }}" defer="defer"></script>
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --color-multicolumn-slider: {{ section.settings.color_text }};
+    --color-background-multicolumn-slider: {{ section.settings.color_bg }};
+  }
+{% endstyle %}
+
+<div class="multicolumn-slider--wrap{% if section.settings.section_space %} index-section{% endif %}">
+  <div class="multicolumn-slider--container page-width">
+    <div class="multicolumn-slider--inner{% if section.settings.heading_aside %} multicolumn-slider--aside{% endif %}">
+      {%- if section.settings.heading != blank -%}
+        <div class="section-header text-{{ section.settings.heading_position }}">
+          <h2 class="section-heading {{ section.settings.heading_size }}{% if section.settings.heading_uppercase %} section-heading--uppercase{% endif %}">{{ section.settings.heading | newline_to_br }}</h2>
+        </div>
+      {%- endif -%}
+
+
+      {% if section.blocks.size > 0 %}
+        <div class="swiper-multicolumn--wrap">
+          <swiper-multicolumn class="swiper-multicolumn">
+            <div id="Swiper-{{ section.id }}" class="multicolumn-slider swiper">
+              <div class="multicolumn-slider--row swiper-wrapper new-grid grid--{{ section.settings.columns_desktop }}-col-desktop">
+                {% for block in section.blocks %}
+                  <div class="grid__item multicolumn-slider--col swiper-slide">
+                    <div class="multicolumn-slider--col-inner text-{{ section.settings.columns_alignment }}">
+                      {% if block.settings.icon != blank %}
+                        <div class="multicolumn-slider--col-icon">
+                          {% if block.settings.icon_arrow %}
+                            {% assign image_id = 'image-' | append: section.id | append: forloop.index %}
+                            <span class="multicolumn-slider--col-arrow">
+                              {% render 'icon-round-arrow', icon: block.settings.icon, icon_id: image_id %}
+                            </span>
+                          {% else %}
+                            <img alt="{{ block.settings.icon.alt }}" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                      {% if block.settings.heading != blank or block.settings.content != blank %}
+                        <div class="multicolumn-slider--col-info">
+                          {% if block.settings.heading != blank %}
+                            <h3 class="multicolumn-slider--col-heading">{{ block.settings.heading }}</h3>
+                          {% endif %}
+                          {% if block.settings.content != blank %}
+                            <div class="multicolumn-slider--col-content rte">
+                              {{ block.settings.content }}
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination"></div>
+
+            <div id="SwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev">
+              <svg xmlns="http://www.w3.org/2000/svg" width="31" height="51" viewBox="0 0 31 51" fill="none">
+                <path d="M28 3L6 25.5L28 48" stroke="currentColor" stroke-width="8"/>
+              </svg>
+            </div>
+            <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next">
+              <svg xmlns="http://www.w3.org/2000/svg" width="31" height="51" viewBox="0 0 31 51" fill="none">
+                <path d="M3 48L25 25.5L3 3" stroke="currentColor" stroke-width="8"/>
+              </svg>
+            </div>
+          </swiper-multicolumn>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Multicolumn slider",
+  "class": "section-multicolumn-slider index-section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Multicolumn slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_uppercase",
+      "label": "Heading uppercase",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_aside",
+      "label": "Show heading beside columns",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        },
+        {
+          "value": "h0",
+          "label": "Extra large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_position",
+      "label": "Heading position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns per row dekstop",
+      "default": 2,
+      "step": 1,
+      "max": 5,
+      "min": 2
+    },
+    {
+      "type": "select",
+      "id": "columns_alignment",
+      "label": "Align columns",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "section_space",
+      "label": "Section spacing",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Image",
+          "info": "Use square size image for the SVG to fill, ratio 1:1"
+        },
+        {
+          "type": "checkbox",
+          "id": "icon_arrow",
+          "label": "Icon arrow",
+          "default": true
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Column"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multicolumn slider",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

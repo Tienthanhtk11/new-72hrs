@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+  <meta name="referrer" content="origin">
+
+  <title>{{ page_title }}</title>
+
+  <style>
+
+    ol.breadcrumb.breadcrumb--center li {
+      border-top: 2px solid #989898;
+      padding-top: 25px;
+      position: relative;
+    }
+    ol.breadcrumb.breadcrumb--center li.breadcrumb__item.breadcrumb__item--current,
+    ol.breadcrumb.breadcrumb--center li.breadcrumb__item.breadcrumb__item--completed {
+      border-top-color: #d73630;
+    }
+    ol.breadcrumb.breadcrumb--center svg{
+      display: none;
+    }
+    ol.breadcrumb.breadcrumb--center li:before{
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 28px;
+      background: #989898;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 10px;
+      line-height: 23px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    ol.breadcrumb.breadcrumb--center li.breadcrumb__item.breadcrumb__item--completed:before,
+    ol.breadcrumb.breadcrumb--center li.breadcrumb__item.breadcrumb__item--current:before{
+      background: #d73630;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    ol.breadcrumb.breadcrumb--center li:first-child:before{
+      content: "1";
+      left: 11px;
+    }
+    ol.breadcrumb.breadcrumb--center li:nth-child(2):before{
+      content: "2";
+    }
+    ol.breadcrumb.breadcrumb--center li:nth-child(3):before{
+      content: "3";
+    }
+    ol.breadcrumb.breadcrumb--center li:nth-child(4):before{
+      content: "4";
+      z-index: 1;
+    }
+    ol.breadcrumb.breadcrumb--center li:nth-child(3),
+    ol.breadcrumb.breadcrumb--center li:nth-child(2){
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    ol.breadcrumb.breadcrumb--center li:nth-child(4):after{
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: 0;
+      width: 30px;
+      border: 1px solid #fff;
+    }
+
+    ol.breadcrumb.breadcrumb--center li:first-child{
+      padding-right: 15px;
+
+    }
+
+    ol.breadcrumb.breadcrumb--center li:nth-child(3){
+      padding-right: 15px;
+    }
+
+    ol.breadcrumb.breadcrumb--center li:nth-child(4){
+      padding-left: 15px;
+    }
+
+    @media (min-width: 992px) {
+      ol.breadcrumb.breadcrumb--center li:first-child{
+        padding-right: 70px;
+      }
+
+      ol.breadcrumb.breadcrumb--center li:nth-child(3),
+      ol.breadcrumb.breadcrumb--center li:nth-child(2){
+        padding-left: 70px;
+        padding-right: 70px;
+      }
+
+      ol.breadcrumb.breadcrumb--center li:nth-child(4){
+        padding-left: 70px;
+      }
+
+      ol.breadcrumb.breadcrumb--center li::before {
+        font-size: 17px;
+      }
+
+      ol.breadcrumb.breadcrumb--center li:nth-child(4)::before {
+        transform: translateX(50%);
+      }
+    }
+
+    .abh-cheakout-wrap{
+      display:flex;
+      align-items:center;
+      margin-bottom: 30px;
+      padding: 0 30px;
+    }
+
+
+
+    .abh-cheakout-wrap div:nth-child(1),
+    .abh-cheakout-wrap div:nth-child(2){
+      width:50%;
+    }
+    .abh-cheakout-wrap div:nth-child(1){
+      justify-content:flex-start;
+      display: flex;
+    }
+    .abh-cheakout-wrap div:nth-child(2){
+      justify-content:flex-end;
+      display: flex;
+    }
+    .abh-cheakout-wrap div:nth-child(2) h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0px;
+      color: #d73630;
+    }
+    @media(max-width:999px){
+      .gift-collection-wrap {
+        margin-top: 15px;
+      }
+      .order-summary-toggle .wrap{
+        padding: 0;
+      }
+      .gift-collection .collectiton-heading {
+        margin-top: 10px;
+      }
+      .abh-cheakout-wrap {
+        display: flex;
+        align-items: center;
+        margin: 0 ;
+        padding: 1em;
+      }
+      .abh-cheakout-wrap div:nth-child(2) h2 {
+        font-size: 24px;
+      }
+      #continue_button{
+        padding-top: 1.4em;
+        padding-bottom: 1.4em;
+      }
+      #continue_button span.btn__content{
+        font-size: 20px;
+      }
+
+    }
+    .green-color{
+      color: #1db71d;
+      font-weight: bold;
+      font-size: 16px;
+    }
+  </style>
+
+  {{ content_for_header }}
+
+  {{ checkout_stylesheets }}
+  {{ checkout_scripts }}
+  {{ 'checkout.css' | asset_url | stylesheet_tag }}
+
+  <script>
+    (function($) {
+      $(document).on("page:load", function() {
+        if(Shopify.Checkout.page == "thank_you"  ) {
+
+          $(".checkout-gift-content").hide()
+        }
+
+        $(".product").each(function(index, value) {
+          let getVID = $(this).attr('data-variant-id');
+          if(getVID == "39523484991584" || getVID == "39523484991584" || getVID == "39523476045920" || getVID == "39523486826592"){
+            var giftHeading = $(".gift-heading");
+            giftHeading.text("Free Gift Product Added");
+            giftHeading.addClass("green-color");
+            $(".gift-collection-wrap").hide();
+          }
+        });
+
+      });
+
+      $(document).ready( function() {
+
+
+        var duePrice = $(".payment-due__price").data("checkout-payment-due-target");
+
+        //alert(duePrice);
+
+        $(".js-gift-action").click( function (e) {
+          var getID = $(this).data("product-id");
+          console.log(getID);
+
+          var addData = {
+            'id':getID,
+            'quantity':1
+          };
+          let removeData = {
+            'updates': {}
+          };
+
+          var productIDS = [39523486826592,39523484991584,39523476045920];
+          var productID;
+
+          for (productID in productIDS) {
+            removeData['updates'][parseInt(productIDS[productID])] = 0;
+          }
+
+          let info = fetch('/cart/update.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(removeData)
+          }).then(response => response.json()).then(data => {
+
+            fetch('/cart/add.js', {
+              body: JSON.stringify(addData),
+              credentials: 'same-origin',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With':'xmlhttprequest' /* XMLHttpRequest is ok too, it's case insensitive */
+              },
+              method: 'POST'
+            }).then(function(response) {
+              return response.json();
+            }).then(function(json) {
+              /* we have JSON */
+
+              window.location.href = "/checkout"
+              console.log(json);
+
+            }).catch(function(err) {
+              /* uh oh, we have error. */
+              console.error(err)
+            });
+            //return data
+          }).catch((error) => {
+            console.error('Error:', error);
+          });
+
+        });
+      });
+    })(Checkout.$);
+  </script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "qg5bk5t960");
+  </script>
+
+</head>
+<body>
+{{ skip_to_content_link }}
+
+{% comment %}}
+<div class="banner" data-header>
+  <div class="wrap">
+    {{ content_for_logo }}
+  </div>
+</div>
+{% endcomment %}
+
+<div class="content" data-content>
+  <div class="checkout__header">
+    <div class=" abh-cheakout-wrap">
+      <div>
+        {{ content_for_logo }}
+      </div>
+      <div>
+        <h2>72HOURS.CA</h2>
+      </div>
+    </div>
+    {{ breadcrumb }}
+  </div>
+
+  <div class="wrap">
+    <div class="main" role="main">
+      <div class="main__header">
+        {{ alternative_payment_methods }}
+      </div>
+      <div class="main__content">
+        {{ content_for_layout }}
+      </div>
+      <div class="main__footer">
+        {{ content_for_footer }}
+      </div>
+    </div>
+    <div class="sidebar" role="complementary">
+      <div class="sidebar__header">
+        {{ content_for_logo }}
+      </div>
+      <div class="sidebar__content">
+        {% if checkout.total_price >= 10000 %}
+          {% include 'custom-collection' %}
+        {% endif %}
+        {{ order_summary_toggle }}
+        {{ content_for_order_summary }}
+      </div>
+      <div class="sidebar_helpinfo">
+        {% include 'checkout_helpinfo' %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ tracking_code }}
+</body>
+</html>

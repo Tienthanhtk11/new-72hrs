@@ -1,0 +1,206 @@
+{% liquid
+  assign  video_url = block.settings.video_url
+
+  assign OverviewThumbs = product.metafields.my_fields.overview_video_thumbnail
+
+  if product != blank
+    if product.metafields.my_fields[block.settings.mfvideo] != blank
+      assign video_url = product.metafields.my_fields[block.settings.mfvideo]
+    endif
+  endif
+
+%}
+{% if video_url != blank%}
+{%- unless block.settings.full_width -%}
+  <div class="page-width hero--padded">
+{%- endunless -%}
+
+  {%- style -%}
+    .hero--{{ block.id }} .hero__title {
+      font-size: {{ block.settings.title_size | times: 0.5 }}px;
+    }
+    @media only screen and (min-width: 769px) {
+   
+      .hero--{{ block.id }} .hero__title {
+        font-size: {{ block.settings.title_size }}px;
+      }
+    }
+
+    {% if block.settings.overlay_opacity > 0 %}
+      .hero--{{ block.id }} .hero__text-wrap:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 3;
+        background-color: #000;
+        opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
+      }
+    {% endif %}
+  {%- endstyle -%}
+
+
+  {%- assign video_id = video_url | split: 'v=' -%}
+  {%- assign video_id = video_id[1] | split: '&' | first -%}
+  {% comment %}
+    <div data-xxx="{{ video_id }}" data-sss="{{ video_id }}"
+      id="YouTubeVideo-{{ block.id }}"
+      class="video-div uuuuuuuuuqqqqqq"
+      data-type="youtube"
+      data-video-id="{{ video_id }}"></div>
+      {% endcomment %}
+  <div class="video-container">
+    <div class="review-video">
+      {% if OverviewThumbs != blank%}
+        <img
+                src="{{ OverviewThumbs | img_url: "master" }}"
+                alt="{{ OverviewThumbs.alt }}"
+                width="auto"
+                height="auto"
+                class=""
+        >
+      {% elsif video_url != blank %}
+        <img
+                src="https://img.youtube.com/vi/{{ video_id | split: 'v=' | last }}/maxresdefault.jpg"
+                style="max-height: 625px; object-fit: cover"
+                alt="Review Video Thumbnail"
+        >
+      {% endif %}
+      <a href="javascript:void(0);" class="play-button" id="play-video">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="25" fill="rgba(255, 255, 255, 0.7)"/>
+          <polygon points="20,15 35,25 20,35" fill="#000"/>
+        </svg>
+      </a>
+    </div>
+    <div class="video-popup" id="video-popup" style="display: none">
+      <iframe id="video-frame" src="{{ getYouTubeLink }}" frameborder="0" allowfullscreen style="width: 100%; height: 100%"></iframe>
+    </div>
+  </div>
+  <div
+    data-subsection
+    data-section-id="{{ block.id }}"
+    data-section-type="video-section"
+    class="video-parent-section hero hero--{{ block.id }}"
+    data-aos="hero__animation">
+
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const playButton = document.getElementById('play-video');
+        const videoPopup = document.getElementById('video-popup');
+        const videoFrame = document.getElementById('video-frame');
+        const videoSrc = "https://www.youtube.com/embed/{{ video_id | split: 'v=' | last }}?autoplay=1";
+
+        playButton.addEventListener('click', function () {
+          videoFrame.src = videoSrc;
+          playButton.style.display = "none";
+          videoPopup.style.display = "block";
+          document.querySelector('.review-video img').style.display = "none";
+        });
+      });
+    </script>
+    <style>
+      .video-popup {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        padding-top: 56.25%; /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+      }
+
+      /* Then style the iframe to fit in the container div with full height and width */
+      .video-popup iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: unset;
+      }
+      @media (min-width: 991px) {
+        .video-popup {
+          padding-top: 43%; /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+        }
+      }
+      .review-video {
+        position: relative;
+      }
+      .review-video .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        width: 10%;
+        height: 10%;
+      }
+      .review-video img{
+        width: 100%;
+        height: auto;
+      }
+
+    </style>
+
+    {% comment %}
+    <div class="hero__media hero__media--{{ block.id }}">
+      <div class="hero__media-container">
+
+
+      </div>
+    </div>
+{% endcomment %}
+  {%- unless block.settings.title == blank -%}
+    <div class="hero__text-wrap">
+      <div class="page-width">
+        <div class="hero__text-content {{ block.settings.text_align }}">
+          <div class="hero__text-shadow">
+
+            {%- unless block.settings.title == blank -%}
+              <h2 class="h1 hero__title">
+                <div class="animation-contents">
+                {{ block.settings.title | newline_to_br }}
+                </div>
+              </h2>
+            {%- endunless -%}
+            {%- if block.settings.subheading or block.settings.link -%}
+              {%- unless block.settings.subheading == blank -%}
+                <div class="hero__subtitle">
+                  <div class="animation-contents">
+                    {{ block.settings.subheading | escape }}
+                  </div>
+                </div>
+              {%- endunless -%}
+              {%- if block.settings.link_text != blank -%}
+                {%- assign link_href = block.settings.link -%}
+                {%- if block.settings.link == blank -%}
+                  {%- assign link_href = video_url -%}
+                {%- endif -%}
+                <div class="hero__link">
+                  <div class="animation-contents">
+                    <a href="{{ link_href }}" class="btn btn--small btn--inverse">
+                      {%- if link_href contains 'youtube.com/watch' or link_href contains 'youtu.be/' -%}
+                        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-play" viewBox="18.24 17.35 24.52 28.3"><path fill="#323232" d="M22.1 19.151v25.5l20.4-13.489-20.4-12.011z"/></svg>
+                      {%- endif -%}
+                      {{ block.settings.link_text }}
+                    </a>
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endunless %}
+  </div>
+
+{%- unless block.settings.full_width -%}
+  </div>
+{%- endunless -%}
+
+{%endif%}

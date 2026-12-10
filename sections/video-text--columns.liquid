@@ -1,0 +1,339 @@
+{{ 'component-video-text-columns.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign columns_mobile = 'one-whole'
+  if section.settings.columns_mobile == '2'
+    assign columns_mobile = 'one-half'
+  endif
+
+  assign columns_desktop = 'one-whole'
+  case section.settings.columns_desktop
+    when 2
+      assign columns_desktop = 'one-half'
+    when 3
+      assign columns_desktop = 'one-third'
+    when 4
+      assign columns_desktop = 'one-quarter'
+  endcase
+%}
+
+{% if section.settings.color_bg != blank %}
+  <style>
+    #shopify-section-{{ section.id }}::before,
+    #shopify-section-{{ section.id }}::after {
+      content: '';
+      display: table;
+      clear: both;
+    }
+
+    #shopify-section-{{ section.id }} {
+      background: {{ section.settings.color_bg }};
+    }
+  </style>
+{% endif %}
+
+
+{% if section.settings.enable_slide == true %}
+<video-text-columns data-slide="{{ section.settings.columns_desktop }}" class="custom--mobile">
+  {% endif %}
+  <div id="{{ section.settings.scroll_id | handleize }}" class="index-section {% if section.settings.tab_class -%}
+  tab-class-js {%- endif %} {{ section.settings.tab_class }}">
+    <div class="video-text-columns page-width">
+      {%- if section.settings.tab_arrow -%}
+        <button class="right-arrow-js arrow-fixing"><svg width="22" height="35" viewBox="0 0 22 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 32L5 17.5L19 3" stroke="black" stroke-width="6"/>
+          </svg>
+        </button> <!-- Right Arrow -->
+      {%- endif -%}
+      {% if section.settings.heading != blank or section.settings.subheading != blank %}
+        <div class="video-text--header text-center">
+          {% if section.settings.heading %}
+            <h2 class="video-text--heading {% unless block.settings.secondery_font %} hero__title-secondery{% endunless %}">{{ section.settings.heading }}</h2>
+          {% endif %}
+
+          {% if section.settings.subheading != blank %}
+            <div class="video-text--subheading {% unless block.settings.secondery_font %} hero__title-secondery{% endunless %} rte">
+              {{ section.settings.subheading }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+
+      {% if section.blocks.size > 0 %}
+        <div {% if section.settings.enable_slide == true -%} class="swiper prefix-slider-tab"
+          id="video-text-columns--{{ section.id }}"{%- endif %}>
+
+          <div class="video-text--columns__list {% if section.settings.enable_slide == true -%} swiper-wrapper{%- endif %}">
+            {% for block in section.blocks %}
+              <div class="video-text--column {{ columns_mobile }} medium-up--{{ columns_desktop }} {% if section.settings.enable_slide == true -%} swiper-slide{%- endif %}" {{ block.shopify_attributes }}>
+                <div class="video-text--column__inner">
+                  {% if section.settings.enable_index %}
+                    <span class="video-text--column-index">{{ forloop.index }}</span>
+                  {% endif %}
+
+                  <div class="video-text--column__video text__video--popup{% if block.settings.video_fill %} column__video-fill{% endif %}">
+                    {% if block.settings.video == blank and block.settings.poster != blank and section.settings.enable_poster %}
+                      <img alt="{{ block.settings.poster.alt }}" class="lazyload hs-lazyload hs-id-3fa4c430" loading="lazy" src="{{ block.settings.poster | img_url: 'master' }}"/>
+                    {% else %}
+                      {% if block.settings.video != blank %}
+                        {% if section.settings.enable_poster and block.settings.poster == blank %}
+                          {{ block.settings.video | video_tag: controls: false, muted: true, autoplay: true, loop: true, preload: 'none', class: 'video-element', poster: block.settings.video.preview_image }}
+                        {% else %}
+                          {{ block.settings.video | video_tag: controls: false, muted: true, autoplay: true, loop: true, preload: 'none', class: 'video-element' }}
+                        {% endif %}
+                      {% endif %}
+
+                      {% if section.settings.enable_poster and block.settings.poster != blank %}
+                        <div class="video-element--poster">
+                          <img alt="{{ block.settings.poster.alt }}" class="lazyload hs-lazyload hs-id-3fa4c430" loading="lazy" src="{{ block.settings.poster | img_url: 'master' }}"/>
+                        </div>
+                      {% endif %}
+
+                      {% if section.settings.enable_poster and block.settings.video == blank and block.settings.poster == blank %}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+                      {% endif %}
+
+                      {% if block.settings.video != blank %}
+                        <video-popup class="video-popup{% unless section.settings.enable_poster %} video-popup--transparent{% endunless %}" data-target="video-model-{{ section.id }}" data-swiperIndexTarget="{{ forloop.index0 }}">
+                          <span class="play--btn">{% render 'icon-play' %}</span>
+                        </video-popup>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+
+                  {% if block.settings.heading != blank or block.settings.content != blank %}
+                    <div class="video-text--column__box">
+                      {% if block.settings.heading != blank %}
+                        <h4 class="video-text--column__heading">{{ block.settings.heading }}</h4>
+                      {% endif %}
+
+                      {% if block.settings.content != blank %}
+                        <div class="video-text--column__content rte">
+                          {{ block.settings.content }}
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          {% if section.settings.enable_slide == true %}
+          <div class="swiper-pagination"></div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.note != blank %}
+        <div class="video-text--note rte small--hide">
+          {{ section.settings.note }}
+        </div>
+      {% endif %}
+
+      {%- if section.settings.tab_arrow -%}
+        <button class="left-arrow-js arrow-fixing"><svg width="22" height="35" viewBox="0 0 22 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 3L17 17.5L3 32" stroke="black" stroke-width="6"/>
+          </svg>
+        </button> <!-- Left Arrow -->
+      {%- endif -%}
+    </div>
+  </div>
+  {% if section.settings.enable_slide == true %}
+</video-text-columns>
+{% endif %}
+
+{% liquid
+  assign videoModel = false
+  for block in section.blocks
+    if block.settings.video != blank
+      assign videoModel = true
+    endif
+  endfor
+%}
+
+{% if videoModel %}
+  <video-model id="video-model-{{ section.id }}" class="video-model" aria-expanded="false" data-videoSwiper="true">
+    <div class="video-model--inner video-model--swiper">
+      <div class="video-model--overlay js-model-close"></div>
+      <video-popup-slider class="video-popup-slider">
+        <div id="VideoSwiper-{{ section.id }}" class="swiper">
+          <div class="video-model--list swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide">
+                <div class="video-text__video">
+                  {{ block.settings.video | video_tag: controls: true, muted: true, preload: 'none', class: 'video-element js-video-element' }}
+                  <button class="video__model-btn-close js-model-close">{% render 'icon-close' %}</button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-buttons">
+            <div id="VideoSwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev"></div>
+            <div id="VideoSwiperNext-{{ section.id }}" class="swiper-button swiper-button-next"></div>
+          </div>
+        </div>
+      </video-popup-slider>
+    </div>
+  </video-model>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Video text columns",
+  "class": "video-text--columns",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "info": "Scroll target ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slide",
+      "label": "Slide for mobile"
+    },
+    {
+      "type": "text",
+      "id": "tab_class",
+      "label": "Tab Class",
+      "info": "Tab target and add more 2 class like tabs-item and spacific class"
+    },
+    {
+      "type": "checkbox",
+      "id": "tab_arrow",
+      "label": "Tab Arrow",
+      "default": false,
+      "info": "this arrow for section ( Video text columns tabs ) only"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Sub Heading"
+    },
+    {
+        "type": "checkbox",
+        "id": "secondery_font",
+        "label": "Secondery font",
+        "default": false
+      },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns per row desktop",
+      "default": 4,
+      "step": 1,
+      "max": 4,
+      "min": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show poster",
+      "info": "Placeholder will be poster when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_index",
+      "label": "Show index count",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row mobile",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 columns"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_background",
+      "id": "color_bg",
+      "label": "Background"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "video_fill",
+          "label": "Video fill",
+          "default": false
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Make all the videos size / ratio same."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster",
+          "info": "Keep the poster ratio same as video ratio."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video text columns",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

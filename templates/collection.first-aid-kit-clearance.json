@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "1731705717dd1978c0": {
+      "type": "apps",
+      "blocks": {
+        "trio_commerce_72_hours_gullfoss_col_aqxKgz": {
+          "type": "shopify://apps/tc-72-hours-ca/blocks/gullfoss-col/b421c2a3-e777-4ac1-9214-52c5fd2d7e55",
+          "settings": {
+            "gullfoss_title": "Check Out Our First Aid Kit Collection",
+            "collection_list": [
+              "first-aid-kits",
+              "home-first-aid-kit",
+              "travel-first-aid-kits",
+              "csa-first-aid-kit",
+              "federal-first-aid-kits",
+              "provincial-first-aid-kits-1",
+              "pet-emergency-kit",
+              "molle-first-aid-kit"
+            ],
+            "recently_viewed": false,
+            "recommended": true,
+            "custom_product_category_handle": "Custom Product Category",
+            "custom_product_list": [],
+            "custom_collection_category_handle": "Custom Collection Category!",
+            "custom_collection_list": [],
+            "category_position": "top",
+            "products_per_page": 50,
+            "load_strategy": "load_button",
+            "out_of_stock": false,
+            "default_sort_algo": "date-dec",
+            "filter_position": "left",
+            "app_font": "inter_n4",
+            "capatilize_category_headings": false,
+            "button_color": "#d73630",
+            "left_arrow_image": "shopify://shop_images/app_arrow_left.png",
+            "right_arrow_image": "shopify://shop_images/app_arrow.png",
+            "tag_filtering": "",
+            "custom_scroll_code": "this.ajaxinate = new Ajaxinate({  // For 72 Hours\n      container: '#gullfoss_col_page_container_{{block.id}}',\n    });",
+            "custom_styling": "<style>\n.trio-commerce-app .page-width {\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-filter-sort-container {\n  width: 100%;\n}\n\n.trio-commerce-app img {\n  vertical-align: middle;\n}\n\n.trio-commerce-app .gullfoss-main-grid-container {\n  column-gap: 20px;\n}\n\n.trio-commerce-app .gullfoss-main-grid-left {\n  width: 20%;\n  position: sticky;\n  top: 0;\n  height: 100%;\n}\n\n.trio-commerce-app .gullfoss-main-grid-right {\n  flex: 1 1 auto;\n}\n\n.trio-commerce-app .filter-position-left {\n  width: 100%;\n  max-width: 100%;\n}\n\n.trio-commerce-app .gullfoss-filter-outer-block {\n  width: 100%;\n}\n\n.trio-commerce-app .sidebar-hr {\n  width: 100%;\n  transform: translate(0);\n}\n\n.trio-commerce-app .gullfoss-category-item label {\n  margin-bottom: 0.25em;\n}\n\n.trio-commerce-app .gullfoss-category-title-container {\n  margin-top: 20px;\n}\n\n.trio-commerce-app .gullfoss-filter-item label {\n  font-size: var(--typeBaseSize);\n}\n\n.trio-commerce-app .gullfoss-filter-item input[type='checkbox']:not(:checked) + label {\n  font-weight: 500;\n}\n\n.trio-commerce-app .gullfoss-filter-item label::before {\n  min-width: 17px;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:focus, \n.trio-commerce-app .gullfoss-category-side-button:focus-visible {\n  border: none;\n  outline: none;\n}\n\n.trio-commerce-app .gullfoss-category-side-button {\n  color: rgba(var(--color-foreground), 1);\n  /* font-size: var(--typeBaseSize); */\n  text-transform: capitalize;\n  white-space: normal;\n  text-align: left;\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:not(.gullfoss-gray-out) {\n  font-weight: 500;\n}\n\n.trio-commerce-app .active-filter-hr {\n  width: 100%;\n  transform: translate(0);\n  -webkit-transform: translate(0);\n  -moz-transform: translate(0);\n  -ms-transform: translate(0);\n  -o-transform: translate(0);\n}\n\n.trio-commerce-app .active-filter-item {\n  border: none;\n  max-width: 100%;\n  color: var(--colorBody);\n}\n\n.trio-commerce-app .active-filter-item h4 {\n  margin: 0;\n  padding: 7px 15px;\n}\n\n.trio-commerce-app .slide-container .slider-track {\n  height: 5px;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"] {\n  border: 0;\n  padding: 1px 0;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  height: 5px;\n  appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track {\n  -moz-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  -webkit-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-thumb {\n  appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .gullfoss-grid-container {\n  padding: 10px 0;\n}\n\n@media screen and (max-width: 768px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(2, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 769px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(3, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 1025px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(4, 1fr) !important;\n  }\n}\n\n.trio-commerce-app .flex-carousel-container-outer {\n  width: 100%;\n  margin: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button {\n  height: 3rem;\n  border-radius: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out) {\n  color: white;\n  border-color: transparent;\n  background-color: #333333;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out):hover {\n  background-color: #d73630;\n}\n</style><style>\n.trio-commerce-app .page-width {\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-filter-sort-container {\n  width: 100%;\n}\n\n.trio-commerce-app img {\n  vertical-align: middle;\n}\n\n.trio-commerce-app .gullfoss-main-grid-container {\n  column-gap: 20px;\n}\n\n.trio-commerce-app .gullfoss-main-grid-left {\n  width: 20%;\n}\n\n.trio-commerce-app .gullfoss-main-grid-right {\n  flex: 1 1 auto;\n}\n\n.trio-commerce-app .filter-position-left {\n  width: 100%;\n  max-width: 100%;\n}\n\n.trio-commerce-app .gullfoss-filter-outer-block {\n  width: 100%;\n}\n\n.trio-commerce-app .sidebar-hr {\n  width: 100%;\n  transform: translate(0);\n}\n\n.trio-commerce-app .gullfoss-category-item label {\n  margin-bottom: 0.25em;\n}\n\n.trio-commerce-app .gullfoss-category-title-container {\n  margin-top: 20px;\n}\n\n.trio-commerce-app .gullfoss-filter-item label {\n  font-size: var(--typeBaseSize);\n}\n\n.trio-commerce-app .gullfoss-filter-item input[type='checkbox']:not(:checked) + label {\n  font-weight: 500;\n}\n\n.trio-commerce-app .gullfoss-filter-item label::before {\n  min-width: 17px;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:focus, \n.trio-commerce-app .gullfoss-category-side-button:focus-visible {\n  border: none;\n  outline: none;\n}\n\n.trio-commerce-app .gullfoss-category-side-button {\n  color: rgba(var(--color-foreground), 1);\n  /* font-size: var(--typeBaseSize); */\n  text-transform: capitalize;\n  white-space: normal;\n  text-align: left;\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:not(.gullfoss-gray-out) {\n  font-weight: 500;\n}\n\n.trio-commerce-app .active-filter-hr {\n  width: 100%;\n  transform: translate(0);\n  -webkit-transform: translate(0);\n  -moz-transform: translate(0);\n  -ms-transform: translate(0);\n  -o-transform: translate(0);\n}\n\n.trio-commerce-app .active-filter-item {\n  border: none;\n  max-width: 100%;\n  color: var(--colorBody);\n}\n\n.trio-commerce-app .active-filter-item h4 {\n  margin: 0;\n  padding: 7px 15px;\n}\n\n.trio-commerce-app .slide-container .slider-track {\n  height: 5px;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"] {\n  border: 0;\n  padding: 1px 0;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  height: 5px;\n  appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track {\n  -moz-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  -webkit-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-thumb {\n  appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .gullfoss-grid-container {\n  padding: 10px 0;\n}\n\n@media screen and (max-width: 768px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(2, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 769px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(3, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 1025px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(4, 1fr) !important;\n  }\n}\n\n.trio-commerce-app .flex-carousel-container-outer {\n  width: 100%;\n  margin: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button {\n  height: 3rem;\n  border-radius: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out) {\n  color: white;\n  border-color: transparent;\n  background-color: #333333;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out):hover {\n  background-color: #d73630;\n}\n</style>",
+            "default_style": false,
+            "debug_mode": false
+          }
+        }
+      },
+      "block_order": [
+        "trio_commerce_72_hours_gullfoss_col_aqxKgz"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "main-collection",
+    "recently-viewed",
+    "1731705717dd1978c0"
+  ]
+}

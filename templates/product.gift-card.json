@@ -1,0 +1,217 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "2c47924e-eb51-47bd-bec3-6e4a13fa08bd": {
+          "type": "price",
+          "settings": {}
+        },
+        "009e78b6-d477-4cb8-86a0-fd5c824694e9": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "{%render 'pay-installments', price: product.price%}"
+          }
+        },
+        "separator": {
+          "type": "separator",
+          "settings": {}
+        },
+        "47ea6580-c428-4b59-80fd-5dfd5c7f7067": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{{ product.metafields.my_fields.key_features }}"
+          }
+        },
+        "11007d2c-5476-4f73-8995-8f007433657a": {
+          "type": "separator",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "9b2c155d-3a4c-4381-adcb-07ad9b56a6d0": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true
+          }
+        },
+        "cae1afad-010e-4c01-8518-2e88d6c1a64b": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "truck",
+            "text": "Enjoy free shipping on <span>all orders over $99.99*<\/span>"
+          }
+        },
+        "b9204374-678a-44bf-aa0a-f2cff9eb538d": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "shield",
+            "text": "14-Day free and easy <a class=\"prodpgtxtlnks\" href=\"\/pages\/refund-policy\">return policy<\/a>"
+          }
+        },
+        "sales_point_Ce4hy4": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "package",
+            "text": "1-Year warranty on defects <a class=\"prodpgtxtlnks\" href=\"\/pages\/faq\">warranty policy<\/a>"
+          }
+        },
+        "sales_point_JykUqf": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "wholesale",
+            "text": "We offer bulk wholesale <a class=\"prodpgtxtlnks\" href=\"\/pages\/request-pricing\">inquiries here<\/a>"
+          }
+        },
+        "sales_point_xpqqR9": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "customization",
+            "text": "We offer customization <a class=\"prodpgtxtlnks\" href=\"\/pages\/contact-us-form\">contact us here<\/a>"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "2c47924e-eb51-47bd-bec3-6e4a13fa08bd",
+        "009e78b6-d477-4cb8-86a0-fd5c824694e9",
+        "separator",
+        "47ea6580-c428-4b59-80fd-5dfd5c7f7067",
+        "11007d2c-5476-4f73-8995-8f007433657a",
+        "variant_picker",
+        "9b2c155d-3a4c-4381-adcb-07ad9b56a6d0",
+        "buy_buttons",
+        "cae1afad-010e-4c01-8518-2e88d6c1a64b",
+        "b9204374-678a-44bf-aa0a-f2cff9eb538d",
+        "sales_point_Ce4hy4",
+        "sales_point_JykUqf",
+        "sales_point_xpqqR9",
+        "share"
+      ],
+      "settings": {
+        "sku_enable": true,
+        "image_position": "left",
+        "image_container_size": "large",
+        "product_image_size": "natural",
+        "product_zoom_enable": true,
+        "thumbnail_position": "beside",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": true,
+        "mobile_layout": "partial",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "floating-cart": {
+      "type": "floating-add-to-cart",
+      "settings": {}
+    },
+    "productTabs": {
+      "type": "product-sections-template",
+      "blocks": {
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523": {
+          "type": "tabslist",
+          "settings": {
+            "list": "description,reviews & questions",
+            "tlistname": "description_tabs"
+          }
+        },
+        "23a41089-2a09-48d6-aac0-eabd43ec844f": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "description",
+            "hide_seperator": true
+          }
+        },
+        "b0220935-64cc-4a44-8784-88513c115600": {
+          "type": "prod-description",
+          "settings": {
+            "full_width": false,
+            "space_around": false,
+            "show_description_condition": "{%unless product.tags contains 'hidedescription'%}{{product.description  | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!'}}\n{%else%}\n{%endunless%}"
+          }
+        },
+        "f215441b-9ae4-4457-a946-e4c6091df9eb": {
+          "type": "seo-prod-description",
+          "settings": {
+            "seo_desc": false
+          }
+        },
+        "0a174ed3-ab9c-4619-9f68-40b15ad22b07": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "reviews & questions",
+            "hide_seperator": true
+          }
+        },
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a": {
+          "type": "product-reviews",
+          "settings": {}
+        },
+        "f7c67b8f-ff4e-4953-bf33-57e7b1a7f7ca": {
+          "type": "tabend",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523",
+        "23a41089-2a09-48d6-aac0-eabd43ec844f",
+        "b0220935-64cc-4a44-8784-88513c115600",
+        "f215441b-9ae4-4457-a946-e4c6091df9eb",
+        "0a174ed3-ab9c-4619-9f68-40b15ad22b07",
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd",
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a",
+        "f7c67b8f-ff4e-4953-bf33-57e7b1a7f7ca"
+      ],
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "floating-cart",
+    "productTabs",
+    "recommendations",
+    "recently-viewed"
+  ]
+}

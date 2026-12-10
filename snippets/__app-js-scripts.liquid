@@ -1,0 +1,91 @@
+<script data-preload="{{ '__app-jquery.js' | asset_url }}" defer src="{{ '__app-backend.js' | asset_url }}"></script>
+
+{% comment %} 
+<script src="{{ '__app-backend.js' | asset_url }}"></script>
+<script src="{{ '__app-jquery.js' | asset_url }}"></script> 
+{% endcomment %}
+
+<script class="__init">
+
+	if(shogun_page)
+	{
+		__engine_objects_queue['scriptsloading'].push('shogun');
+	}
+
+	__engine_scripts_queue['loaded'] = function()
+	{
+		__engine_scripts_queue['video']();
+	}
+
+	__engine_scripts_queue['lazypreload'] = function()
+	{
+		$(".lazypreload").addClass('lazyload').removeClass('lazypreload');
+	}
+
+	__engine_scripts_queue['video'] = function()
+	{
+		window.addEventListener("scroll", function() {
+			if(window.loaded_iframe === undefined){
+				$( "iframe[data-src]" ).each(function() {
+					$(this).attr('src', $(this).data('src'));
+					//$(this).wrap('<div class="video-wrapper"></div>');
+					window.loaded_iframe = true;
+				});
+			}
+		}, { passive: true });
+	}
+
+
+	__engine_scripts_queue['slideshow'] = function()
+	{
+		if(theme.Sections === undefined) {
+			setTimeout(()=>{ __wasloaded['slideshow'] = false; }, 50);
+		}
+		else {
+			theme.sections = new theme.Sections();
+			theme.sections.register('slideshow-section', theme.SlideshowSection);
+		}
+	}
+
+	__engine_scripts_queue['video-native'] = function()
+	{
+		$( "video[data-src]" ).each(function() {
+			$(this).attr('src', $(this).data('src'));
+			//$(this).wrap('<div class="video-wrapper"></div>');
+		});
+
+		$( "source[data-src]" ).each(function() {
+			$(this).parent().attr('src', $(this).data('src'));
+		});
+	}	
+
+	__engine_scripts_queue['footer'] = function()
+	{
+		if($("#__load-section-footer" ).length) {
+			$.ajax({
+				url: "{{ shop.url }}?section_id=footer",
+				cache: true
+			})
+			.done(function( html ) {
+				$( "#__load-section-footer" ).append( html );
+			}); 
+		}
+	}
+
+	__engine_scripts_queue['previewBar'] = function()
+	{
+		loadJS($("script[data-src*='preview_bar']").attr('data-src'), function()
+		{
+			const __previewBarInjector = new Shopify.PreviewBarInjector({
+				targetNode: document.body,
+				iframeRoot: 'https://{{ shop.domain }}',
+				iframeSrc: 'https://{{ shop.domain }}/preview_bar',
+				previewToken: 'vyeo9o1r3h8p3vvt',
+				themeStoreId: '887',
+				permanentDomain: '{{ shop.domain }}',
+			});
+			__previewBarInjector.init();
+		})
+	}		
+
+</script>

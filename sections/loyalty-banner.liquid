@@ -1,0 +1,218 @@
+
+{{ 'component-loyalty-banner.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --loyalty-banner-container: {% if section.settings.container_full %}100%{% else %}{{ section.settings.container_size }}px{% endif %};
+  }
+
+  {% if section.settings.container_fill %}
+    #shopify-section-{{ section.id }}::before {
+      background: {{ section.settings.color_bg }};
+    }
+
+    #shopify-section-{{ section.id }} .loyalty--heading::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1px;
+      width: 100%;
+      height: 100%;
+      transform: translateX(-100%);
+      background-color: var(--color-heading-bg);
+      z-index: 1;
+    }
+  {% endif %}
+  
+  #shopify-section-{{ section.id }} .loyalty-banner {
+    --color-text: {{ section.settings.color_text }};
+    --color-heading: {{ section.settings.color_heading }};
+    --color-heading-bg: {{ section.settings.color_heading_bg }};
+  }
+</style>
+
+<div class="loyalty-banner">
+  <div class="loyalty-banner--media">
+    <div class="loyalty--media loyalty-media--desktop small--hide" style="--image-ratio: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;">
+      <img alt="{{ section.settings.image.alt }}" class="lazyload" src="{{ section.settings.image | img_url: 'master' }}"/>
+    </div>
+
+    {% if section.settings.image_mobile != blank %}
+      <div class="loyalty--media loyalty-media--mobile medium-up--hide" style="--image-ratio: {{ 1 | divided_by: section.settings.image_mobile.aspect_ratio | times: 100 }}%;">
+        <img alt="{{ section.settings.image_mobile.alt }}" class="lazyload" src="{{ section.settings.image_mobile | img_url: 'master' }}"/>
+      </div>
+    {% else %}
+      <div class="loyalty--media loyalty-media--desktop medium-up--hide" style="--image-ratio: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;">
+        <img alt="{{ section.settings.image.alt }}" class="lazyload" src="{{ section.settings.image | img_url: 'master' }}"/>
+      </div>
+    {% endif %}
+  </div>
+  
+  <div class="loyalty-banner--content">
+    {% if section.blocks.size > 0 %}
+      <div class="loyalty-banner--box">
+        <div class="loyalty--contents">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'heading' %}
+                {% if block.settings.heading != blank %}
+                  <h2 class="loyalty--heading">
+                    <span>{{ block.settings.heading }}</span>
+                  </h2>
+                {% endif %}
+
+              {% when 'content' %}
+                {% if block.settings.content != blank %}
+                  <div class="loyalty-content--box{% if block.settings.side_content != blank %} loyalty--side__content{% endif %} loyalty-align-vertical--{{ block.settings.align_content }} custom--{{ forloop.index }}">
+                    {% if block.settings.side_content != blank %}
+                      <div class="loyalty--side-content">{{ block.settings.side_content }}</div>
+                    {% endif %}
+
+                    <div class="loyalty--content rte">
+                      {{ block.settings.content }}
+                    </div>
+                  </div>
+                {% endif %}
+                
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Loyalty banner",
+  "class": "section--loyalty-banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Recommended image ratio 16:9 (1600x900)."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image mobile",
+      "info": "Recommended image ratio 5:3 (500x300)."
+    },
+    {
+      "type": "checkbox",
+      "id": "container_full",
+      "label": "Full width section",
+      "info": "When enabled container is disabled",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "container_size",
+      "label": "Container size",
+      "default": 1920,
+      "unit": "px",
+      "max": 1920,
+      "min": 1400,
+      "step": 20
+    },
+    {
+      "type": "checkbox",
+      "id": "container_fill",
+      "label": "Fill section",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_heading_bg",
+      "label": "Heading background",
+      "default": "#D73630"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color_background",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#EAE8EB"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "BUY MORE, SAVE MORE"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "side_content",
+          "label": "Side content"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        },
+        {
+          "type": "select",
+          "id": "align_content",
+          "label": "Align content",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "middle",
+              "label": "Middle"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loyalty banner",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

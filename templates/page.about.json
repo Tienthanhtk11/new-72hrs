@@ -1,0 +1,636 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_banner_W46kza": {
+      "type": "page-banner",
+      "settings": {
+        "narrow_container": false,
+        "bg_image": "shopify:\/\/shop_images\/About_Us_Banner.jpg",
+        "bg_image_mobile": "shopify:\/\/shop_images\/About_Us_Banner_Mobile.jpg",
+        "banner_height": "default",
+        "desktop_height": 300,
+        "mobile_height": 400,
+        "banner_color": "#ffffff",
+        "banner_overlay": "",
+        "subheading": "",
+        "heading": "",
+        "icon": "shopify:\/\/shop_images\/Logo_222186ce-e50b-4064-8812-a0299d6ca1da.png",
+        "content": "<p>One Stop Shop For<\/p>",
+        "text_style": "subtitle-text",
+        "enlarge_text": true,
+        "align_text": "center",
+        "button_label": "Emergency Kits,Survival Food,Emergency Water, First Aid Kits,PPe,Outdoor Supplies",
+        "button_link": "shopify:\/\/collections\/emergency-kits",
+        "button_enlarge": true,
+        "button_uppercase": true,
+        "button_rounded": true,
+        "button_color": "#ffffff",
+        "button_background": "#D73630"
+      }
+    },
+    "video_with_text_wg8Wqr": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_bg_gXGaap": {
+          "type": "heading_bg",
+          "settings": {
+            "heading": "<h3>WE ARE<\/h3><h2>72 HOURS<\/h2>",
+            "enable_top_heading": true,
+            "color": "#ffffff",
+            "color_bg": "#d73630"
+          }
+        },
+        "content_PiWBjk": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": true,
+            "content": "<p><strong>Founded in 2012<\/strong>, as Canada's leading distributor of emergency preparedness and survival supplies, 72Hours.ca is your dependable partner in safety. Our commitment to superior quality, affordability, and product diversity has made us the country's top resource for emergency supplies and distinguished us as the home of Canada's best-selling emergency kits.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bg_gXGaap",
+        "content_PiWBjk"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "poster": "shopify:\/\/shop_images\/Image_text_img_1.jpg",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "video_with_text_e6rjez": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_bg_rwFnaT": {
+          "type": "heading_bg",
+          "settings": {
+            "heading": "<h3>OUR<\/h3><h2>SPECIALTIES<\/h2>",
+            "enable_top_heading": false,
+            "color": "#000000",
+            "color_bg": "#ffffff"
+          }
+        },
+        "content_A8ptxn": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": true,
+            "content": "<p><strong>We offer a wide range<\/strong> of premium products to meet your needs, specializing in gourmet freeze-dried food, emergency supplies, and water filtration. Our diverse selection includes preparedness products for light, shelter, first aid, sanitation, and communications. 72HOURS also provides first aid and medical equipment for your home or business, ensuring you're prepared for emergencies or everyday accidents.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bg_rwFnaT",
+        "content_A8ptxn"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "poster": "shopify:\/\/shop_images\/Image_text_img_2.jpg",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "video_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "video_with_text_wxRQij": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_bg_4BccAV": {
+          "type": "heading_bg",
+          "settings": {
+            "heading": "<h3>PROUDLY CANADIAN,<\/h3><h2>SERVING YOU <br\/>LOCALLY<\/h2>",
+            "enable_top_heading": false,
+            "color": "#000000",
+            "color_bg": "#ffffff"
+          }
+        },
+        "content_fJJMbW": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": true,
+            "content": "<p><strong>As a proudly Canadian company<\/strong>, we understand our local market. We ship directly from within the country, ensuring speedy delivery without the hassle of customs or currency conversion charges. Enjoy free shipping on orders over $99.99 CAD.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bg_4BccAV",
+        "content_fJJMbW"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "poster": "shopify:\/\/shop_images\/Image_text_img_3.jpg",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "multicolumn_slider_eRNMQt": {
+      "type": "multicolumn-slider",
+      "blocks": {
+        "column_jEnpkY": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/slider-img-1.png",
+            "icon_arrow": true,
+            "heading": "",
+            "content": "<p><strong>Open to the Perspective <br\/>of Others<br\/><\/strong><\/p>"
+          }
+        },
+        "column_GzJx6y": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/slider-img-2.png",
+            "icon_arrow": true,
+            "heading": "",
+            "content": "<p><strong>Excellent Work Ethic<\/strong><\/p>"
+          }
+        },
+        "column_89bqiE": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/slider-img-3.png",
+            "icon_arrow": true,
+            "heading": "",
+            "content": "<p><strong>Detailed orientated and organized<\/strong><\/p>"
+          }
+        },
+        "column_ecTCGF": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/slider-img-1.png",
+            "icon_arrow": true,
+            "heading": "",
+            "content": "<p><strong>Open to the Perspective <br\/>of Others<br\/><\/strong><\/p>"
+          }
+        },
+        "column_nMpVkH": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/slider-img-2.png",
+            "icon_arrow": true,
+            "heading": "",
+            "content": "<p><strong>Excellent Work Ethic<\/strong><\/p>"
+          }
+        },
+        "column_ETV3Hb": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/slider-img-3.png",
+            "icon_arrow": true,
+            "heading": "",
+            "content": "<p><strong>Detailed orientated and organized<\/strong><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_jEnpkY",
+        "column_GzJx6y",
+        "column_89bqiE",
+        "column_ecTCGF",
+        "column_nMpVkH",
+        "column_ETV3Hb"
+      ],
+      "settings": {
+        "heading": "We\nValue",
+        "heading_uppercase": true,
+        "heading_aside": true,
+        "heading_size": "h0",
+        "heading_position": "center",
+        "columns_desktop": 3,
+        "columns_alignment": "center",
+        "section_space": true,
+        "color_bg": "#ffffff",
+        "color_text": "#000000"
+      }
+    },
+    "multicolumn_Lxqijq": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_kWTPFT": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Thumbs_Up.png",
+            "icon_bg": true,
+            "heading": "STRIVE FOR EXCELLENCE",
+            "content": "<p>At 72HOURS, we deliver exceptional customer service by helping you prepare for emergencies and disasters with expert advice and quality information tailored to your needs.<\/p>",
+            "button_label": "CONTACT US",
+            "button_link": "shopify:\/\/pages\/contact-us-form",
+            "button_rounded": true
+          }
+        },
+        "column_VeBCxP": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Truck_Weight_Max_Loading.png",
+            "icon_bg": true,
+            "heading": "CANADIAN SHIPPING",
+            "content": "<p>We ship directly from Canada, so you avoid extra customs and currency fees. Enjoy free shipping on orders over $99.99 CAD, delivered right to your door.<\/p>",
+            "button_label": "SHIPPING POLICY",
+            "button_link": "shopify:\/\/pages\/shipping-information",
+            "button_rounded": true
+          }
+        }
+      },
+      "block_order": [
+        "column_kWTPFT",
+        "column_VeBCxP"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "h2",
+        "heading_position": "left",
+        "columns_desktop": 4,
+        "columns_position": "space_evenly",
+        "columns_alignment": "center",
+        "color_bg": "#d73630",
+        "color_text": "#ffffff"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "c31c3f34-ebda-44e7-80ff-814a287f9f52": {
+      "type": "slideshow",
+      "blocks": {
+        "template--14200860246112__c31c3f34-ebda-44e7-80ff-814a287f9f52-166709809784946387-0": {
+          "type": "hero",
+          "settings": {
+            "top_subheading": "",
+            "title": "<p>One Shop Stop For Survival and First Aid Supplies<br\/><\/p>",
+            "secondery_font": false,
+            "title_size": 40,
+            "subheading": "",
+            "subheading_1": "And optional subtext",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#ffffff",
+            "btn_text": "#000000",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/jonathan-gallegos-HoMqP_ldh-s-unsplash_1.jpg",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "template--14200860246112__c31c3f34-ebda-44e7-80ff-814a287f9f52-166709809784946387-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "emergency_kit": false,
+        "desktop_size": 0,
+        "desktop_padding": 0,
+        "mobile_size": 0,
+        "min_size": 350,
+        "min_size_mobile": 350,
+        "style": "arrows",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "content_container_full": false
+      }
+    },
+    "about-us": {
+      "type": "about-us",
+      "blocks": {
+        "ff14ec26-c138-4580-a663-70d7dc6626d0": {
+          "type": "img_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/brian_1.jpg",
+            "img_position": "first",
+            "heading": "WE ARE",
+            "text": "<p>Canada’s leading provider of emergency preparedness and survival supplies focusing on providing you with the best deal possible to prepare you for any emergency or disaster. <\/p>"
+          }
+        },
+        "7c03c2c5-e3f4-4266-90a6-027c13daf3cb": {
+          "type": "img_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/backpack_timelaps_2-30_1.jpg",
+            "img_position": "last",
+            "heading": "OUR SPECIALTIES",
+            "text": "<p>We specialize in offering the best in gourmet freeze-dried food, emergency supplies, and water filtration\/storage so that you and your family can be ready for any emergency or disaster. We also offer a diverse selection of preparedness products focusing on light, shelter, first aid and sanitation, communications, and more. 72HOURS also offers first aid and medical equipment solutions for your home or your company so that you can have the necessary supplies in the event of an emergency\/disaster or everyday accidents. <\/p>"
+          }
+        },
+        "f5eb040f-9834-4223-9729-b62d21db98f7": {
+          "type": "img_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/DSC04211_1.jpg",
+            "img_position": "center",
+            "heading": "SUIT YOUR NEEDS NATIONWIDE",
+            "text": "<p>We also offer specialized first aid kits that meet or exceed government regulations by province\/territory. What you will find on our site is a wide selection of emergency kits and preparedness supplies tailored towards individuals, families, automobiles, or large groups. We offer a variety of gourmet freeze-dried foods and personal water storage\/filtration options to suit your preparedness needs.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "ff14ec26-c138-4580-a663-70d7dc6626d0",
+        "7c03c2c5-e3f4-4266-90a6-027c13daf3cb",
+        "f5eb040f-9834-4223-9729-b62d21db98f7"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "736fd391-2122-4b94-8ee8-e1f2a445aea7": {
+      "type": "logo-list",
+      "blocks": {
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-0": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ellipse_5.png",
+            "text": "Open to the Perspective of Others",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-1": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ellipse_5.png",
+            "text": "Excellent Work Ethic",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-2": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Ellipse_5.png",
+            "text": "Detailed orientated and organized",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Vector.png",
+            "text": "Learn, Grow & Win as a Team",
+            "link": "",
+            "custom_width": 50
+          }
+        }
+      },
+      "block_order": [
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-0",
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-1",
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-2",
+        "template--14200860246112__736fd391-2122-4b94-8ee8-e1f2a445aea7-166709809726928c9e-3"
+      ],
+      "disabled": true,
+      "settings": {
+        "remove_space": false,
+        "full_width_section": true,
+        "title": "WE VALUE",
+        "heading_centered": false,
+        "header_divider": false,
+        "divider": false,
+        "logo_align_auto": true,
+        "logo_custom_width": false,
+        "column_count": "small",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#333333"
+      }
+    },
+    "e8fae72d-2b7c-4b9c-a7b2-8fd5790f08fd": {
+      "type": "text-columns",
+      "blocks": {
+        "template--14200860246112__e8fae72d-2b7c-4b9c-a7b2-8fd5790f08fd-16670985969b946d2e-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image_width": 650,
+            "title": "STRIVE FOR EXCELLENCE",
+            "title_top": false,
+            "text": "<p>At 72HOURS, we strive to provide exemplary customer service by focusing on helping people prepare for any emergency or disaster. Our knowledgeable and friendly staff are dedicated to providing you with quality educational content and product information so you can make an informed decision according to your personal needs and requirements.<\/p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "template--14200860246112__e8fae72d-2b7c-4b9c-a7b2-8fd5790f08fd-16670985969b946d2e-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image_width": 650,
+            "title": "WE SHIP IN CANADA",
+            "title_top": false,
+            "text": "<p>We ship directly from Canada so you will not incur extra customs and currency conversion related charges when you buy from 72 Hours. We offer free shipping on orders over $99.99 CAD so your orders will be delivered to your door.<\/p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--14200860246112__e8fae72d-2b7c-4b9c-a7b2-8fd5790f08fd-16670985969b946d2e-0",
+        "template--14200860246112__e8fae72d-2b7c-4b9c-a7b2-8fd5790f08fd-16670985969b946d2e-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "50%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": false,
+        "enable_outline": false
+      }
+    },
+    "ab667e78-abb5-40d6-a278-3507246ebf6c": {
+      "type": "logo-list",
+      "blocks": {
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-0": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/hospital_icon_2_1.png",
+            "text": "HOSPITALS IN WUHAN CHINA",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-1": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/VGHFoundation-logo-web_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-2": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/new-logo-website_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/lions_gate_hospital_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "cd4668c6-698e-47d2-8ed4-458dfc99d14a": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/a4k-logo_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "5046bec1-aa9d-42e3-a540-abd529007b67": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/build_a_biz_kids_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "aa185e76-e5d1-4bbe-84c4-6e31ab495d42": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/kidsafe_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "9d0eb842-fbe9-411a-ac94-a08eb7b29d96": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/rubens_shoes_society_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "883bd18a-fec0-4c5d-b1f0-0474f996ad3d": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/abbotsford_youth_commission_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "5aa0de2a-574d-4c61-9d29-d4431b6ce2ff": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/church_of_god_in_vancouver_edit_1.png",
+            "text": "The Church of God in Vancouver",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "cea6bd14-ce02-4b3c-80ff-12bfde7d0120": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/hastings_sunrise_community_policing_centre_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        },
+        "acbe14af-5439-4b72-98f4-8b4d8b0e33af": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mission_possible_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 50
+          }
+        }
+      },
+      "block_order": [
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-0",
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-1",
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-2",
+        "template--14200860246112__ab667e78-abb5-40d6-a278-3507246ebf6c-16670983247bb270a2-3",
+        "cd4668c6-698e-47d2-8ed4-458dfc99d14a",
+        "5046bec1-aa9d-42e3-a540-abd529007b67",
+        "aa185e76-e5d1-4bbe-84c4-6e31ab495d42",
+        "9d0eb842-fbe9-411a-ac94-a08eb7b29d96",
+        "883bd18a-fec0-4c5d-b1f0-0474f996ad3d",
+        "5aa0de2a-574d-4c61-9d29-d4431b6ce2ff",
+        "cea6bd14-ce02-4b3c-80ff-12bfde7d0120",
+        "acbe14af-5439-4b72-98f4-8b4d8b0e33af"
+      ],
+      "disabled": true,
+      "settings": {
+        "remove_space": false,
+        "full_width_section": true,
+        "title": "WE SUPPORT",
+        "heading_centered": false,
+        "header_divider": false,
+        "divider": false,
+        "logo_align_auto": true,
+        "logo_custom_width": false,
+        "column_count": "small",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#333333"
+      }
+    }
+  },
+  "order": [
+    "page_banner_W46kza",
+    "video_with_text_wg8Wqr",
+    "video_with_text_e6rjez",
+    "video_with_text_wxRQij",
+    "multicolumn_slider_eRNMQt",
+    "multicolumn_Lxqijq",
+    "main",
+    "c31c3f34-ebda-44e7-80ff-814a287f9f52",
+    "about-us",
+    "736fd391-2122-4b94-8ee8-e1f2a445aea7",
+    "e8fae72d-2b7c-4b9c-a7b2-8fd5790f08fd",
+    "ab667e78-abb5-40d6-a278-3507246ebf6c"
+  ]
+}

@@ -1,0 +1,165 @@
+{{ 'comparison-table-section.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+
+<section class="comparison-table-section">
+  <div class="container page-width">
+    {% comment %} {% if section.settings.main_heading != blank %}
+      <h2 class="main-heading">{{ section.settings.main_heading }}</h2>
+    {% endif %} {% endcomment %}
+
+    <div class="comparison-table">
+      <div class="comparison-table__image">
+        <div class="comparison-table__text">
+          <h2 class="small-hide">{{ section.settings.comparison_title }}</h2>
+        </div>
+        {% if section.settings.middle_img != blank %}
+          <div class="comparison-table__text comparison-table__img comparison-table__img-first">
+            <img src="{{ section.settings.middle_img |  img_url: 'master' }}" alt="">
+            <a class="comparison-table_btn" href="{{ section.settings.middle_btn }}">{{ section.settings.middle_label }}</a>
+          </div>
+        {% endif %}
+        {% if section.settings.last_img != blank %}
+          <div class="comparison-table__text comparison-table__img comparison-table__img-last">
+            <img src="{{ section.settings.last_img |  img_url: 'master' }}" alt="">
+            <a class="comparison-table_btn" href="{{ section.settings.last_btn }}">{{ section.settings.last_label }}</a>
+          </div>
+        {% endif %}
+      </div>
+      <div class="comparison-table__header">
+          <span>{{ section.settings.left_column_heading }}</span>
+          <span>{{ section.settings.center_column_heading }}</span>
+          <span>{{ section.settings.right_column_heading }}</span>
+      </div>
+      <div class="comparison-content-wrap ">
+          {% for block in section.blocks %}
+              <div class="comparison-content ">
+                {% if block.settings.icon != blank or block.settings.row_title != blank %}
+                  <div class="icon-text">
+                    {% if block.settings.icon != blank  %}
+                      <img src="{{ block.settings.icon |  img_url: 'master' }}" alt="{{ block.settings.row_title }}">
+                    {% endif %}
+                    <span>{{ block.settings.row_title }}</span>
+                
+                  </div>
+                {% endif %}
+                <div class="comparison-content-text comparison-content-text-center">
+                  {{ block.settings.left_column_content }}
+                  </div>
+                <div class="comparison-content-text ">
+                  {{ block.settings.right_column_content }}
+                  </div>
+              </div>
+          {% endfor %}
+       
+      </div>
+    </div>
+  </div>
+  </section>
+
+ 
+  
+
+
+
+{% schema %}
+{
+  "name": "Comparison Table Section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "comparison_title",
+      "label": "Comparison Title",
+      "default": "What is the Difference?"
+    }, 
+    {
+      "type": "image_picker",
+      "id": "middle_img",
+      "label": "Middle Image"
+    },
+    {
+      "type": "text",
+      "id": "middle_label",
+      "label": "Middle button Label",
+      "default": "Buy Now >"
+    },
+    {
+      "type": "url",
+      "id": "middle_btn",
+      "label": "Middle button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "last_img",
+      "label": "Last Image"
+    },
+    {
+      "type": "text",
+      "id": "last_label",
+      "label": "Last button Label",
+      "default": "Buy Now >"
+    },
+    {
+      "type": "url",
+      "id": "last_btn",
+      "label": "Last button Link"
+    },
+    {
+      "type": "text",
+      "id": "left_column_heading",
+      "label": "Left Column Heading",
+      "default": "72HRS Wool Blanket"
+    },
+    {
+      "type": "text",
+      "id": "center_column_heading",
+      "label": "Center Column Heading",
+      "default": "72HRS Wool Blanket"
+    },
+    {
+      "type": "text",
+      "id": "right_column_heading",
+      "label": "Right Column Heading",
+      "default": "72HRS Blanket"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Table Row",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Row Icon"
+        },
+        {
+          "type": "text",
+          "id": "row_title",
+          "label": "Row Title",
+          "default": "Heat Tolerance"
+        },
+        {
+          "type": "richtext",
+          "id": "left_column_content",
+          "label": "Left Column Content",
+          "default": "<p>Naturally flame resistant <strong>PASS FLAME TEST</strong></p>"
+        },
+        {
+          "type": "richtext",
+          "id": "right_column_content",
+          "label": "Right Column Content",
+          "default": "<p>Heat Tolerance up to <strong>550°C (1022°F)</strong></p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Table Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

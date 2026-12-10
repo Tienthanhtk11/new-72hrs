@@ -1,0 +1,210 @@
+{% if template.name == 'product'%}
+    {%capture prod%}
+        "name": {{ product.title | json }},
+        "url": {{ shop.url | append: product.url | json }},
+        "sku": {{ product.variants.first.sku | json }},
+        "brand": {{ product.vendor | json }},
+        "image": {{ product.featured_image | image_url: width: 600 | prepend: 'https:' | json }},
+        "description": {{ product.description | strip_html | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!' | json }}, "offers": {
+        "@type": "AggregateOffer",
+        "highPrice": "{{product.price_max | money_without_currency | remove: ','}}",
+        "lowPrice": "{{product.price_min | money_without_currency | remove: ','}}",
+        "priceCurrency": "{{shop.currency}}",
+        "offerCount": {{ product.variants.size | json }}
+        }
+        {% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != "0" %}
+            ,
+            "aggregateRating": {
+            "@type": "AggregateRating",
+            "bestRating": "5",
+            "worstRating": "1",
+            "reviewCount": "{{ product.metafields.stamped.reviews_count }}",
+            "ratingValue": "{{ product.metafields.stamped.reviews_average | round:2 }}"
+            }
+        {%endif%}
+    {%endcapture%}
+
+    <script type="application/ld+json">
+            {
+          "@context": "http://schema.org",
+                    "@type": "Product",
+                    {{prod}}
+                  }
+
+</script>
+    {% unless collection %}
+        {% assign collection = '' %}
+        {% for prod_collection in product.collections %}
+            {% if prod_collection.handle != 'all' %}
+                {% assign collection = prod_collection %}
+                {% break %}
+            {% endif %}
+        {% endfor %}
+
+        {% if collection == '' %}
+            {% assign collection = product.collections.first %}
+        {% endif %}
+    {% endunless %}
+    <script type="application/ld+json">
+    {
+          "@context": "http://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                  "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                      "@type": "WebSite",
+                        "@id": {{ shop.url | json }},
+                        "name": "Home"
+                    }
+                },
+                {
+                  "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                      "@type": "CollectionPage",
+                        "@id": {{ shop.url | append: collection.url | json }},
+                        "name": {{ collection.title | json }}
+                    }
+                },
+                {
+                  "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                      "@type": "Product",
+                        "@id": {{ shop.url | append: product.url | json }},
+                        {{prod}}
+                    }
+                }
+            ]
+        }
+          </script>
+
+{% elsif template.name == 'blog'%}
+    {%capture listitems%}
+        {% for article in blog.articles %}
+            ,{
+            "@type": "BlogPosting",
+            "name": "{{article.title}}",
+            "url": "{{shop.url}}{{article.url}}",
+            "datePublished": "{{ article.published_at  | date: '%Y-%m-%dT%H:%M:%S%:z' }}",
+            "dateModified": "{{ article.updated_at  | date: '%Y-%m-%dT%H:%M:%S%:z' }}",
+            "image": "{{ article.image | img_url: 'grande'}}",
+            "publisher": { "@type":"Organization","name":"{{shop.name}}","logo":{"@type":"ImageObject","url":"{{'logo.png' | file_img_url: 'grande'}}"}},
+            "author": "{{article.author}}",
+            "headline": "{{article.title}}",
+            "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "{{ shop.url }}{{ article.url }}"
+            }
+            }
+
+        {%endfor%}
+    {%endcapture%}
+
+    <script type="application/ld+json">
+            {
+              "@context": "http://schema.org",
+                "@type": "Blog",
+                "name": "{{ page_title }}",
+                "url": "{{ canonical_url | escape }}",
+                "blogPosts":[
+                      {{listitems | replace_first: ',',''}}
+                  ]
+            {% if canonical_url contains 'tagged' %}
+              ,"description": "{{page_title}} Blogs tagged with: {{current_tags | join: ','}}"
+              ,"keywords": "{{current_tags | join: ','}}"
+            {% else %}
+              ,"description": "{{page_description}}"
+            {% endif %}
+
+          }
+          </script>
+
+
+{% elsif template.name == 'collection' %}
+    {%capture listitems%}
+        {% for product in collection.products %}
+            ,{
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "item": {
+            "@type": "Product",
+            "name": {{ product.title | json }},
+            "url": {{ shop.url | append: product.url | json }},
+            "sku": {{ product.variants.first.sku | json }},
+            "brand": {{ product.vendor | json }},
+            "image": {{ product.featured_image | image_url: width: 600 | prepend: 'https:' | json }},
+            "description": {{ product.description | strip_html | remove: '!!!!!-----!!!!!' | json }}, "offers": {
+            "@type": "AggregateOffer",
+            "highPrice": "{{product.price_max | money_without_currency | remove: ','}}",
+            "lowPrice": "{{product.price_min | money_without_currency | remove: ','}}",
+            "priceCurrency": "{{shop.currency}}",
+            "offerCount": {{ product.variants.size | json }}
+            }
+            {% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != "0" %}
+                ,
+                "aggregateRating": {
+                "@type": "AggregateRating",
+                "bestRating": "5",
+                "worstRating": "1",
+                "reviewCount": "{{ product.metafields.stamped.reviews_count }}",
+                "ratingValue": "{{ product.metafields.stamped.reviews_average | round:2 }}"
+                }
+            {%endif%}
+            }
+            }
+        {% endfor %}
+    {%endcapture%}
+    <script type="application/ld+json">
+            {
+              "@context": "http://schema.org",
+                "@type": "OfferCatalog",
+                "name": {{ collection.title | json }},
+                "url": {{ shop.url | append: collection.url | json }},
+                "description": {{ collection.description | strip_html | remove: '!!!!!-----!!!!!' | json }},
+                "image": {{ collection.image | json }},
+                  "itemListElement":[
+                      {{listitems | replace_first: ',',''}}
+                  ]
+          }
+          </script>
+
+
+{% elsif template.name == 'index' %}
+    <script type="application/ld+json">
+            {
+              "@context": "http://schema.org",
+                "@type": "Organization",
+                "name": "{{ shop.name }}",
+                "url": "{{shop.url}}",
+                "description": "Survival & First Aid",
+                "logo":{"@type":"ImageObject","url":"{{'logo.png' | file_img_url: 'grande'}}"},
+                "email":"orders@72hours.ca",
+                "address":{"@type":"PostalAddress","addressCountry":"CA","streetAddress":"Unit A - 7492 Conway Ave ","postalCode":"V5E 2P8"},
+                "telephone": "18009648699",
+                "sameAs": [
+                    {{ settings.social_twitter_link | json }},
+                    {{ settings.social_facebook_link | json }},
+                    {{ settings.social_instagram_link | json }},
+                    {{ settings.social_youtube_link | json }}
+                ]
+          }
+          </script>
+
+    {% assign potential_action_target = shop.url | append: routes.search_url | append: "?q={search_term_string}" %}
+    <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ shop.url | append: page.url | json }}
+    }
+  </script>
+{% endif %}

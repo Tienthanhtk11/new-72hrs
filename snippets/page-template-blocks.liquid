@@ -1,0 +1,106 @@
+{% comment %}
+  This file handles each block available on product.sections or page.sections templates.
+  Each block is a near identical duplicate of a section also available on the home page.
+  Exception is sections that had blocks become hard coded options.
+{% endcomment %}
+{%-liquid
+    if template == 'product'
+        assign tabcontentname = ''
+    endif
+    assign keep_open = "overview,reviews-n-questions" | split: ','
+-%}
+<div class="page-blocks tt-grid-mobile" id="shopify-section-product-sections-template">
+    {%- for block in section.blocks -%}
+
+        {% if block.settings.tabname != blank %}        {% endif %}
+
+        {%if block.shopify_attributes != blank%}<div {{ block.shopify_attributes }}>{%endif%}
+
+
+
+    {%-if template == 'product' and block.type != 'tabstart' and block.type != 'tabslist' -%}<div class="block_delim {% if forloop.first == true %}active{% endif %} {% if forloop.last == true %}active{% endif %} tabcnm {{tabcontentname}}">{%-endif-%}
+
+        {%- liquid
+            case block.type
+
+                when 'contact-form'
+                    render 'page-block-contact-form', block: block
+
+                when 'custom-html'
+                    render 'page-block-custom-html', block: block
+
+                when 'background-image-text'
+                    render 'page-block-background-image-text', block: block
+
+                when 'hero-video'
+                    render 'page-block-hero-video', block: block
+
+                when 'image-hero'
+                    render 'page-block-image-hero', block: block
+
+                when 'image-row'
+                    render 'page-block-image-row', block: block
+
+                when 'rich-text'
+                    render 'page-block-rich-text', block: block
+
+                when 'text-and-image'
+                    render 'page-block-text-and-image', block: block
+
+                when 'text-columns'
+                    render 'page-block-text-columns', block: block
+
+                when 'testimonials'
+                    render 'page-block-testimonials', block: block
+
+                when 'map'
+                    render 'page-block-map', block: block
+
+                when 'newsletter'
+                    render 'page-block-newsletter', block: block
+
+                when 'featured-collection'
+                    render 'page-block-featured-collection', block: block
+
+                when 'prod-description'
+                    render 'page-block-prod-description', block: block
+
+                when 'tabslist'
+                    render 'page-block-tabslist', block: block
+
+                when 'tabstart'
+                    if block.settings.tabname != blank
+                        assign tabcontentname = block.settings.tabname | downcase | replace: ' ','-' | replace: '&','n'| replace: "'",''
+                        if keep_open contains tabcontentname
+                            assign tabcontentname = tabcontentname | append: ' active'
+                        endif
+                    endif
+                    render 'page-block-tabstart', block: block
+
+                when 'tabend'
+                    render 'page-block-tabend', block: block
+                when 'seo-prod-description'
+                    render 'page-block-seo-prod-description', block: block
+                when 'productFaq'
+                    render 'product-faq-metadata', block: block
+
+                when 'json-table'
+                    render 'page-block-json-table', block: block
+
+                when 'product-reviews'
+                comment
+                    render 'product-reviews', block: block
+                    endcomment
+            endcase
+        -%}
+
+
+
+    {%-if template == 'product' and block.type != 'tabstart'  and block.type != 'tabslist'  -%}</div>{%-endif-%}
+
+
+        {%if block.shopify_attributes != blank%}</div>{%endif%}
+
+
+    {%- endfor -%}
+</div>

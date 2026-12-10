@@ -1,0 +1,44 @@
+{% liquid
+  assign  json = blank
+
+  if product != blank
+    if product.metafields.my_fields[block.settings.mfjson] != blank
+      assign json = product.metafields.my_fields[block.settings.mfjson] | remove: '{' | remove: '}' | split: ','
+    endif
+  endif
+  
+%}
+
+{%if json != blank%}
+  <div class="index-section">
+  <div class="page-width">
+  <div {{ block.shopify_attributes }}>
+    <div class="rte">
+      <p class="pdescttlcustom">Specifications</p>
+      <table class="spectbl">
+         {% for kv in json%}
+          {% liquid
+            assign kvpair = kv | split: ':' 
+            assign k = kvpair | first | remove: '"' 
+            assign v = kvpair | last | remove: '"' 
+          %}
+           
+          <tr>
+            <td>{{k}}</td>
+            <td>
+              {% assign kdown = k | downcase %}
+              {%if kdown contains 'nutritional' and product.metafields.my_fields.food_specs != blank%}
+                {% assign specurl = product.metafields.my_fields.food_specs | file_url %}
+              	<a href="{{specurl}}" title="Specifications PDF" class="specpdf" target="_blank">{{v}}</a>
+              {% else %}
+              {{v}}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  </div>
+  </div>
+{%endif%}

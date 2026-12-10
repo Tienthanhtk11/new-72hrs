@@ -1,0 +1,29 @@
+
+{% if block.settings.tabname != blank %}
+  {%- liquid
+    assign tab_id = block.settings.tabname | downcase | replace: ' ','-' | replace: '&','n'| replace: "'",''
+    assign show_tabname = false
+    assign force_open = false
+    assign keep_open = "overview,reviews-n-questions" | split: ','
+    if product != blank
+      assign mflist = product.metafields.my_fields.description_tabs | downcase | replace: ' ','-' | replace: '&','n'| replace: "'",''
+      if mflist == blank
+        assign mflist = 'description,reviews-n-questions'
+      endif
+      if mflist contains tab_id
+        assign show_tabname = true
+      endif
+      if keep_open contains tab_id
+        assign force_open = true
+      endif
+    endif
+  -%}
+
+  {% if block.settings.tabname != blank %}
+    <hr class="tab {%if block.settings.hide_seperator%}hr--clear{%endif%} {{tab_id}}"  />
+
+    {%if show_tabname%}<div class="medium-up--hide h3 {% if first == true %} active{% endif %}{% if last == true %} active{% endif %} tabttlname {{tab_id}} " data-target="{{tab_id}}">{{block.settings.tabname}}</div>{%endif%}
+  {% endif %}
+
+{% endif %}
+<div id="{{ tab_id }}">

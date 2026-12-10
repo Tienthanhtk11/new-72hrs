@@ -1,0 +1,2607 @@
+{% schema %}
+{
+  "name": "About Us Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Page Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "name": "Hero Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle (e.g. ABOUT)",
+          "default": "ABOUT"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "WE ARE 72 HOURS"
+        },
+        {
+          "type": "text",
+          "id": "founded_text",
+          "label": "Founded Text",
+          "default": "FOUNDED IN 2012"
+        },
+        {
+          "type": "richtext",
+          "id": "description_1",
+          "label": "Description Paragraph 1",
+          "default": "<p>72HRS began with one clear mission: to make emergency preparedness accessible, sustainable, and inclusive for everyone. We believe being prepared isn't just about having supplies—it's about protecting people, communities, and the planet we all share.</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "description_2",
+          "label": "Description Paragraph 2",
+          "default": "<p>Emergency preparedness is a mindset. It's an act of care, responsibility, and foresight. Whether it's a first aid kit in your home, an emergency backpack in your car, or training in your workplace, being prepared empowers you to respond with confidence when it matters most.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_image",
+          "label": "Hero Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_image_mobile",
+          "label": "Hero Image (Mobile)"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red Bar & Lines)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#999999"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "label": "Heading Size (Desktop)",
+          "min": 32,
+          "max": 120,
+          "step": 2,
+          "default": 72,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "label": "Heading Size (Mobile)",
+          "min": 24,
+          "max": 60,
+          "step": 2,
+          "default": 48,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 80,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 80,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "specialties",
+      "name": "Specialties Section",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Left Side)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image Mobile"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "OUR"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SPECIALTIES"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p><strong>WE FOCUS ON</strong> emergency preparedness solutions designed to help individuals, families, and organizations stay ready when it matters most. Our product range covers essential needs such as light, shelter, first aid, sanitation, water, and communication, along with first aid and medical supplies for homes and businesses – supporting both emergency situations and everyday safety.</p>"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red Bar)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#999999"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "canadian",
+      "name": "Canadian Section",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Right Side)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image Mobile"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "OUR"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SERVING YOU LOCALLY"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>AS A PROUDLY CANADIAN COMPANY - We're deeply connected to the communities we serve across Canada. From British Columbia to the Maritimes, we understand the unique challenges Canadians face—whether it's wildfire season, winter storms, flooding, or power outages. That's why we tailor our products to meet local needs and climate realities. We work closely with Canadian suppliers wherever possible, support local jobs, and ship from Canadian facilities to reduce our environmental footprint. When you choose 72HRS, you're supporting a business that invests back into the communities and landscapes we all call home.</p>"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red Bar)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#999999"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "sustainability",
+      "name": "Sustainability Section",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Left Side)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image Mobile"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "OUR"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SUSTAINABILITY & RESPONSIBLE PACKAGING"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p><strong>PROTECTING THE PLANET</strong> — We believe preparedness should be built responsibly. That's why we use post-consumer recycled materials in our packaging and reduce unnecessary plastics wherever possible.</p><p>Our focus is on durable, reusable, and recyclable packaging designed for long-term use, not single-use disposal. Many of our kits are refillable, helping reduce waste over time while maintaining the reliability required for emergency preparedness.</p><p>We continue to review and improve our materials and packaging choices to balance environmental responsibility with product performance.</p>"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red Bar)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#999999"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "inclusivity",
+      "name": "Inclusivity Section",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Right Side)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image Mobile"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "OUR"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "INCLUSIVITY & ACCESSIBILITY"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p><strong>DESIGNED FOR EVERYONE</strong> — Emergency preparedness should be accessible to people from all backgrounds. We aim for clear, easy-to-understand, and practical products and communications.</p><p>Our instructions prioritize straightforward language and visual guidance, and we're expanding resources to support Canada's diverse communities. Inclusivity is reflected in how we communicate, serve, and approach preparedness—focusing on clarity, usability, and real-world needs.</p>"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red Bar)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#999999"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "community",
+      "name": "Community Support Section",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Left Side)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image Mobile"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "OUR"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "COMMUNITY SUPPORT & VOLUNTEER INITIATIVES"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p><strong>BUILDING RESILIENT COMMUNITIES</strong> — We believe preparedness is stronger when communities work together. That's why we partner with disaster relief organizations, donate emergency kits for natural disasters—from floods to wildfires—across Canada, and provide free emergency preparedness workshops in schools, community centers, and workplaces.</p><p>We also dedicate a portion of our revenue to community resilience programs, ensuring preparedness isn't a privilege—it's a shared responsibility we can all support.</p>"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red Bar)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#999999"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 60,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "values",
+      "name": "Our Values Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "header",
+          "label": "Header",
+          "default": "OUR VALUES"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Main Heading",
+          "default": "Committed to Making a Difference"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Our mission goes beyond products—we're building a sustainable, inclusive future for emergency preparedness.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Value 1"
+        },
+        {
+          "type": "text",
+          "id": "value_1_text",
+          "label": "Value 1 Text",
+          "default": "Sustainable, durable product design"
+        },
+        {
+          "type": "header",
+          "content": "Value 2"
+        },
+        {
+          "type": "text",
+          "id": "value_2_text",
+          "label": "Value 2 Text",
+          "default": "Reduced & recyclable packaging"
+        },
+        {
+          "type": "header",
+          "content": "Value 3"
+        },
+        {
+          "type": "text",
+          "id": "value_3_text",
+          "label": "Value 3 Text",
+          "default": "Built for reuse, not waste"
+        },
+        {
+          "type": "header",
+          "content": "Value 4"
+        },
+        {
+          "type": "text",
+          "id": "value_4_text",
+          "label": "Value 4 Text",
+          "default": "Ethical & compliant sourcing"
+        },
+        {
+          "type": "header",
+          "content": "Value 5"
+        },
+        {
+          "type": "text",
+          "id": "value_5_text",
+          "label": "Value 5 Text",
+          "default": "Community & volunteer support"
+        },
+        {
+          "type": "header",
+          "content": "Value 6"
+        },
+        {
+          "type": "text",
+          "id": "value_6_text",
+          "label": "Value 6 Text",
+          "default": "Inclusive preparedness for all"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent Color (Red)",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "header_color",
+          "label": "Header Color",
+          "default": "#E54D42"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 80,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "default": 80,
+          "unit": "px"
+        }
+      ]
+    },
+   
+  ],
+  "presets": [
+    {
+      "name": "About Us Page",
+      "blocks": [
+        {
+          "type": "hero"
+        },
+        {
+          "type": "specialties"
+        },
+        {
+          "type": "canadian"
+        },
+        {
+          "type": "sustainability"
+        },
+        {
+          "type": "inclusivity"
+        },
+        {
+          "type": "community"
+        },
+        {
+          "type": "values"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{%- liquid
+  assign text_color = section.settings.text_color | default: '#000000'
+  assign bg_color = section.settings.background_color | default: '#FFFFFF'
+-%}
+
+<div class="about-us-page" style="background-color: {{ bg_color }};">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'hero' -%}
+        <div 
+          class="about-block about-hero" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-container about-hero-container">
+            <div class="about-hero-grid">
+              <!-- Left Column: Text Content -->
+              <div class="about-hero-text">
+                <div class="about-hero-text-inner" style="border-left: 4px solid {{ block.settings.accent_color | default: '#E54D42' }};">
+                  {%- if block.settings.subtitle != blank -%}
+                    <div class="about-hero-subtitle-wrapper">
+                      <span class="about-hero-line" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></span>
+                      <p class="about-hero-subtitle" style="color: {{ block.settings.subtitle_color | default: '#999999' }};">
+                        {{ block.settings.subtitle }}
+                      </p>
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.heading != blank -%}
+                    <h1 
+                      class="about-hero-heading"
+                      style="color: {{ block.settings.heading_color | default: '#000000' }};"
+                    >
+                      {{ block.settings.heading }}
+                    </h1>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.founded_text != blank -%}
+                    <div class="about-hero-founded-wrapper">
+                      <p class="about-hero-founded" style="color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                        <strong>{{ block.settings.founded_text }}</strong>
+                      </p>
+                      <span class="about-hero-line-gradient" style="background: linear-gradient(to right, {{ block.settings.accent_color | default: '#E54D42' }}, transparent);"></span>
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description_1 != blank -%}
+                    <div class="about-hero-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description_1 }}
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description_2 != blank -%}
+                    <div class="about-hero-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description_2 }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+              
+              <!-- Right Column: Image -->
+              <div class="about-hero-image">
+                {%- if block.settings.hero_image -%}
+                  <div class="about-hero-image-wrapper">
+                    {{ block.settings.hero_image | image_url: width: 800 | image_tag: 
+                      class: 'about-hero-image-desktop small--hide',
+                      alt: block.settings.heading,
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 800, 1000, 1200'
+                    }}
+                    {%- if block.settings.hero_image_mobile -%}
+                      {{ block.settings.hero_image_mobile | image_url: width: 750 | image_tag: 
+                        class: 'about-hero-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- else -%}
+                      {{ block.settings.hero_image | image_url: width: 750 | image_tag: 
+                        class: 'about-hero-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- when 'specialties' -%}
+        <div 
+          class="about-block about-section about-specialties" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-specialties-container">
+            <div class="about-specialties-grid">
+              <!-- Left: Image (5 columns on desktop) -->
+              {%- if block.settings.image -%}
+                <div class="about-specialties-image">
+                  <div class="about-specialties-image-wrapper">
+                    {{ block.settings.image | image_url: width: 800 | image_tag: 
+                      class: 'about-specialties-image-desktop small--hide',
+                      alt: block.settings.heading,
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 800, 1000, 1200'
+                    }}
+                    {%- if block.settings.image_mobile -%}
+                      {{ block.settings.image_mobile | image_url: width: 750 | image_tag: 
+                        class: 'about-specialties-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- else -%}
+                      {{ block.settings.image | image_url: width: 750 | image_tag: 
+                        class: 'about-specialties-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <!-- Middle: Red Accent Bar (Desktop) -->
+              <div class="about-specialties-accent-bar-desktop" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></div>
+
+              <!-- Right: Text Content (7 columns on desktop) -->
+              <div class="about-specialties-text">
+                <!-- Red Accent Bar (Mobile) -->
+                <div class="about-specialties-accent-bar-mobile" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></div>
+                
+                <div class="about-specialties-text-inner">
+                  {%- if block.settings.subtitle != blank -%}
+                    <p class="about-specialties-subtitle" style="color: {{ block.settings.subtitle_color | default: '#999999' }};">
+                      {{ block.settings.subtitle }}
+                    </p>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="about-specialties-heading" style="color: {{ block.settings.heading_color | default: '#000000' }};">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="about-specialties-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- when 'canadian' -%}
+        <div 
+          class="about-block about-section about-canadian" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-canadian-container">
+            <div class="about-canadian-grid">
+              <!-- Left Column: Text Content -->
+              <div class="about-canadian-text">
+                <div class="about-canadian-text-inner" style="border-left: 4px solid {{ block.settings.accent_color | default: '#E54D42' }};">
+                  {%- if block.settings.subtitle != blank -%}
+                    <p class="about-canadian-subtitle" style="color: {{ block.settings.subtitle_color | default: '#999999' }};">
+                      {{ block.settings.subtitle }}
+                    </p>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="about-canadian-heading" style="color: {{ block.settings.heading_color | default: '#000000' }};">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="about-canadian-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <!-- Right Column: Image -->
+              {%- if block.settings.image -%}
+                <div class="about-canadian-image">
+                  <div class="about-canadian-image-wrapper">
+                    {{ block.settings.image | image_url: width: 800 | image_tag: 
+                      class: 'about-canadian-image-desktop small--hide',
+                      alt: block.settings.heading,
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 800, 1000, 1200'
+                    }}
+                    {%- if block.settings.image_mobile -%}
+                      {{ block.settings.image_mobile | image_url: width: 750 | image_tag: 
+                        class: 'about-canadian-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- else -%}
+                      {{ block.settings.image | image_url: width: 750 | image_tag: 
+                        class: 'about-canadian-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+
+      {%- when 'sustainability' -%}
+        <div 
+          class="about-block about-section about-sustainability" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-sustainability-container">
+            <div class="about-sustainability-grid">
+              <!-- Left: Image (5 columns on desktop) -->
+              {%- if block.settings.image -%}
+                <div class="about-sustainability-image">
+                  <div class="about-sustainability-image-wrapper">
+                    {{ block.settings.image | image_url: width: 800 | image_tag: 
+                      class: 'about-sustainability-image-desktop small--hide',
+                      alt: block.settings.heading,
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 800, 1000, 1200'
+                    }}
+                    {%- if block.settings.image_mobile -%}
+                      {{ block.settings.image_mobile | image_url: width: 750 | image_tag: 
+                        class: 'about-sustainability-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- else -%}
+                      {{ block.settings.image | image_url: width: 750 | image_tag: 
+                        class: 'about-sustainability-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <!-- Middle: Red Accent Bar (Desktop) -->
+              <div class="about-sustainability-accent-bar-desktop" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></div>
+
+              <!-- Right: Text Content (7 columns on desktop) -->
+              <div class="about-sustainability-text">
+                <!-- Red Accent Bar (Mobile) -->
+                <div class="about-sustainability-accent-bar-mobile" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></div>
+                
+                <div class="about-sustainability-text-inner">
+                  {%- if block.settings.subtitle != blank -%}
+                    <p class="about-sustainability-subtitle" style="color: {{ block.settings.subtitle_color | default: '#999999' }};">
+                      {{ block.settings.subtitle }}
+                    </p>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="about-sustainability-heading" style="color: {{ block.settings.heading_color | default: '#000000' }};">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="about-sustainability-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- when 'inclusivity' -%}
+        <div 
+          class="about-block about-section about-inclusivity" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-inclusivity-container">
+            <div class="about-inclusivity-grid">
+              <!-- Left Column: Text Content -->
+              <div class="about-inclusivity-text">
+                <div class="about-inclusivity-text-inner" style="border-left: 4px solid {{ block.settings.accent_color | default: '#E54D42' }};">
+                  {%- if block.settings.subtitle != blank -%}
+                    <p class="about-inclusivity-subtitle" style="color: {{ block.settings.subtitle_color | default: '#999999' }};">
+                      {{ block.settings.subtitle }}
+                    </p>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="about-inclusivity-heading" style="color: {{ block.settings.heading_color | default: '#000000' }};">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="about-inclusivity-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <!-- Right Column: Image -->
+              {%- if block.settings.image -%}
+                <div class="about-inclusivity-image">
+                  <div class="about-inclusivity-image-wrapper">
+                    {{ block.settings.image | image_url: width: 800 | image_tag: 
+                      class: 'about-inclusivity-image-desktop small--hide',
+                      alt: block.settings.heading,
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 800, 1000, 1200'
+                    }}
+                    {%- if block.settings.image_mobile -%}
+                      {{ block.settings.image_mobile | image_url: width: 750 | image_tag: 
+                        class: 'about-inclusivity-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- else -%}
+                      {{ block.settings.image | image_url: width: 750 | image_tag: 
+                        class: 'about-inclusivity-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+
+      {%- when 'community' -%}
+        <div 
+          class="about-block about-section about-community" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-community-container">
+            <div class="about-community-grid">
+              <!-- Left: Image (5 columns on desktop) -->
+              {%- if block.settings.image -%}
+                <div class="about-community-image">
+                  <div class="about-community-image-wrapper">
+                    {{ block.settings.image | image_url: width: 800 | image_tag: 
+                      class: 'about-community-image-desktop small--hide',
+                      alt: block.settings.heading,
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 800, 1000, 1200'
+                    }}
+                    {%- if block.settings.image_mobile -%}
+                      {{ block.settings.image_mobile | image_url: width: 750 | image_tag: 
+                        class: 'about-community-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- else -%}
+                      {{ block.settings.image | image_url: width: 750 | image_tag: 
+                        class: 'about-community-image-mobile medium-up--hide',
+                        alt: block.settings.heading,
+                        loading: 'lazy',
+                        widths: '375, 550, 750'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <!-- Middle: Red Accent Bar (Desktop) -->
+              <div class="about-community-accent-bar-desktop" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></div>
+
+              <!-- Right: Text Content (7 columns on desktop) -->
+              <div class="about-community-text">
+                <!-- Red Accent Bar (Mobile) -->
+                <div class="about-community-accent-bar-mobile" style="background-color: {{ block.settings.accent_color | default: '#E54D42' }};"></div>
+                
+                <div class="about-community-text-inner">
+                  {%- if block.settings.subtitle != blank -%}
+                    <p class="about-community-subtitle" style="color: {{ block.settings.subtitle_color | default: '#999999' }};">
+                      {{ block.settings.subtitle }}
+                    </p>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="about-community-heading" style="color: {{ block.settings.heading_color | default: '#000000' }};">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.description != blank -%}
+                    <div class="about-community-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- when 'values' -%}
+        <div 
+          class="about-block about-values-section" 
+          {{ block.shopify_attributes }}
+          style="
+            padding-top: {{ block.settings.padding_top }}px;
+            padding-bottom: {{ block.settings.padding_bottom }}px;
+          "
+        >
+          <div class="about-container">
+            <!-- Header with red lines -->
+            {%- if block.settings.header != blank -%}
+              <div class="about-values-header">
+                <span class="about-values-header-line" style="background-color: {{ block.settings.header_color | default: '#E54D42' }};"></span>
+                <h3 class="about-values-header-text" style="color: {{ block.settings.header_color | default: '#E54D42' }};">
+                  {{ block.settings.header }}
+                </h3>
+                <span class="about-values-header-line" style="background-color: {{ block.settings.header_color | default: '#E54D42' }};"></span>
+              </div>
+            {%- endif -%}
+
+            <!-- Main Heading -->
+            {%- if block.settings.heading != blank -%}
+              <h2 class="about-values-heading" style="color: {{ block.settings.heading_color | default: '#000000' }};">
+                {{ block.settings.heading }}
+              </h2>
+            {%- endif -%}
+
+            <!-- Description -->
+            {%- if block.settings.description != blank -%}
+              <div class="about-values-description" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                {{ block.settings.description }}
+              </div>
+            {%- endif -%}
+
+            <!-- Values Grid -->
+            <div class="about-values-grid">
+              {%- if block.settings.value_1_text != blank -%}
+                <div class="about-value-card">
+                  <div class="about-value-icon-wrapper">
+                    <div class="about-value-icon" style="--accent-color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="about-value-text" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                    {{ block.settings.value_1_text }}
+                  </p>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.value_2_text != blank -%}
+                <div class="about-value-card">
+                  <div class="about-value-icon-wrapper">
+                    <div class="about-value-icon" style="--accent-color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path>
+                        <path d="M12 22V12"></path>
+                        <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                        <path d="m7.5 4.27 9 5.15"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="about-value-text" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                    {{ block.settings.value_2_text }}
+                  </p>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.value_3_text != blank -%}
+                <div class="about-value-card">
+                  <div class="about-value-icon-wrapper">
+                    <div class="about-value-icon" style="--accent-color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="about-value-text" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                    {{ block.settings.value_3_text }}
+                  </p>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.value_4_text != blank -%}
+                <div class="about-value-card">
+                  <div class="about-value-icon-wrapper">
+                    <div class="about-value-icon" style="--accent-color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="about-value-text" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                    {{ block.settings.value_4_text }}
+                  </p>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.value_5_text != blank -%}
+                <div class="about-value-card">
+                  <div class="about-value-icon-wrapper">
+                    <div class="about-value-icon" style="--accent-color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="about-value-text" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                    {{ block.settings.value_5_text }}
+                  </p>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.value_6_text != blank -%}
+                <div class="about-value-card">
+                  <div class="about-value-icon-wrapper">
+                    <div class="about-value-icon" style="--accent-color: {{ block.settings.accent_color | default: '#E54D42' }};">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="about-value-text" style="color: {{ block.settings.text_color | default: '#000000' }};">
+                    {{ block.settings.value_6_text }}
+                  </p>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+<style>
+  .about-us-page {
+    width: 100%;
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Hero Section */
+  .about-hero {
+    width: 100%;
+  }
+
+  .about-hero-container {
+    max-width: 1400px;
+  }
+
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-hero-text {
+    padding-left: 20px;
+  }
+
+  .about-hero-text-inner {
+    padding-left: 30px;
+    position: relative;
+  }
+
+  .about-hero-subtitle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .about-hero-line {
+    display: inline-block;
+    width: 40px;
+    height: 2px;
+    flex-shrink: 0;
+  }
+
+  .about-hero-subtitle {
+    font-size: 0.875rem; /* text-sm */
+    line-height: calc(1.25 / 0.875); /* text-sm--line-height */
+    font-weight: 500; /* font-weight-medium */
+    text-transform: uppercase;
+    letter-spacing: 0.025em; /* tracking-wide */
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+
+  .about-hero-heading {
+    font-size: 3rem; /* text-5xl */
+    line-height: 1; /* text-5xl--line-height */
+    font-weight: 700; /* font-weight-bold */
+    margin: 0 0 40px 0;
+    letter-spacing: -0.025em; /* tracking-tight */
+    font-family: var(--font-sans);
+  }
+
+  .about-hero-founded-wrapper {
+    margin-bottom: 40px;
+  }
+
+  .about-hero-founded {
+    font-size: 1.5rem; /* text-2xl */
+    line-height: calc(2 / 1.5); /* text-2xl--line-height */
+    font-weight: 700; /* font-weight-bold */
+    text-transform: uppercase;
+    letter-spacing: 0.025em; /* tracking-wide */
+    margin: 0 0 15px 0;
+    font-family: var(--font-sans);
+  }
+
+  .about-hero-line-gradient {
+    display: block;
+    width: 80px;
+    height: 2px;
+    margin-top: 0;
+  }
+
+  .about-hero-description {
+    font-size: 1.25rem; /* text-xl */
+    line-height: calc(1.75 / 1.25); /* text-xl--line-height */
+    margin: 0 0 25px 0;
+    font-family: var(--font-sans);
+  }
+
+  .about-hero-description p {
+    margin: 0 0 15px 0;
+  }
+
+  .about-hero-description p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-hero-image {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .about-hero-image-wrapper {
+    width: 70%;
+    max-width: 70%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .about-hero-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Section Styles */
+  .about-section {
+    text-align: center;
+  }
+
+  /* Canadian Section - from design */
+  .about-canadian {
+    background-color: #FFFFFF;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+    text-align: left; /* Override center alignment from .about-section */
+  }
+
+  .about-canadian-container {
+    max-width: 1400px; /* Same as hero */
+    margin: 0 auto;
+  }
+
+  .about-canadian-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Same as hero - 2 equal columns */
+    gap: 60px; /* Same as hero */
+    align-items: center;
+  }
+
+  /* Text Section - Left column */
+  .about-canadian-text {
+    padding-left: 20px; /* Same as hero */
+  }
+
+  .about-canadian-text-inner {
+    padding-left: 30px; /* Same as hero */
+    position: relative;
+    border-left: 4px solid #E54D42; /* Same as hero - red bar on left */
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* gap-8: 32px */
+  }
+
+  /* Red Accent Bar - Hidden, using border-left instead */
+  .about-canadian-accent-bar-desktop,
+  .about-canadian-accent-bar-mobile {
+    display: none;
+  }
+
+  .about-canadian-subtitle {
+    font-size: 0.875rem; /* --text-sm */
+    line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    font-weight: 400; /* font-normal */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #6B7280; /* text-gray-500 */
+  }
+
+  .about-canadian-heading {
+    font-size: 2.25rem; /* --text-4xl */
+    line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    font-weight: 700; /* font-bold */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -0.025em; /* tracking-tight */
+    font-family: var(--font-sans);
+    color: #000000;
+  }
+
+  .about-canadian-description {
+    font-size: 1.125rem; /* --text-lg */
+    line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    font-weight: 400; /* font-normal */
+    color: #374151; /* text-gray-700 */
+    font-family: var(--font-sans);
+  }
+
+  .about-canadian-description p {
+    margin: 0;
+  }
+
+  .about-canadian-description p:not(:last-child) {
+    margin-bottom: 1rem; /* mb-4: 16px */
+  }
+
+  .about-canadian-description strong {
+    font-weight: 700; /* font-bold */
+    font-family: var(--font-sans);
+    color: #111827; /* text-gray-900 */
+  }
+
+  /* Image Section - Right column */
+  .about-canadian-image {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .about-canadian-image-wrapper {
+    width: 70%;
+    max-width: 70%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+  }
+
+  .about-canadian-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Responsive - Same as hero */
+  @media (max-width: 989px) {
+    .about-canadian-grid {
+      grid-template-columns: 1fr; /* Single column on mobile */
+      gap: 40px; /* Same as hero */
+    }
+
+    .about-canadian-text {
+      padding-left: 0; /* Same as hero */
+    }
+
+    .about-canadian-text-inner {
+      padding-left: 20px; /* Same as hero */
+    }
+  }
+
+  /* Inclusivity Section - from design */
+  .about-inclusivity {
+    background-color: #FFFFFF;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+    text-align: left; /* Override center alignment from .about-section */
+  }
+
+  .about-inclusivity-container {
+    max-width: 1400px; /* Same as hero */
+    margin: 0 auto;
+  }
+
+  .about-inclusivity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Same as hero - 2 equal columns */
+    gap: 60px; /* Same as hero */
+    align-items: center;
+  }
+
+  /* Text Section - Left column */
+  .about-inclusivity-text {
+    padding-left: 20px; /* Same as hero */
+  }
+
+  .about-inclusivity-text-inner {
+    padding-left: 30px; /* Same as hero */
+    position: relative;
+    border-left: 4px solid #E54D42; /* Same as hero - red bar on left */
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* gap-8: 32px */
+  }
+
+  /* Red Accent Bar - Hidden, using border-left instead */
+  .about-inclusivity-accent-bar-desktop,
+  .about-inclusivity-accent-bar-mobile {
+    display: none;
+  }
+
+  .about-inclusivity-subtitle {
+    font-size: 0.875rem; /* --text-sm */
+    line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    font-weight: 400; /* font-normal */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #6B7280; /* text-gray-500 */
+  }
+
+  .about-inclusivity-heading {
+    font-size: 2.25rem; /* --text-4xl */
+    line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    font-weight: 700; /* font-bold */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -0.025em; /* tracking-tight */
+    font-family: var(--font-sans);
+    color: #000000;
+  }
+
+  .about-inclusivity-description {
+    font-size: 1.125rem; /* --text-lg */
+    line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    font-weight: 400; /* font-normal */
+    color: #374151; /* text-gray-700 */
+    font-family: var(--font-sans);
+  }
+
+  .about-inclusivity-description p {
+    margin: 0;
+  }
+
+  .about-inclusivity-description p:not(:last-child) {
+    margin-bottom: 1rem; /* mb-4: 16px */
+  }
+
+  .about-inclusivity-description strong {
+    font-weight: 700; /* font-bold */
+    font-family: var(--font-sans);
+    color: #111827; /* text-gray-900 */
+  }
+
+  /* Image Section - Right column */
+  .about-inclusivity-image {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .about-inclusivity-image-wrapper {
+    width: 70%;
+    max-width: 70%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+  }
+
+  .about-inclusivity-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Responsive - Same as hero */
+  @media (max-width: 989px) {
+    .about-inclusivity-grid {
+      grid-template-columns: 1fr; /* Single column on mobile */
+      gap: 40px; /* Same as hero */
+    }
+
+    .about-inclusivity-text {
+      padding-left: 0; /* Same as hero */
+    }
+
+    .about-inclusivity-text-inner {
+      padding-left: 20px; /* Same as hero */
+    }
+  }
+
+  /* Specialties Section - from design */
+  .about-specialties {
+    background-color: #FFFFFF;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+    text-align: left; /* Override center alignment from .about-section */
+  }
+
+  .about-specialties-container {
+    max-width: 80rem; /* max-w-7xl: 1280px */
+    margin: 0 auto;
+  }
+
+  .about-specialties-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Image Section - 5 columns on desktop, order-2 */
+  .about-specialties-image {
+    width: 100%;
+    order: 2; /* Mobile: image appears second */
+  }
+
+  .about-specialties-image-wrapper {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-specialties-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Text Section - 7 columns on desktop, order-1 on mobile, order-2 on desktop */
+  .about-specialties-text {
+    order: 1; /* Mobile: text appears first */
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem; /* gap-4: 16px between bar and content */
+  }
+
+  /* Red Accent Bar (Mobile) */
+  .about-specialties-accent-bar-mobile {
+    width: 4px;
+    flex-shrink: 0;
+    display: block;
+    align-self: stretch; /* Kéo dài hết phần text */
+    background-color: #E54D42;
+  }
+
+  /* Red Accent Bar (Desktop) - Hidden on mobile */
+  .about-specialties-accent-bar-desktop {
+    display: none;
+  }
+
+  .about-specialties-text-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* gap-8: 32px */
+    flex: 1;
+  }
+
+  .about-specialties-subtitle {
+    font-size: 0.875rem; /* --text-sm */
+    line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    font-weight: 400; /* font-normal */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #6B7280; /* text-gray-500 */
+  }
+
+  .about-specialties-heading {
+    font-size: 2.25rem; /* --text-4xl */
+    line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    font-weight: 700; /* font-bold */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -0.025em; /* tracking-tight */
+    font-family: var(--font-sans);
+    color: #000000;
+  }
+
+  .about-specialties-description {
+    font-size: 1.125rem; /* --text-lg */
+    line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    font-weight: 400; /* font-normal */
+    color: #374151; /* text-gray-700 */
+    font-family: var(--font-sans);
+  }
+
+  .about-specialties-description p {
+    margin: 0;
+  }
+
+  .about-specialties-description p:not(:last-child) {
+    margin-bottom: 1rem; /* mb-4: 16px */
+  }
+
+  .about-specialties-description strong {
+    font-weight: 600; /* font-semibold */
+    color: #000000;
+  }
+
+  /* Desktop Layout - grid-cols-12, gap-16 */
+  @media (min-width: 1024px) {
+    .about-specialties-grid {
+      grid-template-columns: repeat(12, 1fr); /* lg:grid-cols-12 */
+      gap: 4rem; /* gap-16: 64px */
+      align-items: stretch;
+      position: relative;
+    }
+
+    .about-specialties-image {
+      grid-column: span 5; /* 5 columns */
+      order: 1; /* Desktop: image first */
+    }
+
+    /* Red Accent Bar (Desktop) - Between image and text, positioned absolutely */
+    .about-specialties-accent-bar-desktop {
+      display: block;
+      width: 4px;
+      position: absolute;
+      left: calc((5 / 12) * 100% + 2rem); /* After 5 columns + half gap */
+      top: 0;
+      bottom: 0;
+      align-self: stretch;
+      background-color: #E54D42;
+    }
+
+    .about-specialties-text {
+      grid-column: span 7; /* 7 columns - lg:col-span-7 */
+      order: 2; /* Desktop: text second - lg:order-2 */
+      gap: 2rem; /* gap-8: 32px on desktop */
+    }
+
+    /* Hide mobile accent bar on desktop */
+    .about-specialties-accent-bar-mobile {
+      display: none;
+    }
+
+    .about-specialties-text-inner {
+      gap: 2rem; /* gap-8: 32px */
+      padding-left: 35px; /* Padding text so với gạch đỏ */
+    }
+  }
+
+  /* Sustainability Section - from design */
+  .about-sustainability {
+    background-color: #FFFFFF;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+    text-align: left; /* Override center alignment from .about-section */
+  }
+
+  .about-sustainability-container {
+    max-width: 80rem; /* max-w-7xl: 1280px */
+    margin: 0 auto;
+  }
+
+  .about-sustainability-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Image Section - 5 columns on desktop, order-2 */
+  .about-sustainability-image {
+    width: 100%;
+    order: 2; /* Mobile: image appears second */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-sustainability-image-wrapper {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-sustainability-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Text Section - 7 columns on desktop, order-1 on mobile, order-2 on desktop */
+  .about-sustainability-text {
+    order: 1; /* Mobile: text appears first */
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem; /* gap-4: 16px between bar and content */
+  }
+
+  /* Red Accent Bar (Mobile) */
+  .about-sustainability-accent-bar-mobile {
+    width: 4px;
+    flex-shrink: 0;
+    display: block;
+    align-self: stretch; /* Kéo dài hết phần text */
+    background-color: #E54D42;
+  }
+
+  /* Red Accent Bar (Desktop) - Hidden on mobile */
+  .about-sustainability-accent-bar-desktop {
+    display: none;
+  }
+
+  .about-sustainability-text-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* gap-8: 32px */
+    flex: 1;
+  }
+
+  .about-sustainability-subtitle {
+    font-size: 0.875rem; /* --text-sm */
+    line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    font-weight: 400; /* font-normal */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #6B7280; /* text-gray-500 */
+  }
+
+  .about-sustainability-heading {
+    font-size: 2.25rem; /* --text-4xl */
+    line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    font-weight: 700; /* font-bold */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -0.025em; /* tracking-tight */
+    font-family: var(--font-sans);
+    color: #000000;
+  }
+
+  .about-sustainability-description {
+    font-size: 1.125rem; /* --text-lg */
+    line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    font-weight: 400; /* font-normal */
+    color: #374151; /* text-gray-700 */
+    font-family: var(--font-sans);
+  }
+
+  .about-sustainability-description p {
+    margin: 0;
+  }
+
+  .about-sustainability-description p:not(:last-child) {
+    margin-bottom: 1rem; /* mb-4: 16px */
+  }
+
+  .about-sustainability-description strong {
+    font-weight: 600; /* font-semibold */
+    color: #000000;
+  }
+
+  /* Desktop Layout - grid-cols-12, gap-16 */
+  @media (min-width: 1024px) {
+    .about-sustainability-grid {
+      grid-template-columns: repeat(12, 1fr); /* lg:grid-cols-12 */
+      gap: 4rem; /* gap-16: 64px */
+      align-items: stretch;
+      position: relative;
+    }
+
+    .about-sustainability-image {
+      grid-column: span 5; /* 5 columns */
+      order: 1; /* Desktop: image first */
+      align-self: center;
+    }
+
+    /* Red Accent Bar (Desktop) - Between image and text, positioned absolutely */
+    .about-sustainability-accent-bar-desktop {
+      display: block;
+      width: 4px;
+      position: absolute;
+      left: calc((5 / 12) * 100% + 2rem); /* After 5 columns + half gap */
+      top: 0;
+      bottom: 0;
+      align-self: stretch;
+      background-color: #E54D42;
+    }
+
+    .about-sustainability-text {
+      grid-column: span 7; /* 7 columns - lg:col-span-7 */
+      order: 2; /* Desktop: text second - lg:order-2 */
+      gap: 2rem; /* gap-8: 32px on desktop */
+    }
+
+    /* Hide mobile accent bar on desktop */
+    .about-sustainability-accent-bar-mobile {
+      display: none;
+    }
+
+    .about-sustainability-text-inner {
+      gap: 2rem; /* gap-8: 32px */
+      padding-left: 35px; /* Padding text so với gạch đỏ */
+    }
+  }
+
+  /* Community Support Section - from design */
+  .about-community {
+    background-color: #FFFFFF;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+    text-align: left; /* Override center alignment from .about-section */
+  }
+
+  .about-community-container {
+    max-width: 80rem; /* max-w-7xl: 1280px */
+    margin: 0 auto;
+  }
+
+  .about-community-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Image Section - 5 columns on desktop, order-2 */
+  .about-community-image {
+    width: 100%;
+    order: 2; /* Mobile: image appears second */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-community-image-wrapper {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-community-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Text Section - 7 columns on desktop, order-1 on mobile, order-2 on desktop */
+  .about-community-text {
+    order: 1; /* Mobile: text appears first */
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem; /* gap-4: 16px between bar and content */
+  }
+
+  /* Red Accent Bar (Mobile) */
+  .about-community-accent-bar-mobile {
+    width: 4px;
+    flex-shrink: 0;
+    display: block;
+    align-self: stretch; /* Kéo dài hết phần text */
+    background-color: #E54D42;
+  }
+
+  /* Red Accent Bar (Desktop) - Hidden on mobile */
+  .about-community-accent-bar-desktop {
+    display: none;
+  }
+
+  .about-community-text-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* gap-8: 32px */
+    flex: 1;
+  }
+
+  .about-community-subtitle {
+    font-size: 0.875rem; /* --text-sm */
+    line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    font-weight: 400; /* font-normal */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #6B7280; /* text-gray-500 */
+  }
+
+  .about-community-heading {
+    font-size: 2.25rem; /* --text-4xl */
+    line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    font-weight: 700; /* font-bold */
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -0.025em; /* tracking-tight */
+    font-family: var(--font-sans);
+    color: #000000;
+  }
+
+  .about-community-description {
+    font-size: 1.125rem; /* --text-lg */
+    line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    font-weight: 400; /* font-normal */
+    color: #374151; /* text-gray-700 */
+    font-family: var(--font-sans);
+  }
+
+  .about-community-description p {
+    margin: 0;
+  }
+
+  .about-community-description p:not(:last-child) {
+    margin-bottom: 1rem; /* mb-4: 16px */
+  }
+
+  .about-community-description strong {
+    font-weight: 600; /* font-semibold */
+    color: #000000;
+  }
+
+  /* Desktop Layout - grid-cols-12, gap-16 */
+  @media (min-width: 1024px) {
+    .about-community-grid {
+      grid-template-columns: repeat(12, 1fr); /* lg:grid-cols-12 */
+      gap: 4rem; /* gap-16: 64px */
+      align-items: stretch;
+      position: relative;
+    }
+
+    .about-community-image {
+      grid-column: span 5; /* 5 columns */
+      order: 1; /* Desktop: image first */
+      align-self: center;
+    }
+
+    /* Red Accent Bar (Desktop) - Between image and text, positioned absolutely */
+    .about-community-accent-bar-desktop {
+      display: block;
+      width: 4px;
+      position: absolute;
+      left: calc((5 / 12) * 100% + 2rem); /* After 5 columns + half gap */
+      top: 0;
+      bottom: 0;
+      align-self: stretch;
+      background-color: #E54D42;
+    }
+
+    .about-community-text {
+      grid-column: span 7; /* 7 columns - lg:col-span-7 */
+      order: 2; /* Desktop: text second - lg:order-2 */
+      gap: 2rem; /* gap-8: 32px on desktop */
+    }
+
+    /* Hide mobile accent bar on desktop */
+    .about-community-accent-bar-mobile {
+      display: none;
+    }
+
+    .about-community-text-inner {
+      gap: 2rem; /* gap-8: 32px */
+      padding-left: 35px; /* Padding text so với gạch đỏ */
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 989px) {
+    .about-specialties {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-specialties-heading {
+      font-size: 2.25rem; /* --text-4xl */
+      line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    }
+
+    .about-specialties-description {
+      font-size: 1rem; /* --text-base */
+      line-height: calc(1.5 / 1); /* --text-base--line-height */
+    }
+
+    .about-specialties-text-inner {
+      gap: 1.5rem; /* gap-6: 24px on tablet */
+    }
+
+    .about-specialties-grid {
+      gap: 2rem;
+    }
+
+    .about-sustainability {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-sustainability-heading {
+      font-size: 2.25rem; /* --text-4xl */
+      line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    }
+
+    .about-sustainability-description {
+      font-size: 1rem; /* --text-base */
+      line-height: calc(1.5 / 1); /* --text-base--line-height */
+    }
+
+    .about-sustainability-text-inner {
+      gap: 1.5rem; /* gap-6: 24px on tablet */
+    }
+
+    .about-sustainability-grid {
+      gap: 2rem;
+    }
+
+    .about-community {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-community-heading {
+      font-size: 2.25rem; /* --text-4xl */
+      line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    }
+
+    .about-community-description {
+      font-size: 1rem; /* --text-base */
+      line-height: calc(1.5 / 1); /* --text-base--line-height */
+    }
+
+    .about-community-text-inner {
+      gap: 1.5rem; /* gap-6: 24px on tablet */
+    }
+
+    .about-community-grid {
+      gap: 2rem;
+    }
+
+    .about-canadian {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-inclusivity {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+
+    .about-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-hero-text {
+      padding-left: 0;
+    }
+
+    .about-hero-text-inner {
+      padding-left: 20px;
+    }
+
+    .about-hero-subtitle {
+      font-size: 0.75rem;
+      line-height: calc(1.25 / 0.75);
+    }
+
+    .about-hero-heading {
+      /* Giữ nguyên font size như desktop: text-5xl (3rem) */
+      margin-bottom: 30px;
+    }
+
+    .about-hero-founded {
+      /* Giữ nguyên font size như desktop: text-2xl (1.5rem) */
+    }
+
+    .about-hero-line-gradient {
+      width: 70px;
+    }
+
+    .about-hero-description {
+      font-size: 1.125rem; /* text-lg */
+      line-height: calc(1.75 / 1.125); /* text-lg--line-height */
+    }
+
+    .about-hero-image-wrapper {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .about-canadian-image-wrapper {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .about-inclusivity-image-wrapper {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .about-specialties {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-specialties-heading {
+      font-size: 2.25rem; /* --text-4xl */
+      line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    }
+
+    .about-specialties-subtitle {
+      font-size: 0.875rem; /* --text-sm */
+      line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    }
+
+    .about-specialties-description {
+      font-size: 1.125rem; /* --text-lg */
+      line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    }
+
+    .about-specialties-text-inner {
+      gap: 1.25rem; /* gap-5: 20px on small mobile */
+    }
+
+    .about-specialties-grid {
+      gap: 1.5rem;
+    }
+
+    .about-sustainability {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-sustainability-heading {
+      font-size: 2.25rem; /* --text-4xl */
+      line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    }
+
+    .about-sustainability-subtitle {
+      font-size: 0.875rem; /* --text-sm */
+      line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    }
+
+    .about-sustainability-description {
+      font-size: 1.125rem; /* --text-lg */
+      line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    }
+
+    .about-sustainability-text-inner {
+      gap: 1.25rem; /* gap-5: 20px on small mobile */
+    }
+
+    .about-sustainability-grid {
+      gap: 1.5rem;
+    }
+
+    .about-community {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-community-heading {
+      font-size: 2.25rem; /* --text-4xl */
+      line-height: calc(2.5 / 2.25); /* --text-4xl--line-height */
+    }
+
+    .about-community-subtitle {
+      font-size: 0.875rem; /* --text-sm */
+      line-height: calc(1.25 / 0.875); /* --text-sm--line-height */
+    }
+
+    .about-community-description {
+      font-size: 1.125rem; /* --text-lg */
+      line-height: calc(1.75 / 1.125); /* --text-lg--line-height */
+    }
+
+    .about-community-text-inner {
+      gap: 1.25rem; /* gap-5: 20px on small mobile */
+    }
+
+    .about-community-grid {
+      gap: 1.5rem;
+    }
+
+    .about-canadian {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+    .about-inclusivity {
+      padding-left: 1rem; /* px-4: 16px */
+      padding-right: 1rem; /* px-4: 16px */
+    }
+
+
+    .about-container {
+      padding: 0 15px;
+    }
+
+    .about-hero-text-inner {
+      padding-left: 15px;
+      border-left-width: 3px;
+    }
+
+    .about-hero-subtitle-wrapper {
+      margin-bottom: 15px;
+    }
+
+    .about-hero-line {
+      width: 30px;
+    }
+
+    .about-hero-subtitle {
+      font-size: 0.75rem;
+      line-height: calc(1.25 / 0.75);
+    }
+
+    .about-hero-heading {
+      /* Giữ nguyên font size như desktop: text-5xl (3rem) */
+      margin-bottom: 25px;
+    }
+
+    .about-hero-founded {
+      /* Giữ nguyên font size như desktop: text-2xl (1.5rem) */
+    }
+
+    .about-hero-founded-wrapper {
+      margin-bottom: 25px;
+    }
+
+    .about-hero-line-gradient {
+      width: 60px;
+    }
+
+    .about-hero-description {
+      font-size: 1rem; /* text-base */
+      line-height: calc(1.5 / 1); /* text-base--line-height */
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about-hero-heading {
+      /* Giữ nguyên font size như desktop: text-5xl (3rem) */
+    }
+
+    .about-hero-text-inner {
+      padding-left: 12px;
+      border-left-width: 2px;
+    }
+
+    .about-hero-line {
+      width: 25px;
+    }
+
+    .about-hero-subtitle {
+      font-size: 0.875rem; /* text-sm */
+      line-height: calc(1.25 / 0.875); /* text-sm--line-height */
+    }
+
+    .about-hero-founded {
+      /* Giữ nguyên font size như desktop: text-2xl (1.5rem) */
+    }
+
+    .about-hero-line-gradient {
+      width: 50px;
+    }
+
+    .about-hero-description {
+      font-size: 1rem; /* text-base */
+      line-height: calc(1.5 / 1); /* text-base--line-height */
+    }
+  }
+
+  /* Our Values Section */
+  .about-values-section {
+    text-align: center;
+    background-color: #FFFFFF;
+  }
+
+  .about-values-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .about-values-header-line {
+    width: 40px;
+    height: 2px;
+    flex-shrink: 0;
+  }
+
+  .about-values-header-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+
+  .about-values-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 20px 0;
+    font-family: var(--font-sans);
+  }
+
+  .about-values-description {
+    font-size: 1.125rem;
+    line-height: 1.625;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-family: var(--font-sans);
+  }
+
+  .about-values-description p {
+    margin: 0;
+  }
+
+  .about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-value-card {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #F3F4F6;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .about-value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: rgba(228, 35, 40, 0.2);
+  }
+
+  .about-value-icon-wrapper {
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .about-value-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(228, 35, 40, 0.05) 0%, rgba(228, 35, 40, 0.1) 100%);
+    transition: all 0.3s ease;
+    color: #E42328;
+  }
+
+  .about-value-card:hover .about-value-icon {
+    background: linear-gradient(135deg, rgba(228, 35, 40, 0.1) 0%, rgba(228, 35, 40, 0.2) 100%);
+  }
+
+  .about-value-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .about-value-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  /* Responsive for Values Section */
+  @media (max-width: 989px) {
+    .about-values-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .about-values-heading {
+      font-size: 2rem;
+    }
+
+    .about-values-description {
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .about-values-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .about-values-heading {
+      font-size: 1.75rem;
+    }
+
+    .about-values-description {
+      font-size: 0.9375rem;
+      margin-bottom: 30px;
+    }
+
+    .about-value-card {
+      padding: 25px 15px;
+    }
+
+    .about-value-icon-wrapper {
+      margin-bottom: 20px;
+    }
+
+    .about-value-icon {
+      width: 64px;
+      height: 64px;
+    }
+
+    .about-value-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .about-value-text {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

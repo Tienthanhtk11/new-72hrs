@@ -1,0 +1,128 @@
+{{ 'component-rewards-program.css' | asset_url | stylesheet_tag }}
+
+<style>
+  @media screen and (min-width: 750px){
+    .rewards--program {
+      background: url('{{ section.settings.bg_img | img_url: 'master' }}') no-repeat center;
+      background-size: cover;
+      height: 194px;
+    }
+  }
+
+  @media screen and (max-width: 749px){
+    .rewards--program {
+      background: url('{{ section.settings.bg_img_1 | img_url: 'master' }}') no-repeat center;
+      background-size: cover;
+      height: 131px;
+    }
+    .rewards-program--content{
+      margin-top: 5px;
+    }
+  }
+</style>
+
+<div
+  class="rewards--program"
+  style="
+    --rewards-program-content: {{ section.settings.color_text }};
+    --rewards-program-background: {{ section.settings.color_bg }};
+   
+  "
+>
+  <div class="rewards-program--inner index-section">
+    <div class="rewards-program--box page-width{% if section.settings.content_centered %} text-center{% endif %}">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'heading' %}
+            <h2 class="rewards-program--heading">{{ block.settings.heading }}</h2>
+
+          {% when 'content' %}
+            <div class="rewards-program--content rte">
+              {{ block.settings.content }}
+            </div>
+
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rewards program",
+  "class": "section--rewards-program",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "content_centered",
+      "label": "Align content center",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_img",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_img_1",
+      "label": "Background image mobile"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#D73630"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Background",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "REWARDS PROGRAM"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Earn 2% money back on every purchase</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rewards program",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

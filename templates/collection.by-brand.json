@@ -1,0 +1,350 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "brand_card_01": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "title": "72hours",
+            "link": "shopify://collections/72hours-1"
+          }
+        },
+        "brand_card_04": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/mountain_house_68e6bb64-b2d8-4f3b-92c7-013b905051bb.jpg",
+            "title": "Mountain House",
+            "link": "shopify://collections/mountain-house"
+          }
+        },
+        "brand_card_06": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/SOS_5ec495eb-b8f9-4528-9f13-600cb801f714.jpg",
+            "title": "SOS",
+            "link": "shopify://collections/s-o-s"
+          }
+        },
+        "brand_card_05": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "title": "Datrex",
+            "link": "shopify://collections/datrex"
+          }
+        },
+        "brand_card_03": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "title": "Readywise",
+            "link": "shopify://collections/wise-food-storage"
+          }
+        },
+        "brand_card_02": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "title": "MRE Star",
+            "link": "shopify://collections/mre-star"
+          }
+        },
+        "brand_card_07": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "title": "LifeStraw",
+            "link": "shopify://collections/lifestraw"
+          }
+        },
+        "brand_card_08": {
+          "type": "brand_category_card",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Brands_Logo-Berkey.png",
+            "title": "Berkey",
+            "link": "shopify://collections/berkey-water-filter-system"
+          }
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "brand_card_01",
+        "brand_card_04",
+        "brand_card_06",
+        "brand_card_05",
+        "brand_card_03",
+        "brand_card_02",
+        "brand_card_07",
+        "brand_card_08",
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "title": "Brand",
+        "title_size": 40,
+        "subheading": "Check out the brands we offer for our food and water options such as 72Hours, Mountain House, ReadyWise, MRE Star, and many more.",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/collection-banner-emergency-food-rations_f265f28f-dca1-4c18-abef-8375ed6a2ff0.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 45
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/mountain_house_68e6bb64-b2d8-4f3b-92c7-013b905051bb.jpg",
+            "image_width": 650,
+            "title": "Mountain House",
+            "title_top": false,
+            "text": "<p>For nearly 50 years, consumers have continued to choose Mountain House as their favourite brand of freeze dried food for on-the-go adventures, emergency preparedness, and survival. Up to 30-Year Shelf Life.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/mountain-house"
+          }
+        },
+        "1652957950c61bad10-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Ready_wise.jpg",
+            "image_width": 650,
+            "title": "ReadyWise",
+            "title_top": false,
+            "text": "<p>ReadyWise Food Storage provides a great selection of delicious Breakfast, Entree, Fruits, Vegetables, and Meat options. Just add water lightweight and easy to prepare by just adding water Up to 25-Year Shelf Life.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/wise-food-storage"
+          }
+        },
+        "eb6339da-a932-4b39-bc69-0d78190f6c64": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/brand_logo.jpg",
+            "image_width": 650,
+            "title": "OMeals",
+            "title_top": false,
+            "text": "<p>OMEALS are produced using the highest quality ingredients, patented packaging systems, and lightweight materials so you can throw them in your gear and forget about them until you’re ready for a hot meal at the end of a tiring day.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/o-meals"
+          }
+        },
+        "1652957950c61bad10-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/MRE_star_c5c40e97-6665-4288-8062-e865275ad1d8.jpg",
+            "image_width": 650,
+            "title": "MRE Star (Meals Ready to Eat)",
+            "title_top": false,
+            "text": "<p>Meals Ready to Eat (MRE) Developed to be used by the United States military, the Meal, Ready-to-Eat (MRE) was a strong successor to the previously used meal rations such as the MCI and LRP rations since 1981.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/mre-star"
+          }
+        },
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc": {
+          "type": "text_block",
+          "disabled": true,
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Daily_Bread_b4010570-74a0-4fc3-b1b4-800d2772973c.jpg",
+            "image_width": 650,
+            "title": "Daily Bread",
+            "title_top": false,
+            "text": "<p>Since 2009, Daily Bread® has been offering United States emergency preparedness long term food storage in any case of disaster. Offering high-quality premium cuts not only convenient but also great-tasting.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/dailybread"
+          }
+        },
+        "cd0a4443-dd64-461b-8edd-0507ef95783e": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/72hrs.jpg",
+            "image_width": 650,
+            "title": "72Hours",
+            "title_top": false,
+            "text": "<p>Established in 2012, 72Hours.ca is a top Canadian emergency supply provider, featuring quality products like the 72HRS Emergency Food line, fast local service, and a focus on educating customers for emergency readiness.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/72hours-1"
+          }
+        },
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Datrex_3b192812-4907-4a45-bd5a-56c823052e59.jpg",
+            "image_width": 650,
+            "title": "Datrex Emergency Rations",
+            "title_top": false,
+            "text": "<p>Founded in 1970, Datrex has grown from a Miami-based liferaft servicing company to a leading manufacturer and distributor of marine safety products, with multiple branches across the US, ensuring top-notch quality and reliability in maritime safety.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/datrex"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/SOS_5ec495eb-b8f9-4528-9f13-600cb801f714.jpg",
+            "image_width": 650,
+            "title": "SOS Emergency Rations",
+            "title_top": false,
+            "text": "<p>Established in 1984, SOS Food Lab is a pioneer in emergency food rations, ensuring quality from Miami. With global distribution and high standards, they offer extensive services, including emergency training and customized industry solutions.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/s-o-s"
+          }
+        },
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Survival_tabs_535bcc47-93b1-483c-9c50-25b1412299a8.jpg",
+            "image_width": 650,
+            "title": "Survival Tabs",
+            "title_top": false,
+            "text": "<p>Developed 30+ years ago with inspiration from the space program, The Survival Tabs provide a compact, nutrient-dense food source with a 25-year shelf life, ideal for emergencies and outdoor activities, ensuring essential nutrition and energy.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/survival-tabs"
+          }
+        },
+        "693433f1-1574-4472-9392-147c80cf2f74": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Brands_Logo-Lifestraw.png",
+            "image_width": 650,
+            "title": "LifeStraw",
+            "title_top": false,
+            "text": "<p>LifeStraw provides safe water worldwide, emphasizing simplicity, effectiveness, and social responsibility. They fight waterborne diseases, assist in emergencies, support vulnerable groups, and work to reduce their environmental footprint.</p>",
+            "button_label": "Shop All",
+            "button_link": "https://72hours.ca/collections/lifestraw"
+          }
+        },
+        "f34431cc-2d52-4cc9-8177-49bca98fbc61": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Brands_Logo-Berkey.png",
+            "image_width": 650,
+            "title": "Berkey",
+            "title_top": false,
+            "text": "<p>Founded in the 1990s in Colorado, Berkey Filters is a family-operated business specializing in water purification. Starting with Big Berkey, they've expanded their range, ensuring customer satisfaction, local job support, and introducing Boroux glassware.</p>",
+            "button_label": "Shop All",
+            "button_link": "https://72hours.ca/collections/berkey-water-filter-system"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "1652957950c61bad10-1",
+        "eb6339da-a932-4b39-bc69-0d78190f6c64",
+        "1652957950c61bad10-2",
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc",
+        "cd0a4443-dd64-461b-8edd-0507ef95783e",
+        "1f41ca78-89d7-4ec7-9026-823a9e711124",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82",
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d",
+        "693433f1-1574-4472-9392-147c80cf2f74",
+        "f34431cc-2d52-4cc9-8177-49bca98fbc61"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "shipping_delay_callout": {
+      "type": "shipping-delay-callout",
+      "settings": {
+        "collections": [
+          "mountain-house"
+        ],
+        "weeks": "2 weeks",
+        "eyebrow": "Shipping update",
+        "heading": "Mountain House orders ship in [weeks]",
+        "text": "Mountain House products are in high demand right now, so orders with Mountain House items currently dispatch [weeks] after they’re placed. Need supplies sooner? [count] emergency items are in stock and ship in 7–10 business days.",
+        "link_collection": "ready-to-ship",
+        "button_label": "Shop in-stock items"
+      }
+    }
+  },
+  "order": [
+    "shipping_delay_callout",
+    "main-collection",
+    "recently-viewed",
+    "tt-image-hero",
+    "16529579508b005ac5"
+  ]
+}

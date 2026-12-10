@@ -1,0 +1,51 @@
+.qty-table-saved {
+    font-size: 16px;
+    color: #1db71d;
+    font-weight: 500;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    line-height: 1;
+}
+
+.qty__wrapper {
+    display: inline-block;
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    background-color: #fff;
+    background-color: var(--colorBody);
+    color: #333;
+    color: var(--colorTextBody);
+}
+
+.qty-input-minus {
+
+    left: 0;
+}
+
+.qty-input-plus {
+    right: 0;
+}
+
+
+p.bulksvmsg:last-child {
+    margin-bottom: 15px;
+}
+
+.qty-table__subscription-note {
+    font-size: 16px;
+    color: #d73630;
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: 4px;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.qty-table__subscription-note::before {
+    content: '⚠️';
+    flex-shrink: 0;
+    line-height: 1.4;
+}

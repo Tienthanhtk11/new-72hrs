@@ -1,0 +1,139 @@
+.checkout__header {
+/* 	padding: 20px 30px; */
+  padding:0;
+}
+
+@media (min-width: 992px) {
+   .checkout__header .breadcrumb__item {
+    	font-size: 17px;
+    	line-height: 1.426;
+    }
+}
+
+.inline-list li {
+    display: inline-block;
+    margin-bottom: 0;
+}
+
+.payment-icons img {
+    max-height: 30px;
+}
+
+.payment-icons-lg img {
+    max-height: 60px;
+}
+
+.sidebar_helpinfo {
+    margin: auto;
+    padding-top: 20px;
+}
+
+.inforow {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.inforow p{
+    font-family: inherit;
+    letter-spacing: 0.6px;
+    color: #192024;
+    line-height: 24px;
+    font-size: 14px;
+}
+
+.inforow p+p {
+    margin-top: 0px;
+}
+
+.rounded-icons img {
+    max-height: 50px;
+}
+
+.rounded-icons li {
+    padding: 0px 15px;
+}
+
+.carticoncaption {
+    font-size: 12px;
+    line-height: 16px;
+    font-family: inherit;
+    letter-spacing: 1px;
+    color: #192024;
+}
+
+.order-summary__sections { 
+    height: auto;
+}
+
+.checkout__header nav {
+    background: #fafafa;
+    padding: 1rem 0;
+    border-bottom: 22px solid #d73630;
+    border-top: 1px solid #e8e8e8;
+}
+
+/* Choose your free gift */
+.collectiton-heading {
+	margin-bottom: 10px;
+}
+
+.gift-collection-wrap {
+	margin-bottom: 20px;
+}
+
+.gift__item {
+	display: block;
+	position: relative;
+}
+
+.gift__item:not(:last-child) {
+	margin-bottom: 10px;
+}
+
+.gift__item input {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.gift__item--inner {
+	display: grid;
+	grid-template-columns: 65px auto 1fr;
+	justify-content: start;
+	align-items: center;
+	column-gap: 15px;
+	padding: 8px;
+	cursor: pointer;
+	background-color: #fff;
+	border: 2px solid #d9d9d9;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.gift__item input:checked + label.gift__item--inner {
+	border-color: #1db71d;
+}
+
+.gift__item--inner img {
+	width: 100%;
+	max-width: 65px;
+}
+
+.gift__item--inner .gift__item-price {
+	justify-self: end;
+}
+
+.abh-gift-content{
+  display:flex;
+  flex-direction:column;
+}
+
+.abh-gift-content span:nth-child(2){
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #FF0000;
+}

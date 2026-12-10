@@ -1,0 +1,1189 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "slideshow_mPVVG3": {
+      "type": "slideshow",
+      "blocks": {
+        "hero_HNzHhg": {
+          "type": "hero",
+          "settings": {
+            "top_subheading": "",
+            "title": "<p><strong>Disasters Happen.<br\/>Will You Be Ready?<\/strong><\/p>",
+            "secondery_font": false,
+            "title_size": 40,
+            "subheading": "Be ready for power outages, earthquakes, and emergencies.",
+            "subheading_1": "*Bulk pricing available",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "72hrs-deluxe-backpack-emergency-survival-kit",
+            "link": "#new-logo-list",
+            "link_text": "Shop Business & Group Kits",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#ffffff",
+            "btn_text": "#d73630",
+            "color_accent_2": "#d73630",
+            "btn_text_2": "#ffffff",
+            "text_align": "vertical-center horizontal-right",
+            "image": "shopify:\/\/shop_images\/emergency_kits_header.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/164A0215.png",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-center mobile-horizontal-center",
+            "focal_point": "20% 50%"
+          }
+        }
+      },
+      "block_order": [
+        "hero_HNzHhg"
+      ],
+      "settings": {
+        "full_width": true,
+        "emergency_kit": false,
+        "desktop_size": 0,
+        "desktop_padding": 0,
+        "mobile_size": 0,
+        "min_size": 360,
+        "min_size_mobile": 280,
+        "style": "arrows",
+        "autoplay": false,
+        "autoplay_speed": 7,
+        "content_container_full": true
+      }
+    },
+    "text_note_FBhFKE": {
+      "type": "text-note",
+      "settings": {
+        "note_1": "<strong>49% of Canadian families<\/strong>",
+        "note": " aren't prepared for emergencies. Protect the ones you love with our kits today.",
+        "show_danger_icon": true,
+        "color_bg": "#d73630",
+        "color_text": "#ffffff"
+      }
+    },
+    "custom_grid_columns_fgqmfm": {
+      "type": "custom-grid-columns",
+      "settings": {
+        "contaianr_pg": true,
+        "subheading": "Ready for Anything",
+        "below_heading": false,
+        "heading": "Empowering Families in Emergencies.",
+        "secondery_font": false,
+        "enable_review": true,
+        "review_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "Empowering-Families",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "featured_collection_6pQjnf": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "home_featured_products": "emergency-kits",
+        "count": 4,
+        "mobile_scrollable": true,
+        "view_all": true,
+        "header_divider": false
+      }
+    },
+    "custom_grid_columns_Fg6bFG": {
+      "type": "custom-grid-slider",
+      "blocks": {
+        "column_xiLAkX": {
+          "type": "column",
+          "settings": {
+            "product": "1-person-72hrs-essential-backpack-emergency-survival-kit",
+            "heading": "72HRS Essential 1 Person Kit",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/EssentialRed_1ps_CA_2025.jpg",
+            "badge": "BEST VALUE",
+            "content": "<p>+ Survival necessities for one person.<br\/>+ Affordable quality, compact design.<br\/>+ Lightweight, durable for tough conditions.<\/p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_7xTQgb": {
+          "type": "column",
+          "settings": {
+            "product": "2-person-72hrs-deluxe-backpack-emergency-survival-kit",
+            "heading": "72HRS Deluxe 2 Person Kit",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/DeluxeRed_2ps_CA_2025.jpg",
+            "badge": "BEST SELLER",
+            "content": "<p>+ Essentials for 2 people, 72-hour support.<br\/>+ Upgraded gear: hand-crank NOAA radio.<br\/>+ Durable, transport-ready backpack.<\/p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_FNXJiH": {
+          "type": "column",
+          "settings": {
+            "product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+            "heading": "72HRS Real Meal 1 Person Kit",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/black_1_2e2e4662-d2ea-48a9-8bf3-69edf3f8e7bd.jpg",
+            "badge": "BEST MEAL KIT",
+            "content": "<p>+ Gourmet freeze-dried meals for stressful times.<br\/>+ Long-lasting supplies for preparedness.<br\/>+ Premium tools: multifunction knife, NOAA radio.<\/p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_XTfjeX": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "3-person-72hrs-essential-backpack-emergency-survival-kit-black",
+            "heading": "72HRS Essential 3 Person Kit",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/EssentialBlack_2000x2000_3ps_1.jpg",
+            "badge": "",
+            "content": "<p>+ Sufficient for small group or family.<br\/>+ Essential first aid, hydration, warmth included.<br\/>+ Discrete black backpacks, quick access.<\/p>",
+            "price": "From $174.99",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_VU3c8R": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "4-person-72hrs-tactical-deluxe-backpack-kit-with-noaa-weatherband-radio",
+            "heading": "72HRS Deluxe 4 Person Kit",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/Deluxeblack_4ps_CA_1.jpg",
+            "badge": "",
+            "content": "<p>+ Family-size kit for 4 people’s emergency needs.<br\/>+ Includes NOAA radio for timely weather alerts.<br\/>+ Tactical backpack with MOLLE system.<\/p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_tM7X9M": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "4-person-72hrs-essential-backpack-emergency-survival-kit",
+            "heading": "72HRS Essential 4 Person Kit",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/EssentialRed_2000x2000_4ps_1.jpg",
+            "badge": "",
+            "content": "<p>+ Core needs for family of four.<br\/>+ Ready for immediate use in emergencies.<br\/>+ Features water purification, emergency signaling.<\/p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        }
+      },
+      "block_order": [
+        "column_xiLAkX",
+        "column_7xTQgb",
+        "column_FNXJiH",
+        "column_XTfjeX",
+        "column_VU3c8R",
+        "column_tM7X9M"
+      ],
+      "settings": {
+        "subheading": "",
+        "below_heading": false,
+        "heading": "",
+        "enable_review": false,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 3,
+        "swiper_desktop": true,
+        "columns_mobile": "1",
+        "swiper_mobile": true,
+        "enable_pagination": true,
+        "enable_columns_review": true,
+        "section_id": "",
+        "bg_color": "transparent",
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "floating-cart": {
+      "type": "floating-add-to-cart",
+      "blocks": {
+        "scroll_to_button_kgUQ8Y": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Business & Group Kits",
+            "scroll_target": "new-logo-list",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_XhtBBJ": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Why 72HRS?",
+            "scroll_target": "best-emergency",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_h8GPJA": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Compare Kits",
+            "scroll_target": "find-your-best-kit-fit",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_VJ6dHB": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Reviews",
+            "scroll_target": "reviews",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_4PMTFc": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Shop Deluxe Kit",
+            "scroll_target": "Empowering-Families",
+            "scroll_review_target": false
+          }
+        }
+      },
+      "block_order": [
+        "scroll_to_button_kgUQ8Y",
+        "scroll_to_button_XhtBBJ",
+        "scroll_to_button_h8GPJA",
+        "scroll_to_button_VJ6dHB",
+        "scroll_to_button_4PMTFc"
+      ],
+      "settings": {}
+    },
+    "16529579508b005ac5": {
+      "type": "img-text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/delux_9d1bff69-3890-417c-babb-b7f9eeb835d0.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "All EMERGENCY KITS",
+            "title_top": true,
+            "text": "<p>Packed with lifesaving items to get you through whatever nature has to throw at you.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/emergency-kit"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Deluxe.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "DELUXE LINE",
+            "title_top": true,
+            "text": "<ul><li>Comprehensive gear for long-term safety <\/li><li>Equipped for extreme weather conditions<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/deluxe-emergency-survival-kit"
+          }
+        },
+        "text_block_mpVzKF": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Essential_kits.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "ESSENTIAL LINE",
+            "title_top": true,
+            "text": "<ul><li>Necessary tools for immediate response <\/li><li>Compact, efficient, and ready to use<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": ""
+          }
+        },
+        "text_block_QKj3aN": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Real_Meal_e84ad113-5e9f-43f0-9a19-7c4236ba6592.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "REAL MEAL LINE",
+            "title_top": true,
+            "text": "<ul><li>Nutritious, gourmet freeze-dried meals <\/li><li>Long shelf life for sustained preparedness<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "#"
+          }
+        },
+        "text_block_iXWmDW": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Group_Kits.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "GROUP EMERGENCY KIT (5+)",
+            "title_top": true,
+            "text": "<ul><li>Collective Safety: All-in-one solution for schools and offices.<\/li><li>Easy Management: Organized for efficient group emergency response.<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "#"
+          }
+        },
+        "text_block_yNDiCF": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Car_kits.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "SCHOOL EMERGENCY KIT",
+            "title_top": true,
+            "text": "<p>Prepare for school emergencies with 72HRS Kits. Safety & survival gear tailored for students, teachers, and staff.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "#"
+          }
+        },
+        "text_block_jEJr77": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Pet.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "PET EMERGENCY PREPAREDNESS",
+            "title_top": true,
+            "text": "<ul><li>Keep your pets safe in any situation <\/li><li>Vet-approved supplies for pet emergencies<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": ""
+          }
+        },
+        "text_block_MxVppX": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Food_water.jpg",
+            "html": "",
+            "image_width": 650,
+            "title": "FOOD AND WATER REFILL KIT",
+            "title_top": true,
+            "text": "<p>Conveniently packaged to fit directly into your emergency kit. Save yourself time and money with the 72 HRS Food and water Refill Kits.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/food-and-water-refill-kits"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82",
+        "text_block_mpVzKF",
+        "text_block_QKj3aN",
+        "text_block_iXWmDW",
+        "text_block_yNDiCF",
+        "text_block_jEJr77",
+        "text_block_MxVppX"
+      ],
+      "disabled": true,
+      "settings": {
+        "custom_container": true,
+        "container_size": 1425,
+        "secondery_heading": false,
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": true
+      }
+    },
+    "testimonial_swiper_RKmiyh": {
+      "type": "testimonial-swiper",
+      "blocks": {
+        "testimonial_qryYpw": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Great Products and Back Pack",
+            "content": "<p>I bought the 2 person 1 for actually one person. Just to make sure I have enough. It is crowded for 2 people in that bag So you have to downsize a bit in the items.<\/p>",
+            "ratings": 5,
+            "author": "FRANK G",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_y6XY3t": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Best Emergency Kit On the Market",
+            "content": "<p>I feel safer now knowing that my family is fully equipped for survival in case of an emergency. The Crusader One radio is pretty amazing and good to have on hand. Not only is it NOAA, which is an essential safety feature, the radio is also equipped with a portable power bank and flashlight! The kit has everything you need for survival and the quality of all the items are top tier! I recommend this kit to anyone, as you never know when a natural disaster can hit.<\/p>",
+            "ratings": 5,
+            "author": "Evelyn",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_GCdLjp": {
+          "type": "testimonial",
+          "settings": {
+            "title": "You Need This!",
+            "content": "<p>This Kit will get you through the emergency. We have this in the house ready to go by car or foot depending upon what happens. It even provides solace if we are lucky enough to stay in our house. The kit includes everything I need and will continue to recommend this to my friends and new acquaintances.<\/p>",
+            "ratings": 5,
+            "author": "James",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_aNHNUe": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Peace of Mind",
+            "content": "<p>I've not had to use any items yet, but feel secure with fire season that I've the supplies I need to stay safe and healthy, if I need to suddenly leave without notice of a fire. To be honest any major disaster that occurs, I feel good that I took this step to buy my kit.<\/p>",
+            "ratings": 5,
+            "author": "Gina D.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_Fz6YWF": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Great Products and Back Pack",
+            "content": "<p>I bought the 2 person 1 for actually one person. Just to make sure I have enough. It is crowded for 2 people in that bag So you have to downsize a bit in the items.<\/p>",
+            "ratings": 5,
+            "author": "FRANK G",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_fiFP77": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Best Emergency Kit On the Market",
+            "content": "<p>I feel safer now knowing that my family is fully equipped for survival in case of an emergency. The Crusader One radio is pretty amazing and good to have on hand. Not only is it NOAA, which is an essential safety feature, the radio is also equipped with a portable power bank and flashlight! The kit has everything you need for survival and the quality of all the items are top tier! I recommend this kit to anyone, as you never know when a natural disaster can hit.<\/p>",
+            "ratings": 5,
+            "author": "Evelyn",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_L7rqGy": {
+          "type": "testimonial",
+          "settings": {
+            "title": "You Need This!",
+            "content": "<p>This Kit will get you through the emergency. We have this in the house ready to go by car or foot depending upon what happens. It even provides solace if we are lucky enough to stay in our house. The kit includes everything I need and will continue to recommend this to my friends and new acquaintances.<\/p>",
+            "ratings": 5,
+            "author": "James",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_QGNejc": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Peace of Mind",
+            "content": "<p>I've not had to use any items yet, but feel secure with fire season that I've the supplies I need to stay safe and healthy, if I need to suddenly leave without notice of a fire. To be honest any major disaster that occurs, I feel good that I took this step to buy my kit.<\/p>",
+            "ratings": 5,
+            "author": "Gina D.",
+            "verified_buyer": true
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_qryYpw",
+        "testimonial_y6XY3t",
+        "testimonial_GCdLjp",
+        "testimonial_aNHNUe",
+        "testimonial_Fz6YWF",
+        "testimonial_fiFP77",
+        "testimonial_L7rqGy",
+        "testimonial_QGNejc"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "Real Experiences, Genuine Safety",
+        "secondery_font": false,
+        "content": "<p>See how our <a href=\"\/collections\/survival-kits\" title=\"Emergency Kits\">72HRS EMERGENCY KITS<\/a> have helped real families stay safe in emergencies.<\/p>",
+        "enable_review": true,
+        "review_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+        "bg_color": "#d73630",
+        "title_color": "#ffffff",
+        "card_color_bg": "#fff",
+        "card_text_color": "#000000",
+        "card_ratings_color": "#d3232a"
+      }
+    },
+    "new_logo_list_E8Ctwp": {
+      "type": "new-logo-list",
+      "blocks": {
+        "logo_image_MFpbPG": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Telus-Logo_1.png"
+          }
+        },
+        "logo_image_gXzQj6": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Royal-Bank-of-Canada-Logo_1.png"
+          }
+        },
+        "logo_image_LwHN89": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Canada_wordmark.svg_1.png"
+          }
+        },
+        "logo_image_trbrBH": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1617124-nsr-documentary-web_3.png"
+          }
+        },
+        "logo_image_LNEpzc": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_1.png"
+          }
+        },
+        "logo_image_n6reNL": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/FortisBC_logo.svg_2.png"
+          }
+        },
+        "logo_image_TaYzk8": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/HUB_international_logo_1.png"
+          }
+        },
+        "logo_image_EQCYtL": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/TD-Bank-Logo_2.png"
+          }
+        },
+        "logo_image_JY3rXW": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/wawanesa-insurance-logo-vector_1.png"
+          }
+        },
+        "logo_image_ftWjr9": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/g12.png"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_MFpbPG",
+        "logo_image_gXzQj6",
+        "logo_image_LwHN89",
+        "logo_image_trbrBH",
+        "logo_image_LNEpzc",
+        "logo_image_n6reNL",
+        "logo_image_TaYzk8",
+        "logo_image_EQCYtL",
+        "logo_image_JY3rXW",
+        "logo_image_ftWjr9"
+      ],
+      "settings": {
+        "section_id": "new logo list",
+        "title": "Trusted By <strong>10,000+ Organizations<\/strong>",
+        "speed": 100
+      }
+    },
+    "business_and_group_kits_kKVwhq": {
+      "type": "business-and-group-kits",
+      "blocks": {
+        "business_and_group_kits_ttfCMz": {
+          "type": "business-and-group-kits",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/People.png",
+            "title_1": "<p>Kits For <strong>5 To 1000+ People<\/strong><\/p>"
+          }
+        },
+        "business_and_group_kits_mFdGfC": {
+          "type": "business-and-group-kits",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Box.png",
+            "title_1": "<p>Easy To <strong>Store<\/strong>, <strong>Access<\/strong>, And <strong>Distribute<\/strong><\/p>"
+          }
+        },
+        "business_and_group_kits_VL8Ljz": {
+          "type": "business-and-group-kits",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Estimate.png",
+            "title_1": "<p><strong>Bulk Pricing<\/strong> And <strong>Custom<\/strong> <br\/><strong>Solutions<\/strong> Available<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "business_and_group_kits_ttfCMz",
+        "business_and_group_kits_mFdGfC",
+        "business_and_group_kits_VL8Ljz"
+      ],
+      "settings": {
+        "main_heading": "Business & <strong>Group Kits<\/strong>",
+        "sub_heading": "<p><strong>Are you responsible<\/strong> for an office, school, or community group? Our group kits cover <strong>5 to 1000+ people<\/strong> with <strong>bulk pricing and custom options<\/strong>. Don’t leave your organization vulnerable—partner with us to keep everyone safe.<\/p>",
+        "background_color": "shopify:\/\/shop_images\/group_kit_photo_1_1.png",
+        "background_color_1": "shopify:\/\/shop_images\/group_kit_photo_1_mobile.png",
+        "text_color": "#ffffff",
+        "link": "shopify:\/\/collections\/group-emergency-kits-5",
+        "link_text": "Shop Group Emergency Kits"
+      }
+    },
+    "table_with_text_QnFnxL": {
+      "type": "table-with--text",
+      "blocks": {
+        "badge_w9zRUG": {
+          "type": "badge",
+          "settings": {
+            "badge": "<strong>Best Emergency Kit for<\/strong>",
+            "enable_badge": false,
+            "align_content": "center",
+            "color_text": "#000000",
+            "color_bg": "#ffffff"
+          }
+        },
+        "badge_rHq9d9": {
+          "type": "badge",
+          "disabled": true,
+          "settings": {
+            "badge": "Earthquakes",
+            "enable_badge": true,
+            "align_content": "center",
+            "color_text": "#ffffff",
+            "color_bg": "linear-gradient(91.06deg, rgba(186, 36, 21, 1) 7.67%, rgba(229, 44, 26, 1) 43.01%, rgba(186, 36, 21, 1) 92.15%)"
+          }
+        },
+        "badge_list_NTDfWW": {
+          "type": "badge_list",
+          "settings": {
+            "badge": "Earthquakes\nEvacuations\nTornadoes\nStorms\nEmergencies\nSnow Season\nFloods",
+            "align_content": "center",
+            "color_text": "#ffffff",
+            "color_bg": "linear-gradient(91.06deg, rgba(186, 36, 21, 1) 7.67%, rgba(229, 44, 26, 1) 43.01%, rgba(186, 36, 21, 1) 92.15%)"
+          }
+        },
+        "hero_video_ny3e9d": {
+          "type": "hero-video",
+          "settings": {
+            "title": "",
+            "title_size": 70,
+            "subheading": "",
+            "link_text": "",
+            "link": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-center horizontal-center",
+            "video": "shopify:\/\/files\/videos\/Deluxe Emergency Kit_compressed.mp4",
+            "enable_poster": true,
+            "layout_desktop": "video_first",
+            "overlay_opacity": 0,
+            "height": 440,
+            "height_mobile": 260
+          }
+        },
+        "content_fnr7hc": {
+          "type": "content",
+          "settings": {
+            "content": "<p><strong>When disaster strikes, panic sets in.<\/strong> The power goes out, and suddenly, you’re left with nothing but uncertainty. <strong>What will you eat? How will you stay warm? Where will you find light?<\/strong><br\/>We understand that during a crisis, the last thing you need is to fumble through useless gear. 72HRS Emergency Kit gives you everything you need for the <strong>critical  hours<\/strong>. No clutter. No overpriced extras. Just reliable, essential survival gear.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "badge_w9zRUG",
+        "badge_rHq9d9",
+        "badge_list_NTDfWW",
+        "hero_video_ny3e9d",
+        "content_fnr7hc"
+      ],
+      "custom_css": [],
+      "settings": {
+        "section_id": "Best Emergency",
+        "html": "<table>\n    <thead>\n      <tr>\n        <th class=\"heading--small bg-dark\" style=\"text-align: left;\">Emergency Essentials<\/th>\n        <th class=\"heading--small bg-dark\">Individual Cost<\/th>\n        <th class=\"heading--small bg-dark\">72HRS Kit Included?<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody class=\"text--small\">\n      <tr>\n        <td style=\"text-align: left;\">Water Resistant Backpack<\/td>\n        <td>$45<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Comprehensive First Aid Kit<\/td>\n        <td>$25<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Emergency Blanket<\/td>\n        <td>$3<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Rain Poncho<\/td>\n        <td>$2<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">NOAA Weather Radio<\/td>\n        <td>$40<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Tissue Pack<\/td>\n        <td>$1<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Emergency Food Rations<\/td>\n        <td>$18<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">All-Weather Water Rations<\/td>\n        <td>$34<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Emergency Whistle<\/td>\n        <td>$3<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Hand-Crank Flashlight<\/td>\n        <td>$15<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\">Dust Masks<\/td>\n        <td>$2<\/td>\n        <td>✓<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\"><strong>Individual Kit<\/strong><\/td>\n        <td colspan=\"2\" class=\"heading--text bg-gray\" style=\"text-align: center;\"><span>Total of $188<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td style=\"text-align: left;\"><strong>72HRS Emergency <br>Essential Survival Kit<\/strong><\/td>\n        <td colspan=\"2\" class=\"heading--text bg-red\" style=\"text-align: center;\"><span>Starting at $132.99<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td colspan=\"3\" style=\"text-align: left;\">\n          <small>* <strong>Disclaimer<\/strong>: The prices listed are average estimates and may vary based on location, retailer, and market changes. The 72HRS Emergency Survival Kit price reflects the bundled cost of items when purchased as part of the kit.<\/small>\n        <\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table>",
+        "table_container": true,
+        "items_align_center": false,
+        "large_table": false,
+        "table_container_size": 580,
+        "layout_desktop": "text_first"
+      }
+    },
+    "video_with_text_eMmMd9": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_g3pNRT": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>NOAA Weatherband Radio<br\/><\/p>",
+            "secondery_font": false
+          }
+        },
+        "arrow_content_NnnbBt": {
+          "type": "arrow_content",
+          "settings": {
+            "no_space_top": false,
+            "enable_arrow": false,
+            "content": "<h5>Advanced Survival Essentials For Real Emergencies<\/h5>"
+          }
+        },
+        "content_WdN9eF": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": false,
+            "content": "<p><strong>ENDORSED AND TRUSTED<\/strong> by earthquake experts, our survival kits pack high-quality essentials for safety and resilience. Handpicked items cover <strong>sustenance, first aid,<\/strong> <strong>communication, and warmth,<\/strong> readying you for emergencies with a kit that's both comprehensive and reliable.<\/p><p>The Crusader One NOAA Weather Radio <strong>keeps you informed<\/strong>. The <strong>SOS alarm signals<\/strong> for help, and the <strong> <\/strong> keeps your phone powered when you need it most.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_g3pNRT",
+        "arrow_content_NnnbBt",
+        "content_WdN9eF"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#fbe9ea",
+        "text_color": "#000000",
+        "poster": "shopify:\/\/shop_images\/Emergency_Kit_Landing_Page_a534d231-dc3d-4ceb-b283-dd6612dd4d18.png",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 72,
+        "padding_bottom": 52
+      }
+    },
+    "product_comparison_HegAYi": {
+      "type": "product-comparison",
+      "blocks": {
+        "product_UhDCbY": {
+          "type": "product",
+          "settings": {
+            "show_border": false,
+            "align_header": "center",
+            "image": "shopify:\/\/shop_images\/EssentialRed_2ps_CA_2025.jpg",
+            "text": "BEST VALUE",
+            "heading": "Essential Kit",
+            "sub_heading": "Fundamental Needs",
+            "enable_button": true,
+            "learn_more_label": "Learn more",
+            "learn_more": "https:\/\/72hours.ca\/products\/1-person-72hrs-essential-backpack-emergency-survival-kit#whats-included",
+            "buy_more_text": "Buy",
+            "buy_more": "shopify:\/\/products\/1-person-72hrs-essential-backpack-emergency-survival-kit",
+            "image_1": "shopify:\/\/shop_images\/Group_15.jpg",
+            "content_1": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/3600-calorie-72hours-emergency-food-ration?_pos=4&_sid=18ede7ab0&_ss=r\" target=\"_blank\" title=\"3600 Cal Food Ration\">3600 Cal Food Ration<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/collections\/emergency-water-2\/products\/72hours-emergency-drinking-water-125ml\" target=\"_blank\" title=\"125ml Water Pouches\">125ml Water Pouches<\/a><\/li><\/ul>",
+            "image_2": "shopify:\/\/shop_images\/Blankets.png",
+            "content_2": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/thermal-blanket?_pos=1&_sid=731f83141&_ss=r\" target=\"_blank\" title=\"Emergency Blanket\">Emergency Blanket<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-hooded-rain-poncho?_pos=1&_sid=1160e6da5&_ss=r\" target=\"_blank\" title=\"Rain Poncho\">Rain Poncho<\/a><\/li><\/ul>",
+            "image_3": "shopify:\/\/shop_images\/flashlight_4f474cb2-717b-41d6-9c35-d48463c1a21d.png",
+            "content_3": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/led-flashlight-dynamo-hand-crank?_pos=1&_sid=f79114fa5&_ss=r\" target=\"_blank\" title=\"Hand-Crank Flashlight\">Hand-Crank Flashlight<\/a><\/li><\/ul>",
+            "image_4": "shopify:\/\/shop_images\/essential.png",
+            "content_4": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/108pcs-first-aid-kit?_pos=1&_sid=f5c679c36&_ss=r\" target=\"_blank\" title=\"First Aid Kit 108 Pcs\">First Aid Kit 108 Pcs<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/aluminum-alloy-emergency-whistle?_pos=1&_sid=402edf1f5&_ss=r\" target=\"_blank\" title=\"Emergency Whistle\">Emergency Whistle<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/3-ply-earloop-disposable-face-mask-pack-of-50-ready-first-aid\" target=\"_blank\" title=\"Dust Masks\">Dust Masks<\/a><\/li><\/ul>",
+            "image_5": "shopify:\/\/shop_images\/image_152.jpg",
+            "content_5": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-crusader-mini-noaa-radio-am-fm?_pos=1&_sid=9cb06220b&_ss=r\" target=\"_blank\" title=\"Crusader Mini NOAA radio\">Crusader Mini NOAA radio<\/a><\/li><li>AM\/FM Radio<\/li><\/ul>",
+            "image_6": "shopify:\/\/shop_images\/Group_18.jpg",
+            "content_6": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-essential-backpack-1?_pos=19&_sid=c6a6759d5&_ss=r\" target=\"_blank\" title=\"Essential backpack\">Essential backpack<\/a><\/li><li>Water-Resistant <\/li><\/ul>",
+            "content_7": "",
+            "content_8": ""
+          }
+        },
+        "product_wDWQEX": {
+          "type": "product",
+          "settings": {
+            "show_border": true,
+            "align_header": "center",
+            "image": "shopify:\/\/shop_images\/DeluxeRed_2ps_CA_2025.jpg",
+            "text": "BEST SELLER",
+            "heading": "Deluxe Kit",
+            "sub_heading": "ultimate readiness",
+            "enable_button": true,
+            "learn_more_label": "Learn more",
+            "learn_more": "https:\/\/72hours.ca\/products\/1-person-72hrs-deluxe-backpack-emergency-survival-kit#whats-included",
+            "buy_more_text": "Buy",
+            "buy_more": "shopify:\/\/products\/1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+            "image_1": "shopify:\/\/shop_images\/Group_19.jpg",
+            "content_1": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/3600-calorie-72hours-emergency-food-ration?_pos=4&_sid=18ede7ab0&_ss=r\" target=\"_blank\" title=\"3600 Cal Food Ration\">3600 Cal Food Ration<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/collections\/emergency-water-2\/products\/72hours-emergency-drinking-water-125ml\" target=\"_blank\" title=\"125ml Water Pouches\">125ml Water Pouches<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/aquatabs-water-purification-tablets-for-1-l-extra-strength-50-pkg?_pos=1&_sid=31bfb9df3&_ss=r\" target=\"_blank\" title=\"Aquatabs\">Aquatabs<\/a><\/li><\/ul>",
+            "image_2": "shopify:\/\/shop_images\/Group_20.jpg",
+            "content_2": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/thermal-blanket?_pos=1&_sid=731f83141&_ss=r\" target=\"_blank\" title=\"Sleeping Bag\">Sleeping Bag<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/emergency-sleeping-bag?_pos=1&_sid=6097f4820&_ss=r\" target=\"_blank\" title=\"Emergency Blanket\">Emergency Blanket<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/tube-tent?_pos=1&_sid=41885af73&_ss=r\" target=\"_blank\" title=\"Tube Tent\">Tube Tent<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-hooded-rain-poncho?_pos=1&_sid=1160e6da5&_ss=r\" target=\"_blank\" title=\"Rain Poncho\">Rain Poncho<\/a><\/li><\/ul>",
+            "image_3": "shopify:\/\/shop_images\/Group_21.jpg",
+            "content_3": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/led-flashlight-dynamo-hand-crank?_pos=1&_sid=f79114fa5&_ss=r\" target=\"_blank\" title=\"Hand-Crank Flashlight\">Hand-Crank Flashlight<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/36-hour-candle-survival?_pos=1&_sid=a75d655e2&_ss=r\" target=\"_blank\" title=\"3-Wick Candle\">3-Wick Candle<\/a><\/li><\/ul>",
+            "image_4": "shopify:\/\/shop_images\/Group_22.jpg",
+            "content_4": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/108pcs-first-aid-kit?_pos=1&_sid=f5c679c36&_ss=r\" target=\"_blank\" title=\"First Aid Kit 108 Pcs\">First Aid Kit 108 Pcs<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/swiss-army-style-knife\" target=\"_blank\" title=\"Multi-Function Army Knife\">Multi-Function Army Knife<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/aluminum-alloy-emergency-whistle?_pos=1&_sid=402edf1f5&_ss=r\" target=\"_blank\" title=\"Emergency Whistle\">Emergency Whistle<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/3-ply-earloop-disposable-face-mask-pack-of-50-ready-first-aid\" target=\"_blank\" title=\"Dust Masks\">Dust Masks<\/a><\/li><\/ul>",
+            "image_5": "shopify:\/\/shop_images\/radio_a79f5257-f1fd-4b0c-b51d-40fe1d77a3c6.png",
+            "content_5": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/crusader-one-noaa-weather-band-emergency-radio?variant=39323796766816%22\" target=\"_blank\" title=\"NOAA Weatherband Radio\">NOAA Weatherband Radio<\/a><\/li><li>AM\/FM Radio<\/li><\/ul>",
+            "image_6": "shopify:\/\/shop_images\/image_156.jpg",
+            "content_6": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-red-deluxe-backpack?_pos=20&_sid=c6a6759d5&_ss=r\" target=\"_blank\" title=\"Deluxe backpack\">Deluxe backpack<\/a><\/li><li>Water-Resistant <\/li><\/ul>",
+            "image_7": "shopify:\/\/shop_images\/Group_23.jpg",
+            "content_7": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/duct-tape\" target=\"_blank\" title=\"Duct Tape\">Duct Tape<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/50ft-nylon-utility-cord\" target=\"_blank\" title=\"Utility Cord\">Utility Cord<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/leather-palm-work-gloves\" target=\"_blank\" title=\"Leather Palm Gloves\">Leather Palm Gloves<\/a><\/li><\/ul>",
+            "content_8": ""
+          }
+        },
+        "product_YdpcgT": {
+          "type": "product",
+          "settings": {
+            "show_border": false,
+            "align_header": "center",
+            "image": "shopify:\/\/shop_images\/Real_Meal_Kit_4ea49f53-2935-4879-b88f-584e5c1a9f0f.jpg",
+            "text": "BEST MEAL KIT",
+            "heading": "Real Meal Kit",
+            "sub_heading": "Gourmet Survival",
+            "enable_button": true,
+            "learn_more_label": "Learn more",
+            "learn_more": "https:\/\/72hours.ca\/products\/1-person-72hrs-real-meal-emergency-kit#whats-included",
+            "buy_more_text": "Buy",
+            "buy_more": "shopify:\/\/products\/1-person-72hrs-real-meal-emergency-kit",
+            "image_1": "shopify:\/\/shop_images\/Group_24.jpg",
+            "content_1": "<ul><li><a href=\"https:\/\/72hours.ca\/collections\/mountain-house-pouches-1\" target=\"_blank\" title=\"Mountain House Meals\">Mountain House Meals<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/collections\/emergency-water-2\/products\/72hours-emergency-drinking-water-125ml\" target=\"_blank\" title=\"125ml Water Pouches\">125ml Water Pouches<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/aquatabs-water-purification-tablets-for-1-l-extra-strength-50-pkg?_pos=1&_sid=31bfb9df3&_ss=r\" target=\"_blank\" title=\"Aquatabs\">Aquatabs<\/a><\/li><\/ul>",
+            "image_2": "shopify:\/\/shop_images\/Group_20.jpg",
+            "content_2": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/thermal-blanket?_pos=1&_sid=731f83141&_ss=r\" target=\"_blank\" title=\"Sleeping Bag\">Sleeping Bag<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/emergency-sleeping-bag?_pos=1&_sid=6097f4820&_ss=r\" target=\"_blank\" title=\"Emergency Blanket\">Emergency Blanket<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/tube-tent?_pos=1&_sid=41885af73&_ss=r\" target=\"_blank\" title=\"Tube Tent\">Tube Tent<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-hooded-rain-poncho?_pos=1&_sid=1160e6da5&_ss=r\" target=\"_blank\" title=\"Rain Poncho\">Rain Poncho<\/a><\/li><\/ul>",
+            "image_3": "shopify:\/\/shop_images\/candle.png",
+            "content_3": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/36-hour-candle-survival?_pos=1&_sid=a75d655e2&_ss=r\" target=\"_blank\" title=\"3-Wick Candle\">3-Wick Candle<\/a><\/li><\/ul>",
+            "image_4": "shopify:\/\/shop_images\/Group_22.jpg",
+            "content_4": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/108pcs-first-aid-kit?_pos=1&_sid=f5c679c36&_ss=r\" target=\"_blank\" title=\"First Aid Kit 108 Pcs\">First Aid Kit 108 Pcs<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/swiss-army-style-knife\" target=\"_blank\" title=\"Multi-Function Army Knife\">Multi-Function Army Knife<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/aluminum-alloy-emergency-whistle?_pos=1&_sid=402edf1f5&_ss=r\" target=\"_blank\" title=\"Emergency Whistle\">Emergency Whistle<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/3-ply-earloop-disposable-face-mask-pack-of-50-ready-first-aid\" target=\"_blank\" title=\"Dust Masks\">Dust Masks<\/a><\/li><\/ul>",
+            "image_5": "shopify:\/\/shop_images\/radio_a79f5257-f1fd-4b0c-b51d-40fe1d77a3c6.png",
+            "content_5": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/crusader-one-noaa-weather-band-emergency-radio?variant=39323796766816%22\" target=\"_blank\" title=\"NOAA Weatherband Radio\">NOAA Weatherband Radio<\/a><\/li><li>AM\/FM Radio<\/li><\/ul>",
+            "image_6": "shopify:\/\/shop_images\/image_156.jpg",
+            "content_6": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/72hrs-red-deluxe-backpack?_pos=20&_sid=c6a6759d5&_ss=r\" target=\"_blank\" title=\"Deluxe backpack\">Deluxe backpack<\/a><\/li><li>Water-Resistant <\/li><\/ul>",
+            "image_7": "shopify:\/\/shop_images\/Group_23.jpg",
+            "content_7": "<ul><li><a href=\"https:\/\/72hours.ca\/products\/duct-tape\" target=\"_blank\" title=\"Duct Tape\">Duct Tape<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/50ft-nylon-utility-cord\" target=\"_blank\" title=\"Utility Cord\">Utility Cord<\/a><\/li><li><a href=\"https:\/\/72hours.ca\/products\/leather-palm-work-gloves\" target=\"_blank\" title=\"Leather Palm Gloves\">Leather Palm Gloves<\/a><\/li><\/ul>",
+            "image_8": "shopify:\/\/shop_images\/Group_15_8c722bec-82ed-43ec-81c2-41d08d8295f4.jpg",
+            "content_8": "<ul><li><a href=\"\/products\/piezo-ignition-compact-camping-stove\" target=\"_blank\" title=\"72HRS Piezo Ignition Compact Camping Cooking Stove\">Piezo Ignition Stove<\/a><\/li><li><a href=\"\/products\/jetboil-jetpower-100-isobutane-propane-fuel-canister\" target=\"_blank\" title=\"Jetboil Jetpower 100 Isobutane\/Propane Fuel Canister\">Jetboil 100g Isobutane Fuel<\/a><\/li><li><a href=\"\/products\/6-in-1-tool-kit-camping-multi-tool\" target=\"_blank\" title=\"6-IN-1 Tool Kit - Camping Multi Tool\">6-in-1 Tool Kit<\/a><\/li><\/ul>"
+          }
+        }
+      },
+      "block_order": [
+        "product_UhDCbY",
+        "product_wDWQEX",
+        "product_YdpcgT"
+      ],
+      "settings": {
+        "section_id": "Find your Best Kit Fit",
+        "heading": "Find your Best Kit Fit",
+        "align_header_content": "center",
+        "enable_blocks_container": true,
+        "blocks_container": 1250,
+        "columns_desktop": 3
+      }
+    },
+    "video_with_text_pDQxED": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_rxm4W8": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Don’t Wait for Disaster to Strike—Act Now!<\/p>",
+            "secondery_font": false
+          }
+        },
+        "content_QALXHN": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": false,
+            "content": "<p>Emergencies can happen any time. But today, you have a chance to control the outcome. Join the thousands of families, businesses, and communities who’ve secured the ultimate protection with our <strong>Essential, Deluxe<\/strong>, or <strong>Real Meal kits<\/strong><\/p>"
+          }
+        },
+        "button_mrhbUT": {
+          "type": "button",
+          "settings": {
+            "section_id": "Get the #1 Deluxe Kit",
+            "link": "#custom-empowering-families-js",
+            "link_text": "Get the #1 Deluxe Kit"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rxm4W8",
+        "content_QALXHN",
+        "button_mrhbUT"
+      ],
+      "settings": {
+        "layout_mobile_custom": true,
+        "scroll_id": "",
+        "background_color": "#efefef",
+        "text_color": "#000000",
+        "poster": "shopify:\/\/shop_images\/DSC04184_1_1.png",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 72,
+        "padding_bottom": 52
+      }
+    },
+    "custom_grid_columns_8rHzNT": {
+      "type": "custom-grid-columns",
+      "settings": {
+        "contaianr_pg": false,
+        "subheading": "Join the ranks of prepared households with the <a href=\"\/collections\/emergency-kits\" title=\"Emergency Kits\">72HRS EMERGENCY KITS<\/a>",
+        "below_heading": true,
+        "heading": "Real Safety in Real Scenarios",
+        "secondery_font": false,
+        "enable_review": false,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "reviews",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "1709987980da36992b": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_LHDWEH": {
+          "type": "shopify:\/\/apps\/okendo\/blocks\/reviews-widget\/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_LHDWEH"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": false,
+        "disable_redeem_rewards": false
+      }
+    },
+    "video_text_columns_DpU8Ug": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_PNidPB": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/emergency kit landing page_rapid access.mp4",
+            "heading": "Rapid Accessibility",
+            "content": "<p>In critical moments, swift access to survival tools is vital. Our kits feature a rapid-deployment design, allowing you to react without delay.<\/p>"
+          }
+        },
+        "column_tRmFd6": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/emergency kit landing page_comprehensive.mp4",
+            "heading": "Comprehensive & Cohesive",
+            "content": "<p>Every survival kit boasts a full spectrum of essential gear, from first-aid components to emergency sustenance and shelter, all intuitively organized for immediate use.<\/p>"
+          }
+        },
+        "column_qy6Ntz": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/emergency kit landing page_durability.mp4",
+            "heading": "Tested Durability",
+            "content": "<p>Built to endure the harshest of environments, our survival kits are composed of resilient materials, ensuring your supplies remain intact and functional when you need them most.<\/p>"
+          }
+        },
+        "column_rktkYQ": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/emergency kit landing page_quality.mp4",
+            "heading": "Assurance of Quality",
+            "content": "<p>Compliance with the highest industry standards gives you confidence in our survival kits, verified through rigorous testing and quality assurance to be ready for any emergency.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_PNidPB",
+        "column_tRmFd6",
+        "column_qy6Ntz",
+        "column_rktkYQ"
+      ],
+      "custom_css": [],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": false,
+        "tab_class": "",
+        "tab_arrow": false,
+        "heading": "Engineered for Ultimate Preparedness",
+        "subheading": "",
+        "secondery_font": false,
+        "note": "* Compliance with the highest industry standards gives you confidence in our survival kits, verified through rigorous testing and quality assurance to be ready for any emergency.",
+        "columns_desktop": 4,
+        "enable_poster": false,
+        "enable_index": false,
+        "columns_mobile": "1",
+        "color_bg": ""
+      }
+    },
+    "hero_video_DTRtQ7": {
+      "type": "hero-video",
+      "settings": {
+        "full_width": true,
+        "title": "",
+        "title_size": 70,
+        "subheading": "",
+        "link_text": "",
+        "link": "",
+        "color_accent": "#ffffff",
+        "text_align": "vertical-center horizontal-center",
+        "video_url": "https:\/\/youtu.be\/6eO4t1RQmXA",
+        "overlay_opacity": 0,
+        "height": 650,
+        "height_mobile": 300
+      }
+    },
+    "img_text_columns_LBkX8R": {
+      "type": "img-text-columns",
+      "blocks": {
+        "text_block_Qd7rTT": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<g clip-path=\"url(#clip0_4919_1253)\">\n<path d=\"M97.981 102.337L104.039 125.28L96.99 150H149.253V133.788L97.981 102.337Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M117.802 0.0186991L76.4029 13.2761L58.0969 94.7089L82.4239 91.9976L98.0186 81.4328L104.769 60.7895V89.4172L101.085 93.2317L130.199 113.875L149.234 31.0772L117.783 0L117.802 0.0186991ZM93.0635 68.9234L79.4882 65.4267L83.1719 51.1783L96.9902 54.8059L93.0635 68.9234ZM100.375 41.9038L86.7994 38.4071L90.4831 24.1587L104.301 27.7863L100.375 41.9038ZM122.832 76.9077L109.257 73.4111L112.94 59.1627L126.759 62.7902L122.832 76.9077ZM129.788 49.4581L116.212 45.9614L119.896 31.713L133.714 35.3405L129.788 49.4581Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M61.9112 43.1373L59.1999 58.0028H45.8117V72.8683H55.0301L49.7571 97.6814C49.7571 97.6814 2.225 105.423 1.98192 105.049C1.73883 104.675 0.0185547 53.833 0.0185547 53.833L34.7794 30.123L61.9299 43.1373H61.9112Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M0 112.79V150H46.6719L82.1808 121.13V100.748L0 112.79Z\" fill=\"currentcolor\"><\/path>\n<\/g>\n<defs>\n<clippath id=\"clip0_4919_1253\">\n<rect width=\"150\" height=\"150\" fill=\"currentcolor\"><\/rect>\n<\/clippath>\n<\/defs>\n<\/svg>",
+            "image_width": 650,
+            "title": "EARTHQUAKE",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_Earthquake_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_Uk9L89": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<g clip-path=\"url(#clip0_4919_1252)\">\n<path d=\"M149.928 99.6799C149.601 98.3198 148.024 97.5918 146.621 97.6876C145.217 97.7834 143.968 98.4922 142.718 99.1244C137.258 101.902 130.645 103.473 124.992 101.097C123.147 100.312 121.34 98.952 120.917 96.998C120.244 93.7988 123.377 91.2319 125.954 89.2204C140.2 78.033 146.525 58.1676 142.564 40.5244C142.064 38.3023 141.411 36.0992 140.603 33.9537C137.739 26.3102 133.086 19.3756 127.242 13.6477C121.359 7.88162 113.438 2.05802 105.248 0.276461C103.248 -0.164141 100.903 -0.221609 99.4226 1.19598C97.9615 2.59441 97.9038 4.89319 98.2883 6.86632C98.8267 9.70149 100.057 12.3451 100.98 15.0845C102.537 19.7012 102.922 26.1953 98.1922 29.2029C97.2886 29.7776 95.8852 30.0841 94.9431 29.4902C94.4625 29.1837 94.1549 28.6665 93.8665 28.1684C91.9055 24.931 88.8295 22.4023 85.9649 19.9694C85.3497 19.5671 84.7153 19.184 84.0808 18.8009C69.3927 9.93137 50.6672 4.08862 33.9027 10.5061C33.4413 10.6785 32.9799 10.87 32.5377 11.0616C16.5422 17.8622 6.6988 34.107 0.450566 49.5088C0.200636 50.1219 -0.0492922 50.754 0.00838388 51.4053C0.162187 53.3402 2.79606 53.321 4.14183 52.8421C7.7562 51.5586 10.3324 48.2828 13.8506 46.7311C18.061 44.873 23.3672 45.9457 26.5394 49.2598C28.1158 50.9264 29.1925 53.2061 28.9233 55.4665C28.3465 60.1216 23.0596 62.2671 19.3299 65.1215C15.158 68.3206 12.5241 73.1481 10.7361 78.0713C5.69909 91.9215 6.52578 107.783 13.0047 121.039C19.4644 134.296 31.4803 144.736 45.5148 149.353C47.6103 150.043 50.1865 150.502 51.8015 149.008C53.9547 146.997 52.5897 143.51 51.4939 140.79C49.2829 135.311 48.7831 129.181 50.0712 123.415C50.2827 122.457 50.571 121.48 51.2439 120.752C52.6858 119.22 55.3389 119.603 56.9923 120.905C58.6457 122.208 59.5877 124.181 60.722 125.963C65.1439 132.897 72.7571 137.284 80.6203 139.794C94.8855 144.334 111.016 143.299 124.243 136.25C137.47 129.2 147.428 116.097 149.889 101.366C149.985 100.81 150.062 100.235 149.928 99.6799ZM75.5448 90.389C66.7972 90.389 59.7031 83.3202 59.7031 74.604C59.7031 65.8877 66.7972 58.8189 75.5448 58.8189C84.2923 58.8189 91.3864 65.8877 91.3864 74.604C91.3864 83.3202 84.2923 90.389 75.5448 90.389Z\" fill=\"currentcolor\"><\/path>\n<\/g>\n<defs>\n<clippath id=\"clip0_4919_1252\">\n<rect width=\"150\" height=\"150\" fill=\"white\"><\/rect>\n<\/clippath>\n<\/defs>\n<\/svg>",
+            "image_width": 650,
+            "title": "HURRICANE",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_hurricane_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_CYY9GE": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M18.1905 40.8779C18.1905 40.8779 18.1401 41.0125 18.0896 41.0797Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M18.0897 41.0803C17.8375 41.4671 17.1815 41.9381 16.9629 42.1903C15.8529 43.4181 13.3133 45.4026 12.3042 46.6977C9.04145 50.8686 6.63643 54.2996 4.34913 59.076C-1.70548 71.6561 -1.80639 86.4563 6.38415 98.4141C13.0274 108.101 23.808 114.728 34.4204 119.252C35.4295 114.425 36.4386 109.615 37.4477 104.788C29.0553 102.215 20.8816 97.3546 16.7779 89.6013C12.691 81.8649 13.2292 72.3793 16.2902 64.3738C17.4843 61.2455 19.0484 58.4537 21.218 55.8973C22.3616 54.5518 23.6062 53.2905 24.9516 52.13C25.658 51.5077 29.7449 49.1868 29.8458 48.5309C29.8458 48.5309 35.7154 9.19272 74.9862 16.8619C74.9862 16.8619 106.302 21.7224 104.973 59.8833C104.973 59.8833 137.534 58.1173 134.725 89.0463C134.725 89.0463 130.756 105.848 112.34 106.722V120.564C112.34 120.968 119.723 120.143 120.144 120.076C126.03 119.033 131.664 116.561 136.272 112.71C143.403 106.739 147.272 98.1114 149.374 89.2145C152.401 76.3652 144.026 60.2869 133.413 53.055C129.024 50.0782 123.928 48.3459 118.68 47.774C118.68 47.774 115.889 7.25861 69.0325 1.06946C69.0325 1.06946 29.5599 -2.4624 18.2075 40.8449\" fill=\"currentcolor\"><\/path>\n<path d=\"M70.9332 75.7262L80.5029 86.5404L69.3187 96.2782L59.5809 86.6245L50.0112 95.9082L39.4829 85.6658L49.0526 76.113L39.4829 65.7025L50.0112 55.8301L59.6649 65.1138L70.3446 55.8301L81.2429 65.5511L70.9332 75.7262Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M93.402 127.729L102.972 138.543L91.7706 148.264L82.0496 138.627L72.48 147.911L61.9517 137.669L71.5213 128.116L61.9517 117.705L72.48 107.833L82.1337 117.117L92.8134 107.833L103.712 117.554L93.402 127.729Z\" fill=\"currentcolor\"><\/path>\n<\/svg>",
+            "image_width": 650,
+            "title": "SNOW",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_emergency_snowstorm_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_jxj6RY": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M66.3573 135.778C66.3573 135.94 66.4113 136.083 66.4113 136.244ZM66.4113 136.244C66.4113 136.567 66.4113 136.872 66.4113 137.195V150C66.4113 150 82.2405 150.233 87.7988 133.267C87.7988 133.267 105.175 137.392 120.77 131.976L115.572 118.077C115.572 118.077 93.4829 122.668 85.4424 117.252C85.4424 117.252 82.4924 115.136 88.5183 115.602C94.5442 116.069 112.982 117.844 128.343 106.886L119.241 94.6376C119.241 94.6376 97.3863 109.128 71.3759 97.5787C71.3759 97.5787 69.3613 95.6957 80.2439 96.5206C91.1085 97.3456 116.993 92.0371 135.79 74.6053L125.753 64.0063C125.753 64.0063 95.3896 91.5709 64.4326 79.6806C64.4326 79.6806 57.5793 77.4389 66.2134 76.5063C71.6997 75.9145 77.15 74.8564 82.4924 73.5292C91.4323 71.2875 100.21 68.149 108.269 63.6655C117.083 58.7516 125.087 52.0443 130.16 43.2387C131.851 40.2796 133.2 37.1412 134.171 33.8772C135.682 28.7481 136.276 24.0135 134.117 19.0458C133.218 16.9654 132.013 14.9927 130.592 13.2172C126.275 7.837 120.015 4.42954 113.467 2.49267C101.613 -1.00446 88.6982 -0.305035 76.6104 1.4525C72.8509 2.00845 69.1094 2.68995 65.386 3.47904C65.386 3.47904 -0.197562 21.3951 16.8189 61.6749C16.8189 61.6749 22.2512 73.5651 38.4402 75.0536C38.4402 75.0536 40.7966 85.007 50.618 89.8313C51.3195 90.2617 50.9957 95.1397 51.0857 96.0364C51.6613 100.986 54.971 105.739 59.2161 108.303C61.2488 109.523 63.4433 110.24 65.7277 110.814C65.9256 115.423 66.3573 119.978 69.3073 123.744C70.7103 125.52 73.3006 126.399 74.1101 128.64C74.8476 130.685 73.9302 133.142 72.0235 134.2C71.8616 134.29 71.6997 134.361 71.5378 134.433C70.8003 134.738 70.0628 134.989 69.2893 135.204C68.8576 135.33 68.4439 135.455 68.0122 135.545C67.7783 135.599 67.5445 135.635 67.2927 135.671C67.1308 135.671 66.9869 135.724 66.825 135.724C66.753 135.724 66.6811 135.724 66.6091 135.724C66.5372 135.724 66.4293 135.653 66.4293 135.778M27.9533 50.1074C24.6976 37.6433 42.7033 22.1842 68.1381 15.6024C93.5728 9.02065 116.831 13.7911 120.069 26.2552C123.307 38.7194 105.319 54.1785 79.8841 60.7602C54.4494 67.342 31.1912 62.5716 27.9533 50.1074Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M41.2466 45.7486L50.942 58.1231C50.942 58.1231 68.9118 37.9832 101.865 42.3411L103.754 27.2586C103.754 27.2586 65.2243 22.7751 41.2466 45.7486Z\" fill=\"currentcolor\"><\/path>\n<\/svg>",
+            "image_width": 650,
+            "title": "TORNADO",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_tornado_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_gaTMEi": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<g clip-path=\"url(#clip0_4919_1255)\">\n<path d=\"M74.8942 0.0183343L37.6213 22.7891L38.2264 120.234C53.5902 135.598 71.1724 122.214 73.1525 120.234C75.1325 118.254 77.2409 120.234 77.2409 120.234C92.4214 135.653 112.9 120.234 112.9 120.234V22.7707L74.8942 0V0.0183343ZM52.3068 29.9393H67.5973V45.0464H52.3068V29.9393ZM52.3068 59.7502H67.5973V74.8574H52.3068V59.7502ZM67.964 104.687H52.6735V89.5795H67.964V104.687ZM82.1728 29.9393H97.4632V45.0464H82.1728V29.9393ZM82.1728 59.7502H97.4632V74.8574H82.1728V59.7502ZM97.8299 104.687H82.5394V89.5795H97.8299V104.687Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M120.124 87.893V102.102C120.124 102.102 140.273 109.014 149.99 97.5183V82.5762C149.99 82.5762 137.633 95.8316 120.124 87.8747V87.893Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M120.124 109.986V124.195C120.124 124.195 140.273 131.106 149.99 119.611V104.669C149.99 104.669 137.633 117.924 120.124 109.967V109.986Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M30.4341 87.6362V101.845C30.4341 101.845 10.2851 108.757 0.568115 97.2615V82.3193C0.568115 82.3193 12.9252 95.5748 30.4341 87.6178V87.6362Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M30.4341 109.729V123.938C30.4341 123.938 10.2851 130.85 0.568115 119.354V104.412C0.568115 104.412 12.9252 117.668 30.4341 109.711V109.729Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M149.99 126.595V142.894C149.99 142.894 130.648 158.882 114.66 142.894C114.66 142.894 112.46 141.171 110.719 142.894C108.977 144.618 89.2862 156.296 77.2408 143.866C77.2408 143.866 75.5541 141.611 73.1523 142.986C73.1523 142.986 59.7502 154.463 45.6881 147.881C45.6881 147.881 42.1497 145.956 40.2246 144.269C38.2996 142.583 37.2545 141.611 35.0911 144.031C32.9277 146.451 11.642 155.673 0 144.031V126.925C0 126.925 13.0904 141.703 31.7177 132.059L35.3295 129.401C35.3295 129.401 37.5845 127.072 40.3163 129.401C43.048 131.729 54.6351 139.264 69.0639 132.059C69.5405 131.821 71.2273 130.849 73.244 128.924C75.2607 126.999 76.6174 127.714 78.3775 130.281C80.1376 132.847 95.153 140.878 108.482 130.116L110.645 128.117C110.645 128.117 112.332 125.459 115.54 129.474C118.749 133.489 134.333 142.399 149.99 126.577V126.595Z\" fill=\"currentcolor\"><\/path>\n<\/g>\n<defs>\n<clippath id=\"clip0_4919_1255\">\n<rect width=\"150\" height=\"150\" fill=\"white\"><\/rect>\n<\/clippath>\n<\/defs>\n<\/svg>",
+            "image_width": 650,
+            "title": "FLOOD",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_flood_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_zKwyta": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M130.191 79.401C118.61 49.5544 77.3742 47.9451 87.3327 4.56512C88.0704 1.34636 84.6033 -1.14085 81.8002 0.541676C55.0228 16.1965 35.7696 47.5792 51.9245 88.6915C53.2523 92.0565 49.2689 95.2021 46.392 93.0075C33.0402 82.9855 31.6386 68.5744 32.8189 58.2596C33.2615 54.4557 28.2453 52.6269 26.1061 55.7725C21.0899 63.3803 16 75.6701 16 94.1779C18.8031 135.144 53.6949 147.726 66.2353 149.336C84.1607 151.603 103.561 148.311 117.503 135.656C132.847 121.537 138.453 99.006 130.191 79.401ZM61.7356 116.197C72.358 113.637 77.8168 106.029 79.2921 99.2987C81.7264 88.8377 72.2105 78.5963 78.6282 62.0635C81.0625 75.7432 102.75 84.3023 102.75 99.2256C103.34 117.733 83.128 133.607 61.7356 116.197Z\" fill=\"currentColor\"><\/path>\n<\/svg>",
+            "image_width": 650,
+            "title": "FIRE",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_fire_emergency_guide.pdf?v=1712040002"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_Qd7rTT",
+        "text_block_Uk9L89",
+        "text_block_CYY9GE",
+        "text_block_jxj6RY",
+        "text_block_gaTMEi",
+        "text_block_zKwyta"
+      ],
+      "settings": {
+        "custom_container": true,
+        "container_size": 1250,
+        "secondery_heading": false,
+        "title": "Download Our Ready Guides",
+        "align_text": "center",
+        "grid-width": "33.333%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_mPVVG3",
+    "text_note_FBhFKE",
+    "custom_grid_columns_fgqmfm",
+    "featured_collection_6pQjnf",
+    "custom_grid_columns_Fg6bFG",
+    "floating-cart",
+    "16529579508b005ac5",
+    "testimonial_swiper_RKmiyh",
+    "new_logo_list_E8Ctwp",
+    "business_and_group_kits_kKVwhq",
+    "table_with_text_QnFnxL",
+    "video_with_text_eMmMd9",
+    "product_comparison_HegAYi",
+    "video_with_text_pDQxED",
+    "custom_grid_columns_8rHzNT",
+    "1709987980da36992b",
+    "video_text_columns_DpU8Ug",
+    "hero_video_DTRtQ7",
+    "img_text_columns_LBkX8R"
+  ]
+}

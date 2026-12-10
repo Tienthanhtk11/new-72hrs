@@ -1,0 +1,376 @@
+{%- comment -%}
+  Shipping lead-time messaging (Oct 29–30, 2026), driven by product tags.
+  Any tag that starts with "Ships in …" sets the lead time shown everywhere, e.g.
+    "Ships in 2-4 weeks"  → "Ships in 2–4 weeks"   (Mountain House, Oct 30)
+    "Ships in 3-4 weeks"  → "Ships in 3–4 weeks"   (72HRS emergency food)
+    "Ships in 2 weeks"    → "Ships in 2 weeks"
+  Capitalization doesn't matter and "3-4" / "3–4" are treated the same (a hyphen is shown as an en dash).
+  If a product carries several "Ships in" tags the longest lead time wins. Remove the tag and every
+  message disappears for that product — no theme change needed to add or change a lead time.
+
+  Placements (same design everywhere):
+    1 product  : status pill that replaces "Currently in stock" above the price
+    2 form     : amber notice directly above ADD TO CART + hidden line-item property
+                 "Ships in: 2–4 weeks" (shows under the item at checkout, in emails and in admin)
+    3 cart     : notice at the top of the cart items (drawer + cart page). Full "different shipping times"
+                 copy when the cart is mixed, shorter copy when every item is delayed. Delayed items are grouped
+                 by lead time. Also writes the cart attribute "Shipping lead time":
+                   "Mixed cart - contains items that ship in 2-4 weeks" (several lead times: "2-4 weeks, 3-4 weeks")
+                   "All items ship in 2-4 weeks"
+    4 line     : label under each cart line (green "Ready to ship" / amber "Ships in …"),
+                 only when the cart contains a delayed item
+    5 foot     : one-line reminder between Subtotal and CHECKOUT (text is refreshed by the script)
+    6 grid     : collection card availability text (replaces "Currently In Stock")
+    7 badge    : small badge on the collection card image (amber for delayed items;
+                 green "Ready to ship" on every card inside the /collections/ready-to-ship page)
+
+  Nov 9, 2026: Mountain House moved from "Ships in 2-4 weeks" to "Ships in 2 weeks". Cart lines whose hidden
+  "Ships in" property no longer matches the product's current lead time are re-written by the script, so
+  carts started before a tag change show the new lead time at checkout too.
+
+  Styles: snippets/shipping-delay-styles.liquid · JS: snippets/shipping-delay-script.liquid
+  Collection-page banner (Mountain House): sections/shipping-delay-callout.liquid
+
+  Store-wide processing-time notice (Nov 3, 2026) – Theme settings → "Shipping notice":
+    Every shippable product page that has NO "Ships in …" tag gets the same two placements
+    (1 product pill above the price, 2 form notice above ADD TO CART) with the store-wide
+    lead time, e.g. "Ships in 7–10 business days" + "Due to exceptionally high demand, orders
+    will ship within 7–10 business days." Tagged products keep their longer lead time instead.
+    Skipped for gift cards, items that don't ship, sold-out items and the preorder template.
+    Also (Nov 3): every in-stock cart line gets a green "Ready to ship · 7–10 business days" tag (always,
+    not only in mixed carts), the mixed-cart group reads "Ready-to-ship items · 7–10 business days", and when
+    the cart holds only in-stock items the reminder under Subtotal shows the store-wide sentence.
+    No line-item property is written for in-stock items (it would split existing cart lines).
+    Turn it off in Theme settings and every one of these falls back to the original copy.
+{%- endcomment -%}
+
+{%- liquid
+  assign ship_prefix = 'ships in '
+
+  comment
+    72RP-013 only: show Ready To Ship on collection cards once its delay tag is removed.
+    Require a single exact SKU so other products and variants keep their existing labels.
+  endcomment
+  assign ready_to_ship_72rp_013 = false
+  if product != blank and product.variants.size == 1 and product.variants.first.sku == '72RP-013' and product.available
+    assign ready_to_ship_72rp_013 = true
+  endif
+
+  assign is_delayed = false
+  assign tier_label = ''
+  assign tier_about = ''
+
+  if type == 'product' or type == 'grid' or type == 'badge' or type == 'form'
+    if product != blank and product.available
+      assign best_n = 0
+      for t in product.tags
+        assign t_lc = t | downcase | strip
+        assign t_prefix = t_lc | slice: 0, 9
+        if t_prefix == ship_prefix
+          assign lead = t_lc | remove_first: ship_prefix | strip | replace: '-', '–'
+          assign lead_n = lead | split: ' ' | first | split: '–' | last | plus: 0
+          if tier_label == '' or lead_n > best_n
+            assign best_n = lead_n
+            assign tier_label = lead
+          endif
+        endif
+      endfor
+    endif
+    if tier_label != ''
+      assign is_delayed = true
+      if tier_label contains '–'
+        assign tier_about = tier_label
+      else
+        assign tier_about = 'about ' | append: tier_label
+      endif
+    endif
+  endif
+
+  comment
+    Store-wide processing-time notice (Theme settings → Shipping notice), product pages only.
+  endcomment
+  assign store_notice = false
+  assign store_lead = ''
+  assign store_text = ''
+  if settings.shipping_notice_enable
+    assign store_lead = settings.shipping_notice_lead | strip
+    assign store_text = settings.shipping_notice_text | strip
+  endif
+  assign ready_label = 'Ready to ship · Available now'
+  assign ready_group_label = 'Available now'
+  assign ready_phrase = 'are ready to ship'
+  if store_lead != ''
+    assign ready_label = 'Ready to ship · ' | append: store_lead
+    assign ready_group_label = store_lead
+    assign ready_phrase = 'ship in ' | append: store_lead
+  endif
+  if type == 'product' or type == 'form'
+    if store_lead != '' and is_delayed == false and product != blank and product.available
+      assign store_variant = product.selected_or_first_available_variant
+      if product.gift_card != true and store_variant.requires_shipping and template.suffix != 'preorder'
+        assign store_notice = true
+      endif
+    endif
+  endif
+
+  comment
+    Cart-wide scan (used by cart, line and foot). Lines that are not real shipments are ignored:
+    free gifts, package protection, $0 lines and items that don't require shipping.
+  endcomment
+  if type == 'cart' or type == 'line' or type == 'foot'
+    assign ready_count = 0
+    assign delayed_count = 0
+    assign ready_list = ''
+    assign ready_seen = '|'
+    assign labels = ''
+    assign delayed_rows = ''
+    assign max_n = 0
+    assign pending_json = ''
+
+    for cart_item in cart.items
+      if cart_item.requires_shipping == false
+        continue
+      endif
+      if cart_item.final_line_price == 0
+        continue
+      endif
+
+      assign item_label = ''
+      assign item_n = 0
+      for t in cart_item.product.tags
+        assign t_lc = t | downcase | strip
+        if t_lc == 'gift_products_hide' or t_lc == 'package_protection'
+          assign item_label = 'SKIP'
+          break
+        endif
+        assign t_prefix = t_lc | slice: 0, 9
+        if t_prefix == ship_prefix
+          assign lead = t_lc | remove_first: ship_prefix | strip | replace: '-', '–'
+          assign lead_n = lead | split: ' ' | first | split: '–' | last | plus: 0
+          if item_label == '' or lead_n > item_n
+            assign item_n = lead_n
+            assign item_label = lead
+          endif
+        endif
+      endfor
+      if item_label == 'SKIP'
+        continue
+      endif
+
+      assign item_name = cart_item.product.title | escape
+      assign seen_key = '|' | append: item_name | append: '|'
+
+      if item_label == ''
+        assign ready_count = ready_count | plus: 1
+        unless ready_seen contains seen_key
+          assign ready_seen = ready_seen | append: item_name | append: '|'
+          assign ready_list = ready_list | append: '<li>' | append: item_name | append: '</li>'
+        endunless
+        continue
+      endif
+
+      assign delayed_count = delayed_count | plus: 1
+      assign label_key = '||' | append: item_label | append: '||'
+      assign labels_wrapped = '||' | append: labels | append: '||'
+      unless labels_wrapped contains label_key
+        if labels == ''
+          assign labels = item_label
+        else
+          assign labels = labels | append: '||' | append: item_label
+        endif
+      endunless
+      if item_n > max_n
+        assign max_n = item_n
+      endif
+      assign delayed_rows = delayed_rows | append: item_label | append: '##' | append: item_name | append: '||'
+
+      if cart_item.properties['Ships in'] != item_label
+        assign props_json = cart_item.properties | json
+        if props_json == blank or props_json == 'null' or props_json == '[]'
+          assign props_json = '{}'
+        endif
+        unless pending_json == ''
+          assign pending_json = pending_json | append: ','
+        endunless
+        assign pending_json = pending_json | append: '{"key":"' | append: cart_item.key | append: '","quantity":' | append: cart_item.quantity | append: ',"value":"' | append: item_label | append: '","properties":' | append: props_json | append: '}'
+      endif
+    endfor
+
+    assign label_list = labels | split: '||'
+    assign delayed_rows_list = delayed_rows | split: '||'
+
+    assign cart_state = 'none'
+    if delayed_count > 0 and ready_count > 0
+      assign cart_state = 'mixed'
+    elsif delayed_count > 0
+      assign cart_state = 'delayed'
+    endif
+
+    assign multi_delay = false
+    assign delay_phrase = ''
+    assign delay_about = ''
+    assign delay_attr = ''
+    if label_list.size > 1
+      assign multi_delay = true
+      assign delay_phrase = 'up to ' | append: max_n | append: ' weeks'
+      assign delay_about = delay_phrase
+      assign delay_attr = label_list | join: ', ' | replace: '–', '-'
+    elsif label_list.size == 1
+      assign delay_phrase = label_list.first
+      if delay_phrase contains '–'
+        assign delay_about = delay_phrase
+      else
+        assign delay_about = 'about ' | append: delay_phrase
+      endif
+      assign delay_attr = delay_phrase | replace: '–', '-'
+    endif
+
+    assign attr_want = ''
+    assign foot_text = ''
+    assign foot_kind = ''
+    if cart_state == 'mixed'
+      assign attr_want = 'Mixed cart - contains items that ship in ' | append: delay_attr
+    elsif cart_state == 'delayed'
+      assign attr_want = 'All items ship in ' | append: delay_attr
+    endif
+    if cart_state != 'none'
+      assign foot_text = 'Includes items that ship in ' | append: delay_phrase | append: ' — your order may be held until all items are available.'
+      assign foot_kind = 'delayed'
+    elsif ready_count > 0 and store_text != ''
+      assign foot_text = store_text
+      assign foot_kind = 'store'
+    endif
+  endif
+-%}
+
+{%- if type == 'product' and is_delayed -%}
+  <span class="product__quantity-available ship-pill ship-pill--delayed" data-ship-delay-pill>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    Ships in {{ tier_label }}
+  </span>
+
+{%- elsif type == 'product' and store_notice -%}
+  <span class="product__quantity-available ship-pill ship-pill--delayed ship-pill--store" data-ship-store-pill>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    Ships in {{ store_lead }}
+  </span>
+
+{%- elsif type == 'form' and is_delayed -%}
+  <div class="ship-notice" data-ship-delay-notice>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8862A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    <div>
+      <strong>Ships in {{ tier_label }}</strong>
+      This item currently dispatches {{ tier_about }} after your order is placed.
+      Buying in-stock items too? Place them as a separate order so they ship sooner.
+      <a href="/collections/ready-to-ship">See in-stock items</a>
+    </div>
+  </div>
+  <input type="hidden" name="properties[Ships in]" value="{{ tier_label }}">
+
+{%- elsif type == 'form' and store_notice -%}
+  <div class="ship-notice ship-notice--store" data-ship-store-notice>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E8862A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    <div>
+      <strong>Ships in {{ store_lead }}</strong>
+      {{ store_text }}
+    </div>
+  </div>
+
+{%- elsif type == 'grid' and ready_to_ship_72rp_013 and is_delayed == false -%}
+  <span style="color: rgb(29, 183, 29); font-weight: 700;">Ready To Ship</span>
+
+{%- elsif type == 'badge' and ready_to_ship_72rp_013 and is_delayed == false -%}
+  <div class="grid-product__tag grid-product__tag--ready">Ready To Ship</div>
+
+{%- elsif type == 'grid' and is_delayed -%}
+  <span class="ship-avail--delayed">Ships in {{ tier_label }}</span>
+
+{%- elsif type == 'badge' and is_delayed -%}
+  <div class="grid-product__tag grid-product__tag--ship">Ships in {{ tier_label }}</div>
+
+{%- elsif type == 'badge' and request.path contains '/collections/ready-to-ship' and product != blank and product.available -%}
+  <div class="grid-product__tag grid-product__tag--ready">Ready to ship</div>
+
+{%- elsif type == 'line' -%}
+  {%- if item != blank and item.requires_shipping and item.final_line_price > 0 -%}
+    {%- liquid
+      assign line_label = ''
+      assign line_n = 0
+      for t in item.product.tags
+        assign t_lc = t | downcase | strip
+        if t_lc == 'gift_products_hide' or t_lc == 'package_protection'
+          assign line_label = 'SKIP'
+          break
+        endif
+        assign t_prefix = t_lc | slice: 0, 9
+        if t_prefix == ship_prefix
+          assign lead = t_lc | remove_first: ship_prefix | strip | replace: '-', '–'
+          assign lead_n = lead | split: ' ' | first | split: '–' | last | plus: 0
+          if line_label == '' or lead_n > line_n
+            assign line_n = lead_n
+            assign line_label = lead
+          endif
+        endif
+      endfor
+    -%}
+    {%- if line_label == 'SKIP' -%}
+    {%- elsif line_label != '' -%}
+      <span class="cart-ship-tag cart-ship-tag--delayed">Ships in {{ line_label }}</span>
+    {%- elsif store_lead != '' or cart_state == 'mixed' -%}
+      <span class="cart-ship-tag cart-ship-tag--ready">{{ ready_label }}</span>
+    {%- endif -%}
+  {%- endif -%}
+
+{%- elsif type == 'cart' -%}
+  <div class="ship-cart-state" data-ship-cart-state="{{ cart_state }}" data-ship-cart-attr="{{ cart.attributes['Shipping lead time'] | escape }}" data-ship-cart-attr-want="{{ attr_want | escape }}" data-ship-foot-text="{{ foot_text | escape }}" data-ship-foot-kind="{{ foot_kind }}" data-ship-pending="[{{ pending_json | escape }}]" hidden></div>
+  {%- if cart_state != 'none' -%}
+    {%- capture delayed_groups -%}
+      {%- for lbl in label_list -%}
+        <div class="cart-ship-group cart-ship-group--delayed">
+          <div class="cart-ship-group__label">Delayed items <span>{{ lbl }}</span></div>
+          <ul>
+            {%- assign group_seen = '|' -%}
+            {%- for row in delayed_rows_list -%}
+              {%- assign parts = row | split: '##' -%}
+              {%- if parts[0] == lbl -%}
+                {%- assign row_key = '|' | append: parts[1] | append: '|' -%}
+                {%- unless group_seen contains row_key -%}
+                  <li>{{ parts[1] }}</li>
+                  {%- assign group_seen = group_seen | append: parts[1] | append: '|' -%}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    {%- endcapture -%}
+  {%- endif -%}
+  {%- if cart_state == 'mixed' -%}
+    <div class="cart-ship-notice" data-ship-mix-notice data-ship-state="mixed">
+      <div class="cart-ship-notice__title">Your cart contains items with different shipping times</div>
+      <p>Some products {{ ready_phrase }}, while others may take {{ delay_phrase }} to dispatch. To receive your in-stock items sooner, please place separate orders. Otherwise, your order may be held until all items are available.</p>
+      <div class="cart-ship-group cart-ship-group--ready">
+        <div class="cart-ship-group__label">Ready-to-ship items <span>{{ ready_group_label }}</span></div>
+        <ul>{{ ready_list }}</ul>
+      </div>
+      {{ delayed_groups }}
+      <input type="hidden" name="attributes[Shipping lead time]" value="{{ attr_want | escape }}">
+    </div>
+  {%- elsif cart_state == 'delayed' and multi_delay -%}
+    <div class="cart-ship-notice" data-ship-delayed-notice data-ship-state="delayed">
+      <div class="cart-ship-notice__title">Your cart contains items with different shipping times</div>
+      <p>Your items have different lead times ({{ label_list | join: ' and ' }}). Your order may be held until all items are available — to receive the faster items sooner, please place separate orders.</p>
+      {{ delayed_groups }}
+      <input type="hidden" name="attributes[Shipping lead time]" value="{{ attr_want | escape }}">
+    </div>
+  {%- elsif cart_state == 'delayed' -%}
+    <div class="cart-ship-notice" data-ship-delayed-notice data-ship-state="delayed">
+      <div class="cart-ship-notice__title">All items in your cart ship in {{ delay_phrase }}</div>
+      <p>These items currently dispatch {{ delay_about }} after your order is placed.</p>
+      <input type="hidden" name="attributes[Shipping lead time]" value="{{ attr_want | escape }}">
+    </div>
+  {%- endif -%}
+
+{%- elsif type == 'foot' -%}
+  <div class="cart-ship-foot{% if foot_kind == 'store' %} cart-ship-foot--store{% endif %}" data-ship-foot{% if foot_text == blank %} hidden{% endif %}>{% if foot_text != blank %}{{ foot_text }}{% else %}Includes items with a longer ship time — your order may be held until all items are available.{% endif %}</div>
+{%- endif -%}

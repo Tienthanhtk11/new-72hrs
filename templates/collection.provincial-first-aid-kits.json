@@ -1,0 +1,245 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "settings": {
+        "full_width": true,
+        "title": "Provincial First Aid",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify:\/\/shop_images\/provincial-flags-in-wind.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 50
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/BC.jpg",
+            "image_width": 650,
+            "title": "British Columbia WorkSafe BC Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/british-columbia-regulation-first-aid-kit"
+          }
+        },
+        "1652957950c61bad10-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/AB.jpg",
+            "image_width": 650,
+            "title": "Alberta Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/alberta-regulation-first-aid-kits"
+          }
+        },
+        "1652957950c61bad10-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Saskatchewan.jpg",
+            "image_width": 650,
+            "title": "Saskatchewan Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/saskatchewan-regulation-first-aid-kits"
+          }
+        },
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Ontario.jpg",
+            "image_width": 650,
+            "title": "Manitoba Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/manitoba-first-aid-kit-contents-requirements"
+          }
+        },
+        "cd0a4443-dd64-461b-8edd-0507ef95783e": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Manitoba.jpg",
+            "image_width": 650,
+            "title": "Ontario Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/ontario-regulation-first-aid-kit-requirements-1"
+          }
+        },
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/quebec.jpg",
+            "image_width": 650,
+            "title": "Quebec Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/quebec-first-aid-kit-contents-requirements"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/New_Brunswick.jpg",
+            "image_width": 650,
+            "title": "New Brunswick Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/new-brunswick-regulation-first-aid-kits"
+          }
+        },
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Prince_Edward_Island.jpg",
+            "image_width": 650,
+            "title": "Prince Edward Island Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/prince-edward-island-first-aid-kit-contents-requirements"
+          }
+        },
+        "197b7bcf-5473-4c0d-8497-636c7fc13618": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Yukon.jpg",
+            "image_width": 650,
+            "title": "Yukon and Nunavut Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/yukon-and-nunavut-regulation-first-aid-kits"
+          }
+        },
+        "5f735caa-e032-4fef-859e-deb8f8d2adaa": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/northwest_teritories.jpg",
+            "image_width": 650,
+            "title": "Northwest Territories Regulation First Aid Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/northwest-territories-first-aid-kit-contents-requirements"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "1652957950c61bad10-1",
+        "1652957950c61bad10-2",
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc",
+        "cd0a4443-dd64-461b-8edd-0507ef95783e",
+        "1f41ca78-89d7-4ec7-9026-823a9e711124",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82",
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d",
+        "197b7bcf-5473-4c0d-8497-636c7fc13618",
+        "5f735caa-e032-4fef-859e-deb8f8d2adaa"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "large",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "recently-viewed",
+    "main-collection"
+  ]
+}

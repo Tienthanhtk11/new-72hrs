@@ -1,0 +1,68 @@
+
+{{ 'component-rewards-pricing.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --rewards-pricings-bg: {{ section.settings.color_bg }};
+    --rewards-pricings-text: {{ section.settings.color_text }};
+  }
+</style>
+
+<div class="rewards-pricings">
+  <div class="page-width">
+    <div class="rewards-pricings--grid">
+      {% for block in section.blocks %}
+        {% if block.settings.html != blank %}
+          <div class="rewards__item">
+            <div class="rewards__item-inner">
+              {{ block.settings.html }}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rewards pricing",
+  "class": "section-rewards-pricings index-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#D3232A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "html",
+          "id": "html",
+          "label": "HTML"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rewards pricing"
+    }
+  ]
+}
+{% endschema %}

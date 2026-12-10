@@ -1,0 +1,312 @@
+
+<div class="collection__grid-img-text grid request-pricing">
+  <div class="grid__item grid__item-img medium-up--one-half">
+    <div class="collection__grid-img-title rte" data-live-text-setting="section.template--14282599596128__main-collection.img_heading">
+      {{ request_pricing.heading | metafield_tag }}
+    </div>
+    <div class="collection__grid-img">
+      {{ request_pricing.image.value | image_url: width: 1600 | image_tag: loading: 'lazy', class: 'lazyload', alt: request_pricing.image.value.alt }}
+    </div>
+  </div>
+  <div class="grid__item grid__item-form medium-up--one-half">
+    <div class="collection__grid-form-title rte">
+      {{ request_pricing.form_heading | metafield_tag }}
+    </div>
+    <div class="collection__grid-form">
+      <hr class="request-now-hr">
+      {%- assign form_id = 'contact-' | append: section.id -%}
+      {%- form 'contact', id: form_id -%}
+
+        {%- if form.posted_successfully? -%}
+          <p class="note note--success">
+            {{ 'contact.form.post_success' | t }}
+          </p>
+        {%- endif -%}
+
+        {{ form.errors | default_errors }}
+
+        {% case request_pricing.form_data %}
+          {% when 1 %}
+            <div class="grid">
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormName-{{ section.id }}">{{ 'contact.form.name' | t }}*</label>
+                <input type="text" id="ContactFormName-{{ section.id }}" class="input-full" name="contact[name]" autocapitalize="words" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required>
+              </div>
+  
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormCompanyName-{{ section.id }}">Company Name*</label>
+                <input type="text" id="ContactFormCompanyName-{{ section.id }}" class="input-full" name="contact[company_name]" autocorrect="off" autocapitalize="off" value="" required>
+              </div>
+            </div>
+            <div class="grid">
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormPhone-{{ section.id }}">{{ 'contact.form.phone' | t }}*</label>
+                <input type="tel" id="ContactFormPhone-{{ section.id }}" class="input-full" name="contact[phone]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" required>
+              </div>
+  
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormEmail-{{ section.id }}">{{ 'contact.form.email' | t }}*</label>
+                <input type="email" id="ContactFormEmail-{{ section.id }}" class="input-full" name="contact[email]" autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required>
+              </div>
+            </div>
+            <div class="flex-grid">
+              <div class="grid__item-category medium-up--one-half">
+                {% comment %} <label class="text-label" for="ContactFormCategory-{{ section.id }}">Which product category are you interested in?</label> {% endcomment %}
+                <label class="text-label" for="ContactFormCategory-multi_select-label">Which product category are you interested in?</label>
+                <multi-select class="multi-select" aria-hidden="false">
+                  <select id="ContactFormCategory-{{ section.id }}" class="select-input input-full">
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Emergency Kits">Emergency Kits</option>
+                    <option value="Emergency Kits">Emergency Blankets</option>
+                    <option value="First Aid Kits">First Aid Kits</option>
+                    <option value="Mylar Bags">Mylar Bags</option>
+                    <option value="Hand Crank Flashlight">Hand Crank Flashlight</option>
+                    <option value="Other">Other</option>
+                  </select>
+  
+                  <div class="multi-select--wrap js-multi-options" aria-hidden="true">
+                    <div class="multi-select--button">
+                      <div class="multi-select--label js-multi-select">
+                        <input id="ContactFormCategory-multi_select-label" class="input-full" name="contact[category]" type="text" value="" placeholder="Select Category" readonly>
+                        <div class="selected-list selected-list--shown js-selected-list-shown">
+                          <div class="selected-list--wrap">
+                            <span class="selected-list--hidden js-selected-list"></span>
+                            <span class="selected-list--visible"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="multi-select--inner">
+                      <ul class="multi-select--list">
+                        <li>
+                          <label for="ContactFormCategory-multi_select-1">
+                            <input id="ContactFormCategory-multi_select-1" type="checkbox" class="multi__select-input" value="Emergency Kits">
+                            Emergency Kits
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-6">
+                            <input id="ContactFormCategory-multi_select-6" type="checkbox" class="multi__select-input" value="Emergency Blankets">
+                            Emergency Blankets
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-2">
+                            <input id="ContactFormCategory-multi_select-2" type="checkbox" class="multi__select-input" value="First Aid Kits">
+                            First Aid Kits
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-3">
+                            <input id="ContactFormCategory-multi_select-3" type="checkbox" class="multi__select-input" value="Mylar Bags">
+                            Mylar Bags
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-4">
+                            <input id="ContactFormCategory-multi_select-4" type="checkbox" class="multi__select-input" value="Hand Crank Flashlight">
+                            Hand Crank Flashlight
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-5">
+                            <input id="ContactFormCategory-multi_select-5" type="checkbox" class="multi__select-input" value="Other">
+                            Other
+                          </label>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </multi-select>
+              </div>
+  
+              <div class="grid__item-quantity medium-up--one-half">
+                <label class="text-label" for="ContactFormQuantity-{{ section.id }}">Quantity*</label>
+                <input type="number" id="ContactFormQuantity-{{ section.id }}" class="input-full" name="contact[quantity]" min="1" value="1" required>
+              </div>
+            </div>
+            <div class="flex-grid">
+              <div class="grid__item-textarea">
+                <label class="text-label" for="ContactFormMessage-{{ section.id }}">{{ 'contact.form.message' | t }}</label>
+                <textarea rows="5" id="ContactFormMessage-{{ section.id }}" class="input-full" name="contact[body]">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+              </div>
+            </div>
+
+          {% when 2 %}
+            <div class="grid">
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormName-{{ section.id }}">{{ 'contact.form.name' | t }}*</label>
+                <input type="text" id="ContactFormName-{{ section.id }}" class="input-full" name="contact[name]" autocapitalize="words" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required>
+              </div>
+  
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormCompanyName-{{ section.id }}">Company Name*</label>
+                <input type="text" id="ContactFormCompanyName-{{ section.id }}" class="input-full" name="contact[company_name]" autocorrect="off" autocapitalize="off" value="" required>
+              </div>
+            </div>
+            <div class="grid">
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormPhone-{{ section.id }}">{{ 'contact.form.phone' | t }}*</label>
+                <input type="tel" id="ContactFormPhone-{{ section.id }}" class="input-full" name="contact[phone]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" required>
+              </div>
+  
+              <div class="grid__item medium-up--one-half">
+                <label class="text-label" for="ContactFormEmail-{{ section.id }}">{{ 'contact.form.email' | t }}*</label>
+                <input type="email" id="ContactFormEmail-{{ section.id }}" class="input-full" name="contact[email]" autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required>
+              </div>
+            </div>
+            <div class="flex-grid">
+              <div class="grid__item-category medium-up--one-half">
+                {% comment %} <label class="text-label" for="ContactFormCategory-{{ section.id }}">Product usage*</label> {% endcomment %}
+                <label class="text-label" for="ContactFormCategory-multi_select-label">Product usage</label>
+                <multi-select class="multi-select" aria-hidden="false">
+                  <select id="ContactFormCategory-{{ section.id }}" class="select-input input-full" name="contact[product_usage]">
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Emergency Kits">Emergency Kits</option>
+                    <option value="Emergency Kits">Emergency Blankets</option>
+                    <option value="First Aid Kits">First Aid Kits</option>
+                    <option value="Gloves">Gloves</option>
+                    <option value="Food & Water">Food & Water</option>
+                    <option value="Mylar Bags">Mylar Bags</option>
+                    <option value="Buckets">Buckets</option>
+                    <option value="Bucket lids">Bucket Lids</option>
+                    <option value="Automotive Supplies">Automotive Supplies</option>
+                    <option value="Portable Cots">Portable Cots</option>
+                    <option value="Masks">Masks</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  
+                  <div class="multi-select--wrap js-multi-options" aria-hidden="true">
+                    <div class="multi-select--button">
+                      <div class="multi-select--label js-multi-select">
+                        <input id="ContactFormCategory-multi_select-label" class="input-full" name="contact[product_usage]" type="text" value="" placeholder="Select Category" required readonly>
+                        <div class="selected-list selected-list--shown js-selected-list-shown">
+                          <div class="selected-list--wrap">
+                            <span class="selected-list--hidden js-selected-list"></span>
+                            <span class="selected-list--visible"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="multi-select--inner">
+                      <ul class="multi-select--list">
+                        <li>
+                          <label for="ContactFormCategory-multi_select-1">
+                            <input id="ContactFormCategory-multi_select-1" type="checkbox" class="multi__select-input" value="Emergency Kits">
+                            Emergency Kits
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-12">
+                            <input id="ContactFormCategory-multi_select-12" type="checkbox" class="multi__select-input" value="Emergency Blankets">
+                            Emergency Blankets
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-2">
+                            <input id="ContactFormCategory-multi_select-2" type="checkbox" class="multi__select-input" value="First Aid Kits">
+                            First Aid Kits
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-3">
+                            <input id="ContactFormCategory-multi_select-3" type="checkbox" class="multi__select-input" value="Gloves">
+                            Gloves
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-4">
+                            <input id="ContactFormCategory-multi_select-4" type="checkbox" class="multi__select-input" value="Food & Water">
+                            Food & Water
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-5">
+                            <input id="ContactFormCategory-multi_select-5" type="checkbox" class="multi__select-input" value="Mylar Bags">
+                            Mylar Bags
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-6">
+                            <input id="ContactFormCategory-multi_select-6" type="checkbox" class="multi__select-input" value="Buckets">
+                            Buckets
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-7">
+                            <input id="ContactFormCategory-multi_select-7" type="checkbox" class="multi__select-input" value="Bucket Lids">
+                            Bucket Lids
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-8">
+                            <input id="ContactFormCategory-multi_select-8" type="checkbox" class="multi__select-input" value="Automotive Supplies">
+                            Automotive Supplies
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-9">
+                            <input id="ContactFormCategory-multi_select-9" type="checkbox" class="multi__select-input" value="Portable Cots">
+                            Portable Cots
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-10">
+                            <input id="ContactFormCategory-multi_select-10" type="checkbox" class="multi__select-input" value="Masks">
+                            Masks
+                          </label>
+                        </li>
+                        <li>
+                          <label for="ContactFormCategory-multi_select-11">
+                            <input id="ContactFormCategory-multi_select-11" type="checkbox" class="multi__select-input" value="Other">
+                            Other
+                          </label>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </multi-select>
+              </div>
+
+              <div class="grid__item-category medium-up--one-half">
+                <label class="text-label" for="ContactFormType-{{ section.id }}">Inquiry Type</label>
+                <select id="ContactFormType-{{ section.id }}" class="select-input input-full" name="contact[inquiry_type]">
+                  <option value="" disabled selected>Select Type</option>
+                  <option value="Consumer">Consumer</option>
+                  <option value="Reseller">Reseller</option>
+                </select>
+              </div>
+  
+              {% comment %} 
+              <div class="grid__item-quantity medium-up--one-half">
+                <label class="text-label" for="ContactFormQuantity-{{ section.id }}">Estimated monthly quantity</label>
+                <input type="number" id="ContactFormQuantity-{{ section.id }}" class="input-full" name="contact[Estimated monthly quantity]" min="1" value="1">
+              </div> 
+              {% endcomment %}
+            </div>
+            <div class="flex-grid">
+              <div class="grid__item-textarea">
+                <label class="text-label" for="ContactFormMessage-{{ section.id }}">{{ 'contact.form.message' | t }}</label>
+                <textarea rows="5" id="ContactFormMessage-{{ section.id }}" class="input-full" name="contact[body]">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+              </div>
+            </div>
+          {% when 3 %}
+        {% endcase %}
+        
+        <div class="grid__item-submit">
+          <button type="submit" id="contact-form-submit-{{ section.id }}" class="btn">Request now</button>
+        </div>
+        {% comment %}
+          Remove the following three lines of code to remove the note
+          about being protected by Google's reCAPTCHA service.
+          By removing it, the small reCAPTCHA widget will appear in the
+          bottom right corner of the page.
+
+          {{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}
+        {% endcomment %}
+      {%- endform -%}
+    </div>
+  </div>
+  
+  <script src="{{ 'multi-select.js' | asset_url }}" defer="defer"></script>
+</div>

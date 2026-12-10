@@ -1,0 +1,202 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "settings": {
+        "full_width": true,
+        "title": "Food Group",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify:\/\/shop_images\/collection-banner-Food_group_d4343b4a-000f-4220-b5f3-6cfee2f18d61.jpg",
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 10
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/food_ration.jpg",
+            "image_width": 650,
+            "title": "Emergency Food Rations",
+            "title_top": false,
+            "text": "<p>72HOURS carries the largest selection of Emergency Rations in Canada at the best prices. Always in stock and ready to ship!<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/emergency-food-rations"
+          }
+        },
+        "1652957950c61bad10-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Dried_Meals.jpg",
+            "image_width": 650,
+            "title": "Freeze Dried Meals and Dehydrated Meals",
+            "title_top": false,
+            "text": "<p>We offer freeze-dried\/dehydrated meals from Mountain House and ReadyWise. Check out the pouches, #10 cans, and packages we have to offer.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/emergency-food-packages"
+          }
+        },
+        "1652957950c61bad10-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/MREs.jpg",
+            "image_width": 650,
+            "title": "MRES - Meals Ready to Eat",
+            "title_top": false,
+            "text": "<p>Meals Ready to Eat (MRE) or Ration Packs are special meals ideal for many different situations. MRE meals can be eaten cold, straight from the package, or warmed up before eaten.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/mres"
+          }
+        },
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Dried_meats_fa62f74d-a7c8-48ce-b825-3a7adbf47aff.jpg",
+            "image_width": 650,
+            "title": "Freeze Dried Meats",
+            "title_top": false,
+            "text": "<p>72HOURS sells a large selection of high-quality freeze dried meats that are suitable for your emergency preparedness plans or for everyday outdoor adventures.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/freeze-dried-meats"
+          }
+        },
+        "cd0a4443-dd64-461b-8edd-0507ef95783e": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Dried_food_20077908-d1f2-4adb-b994-4346c06ffcdb.jpg",
+            "image_width": 650,
+            "title": "Freeze Dried Fruits",
+            "title_top": false,
+            "text": "<p>Fruits are an essential part of<br\/>any diet with vitamins and minerals found in them. Tasty and vital, fruits are great for any emergency preparedness plan.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/freeze-dried-fruits"
+          }
+        },
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Readywise_buckets_3_May_2022.jpg",
+            "image_width": 650,
+            "title": "Freeze Dried Vegetables",
+            "title_top": false,
+            "text": "<p>Freeze Dried Vegetables are an<br\/>essential part of any preparedness plan. We carry a large amount of freeze dried vegetables for camping, emergencies and survival situations.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/freeze-dried-vegetables"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Mountain_House_Pouches_May_2022.jpg",
+            "image_width": 650,
+            "title": "Gluten Free Emergency Rations",
+            "title_top": false,
+            "text": "<p>Keep your furry friends safe and protected with a 72 HRS pet emergency kit. Be ready for any injury or emergency situation with 72 HRS pet supplies.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/gluten-free"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "1652957950c61bad10-1",
+        "1652957950c61bad10-2",
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc",
+        "cd0a4443-dd64-461b-8edd-0507ef95783e",
+        "1f41ca78-89d7-4ec7-9026-823a9e711124",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "large",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "recently-viewed",
+    "main-collection"
+  ]
+}

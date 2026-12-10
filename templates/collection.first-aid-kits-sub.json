@@ -1,0 +1,205 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "tt_image_hero_EhYxKp": {
+      "type": "tt-image-hero",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "title": "CSA Z1220 First Aid Kits",
+        "title_size": 40,
+        "subheading": "Equip your team with CSA-compliant first aid kits, meeting CSA Z1220-17 standards. From personal kits to low-risk offices and high-risk sites, these kits keep your workplace prepared and compliant.",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/CSA_FIRST_AID_KITS_09f4115a-2868-460d-a8e7-0deb12673905.jpg",
+        "image_mobile": "shopify://shop_images/csa_first_aid_kit.png",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 10,
+        "mobile_size": 25
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "fak_card_01": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Home_first_aid_kit_168bb815-d870-4bdf-8537-2d2aeacd470b.jpg",
+            "title": "Home First Aid Kits",
+            "link": "shopify://collections/home-first-aid-kit",
+            "group": "personal"
+          }
+        },
+        "fak_card_02": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/travel_first_aid_kit.jpg",
+            "title": "Travel First Aid Kits",
+            "link": "shopify://collections/travel-first-aid-kits",
+            "group": "personal"
+          }
+        },
+        "fak_card_03": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/molle_kit.jpg",
+            "title": "Molle Trauma Kits",
+            "link": "shopify://collections/molle-first-aid-kit",
+            "group": "personal"
+          }
+        },
+        "fak_card_10": {
+          "type": "fak_category_card",
+          "settings": {
+            "title": "Tick Kit",
+            "link": "shopify://collections/tick-kit",
+            "group": "personal"
+          }
+        },
+        "fak_card_04": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/CSA1_d53cca42-03b6-45b1-b3b1-748cc67a6f79.jpg",
+            "title": "CSA Type 1",
+            "link": "shopify://collections/csa-type-1",
+            "group": "workplace"
+          }
+        },
+        "fak_card_05": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/CSA2_0fd5343f-247e-4579-9f71-a7ff96e46fba.jpg",
+            "title": "CSA Type 2",
+            "link": "shopify://collections/csa-type-2",
+            "group": "workplace"
+          }
+        },
+        "fak_card_06": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/CSA3_40744fe9-4bea-4350-97bf-48b659604262.jpg",
+            "title": "CSA Type 3",
+            "link": "shopify://collections/csa-type-3",
+            "group": "workplace"
+          }
+        },
+        "fak_card_07": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/CSA_refill.jpg",
+            "title": "CSA Refill Kits",
+            "link": "shopify://collections/csa-refill-kits",
+            "group": "workplace"
+          }
+        },
+        "fak_card_08": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Federal_first_aid_kit.jpg",
+            "title": "Federal First Aid Kits",
+            "link": "shopify://collections/federal-type-a-b-c-d-first-aid-kits-and-supplies",
+            "group": "workplace"
+          }
+        },
+        "fak_card_09": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Provincial_first_aid_kit_e8854251-bd9e-4d1e-a3db-4cbd6d33d087.jpg",
+            "title": "Provincial First Aid Kits",
+            "link": "shopify://collections/british-columbia-regulation-first-aid-kit",
+            "group": "workplace"
+          }
+        },
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "image_1": "shopify://shop_images/CSA1.jpg",
+            "Title_1": "CSA Z1220 <strong>TYPE 1 PERSONAL</strong>",
+            "Sub_1": "<p>For workers who work <strong>IN-ISOLATION</strong> or do not have an access to a workplace first aid kit</p>",
+            "image_2": "shopify://shop_images/csa2.jpg",
+            "Title_2": "<p>CSA Z1220 <strong>TYPE 2 <br/>BASIC</strong></p>",
+            "Sub_2": "<p>For workplaces with <strong>LOW-RISK</strong> environments like offices and retail stores</p>",
+            "image_3": "shopify://shop_images/csa3.jpg",
+            "Title_3": "CSA Z1220 <strong>TYPE 3 INTERMEDIATE</strong>",
+            "Sub_3": "<p>Ideal for <strong>HIGH-RISK</strong> workplaces such as industrial sites and construction areas</p>",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "<div class=\"grid__item--inner grid__item-buy-more\">\n              <h3 class=\"grid__item--heading\">BUY MORE, <strong>SAVE MORE</strong>\n</h3>\n              <div class=\"grid__item--body\">\n                <div class=\"grid__item-body-col\">\n                  <div class=\"body__col-inner\">\n                    <img class=\"body__col-inner-icon\" src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Vector.png?v=1723628857\" alt=\"\">\n                    <h4>10%</h4>\n                    <div class=\"rte\">\n                      <p>Price Beat <br>Guarantee</p>\n                    </div>\n                  </div>\n                </div>\n                <div class=\"grid__item-body-col\">\n                  <div class=\"body__col-icon-content\">\n                    <div class=\"body__col-icon\">\n                      <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Wallet.png?v=1723628856\" alt=\"\">\n                    </div>\n                    <div class=\"rte\">\n                      <p>2% Back in points <br>on all orders</p>\n                    </div>\n                  </div>\n                </div>\n              </div>\n              <div class=\"grid__item--img\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Deluxe_red_and_white_bag_3.png?v=1723628857\" alt=\"\">\n              </div>\n            </div>",
+            "items_grid_1": "<div class=\"grid__item--inner grid__item-buy-more\">\n              <h3 class=\"grid__item--heading\">\n<strong>REQUEST</strong> <strong>PRICING</strong>\n</h3>\n              <div class=\"grid__item--body_inner\">\n                <div class=\"grid__item-body-col\">\n                  <div class=\"body__col-icon-content\">\n                 \n                    <div class=\"rte\">\n                      <p>Bulk Discounts,<br> Personalized <br> \nBranding, &amp; <br> Customized Kits </p>\n                    </div>\n                  </div>\n                </div>\n              </div>\n              <div class=\"grid__item--img\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/image_grid.png?v=1729688335\" alt=\"\">\n              </div>\n    <div class=\"grid__item--btn\">\n      <a target=\"_blank\" href=\"https://72hours.ca/pages/request-pricing\" class=\"btn btn--secondary\">GET QUOTE <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"14\" viewbox=\"0 0 10 14\" fill=\"none\">\n      <path d=\"M1.64062 1L7.64063 7.2069L1.64062 13\" stroke=\"#D3232A\" stroke-width=\"2\"></path>\n      </svg></a>\n              </div>\n            </div>"
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "fak_card_01",
+        "fak_card_02",
+        "fak_card_03",
+        "fak_card_10",
+        "fak_card_04",
+        "fak_card_05",
+        "fak_card_06",
+        "fak_card_07",
+        "fak_card_08",
+        "fak_card_09",
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "collection-header",
+    "tt_image_hero_EhYxKp",
+    "main-collection",
+    "recently-viewed"
+  ]
+}

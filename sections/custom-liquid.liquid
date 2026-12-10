@@ -1,0 +1,34 @@
+
+<div class="page-width">
+  {{ section.settings.liquid }}
+
+  <ul class="hide">
+    {% for collection in collections %}
+      {% for product in collection.products %}
+        {% assign collection_loop_index = forloop.index %}
+        {% if product.metafields.my_fields.features_image != blank %}
+          <li class="collection-{{ collection_loop_index }} product-{{ forloop.index }}">{{ product.title }}</li>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Custom liquid",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "liquid",
+      "label": "Liquid"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom liquid"
+    }
+  ]
+}
+{% endschema %}

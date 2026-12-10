@@ -1,0 +1,345 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "tt_image_hero_XNmHzg": {
+      "type": "tt-image-hero",
+      "settings": {
+        "full_width": true,
+        "title": "Emergency Survival Kits",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify:\/\/shop_images\/EMERGENCY_SURVIVAL_KITS_72d6a318-9465-46b4-b487-dfb34c4619ed.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 5,
+        "mobile_size": 10
+      }
+    },
+    "text_columns_h8cwFK": {
+      "type": "text-columns",
+      "blocks": {
+        "text_block_tpdwmj": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Deluxe.jpg",
+            "image_width": 650,
+            "title": "DELUXE LINE",
+            "title_top": true,
+            "text": "<ul><li>Comprehensive gear for long-term safety <\/li><li>Equipped for extreme weather conditions<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/deluxe-emergency-survival-kit"
+          }
+        },
+        "text_block_fb8NXC": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Essential_kits.jpg",
+            "image_width": 650,
+            "title": "ESSENTIAL LINE",
+            "title_top": true,
+            "text": "<ul><li>Necessary tools for immediate response <\/li><li>Compact, efficient, and ready to use<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/essential-emergency-survival-kit"
+          }
+        },
+        "text_block_d7Pbg4": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Real_Meal_e84ad113-5e9f-43f0-9a19-7c4236ba6592.jpg",
+            "image_width": 650,
+            "title": "REAL MEAL LINE",
+            "title_top": true,
+            "text": "<ul><li>Nutritious, gourmet freeze-dried meals <\/li><li>Long shelf life for sustained preparedness<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/real-meal-emergency-survival-kit"
+          }
+        },
+        "text_block_RQdC9Y": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Group_Kits.jpg",
+            "image_width": 650,
+            "title": "GROUP EMERGENCY KIT (5+)",
+            "title_top": true,
+            "text": "<ul><li>Collective Safety: All-in-one solution for schools and offices.<\/li><li>Easy Management: Organized for efficient group emergency response.<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/group-emergency-kits-5"
+          }
+        },
+        "text_block_Wm3HVP": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/DSCF2574.jpg",
+            "image_width": 650,
+            "title": "SCHOOL EMERGENCY KIT",
+            "title_top": true,
+            "text": "<p>Prepare for school emergencies with 72HRS Kits. Safety & survival gear tailored for students, teachers, and staff.<\/p>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/school-survival-kits"
+          }
+        },
+        "text_block_Nqmytb": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Pet.jpg",
+            "image_width": 650,
+            "title": "PET EMERGENCY PREPAREDNESS",
+            "title_top": true,
+            "text": "<ul><li>Keep your pets safe in any situation <\/li><li>Vet-approved supplies for pet emergencies<\/li><\/ul>",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/pet-emergency-preparedness"
+          }
+        },
+        "block_slide_4UNhT8": {
+          "type": "block_slide",
+          "settings": {
+            "enable_autoplay": true,
+            "autoplay_delay": 5,
+            "image_1": "shopify:\/\/shop_images\/slide_2.jpg",
+            "badge_1": "<p><strong>REQUEST<\/strong> PRICING<\/p>",
+            "html_1": "Bulk Discounts, Personalized Branding,<br> &amp; Customized Kits",
+            "button_label_1": "GET QUOTE",
+            "button_url_1": "shopify:\/\/pages\/request-pricing",
+            "image_2": "shopify:\/\/shop_images\/slide_1.jpg",
+            "badge_2": "<p>BUY MORE, <strong>SAVE MORE<\/strong><\/p>",
+            "html_2": "<div class=\"count count-icon--wrap\">\n  <div class=\"count-icon\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/Money_Box.png?v=1720684422\" alt=\"Money_Box.png\"><\/div>\n  <h2> <strong>10%<\/strong>\n<\/h2>\n  <div class=\"line\">\n    <span class=\"heading-text\">PRICE BEAT GUARANTEE<\/span>\n    <span class=\"text-cus\">Terms and conditions apply, view footer for more details*<\/span>\n  <\/div>\n<\/div> \n<h2 class=\"count count-icon--wrap cont-gap\">\n  <div class=\"count-icon\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/Wallet.png?v=1720684422\" alt=\"Wallet.png\"><\/div>\n  <strong>2%<\/strong>\n  <span>BACK IN POINTS ON ALL ORDERS<\/span>\n<\/h2>",
+            "button_label_2": "",
+            "button_url_2": "shopify:\/\/pages\/loyalty-points",
+            "badge_3": "",
+            "html_3": "",
+            "button_label_3": "",
+            "button_url_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_block_tpdwmj",
+        "text_block_fb8NXC",
+        "text_block_d7Pbg4",
+        "text_block_RQdC9Y",
+        "text_block_Wm3HVP",
+        "text_block_Nqmytb",
+        "block_slide_4UNhT8"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": false,
+        "enable_outline": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    },
+    "hero_video_MVbVT6": {
+      "type": "hero-video",
+      "settings": {
+        "full_width": true,
+        "title": "",
+        "title_size": 70,
+        "subheading": "",
+        "link_text": "",
+        "link": "",
+        "color_accent": "#ffffff",
+        "text_align": "vertical-center horizontal-center",
+        "video_url": "https:\/\/youtu.be\/6eO4t1RQmXA",
+        "overlay_opacity": 0,
+        "height": 650,
+        "height_mobile": 300
+      }
+    },
+    "img_text_columns_GUgJdM": {
+      "type": "img-text-columns",
+      "blocks": {
+        "text_block_YhqybK": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<g clip-path=\"url(#clip0_4919_1253)\">\n<path d=\"M97.981 102.337L104.039 125.28L96.99 150H149.253V133.788L97.981 102.337Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M117.802 0.0186991L76.4029 13.2761L58.0969 94.7089L82.4239 91.9976L98.0186 81.4328L104.769 60.7895V89.4172L101.085 93.2317L130.199 113.875L149.234 31.0772L117.783 0L117.802 0.0186991ZM93.0635 68.9234L79.4882 65.4267L83.1719 51.1783L96.9902 54.8059L93.0635 68.9234ZM100.375 41.9038L86.7994 38.4071L90.4831 24.1587L104.301 27.7863L100.375 41.9038ZM122.832 76.9077L109.257 73.4111L112.94 59.1627L126.759 62.7902L122.832 76.9077ZM129.788 49.4581L116.212 45.9614L119.896 31.713L133.714 35.3405L129.788 49.4581Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M61.9112 43.1373L59.1999 58.0028H45.8117V72.8683H55.0301L49.7571 97.6814C49.7571 97.6814 2.225 105.423 1.98192 105.049C1.73883 104.675 0.0185547 53.833 0.0185547 53.833L34.7794 30.123L61.9299 43.1373H61.9112Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M0 112.79V150H46.6719L82.1808 121.13V100.748L0 112.79Z\" fill=\"currentcolor\"><\/path>\n<\/g>\n<defs>\n<clippath id=\"clip0_4919_1253\">\n<rect width=\"150\" height=\"150\" fill=\"currentcolor\"><\/rect>\n<\/clippath>\n<\/defs>\n<\/svg>",
+            "image_width": 650,
+            "title": "EARTHQUAKE",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_Earthquake_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_UeLrph": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<g clip-path=\"url(#clip0_4919_1252)\">\n<path d=\"M149.928 99.6799C149.601 98.3198 148.024 97.5918 146.621 97.6876C145.217 97.7834 143.968 98.4922 142.718 99.1244C137.258 101.902 130.645 103.473 124.992 101.097C123.147 100.312 121.34 98.952 120.917 96.998C120.244 93.7988 123.377 91.2319 125.954 89.2204C140.2 78.033 146.525 58.1676 142.564 40.5244C142.064 38.3023 141.411 36.0992 140.603 33.9537C137.739 26.3102 133.086 19.3756 127.242 13.6477C121.359 7.88162 113.438 2.05802 105.248 0.276461C103.248 -0.164141 100.903 -0.221609 99.4226 1.19598C97.9615 2.59441 97.9038 4.89319 98.2883 6.86632C98.8267 9.70149 100.057 12.3451 100.98 15.0845C102.537 19.7012 102.922 26.1953 98.1922 29.2029C97.2886 29.7776 95.8852 30.0841 94.9431 29.4902C94.4625 29.1837 94.1549 28.6665 93.8665 28.1684C91.9055 24.931 88.8295 22.4023 85.9649 19.9694C85.3497 19.5671 84.7153 19.184 84.0808 18.8009C69.3927 9.93137 50.6672 4.08862 33.9027 10.5061C33.4413 10.6785 32.9799 10.87 32.5377 11.0616C16.5422 17.8622 6.6988 34.107 0.450566 49.5088C0.200636 50.1219 -0.0492922 50.754 0.00838388 51.4053C0.162187 53.3402 2.79606 53.321 4.14183 52.8421C7.7562 51.5586 10.3324 48.2828 13.8506 46.7311C18.061 44.873 23.3672 45.9457 26.5394 49.2598C28.1158 50.9264 29.1925 53.2061 28.9233 55.4665C28.3465 60.1216 23.0596 62.2671 19.3299 65.1215C15.158 68.3206 12.5241 73.1481 10.7361 78.0713C5.69909 91.9215 6.52578 107.783 13.0047 121.039C19.4644 134.296 31.4803 144.736 45.5148 149.353C47.6103 150.043 50.1865 150.502 51.8015 149.008C53.9547 146.997 52.5897 143.51 51.4939 140.79C49.2829 135.311 48.7831 129.181 50.0712 123.415C50.2827 122.457 50.571 121.48 51.2439 120.752C52.6858 119.22 55.3389 119.603 56.9923 120.905C58.6457 122.208 59.5877 124.181 60.722 125.963C65.1439 132.897 72.7571 137.284 80.6203 139.794C94.8855 144.334 111.016 143.299 124.243 136.25C137.47 129.2 147.428 116.097 149.889 101.366C149.985 100.81 150.062 100.235 149.928 99.6799ZM75.5448 90.389C66.7972 90.389 59.7031 83.3202 59.7031 74.604C59.7031 65.8877 66.7972 58.8189 75.5448 58.8189C84.2923 58.8189 91.3864 65.8877 91.3864 74.604C91.3864 83.3202 84.2923 90.389 75.5448 90.389Z\" fill=\"currentcolor\"><\/path>\n<\/g>\n<defs>\n<clippath id=\"clip0_4919_1252\">\n<rect width=\"150\" height=\"150\" fill=\"white\"><\/rect>\n<\/clippath>\n<\/defs>\n<\/svg>",
+            "image_width": 650,
+            "title": "HURRICANE",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_hurricane_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_VBe9ic": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M18.1905 40.8779C18.1905 40.8779 18.1401 41.0125 18.0896 41.0797Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M18.0897 41.0803C17.8375 41.4671 17.1815 41.9381 16.9629 42.1903C15.8529 43.4181 13.3133 45.4026 12.3042 46.6977C9.04145 50.8686 6.63643 54.2996 4.34913 59.076C-1.70548 71.6561 -1.80639 86.4563 6.38415 98.4141C13.0274 108.101 23.808 114.728 34.4204 119.252C35.4295 114.425 36.4386 109.615 37.4477 104.788C29.0553 102.215 20.8816 97.3546 16.7779 89.6013C12.691 81.8649 13.2292 72.3793 16.2902 64.3738C17.4843 61.2455 19.0484 58.4537 21.218 55.8973C22.3616 54.5518 23.6062 53.2905 24.9516 52.13C25.658 51.5077 29.7449 49.1868 29.8458 48.5309C29.8458 48.5309 35.7154 9.19272 74.9862 16.8619C74.9862 16.8619 106.302 21.7224 104.973 59.8833C104.973 59.8833 137.534 58.1173 134.725 89.0463C134.725 89.0463 130.756 105.848 112.34 106.722V120.564C112.34 120.968 119.723 120.143 120.144 120.076C126.03 119.033 131.664 116.561 136.272 112.71C143.403 106.739 147.272 98.1114 149.374 89.2145C152.401 76.3652 144.026 60.2869 133.413 53.055C129.024 50.0782 123.928 48.3459 118.68 47.774C118.68 47.774 115.889 7.25861 69.0325 1.06946C69.0325 1.06946 29.5599 -2.4624 18.2075 40.8449\" fill=\"currentcolor\"><\/path>\n<path d=\"M70.9332 75.7262L80.5029 86.5404L69.3187 96.2782L59.5809 86.6245L50.0112 95.9082L39.4829 85.6658L49.0526 76.113L39.4829 65.7025L50.0112 55.8301L59.6649 65.1138L70.3446 55.8301L81.2429 65.5511L70.9332 75.7262Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M93.402 127.729L102.972 138.543L91.7706 148.264L82.0496 138.627L72.48 147.911L61.9517 137.669L71.5213 128.116L61.9517 117.705L72.48 107.833L82.1337 117.117L92.8134 107.833L103.712 117.554L93.402 127.729Z\" fill=\"currentcolor\"><\/path>\n<\/svg>",
+            "image_width": 650,
+            "title": "SNOW",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_emergency_snowstorm_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_c3q8FK": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M66.3573 135.778C66.3573 135.94 66.4113 136.083 66.4113 136.244ZM66.4113 136.244C66.4113 136.567 66.4113 136.872 66.4113 137.195V150C66.4113 150 82.2405 150.233 87.7988 133.267C87.7988 133.267 105.175 137.392 120.77 131.976L115.572 118.077C115.572 118.077 93.4829 122.668 85.4424 117.252C85.4424 117.252 82.4924 115.136 88.5183 115.602C94.5442 116.069 112.982 117.844 128.343 106.886L119.241 94.6376C119.241 94.6376 97.3863 109.128 71.3759 97.5787C71.3759 97.5787 69.3613 95.6957 80.2439 96.5206C91.1085 97.3456 116.993 92.0371 135.79 74.6053L125.753 64.0063C125.753 64.0063 95.3896 91.5709 64.4326 79.6806C64.4326 79.6806 57.5793 77.4389 66.2134 76.5063C71.6997 75.9145 77.15 74.8564 82.4924 73.5292C91.4323 71.2875 100.21 68.149 108.269 63.6655C117.083 58.7516 125.087 52.0443 130.16 43.2387C131.851 40.2796 133.2 37.1412 134.171 33.8772C135.682 28.7481 136.276 24.0135 134.117 19.0458C133.218 16.9654 132.013 14.9927 130.592 13.2172C126.275 7.837 120.015 4.42954 113.467 2.49267C101.613 -1.00446 88.6982 -0.305035 76.6104 1.4525C72.8509 2.00845 69.1094 2.68995 65.386 3.47904C65.386 3.47904 -0.197562 21.3951 16.8189 61.6749C16.8189 61.6749 22.2512 73.5651 38.4402 75.0536C38.4402 75.0536 40.7966 85.007 50.618 89.8313C51.3195 90.2617 50.9957 95.1397 51.0857 96.0364C51.6613 100.986 54.971 105.739 59.2161 108.303C61.2488 109.523 63.4433 110.24 65.7277 110.814C65.9256 115.423 66.3573 119.978 69.3073 123.744C70.7103 125.52 73.3006 126.399 74.1101 128.64C74.8476 130.685 73.9302 133.142 72.0235 134.2C71.8616 134.29 71.6997 134.361 71.5378 134.433C70.8003 134.738 70.0628 134.989 69.2893 135.204C68.8576 135.33 68.4439 135.455 68.0122 135.545C67.7783 135.599 67.5445 135.635 67.2927 135.671C67.1308 135.671 66.9869 135.724 66.825 135.724C66.753 135.724 66.6811 135.724 66.6091 135.724C66.5372 135.724 66.4293 135.653 66.4293 135.778M27.9533 50.1074C24.6976 37.6433 42.7033 22.1842 68.1381 15.6024C93.5728 9.02065 116.831 13.7911 120.069 26.2552C123.307 38.7194 105.319 54.1785 79.8841 60.7602C54.4494 67.342 31.1912 62.5716 27.9533 50.1074Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M41.2466 45.7486L50.942 58.1231C50.942 58.1231 68.9118 37.9832 101.865 42.3411L103.754 27.2586C103.754 27.2586 65.2243 22.7751 41.2466 45.7486Z\" fill=\"currentcolor\"><\/path>\n<\/svg>",
+            "image_width": 650,
+            "title": "TORNADO",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_tornado_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_V8GpUa": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<g clip-path=\"url(#clip0_4919_1255)\">\n<path d=\"M74.8942 0.0183343L37.6213 22.7891L38.2264 120.234C53.5902 135.598 71.1724 122.214 73.1525 120.234C75.1325 118.254 77.2409 120.234 77.2409 120.234C92.4214 135.653 112.9 120.234 112.9 120.234V22.7707L74.8942 0V0.0183343ZM52.3068 29.9393H67.5973V45.0464H52.3068V29.9393ZM52.3068 59.7502H67.5973V74.8574H52.3068V59.7502ZM67.964 104.687H52.6735V89.5795H67.964V104.687ZM82.1728 29.9393H97.4632V45.0464H82.1728V29.9393ZM82.1728 59.7502H97.4632V74.8574H82.1728V59.7502ZM97.8299 104.687H82.5394V89.5795H97.8299V104.687Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M120.124 87.893V102.102C120.124 102.102 140.273 109.014 149.99 97.5183V82.5762C149.99 82.5762 137.633 95.8316 120.124 87.8747V87.893Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M120.124 109.986V124.195C120.124 124.195 140.273 131.106 149.99 119.611V104.669C149.99 104.669 137.633 117.924 120.124 109.967V109.986Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M30.4341 87.6362V101.845C30.4341 101.845 10.2851 108.757 0.568115 97.2615V82.3193C0.568115 82.3193 12.9252 95.5748 30.4341 87.6178V87.6362Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M30.4341 109.729V123.938C30.4341 123.938 10.2851 130.85 0.568115 119.354V104.412C0.568115 104.412 12.9252 117.668 30.4341 109.711V109.729Z\" fill=\"currentcolor\"><\/path>\n<path d=\"M149.99 126.595V142.894C149.99 142.894 130.648 158.882 114.66 142.894C114.66 142.894 112.46 141.171 110.719 142.894C108.977 144.618 89.2862 156.296 77.2408 143.866C77.2408 143.866 75.5541 141.611 73.1523 142.986C73.1523 142.986 59.7502 154.463 45.6881 147.881C45.6881 147.881 42.1497 145.956 40.2246 144.269C38.2996 142.583 37.2545 141.611 35.0911 144.031C32.9277 146.451 11.642 155.673 0 144.031V126.925C0 126.925 13.0904 141.703 31.7177 132.059L35.3295 129.401C35.3295 129.401 37.5845 127.072 40.3163 129.401C43.048 131.729 54.6351 139.264 69.0639 132.059C69.5405 131.821 71.2273 130.849 73.244 128.924C75.2607 126.999 76.6174 127.714 78.3775 130.281C80.1376 132.847 95.153 140.878 108.482 130.116L110.645 128.117C110.645 128.117 112.332 125.459 115.54 129.474C118.749 133.489 134.333 142.399 149.99 126.577V126.595Z\" fill=\"currentcolor\"><\/path>\n<\/g>\n<defs>\n<clippath id=\"clip0_4919_1255\">\n<rect width=\"150\" height=\"150\" fill=\"white\"><\/rect>\n<\/clippath>\n<\/defs>\n<\/svg>",
+            "image_width": 650,
+            "title": "FLOOD",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_flood_emergency_guide.pdf?v=1712040002"
+          }
+        },
+        "text_block_B3RfXq": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": false,
+            "html": "<svg width=\"65\" height=\"80\" viewbox=\"0 40 150 40\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M130.191 79.401C118.61 49.5544 77.3742 47.9451 87.3327 4.56512C88.0704 1.34636 84.6033 -1.14085 81.8002 0.541676C55.0228 16.1965 35.7696 47.5792 51.9245 88.6915C53.2523 92.0565 49.2689 95.2021 46.392 93.0075C33.0402 82.9855 31.6386 68.5744 32.8189 58.2596C33.2615 54.4557 28.2453 52.6269 26.1061 55.7725C21.0899 63.3803 16 75.6701 16 94.1779C18.8031 135.144 53.6949 147.726 66.2353 149.336C84.1607 151.603 103.561 148.311 117.503 135.656C132.847 121.537 138.453 99.006 130.191 79.401ZM61.7356 116.197C72.358 113.637 77.8168 106.029 79.2921 99.2987C81.7264 88.8377 72.2105 78.5963 78.6282 62.0635C81.0625 75.7432 102.75 84.3023 102.75 99.2256C103.34 117.733 83.128 133.607 61.7356 116.197Z\" fill=\"currentColor\"><\/path>\n<\/svg>",
+            "image_width": 650,
+            "title": "FIRE",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/1092\/files\/72_Hour_fire_emergency_guide.pdf?v=1712040002"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_YhqybK",
+        "text_block_UeLrph",
+        "text_block_VBe9ic",
+        "text_block_c3q8FK",
+        "text_block_V8GpUa",
+        "text_block_B3RfXq"
+      ],
+      "settings": {
+        "custom_container": true,
+        "container_size": 1250,
+        "secondery_heading": true,
+        "title": "Download Our Ready Guides",
+        "align_text": "center",
+        "grid-width": "33.333%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": true
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "collection-header",
+    "tt_image_hero_XNmHzg",
+    "text_columns_h8cwFK",
+    "main-collection",
+    "hero_video_MVbVT6",
+    "img_text_columns_GUgJdM",
+    "recently-viewed"
+  ]
+}

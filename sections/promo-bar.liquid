@@ -1,0 +1,131 @@
+
+{{ 'component-promo-bar.css' | asset_url | stylesheet_tag }}
+{{ 'language-picker.css' | asset_url | stylesheet_tag }}
+
+{% if section.blocks.size < 1 %}
+  {% style %}
+    #shopify-section-{{ section.id }} {
+      z-index: 7;
+    }
+  {% endstyle %}
+{% endif %}
+
+<div data-section-id="{{ section.id }}" data-section-type="promo-bar">
+  <div class="toolbar promo-bar">
+    <div class="page-width">
+      <div class="toolbar__content">
+        {%- render 'announcement-bar', section: section -%}
+
+        {%- if section.settings.toolbar_social -%}
+          <div class="toolbar__item small--hide medium-down--hide toolbar__item-fix">
+            {% render 'social-icons', additional_classes: 'inline-list toolbar__social', signIN: true %}
+          </div>
+        {%- endif -%}
+        <div class="toolbar__item toolbar__item--language">
+          {%- render 'language-picker' -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'promobar.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'language-picker.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Promo bar",
+  "class": "toolbar-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "header",
+      "content": "Timer"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_timer",
+      "label": "Show timer"
+    },
+    {
+      "type": "text",
+      "id": "start_date",
+      "label": "Start date",
+      "default": "2023-11-20",
+      "info": "Format: yyyy-mm-dd"
+    },
+    {
+      "type": "text",
+      "id": "start_time",
+      "label": "Start time",
+      "default": "00:00:00",
+      "info": "24 hour Format: hh:mm:ss"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "default": "2023-11-27",
+      "info": "Format: yyyy-mm-dd"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "default": "23:59:00",
+      "info": "24 hour Format: hh:mm:ss"
+    },
+    {
+      "type": "checkbox",
+      "id": "announcement_center",
+      "label": "t:sections.toolbar.settings.announcement_center.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "toolbar_social",
+      "label": "t:sections.toolbar.settings.toolbar_social.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "t:sections.toolbar.blocks.announcement.name",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "label": "t:sections.toolbar.blocks.announcement.settings.richtext.label",
+          "default": "<p>Hassle-free returns. 30-day postage paid returns</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "richtext_mobile",
+          "label": "t:sections.toolbar.blocks.announcement.settings.richtext_mobile.label"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement",
+        "settings": {
+          "richtext": "<p>Free shipping on all orders over $100</p>"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "richtext": "<p>Hassle-free returns. 30-day postage paid returns</p>"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+<div class="language-picker notranslate" translate="no" data-language-picker>
+  <button class="language-picker__toggle" type="button" aria-label="Choose language" aria-haspopup="menu" aria-expanded="false" aria-controls="LanguagePickerMenu" data-language-toggle>
+    <span class="language-picker__flag" aria-hidden="true"><img src="https://cdn.gtranslate.net/flags/svg/en-ca.svg" width="30" height="22" alt="" data-language-current-flag></span>
+    <svg class="language-picker__chevron" aria-hidden="true" viewBox="0 0 12 8" width="12" height="8"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="language-picker__menu" id="LanguagePickerMenu" role="menu" aria-label="Language" hidden data-language-menu>
+    <button class="language-picker__option" type="button" role="menuitemradio" aria-checked="true" data-language-option="en" lang="en">
+      <span class="language-picker__flag" aria-hidden="true"><img src="https://cdn.gtranslate.net/flags/svg/en-ca.svg" width="30" height="22" alt=""></span><span>English</span><span class="language-picker__check" aria-hidden="true">✓</span>
+    </button>
+    <button class="language-picker__option" type="button" role="menuitemradio" aria-checked="false" data-language-option="fr" lang="fr">
+      <span class="language-picker__flag" aria-hidden="true"><img src="https://cdn.gtranslate.net/flags/svg/fr.svg" width="30" height="22" alt=""></span><span>Français</span><span class="language-picker__check" aria-hidden="true">✓</span>
+    </button>
+  </div>
+  <div class="language-picker__engine gtranslate_wrapper" id="gtranslate-engine" aria-hidden="true"></div>
+</div>

@@ -1,0 +1,23 @@
+<div
+    id="Reviews-{{ product.id }}"
+    data-section-id="{{ product.id }}"
+    data-section-type="product-reviews"
+    data-product-id="{{ product.id }}">
+
+    <div
+      data-section-id="{{ product.id }}"
+      class="index-section index-section--sub-product">
+      <div class="page-width">
+        <header class="section-header">
+          <div class="h1 section-header__title">
+            Reviews & Questions
+          </div>
+        </header>
+      </div>
+
+      <div class="page-width page-width--flush-small">
+        <div id="stamped-main-widget" class="stamped-main-widget" data-product-id="{{ product.id }}" data-name="{{ product.title | escape }}" data-url="{{ shop.url }}{{ product.url }}" data-image-url="{{ product.featured_image | product_img_url: "large" |replace: " ? ", " % 3F" | replace: "& "," % 26"}}" data-description="{{ product.description | escape }}" data-product-sku="{{product.selected_or_first_available_variant.sku}}"data-product-type="{{product.type}}"></div>
+        
+      </div>
+    </div>
+  </div>

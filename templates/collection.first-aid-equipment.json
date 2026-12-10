@@ -1,0 +1,241 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "title": "First Aid Equipment",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/collection-banner-hand-sanitizer.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 45
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/CPR_MASKS.jpg",
+            "image_width": 650,
+            "title": "CPR Masks and CPR Barrier Devices",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/cpr-masks-and-cpr-barrier-devices"
+          }
+        },
+        "1652957950c61bad10-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/emergencyblanket_main_720x_3997f118-efec-4d02-8cd6-d85f1587eff0.webp",
+            "image_width": 650,
+            "title": "Blankets",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/blankets"
+          }
+        },
+        "1652957950c61bad10-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Instruments_3ef949c2-feb7-4973-91da-8c608f615be0.jpg",
+            "image_width": 650,
+            "title": "Instruments",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/instrument"
+          }
+        },
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Immobilization.jpg",
+            "image_width": 650,
+            "title": "Immobilization Devices",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/immobilization-devices"
+          }
+        },
+        "text_block_anTzAg": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/1_1pcs.jpg",
+            "image_width": 650,
+            "title": "Splints",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/splints"
+          }
+        },
+        "text_block_YCwTVK": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Tourniquet_Windlass_Style_-_Recon_Medical_1.jpg",
+            "image_width": 650,
+            "title": "Tourniquet",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/tourniquet-1"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "1652957950c61bad10-1",
+        "1652957950c61bad10-2",
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc",
+        "text_block_anTzAg",
+        "text_block_YCwTVK"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "fae_card_01": {
+          "type": "fae_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Instruments_3ef949c2-feb7-4973-91da-8c608f615be0.jpg",
+            "title": "Instruments",
+            "link": "shopify://collections/instrument"
+          }
+        },
+        "fae_card_02": {
+          "type": "fae_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Immobilization.jpg",
+            "title": "Immobilization Devices",
+            "link": "shopify://collections/immobilization-devices"
+          }
+        },
+        "fae_card_03": {
+          "type": "fae_category_card",
+          "settings": {
+            "image": "shopify://shop_images/solints.png",
+            "title": "Splints",
+            "link": "shopify://collections/splints"
+          }
+        },
+        "fae_card_04": {
+          "type": "fae_category_card",
+          "settings": {
+            "image": "shopify://shop_images/tour.png",
+            "title": "Tourniquet",
+            "link": "shopify://collections/tourniquet-1"
+          }
+        },
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "fae_card_01",
+        "fae_card_02",
+        "fae_card_03",
+        "fae_card_04",
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "collection-header",
+    "main-collection",
+    "recently-viewed"
+  ]
+}

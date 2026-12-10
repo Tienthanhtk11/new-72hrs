@@ -1,0 +1,436 @@
+
+{% liquid
+  assign banner_image = section.settings.bg_image
+  assign banner_mobile_image = section.settings.bg_image
+  assign button_id_url = section.settings.button_link | split: '' | first
+  if section.settings.bg_image_mobile != blank
+    assign banner_mobile_image = section.settings.bg_image_mobile
+  endif
+  assign banner_content = false
+  if section.settings.subheading != blank or section.settings.heading != blank or section.settings.content != blank
+    assign banner_content = true
+  endif
+%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .section-banner--header {
+    --image-banner-custom-height: {{ section.settings.desktop_height }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-banner-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .page-banner--box {
+    position: relative;
+    z-index: 2;
+  }
+
+  #shopify-section-{{ section.id }} .section-header__btn {
+    color: {{ section.settings.button_color }};
+    background-color: {{ section.settings.button_background }};
+    border-color: {{ section.settings.button_background }};
+  }
+{% endstyle %}
+
+{% if banner_content and banner_image != blank or banner_mobile_image != blank %}
+  <div class="page-banner">
+    <div
+      class="section-header section-banner--header{% if section.settings.banner_height != 'default' %} section-banner--{{ section.settings.banner_height }}{% endif %}"
+      style="
+        color: {{ section.settings.banner_color }};
+        --banner-background: {{ section.settings.banner_overlay }};
+      "
+    >
+      {%- if banner_image != blank -%}
+        <div class="{% if section.settings.bg_image_mobile != blank %}small--hide{% endif %}">
+          <img
+            src="{{ banner_image | image_url: width: 1400 }}"
+            srcset="{{ banner_image | image_url: width: 600 }} 600w, {{ banner_image | image_url: width: 800 }} 800w, {{ banner_image | image_url: width: 1100 }} 1100w, {{ banner_image | image_url: width: 1400 }} 1400w, {{ banner_image | image_url: width: 1600 }} 1600w, {{ banner_image | image_url: width: 1920 }} 1920w, {{ banner_image | image_url: width: 2500 }} 2500w"
+            sizes="100vw"
+            width="{{ banner_image.width }}"
+            height="{{ banner_image.height }}"
+            loading="eager"
+            fetchpriority="high"
+            alt="{{ banner_image.alt | escape }}"
+            class="page-banner-img lazyloaded"
+            style="aspect-ratio: {{ banner_image.aspect_ratio }};"
+          >
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.bg_image_mobile != blank -%}
+        <div class="medium-up--hide">
+          <img
+            src="{{ banner_mobile_image | image_url: width: 750 }}"
+            srcset="{{ banner_mobile_image | image_url: width: 375 }} 375w, {{ banner_mobile_image | image_url: width: 550 }} 550w, {{ banner_mobile_image | image_url: width: 750 }} 750w"
+            sizes="100vw"
+            width="{{ banner_mobile_image.width }}"
+            height="{{ banner_mobile_image.height }}"
+            loading="eager"
+            fetchpriority="high"
+            alt="{{ banner_mobile_image.alt | escape }}"
+            class="page-banner-img lazyloaded"
+            style="aspect-ratio: {{ banner_mobile_image.aspect_ratio }};"
+          >
+        </div>
+      {%- endif -%}
+      <div class="page-banner--box page-width{% if section.settings.narrow_container %} page-width--narrow{% endif %} text-{{ section.settings.align_text }}">
+        {% if section.settings.subheading != blank %}
+          <h4 class="section-header__subtitle">{{ section.settings.subheading }}</h4>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="section-header__title section-heading--uppercase">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.icon != blank %}
+          <div class="section-header__icon">
+            <img alt="{{ section.settings.icon.alt }}" src="{{ section.settings.icon | img_url: 'master' }}"/>
+          </div>
+        {% endif %}
+
+        {% if section.settings.content != blank %}
+          <div class="section-header__content rte{% if section.settings.text_style != '' %} {{ section.settings.text_style }}{% endif %}">
+            {{ section.settings.content }}
+          </div>
+        {% endif %}
+
+        {% liquid
+          assign btn_text_list = ''
+          assign btn_text_scroll = false
+          if section.settings.button_label contains ','
+            assign btn_text_scroll = true
+            assign btn_text_list = section.settings.button_label | split: ','
+          endif
+        %}
+        {% if section.settings.button_label != blank %}
+          {% if button_id_url == '#' or btn_text_scroll %}
+            <scroll-to-buttons
+              class="section-header__btns"
+              {% if btn_text_scroll %}
+                data-texts-count="{{ btn_text_list.size }}"
+                data-scroll-speed="1000"
+                data-scroll-delay="1000"
+              {% endif %}
+            >
+          {% else %}
+            <div class="section-header__btns">
+          {% endif %}
+              <a
+                href="{% if button_id_url == '#' %}{{ section.settings.button_link | remove_first: '#' }}{% else %}{{ section.settings.button_link }}{% endif %}"
+                class="section-header__btn btn
+                  {% if section.settings.button_enlarge %} btn--enlarge{% endif %}
+                  {% if section.settings.button_rounded %} btn--rounded-corners{% endif %}
+                  {% if section.settings.button_uppercase %} text--uppercase{% endif %}
+                  {% if btn_text_scroll %} section-header__btn-animate js-header__btn-animate{% endif %}
+                "
+              >
+                {% if btn_text_scroll %}
+                  <div class="header__btn-animate js-scroll-text-cover">
+                    <div class="header__btn-animate-scroll">
+                      {% for btn_text in btn_text_list %}
+                        <div class="header__btn-scroll-text js-scroll-text">{{ btn_text }}</div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% else %}
+                  {{ section.settings.button_label }}
+                {% endif %}
+              </a>
+          {% if button_id_url == '#' or btn_text_scroll %}
+            </scroll-to-buttons>
+          {% else %}
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% if button_id_url == '#' or btn_text_scroll %}
+  <script>
+    if(!customElements.get('scroll-to-buttons')) {
+      customElements.define(
+        'scroll-to-buttons',
+        class ScrollToButtons extends HTMLElement {
+          constructor() {
+            super();
+            this.startTime = 0;
+            this.animationStarted = false;
+            this.tabs = this.querySelectorAll('a[href]');
+            this.scrollSpeed = parseInt(this.getAttribute('data-scroll-speed'));
+            this.scrollDelay = parseInt(this.getAttribute('data-scroll-delay'));
+            this.scrollTexts = Array.from(this.querySelectorAll('.js-header__btn-animate'));
+
+            document.addEventListener("DOMContentLoaded", (event) => this.tabs?.forEach((tab) => this.handleTabClick(tab)));
+
+            if(this.scrollTexts.length === 0) return;
+            this.scrollTexts.forEach((btn) => this.animateTextScroll(btn));
+            window.addEventListener('resize', () => this.scrollTexts.forEach((btn) => this.animateTextScroll(btn)));
+          }
+
+          async animateTextScroll(el) {
+            const elWrap = el.querySelector('.js-scroll-text-cover');
+            const elTextList = el.querySelectorAll('.js-scroll-text');
+            elWrap.style.height = `${elTextList[0].offsetHeight}px`;
+            elTextList[0].parentElement.style.transition = `${this.scrollSpeed}ms`;
+            elTextList.forEach((text) => {
+              text.style.height = `${text.offsetHeight}px`;
+            });
+
+            const startScrollAnimation = (timeStamp) => {
+              if (!this.animationStarted) {
+                this.animationStarted = true;
+                this.startTime = timeStamp;
+              }
+
+              let textScrollLoop = 0;
+              const currentTime = timeStamp - this.startTime;
+              const elTextListHeight = elTextList[0].offsetHeight;
+              const elTextListLastIndex = elTextList.length - 1;
+
+              let interval = Math.floor(currentTime / 2000);
+              if (interval === 0) interval = 0;
+              let transformValue;
+
+              if (interval % (elTextListLastIndex * 2) < elTextListLastIndex) {
+                transformValue = (interval % (elTextListLastIndex * 2)) * elTextListHeight;
+              } else {
+                transformValue = (elTextListLastIndex * 2 - interval % (elTextListLastIndex * 2)) * elTextListHeight;
+              }
+
+              elTextList.forEach((text, index) => {
+                elTextList[0].parentElement.style.transform = `translateY(${transformValue * -1}px)`;
+              });
+
+              requestAnimationFrame(startScrollAnimation);
+            }
+
+            requestAnimationFrame(startScrollAnimation);
+          }
+
+          handleTabClick(el) {
+            el.addEventListener('click', (event) => {
+              event.preventDefault();
+              const target = document.getElementById(el.getAttribute('href'));
+              if(!target) return;
+              window.scrollTo({
+                top: target.offsetTop - 220,
+                behavior: 'smooth'
+              });
+            });
+          }
+        }
+      )
+    }
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Page banner",
+  "class": "section--page-banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "narrow_container",
+      "label": "Narrow container",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Header Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background mobile"
+    },
+    {
+      "type": "select",
+      "id": "banner_height",
+      "label": "Banner height",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "adapt",
+          "label": "Adapt"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Custom banner height"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop",
+      "default": 300,
+      "unit": "px",
+      "step": 10,
+      "max": 700,
+      "min": 200
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile",
+      "default": 400,
+      "unit": "px",
+      "step": 10,
+      "max": 600,
+      "min": 200
+    },
+    {
+      "type": "color",
+      "id": "banner_color",
+      "label": "Content",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_background",
+      "id": "banner_overlay",
+      "label": "Background"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Sub Heading",
+      "default": "Banner sub heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "select",
+      "id": "text_style",
+      "label": "Text style",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": "Body"
+        },
+        {
+          "value": "enlarge-text",
+          "label": "Enlarge"
+        },
+        {
+          "value": "subtitle-text",
+          "label": "Subtitle"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enlarge_text",
+      "label": "t:actions.enlarge_text",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "align_text",
+      "label": "t:labels.text_alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:labels.alignments.left"
+        },
+        {
+          "value": "center",
+          "label": "t:labels.alignments.centered"
+        },
+        {
+          "value": "right",
+          "label": "t:labels.alignments.right"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "button_label",
+      "label": "Button label",
+      "info": "Use , to seperate list and animate text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Use element Id To enable Scroll To. Example \"#SectionId\", no spaces"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_enlarge",
+      "label": "Button enlarge",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "button_uppercase",
+      "label": "Button label uppercase",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "button_rounded",
+      "label": "Button round corners",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_background",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#812d2d"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page banner"
+    }
+  ]
+}
+{% endschema %}

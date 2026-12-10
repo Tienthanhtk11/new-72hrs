@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "christmas-hero-banner",
+      "settings": {}
+    },
+    "rich-text": {
+      "type": "rich-text",
+      "settings": {}
+    },
+    "text-columns": {
+      "type": "multicolumn",
+      "settings": {}
+    },
+    "promo-banner": {
+      "type": "christmas-promo-banner",
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "christmas-collection-grid",
+      "settings": {}
+    },
+    "decorations": {
+      "type": "christmas-decorations",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "rich-text",
+    "text-columns",
+    "promo-banner",
+    "product-grid",
+    "decorations"
+  ]
+}

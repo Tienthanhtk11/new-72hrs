@@ -1,0 +1,225 @@
+
+{{ 'difference-section.css' | asset_url | stylesheet_tag }}
+
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<style>
+  .difference-title {
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  }
+  .comparison-item {
+    color: {{ section.settings.text_color }};
+  }
+</style>
+
+<section class="difference-section section-{{ section.id }}-padding"  {% if section.settings.section_id != blank %}id="{{ section.settings.section_id | handleize }}"{% endif %}>
+  <div class="difference-section-new">
+  {% if section.settings.main_heading != blank or section.settings.sub_heading != blank %}
+    <div class="difference-title">
+        <h2 class="main-heading">{{ section.settings.main_heading }}</h2>
+        <p class="sub-heading">{{ section.settings.sub_heading }}</p>
+      </div>
+  {% endif %}
+
+    <div class="comparison-wrapper">
+      {% for block in section.blocks %}
+      <div class="comparison-item {{ block.type }}">
+        <div class="comparison-item--img">
+          <img src="{{ block.settings.bg_img |  img_url: 'master' }}" alt="">
+        </div>
+        <div class="comparison-item-content--title-img">
+          <div class="comparison-item-content--title">
+              <h3 class="item-title small-item-title ">{{ block.settings.title }}</h3>
+          </div>
+          <div class="images-and-content-wrap">
+            <div class="image-wrapper">
+              <img src="{{ block.settings.image |  img_url: 'master' }}" alt="{{ block.settings.title }}">
+            </div>
+            {% if block.settings.title != blank or block.settings.sub_title != blank or block.settings.description != blank %}
+              
+              <div class="comparison-item-content">
+                {% comment %} <h3 class="item-title small-hide">{{ block.settings.title }}</h3> {% endcomment %}
+                <h4 class="item-sub_title">{{ block.settings.sub_title }}</h4>
+                {% if block.settings.description != blank %}
+                  
+                  <div class="item-description">
+                    {{ block.settings.description }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+
+</section>
+
+{%- if section.settings.section_id != blank -%}
+  <div id="{{ section.settings.section_id }}"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      activateStickyForElement('{{ section.settings.section_id }}');
+
+      function activateStickyForElement(elementId) {
+        var targetElement = document.getElementById(elementId);
+        var header = document.querySelector('.{{ section.settings.section_id }}-js');
+
+        console.log("Element ID:", elementId);
+        console.log("Target Element:", targetElement);
+        console.log("Header Element:", header);
+
+        if (!targetElement) {
+          console.error("Error: Target element not found with ID:", elementId);
+          return;
+        }
+
+        if (!header) {
+          console.error("Error: Header element not found with class:", '.{{ section.settings.section_id }}-js');
+          return;
+        }
+
+        var offsetTop = targetElement.offsetTop;
+
+        function handleScroll() {
+          if (!header) return; // আবার চেক করা হলো
+          if (window.pageYOffset >= offsetTop) {
+            header.classList.add('active');
+          } else {
+            header.classList.remove('active');
+          }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+      }
+    });
+
+
+
+  </script>
+{%- endif -%} 
+
+
+{% schema %}
+{
+  "name": "Difference Section",
+  "settings": [
+    {
+    "type": "text",
+    "id": "section_id",
+    "label": "Unique section ID",
+    "info": "your-id"
+  },
+      
+    {
+      "type": "inline_richtext",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "What is the Difference?"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading",
+      "default": "Between 72HRS Fire Blanket and 72HRS Wool Fire Blanket?"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#E22B19"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "new_product_badge",
+      "name": "New Product Badge",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bg_img",
+          "label": "Background Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Wool Fire Blanket"
+        },
+        {
+          "type": "text",
+          "id": "sub_title",
+          "label": "Sub-Title",
+          "default": "Wool Fire Blanket"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Wrapping around individuals to protect them from flames; ideal for labs, welding, and industrial use.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Difference Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

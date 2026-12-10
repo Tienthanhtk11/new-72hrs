@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction | default: 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d2232a">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ page_title | escape }}{% unless page_title contains shop.name %} — {{ shop.name | escape }}{% endunless %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {% if settings.favicon != blank %}<link rel="icon" href="{{ settings.favicon | image_url: width: 32 }}" type="image/png">{% endif %}
+  {% render 'social-meta-tags' %}
+  {% render 'hreflang-tags' %}
+  {% style %}
+    {% for weight in (4..8) %}
+      {% assign font_asset = weight | times: 100 | prepend: 'ek-deluxe-outfit-' | append: '.woff2' %}
+      @font-face{font-family:Outfit;font-style:normal;font-weight:{{ weight | times: 100 }};font-display:swap;src:url({{ font_asset | asset_url }}) format('woff2')}
+    {% endfor %}
+    html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;background:#fff}html.ek-modal-open{overflow:hidden}
+    @media(min-width:1920px){html{font-size:clamp(16px,.833333333vw,32px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  {% endstyle %}
+  {{ content_for_header }}
+
+</head>
+<body class="template-collection template-collection-emergency-revision">
+  {{ content_for_layout }}
+  <noscript><style>.ek-collection .sim__filters{display:block;position:static}.ek-collection .sim__ftoggle,.ek-collection .sim__fdone,.ek-collection .sim__tabs-arrow,.ek-collection .cabout__more,.ek-collection .header__burger,.ek-collection .header__search-btn{display:none!important}.ek-collection .cabout__text{max-height:none!important;overflow:visible!important}.ek-collection .cabout__text::after{display:none}.ek-collection .mobile-nav{display:flex;flex-wrap:wrap}.ek-collection .header__search{display:flex}</style></noscript>
+</body></html>

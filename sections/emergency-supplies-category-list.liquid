@@ -1,0 +1,942 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .emergency-supplies-categories {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .page-width,
+  body.template-collection-emergency-supplies .adrelate-recommendations > .adrelate-page-width,
+  body.template-collection-emergency-supplies .adrelate-recommendations .product-recommendations-main {
+    width: calc(100% - 40px) !important;
+    max-width: 1280px !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__link {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    color: #000;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__media {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__image,
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__media .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__title {
+    display: block;
+    padding: 12px 8px 0;
+    font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__link:hover,
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__link:focus {
+    background: #f6f6f6;
+    border-color: #e4e4e4;
+    box-shadow: none;
+    color: #000;
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__link.is-active {
+    background: #f6f6f6;
+    border-color: #e4e4e4;
+    box-shadow: none;
+    color: #000;
+    transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__link.is-active:hover,
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__link.is-active:focus {
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__collection-heading {
+    position: relative;
+    height: 42px;
+    margin: 40px 0 0 325px;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__collection-title {
+    margin: 0;
+    color: #000;
+    font-family: Inter, var(--typeBasePrimary), var(--typeBaseFallback);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .emergency-supplies-categories__product-count {
+    position: absolute;
+    top: 66px;
+    left: 0;
+    z-index: 2;
+    margin: 0;
+    color: #6b6b6b;
+    font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  body.template-collection-emergency-supplies .adrelate-recommendations > .adrelate-h1,
+  body.template-collection-emergency-supplies .adrelate-recommendations .collection-selection-top,
+  body.template-collection-emergency-supplies .adrelate-recommendations .filter-count-container {
+    display: none !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .page-width {
+      width: 100% !important;
+      max-width: 1600px !important;
+      padding-right: var(--pageWidthPadding, 40px) !important;
+      padding-left: var(--pageWidthPadding, 40px) !important;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__grid {
+      grid-template-columns: repeat(6, 197px);
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__item,
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__link {
+      width: 197px;
+      max-width: 197px;
+      height: auto;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__link {
+      align-items: center;
+      gap: 12px;
+      min-height: 0;
+      padding: 8px;
+      border: 1px solid transparent;
+      box-sizing: border-box;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__title {
+      padding: 0;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: .595px;
+    }
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    column-gap: 60px;
+    align-items: start;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app > .page-width,
+  body.template-collection-emergency-supplies .trio-commerce-app > .category-select-container,
+  body.template-collection-emergency-supplies .trio-commerce-app > .hr-outer,
+  body.template-collection-emergency-supplies .trio-commerce-app > div:not([class]):not([id]),
+  body.template-collection-emergency-supplies .trio-commerce-app .flex-carousel-container-outer,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-category-title-container,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-category-container,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-category-list,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-collection-carousel,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-col-collection-button,
+  body.template-collection-emergency-supplies .trio-commerce-app #gullfoss_col_title {
+    display: none !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app > .gullfoss-filter-sort-container-outer {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app > .gullfoss-filter-sort-container-outer::before {
+    content: attr(data-emergency-title);
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: #000;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: none;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app > .gullfoss-main-grid-container {
+    display: contents;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-main-grid-left {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 280px !important;
+    height: auto !important;
+    align-self: start !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-main-grid-right {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    width: 100% !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-left > div:not(.product-count-heading-container) {
+    display: none;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 40px;
+    margin-left: auto;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-main-grid-left,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-container {
+    font-family: Inter, var(--typeBasePrimary), var(--typeBaseFallback);
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 280px;
+    padding: 0;
+    height: auto !important;
+    align-self: start;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .filter-position-left {
+    width: 280px !important;
+    max-width: 280px !important;
+    height: auto !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-outer-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-outer-block h3,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-outer-block h3.heading-font,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-outer-block h3.font-size-20 {
+    position: relative;
+    min-height: 27px;
+    margin: 0 !important;
+    padding: 2px 24px 2px 0 !important;
+    color: #000 !important;
+    font-family: Inter, var(--typeBasePrimary), sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    text-transform: capitalize !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-outer-block h3::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 1.5px solid #000;
+    border-left: 1.5px solid #000;
+    transform: rotate(45deg);
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-height: 24px;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item:last-of-type {
+    margin-bottom: 0 !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item:last-child,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item:has(+ .gullfoss-filter-show-more-button) {
+    margin-bottom: 0 !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item input.gullfoss-filter-checkbox {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label.body-font,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label.font-size-14 {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-height: 24px;
+    margin: 0 !important;
+    padding-left: 30px;
+    color: #000 !important;
+    font-family: Inter, var(--typeBasePrimary), sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    cursor: pointer;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    box-sizing: border-box;
+    transform: translateY(-50%);
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item input:checked + label::before {
+    background: #000;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item input:checked + label::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 10px;
+    height: 6px;
+    border-bottom: 2px solid #fff;
+    border-left: 2px solid #fff;
+    transform: translateY(-65%) rotate(-45deg);
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .sidebar-hr {
+    width: 100%;
+    height: 1px;
+    margin: 0 !important;
+    border: 0;
+    border-top: 1px solid #e8e8e1;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app #gullfoss_filter_outer_block_price,
+  body.template-collection-emergency-supplies .trio-commerce-app #gullfoss_filter_outer_block_available,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-show-more-button,
+  body.template-collection-emergency-supplies .trio-commerce-app [id^='gullfoss_filter_block_show_more_container'] {
+    display: none !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-reset-filter-container {
+    width: 100%;
+    margin: 0;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-reset-filter-button,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-reset-filter-button.body-font,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-reset-filter-button.font-size-14 {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px;
+    max-height: 48px;
+    margin: 0 !important;
+    padding: 12px 24px !important;
+    border: 1px solid #000 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-family: Inter, var(--typeBasePrimary), sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    box-sizing: border-box;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label.body-font,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-item label.font-size-14,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-sorting-label,
+  body.template-collection-emergency-supplies .trio-commerce-app .sorting-class,
+  body.template-collection-emergency-supplies .trio-commerce-app .sorting-class option,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-sorting-selector-container select,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-sorting-selector-container select option {
+    font-style: normal !important;
+  }
+
+  body.template-collection-emergency-supplies .trio-commerce-app .sorting-class,
+  body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-sorting-selector-container select {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 210px !important;
+    box-sizing: border-box !important;
+  }
+
+  @media screen and (max-width: 991px) {
+    body.template-collection-emergency-supplies .trio-commerce-app {
+      display: block;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app > .gullfoss-main-grid-container {
+      display: block;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-main-grid-left,
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-main-grid-right {
+      width: 100% !important;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    body.template-collection-emergency-supplies #shopify-section-{{ section.id }} {
+      display: none !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-main-grid-right,
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-grid-container {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-container-outer {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 20px !important;
+      width: auto !important;
+      margin: 0 -17px 20px !important;
+      padding: 0 !important;
+      border-bottom: 1px solid #e8e8e1;
+      background: #fff;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, .08);
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-container-outer::before {
+      margin: 0 17px !important;
+      font-size: 26px !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-container {
+      display: grid !important;
+      grid-template-columns: 44px minmax(0, 1fr) !important;
+      grid-template-areas:
+        'drawer categories'
+        'count right' !important;
+      gap: 16px 8px !important;
+      align-items: center !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 0 17px 18px !important;
+      box-sizing: border-box;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-left {
+      display: contents !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-left > div:not(.product-count-heading-container) {
+      grid-area: drawer;
+      display: block !important;
+      width: 44px !important;
+      height: 44px !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .filter-popup-button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 1px solid #000 !important;
+      border-radius: 0 !important;
+      background: #fff !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-mobile-category-pills {
+      grid-area: categories;
+      position: relative;
+      display: block !important;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .product-count-heading-container {
+      grid-area: count;
+      display: block !important;
+      align-self: center;
+      width: auto !important;
+      height: 15px !important;
+      min-height: 15px !important;
+      overflow: visible !important;
+      margin: 0 !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app #product_count,
+    body.template-collection-emergency-supplies .trio-commerce-app .product-count-heading {
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+      color: #8f8f8f !important;
+      white-space: nowrap;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-right {
+      grid-area: right;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 20px !important;
+      width: auto !important;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-sort-container-outer {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      width: auto !important;
+      margin: 0 !important;
+    }
+
+    body.template-collection-emergency-supplies.template-collection-ppe .trio-commerce-app .gullfoss-sort-container-outer::before {
+      font-style: normal !important;
+    }
+
+    body.template-collection-emergency-supplies.template-collection-ppe .trio-commerce-app .sorting-class,
+    body.template-collection-emergency-supplies.template-collection-ppe .trio-commerce-app .gullfoss-sorting-selector-container select {
+      width: 210px !important;
+      min-width: 210px !important;
+      max-width: 210px !important;
+      padding: 8px 34px 8px 12px !important;
+      border: 1px solid #333 !important;
+      background-position: right 10px center !important;
+      font-style: normal !important;
+      text-overflow: clip !important;
+      box-sizing: border-box !important;
+    }
+
+    body.template-collection-emergency-supplies.template-collection-ppe .trio-commerce-app .sorting-class option,
+    body.template-collection-emergency-supplies.template-collection-ppe .trio-commerce-app .gullfoss-sorting-selector-container select option {
+      font-style: normal !important;
+    }
+
+    body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-grid-select-container,
+    body.template-collection-emergency-supplies .trio-commerce-app .icon-container,
+    body.template-collection-emergency-supplies .trio-commerce-app #sorting_algo_label {
+      display: none !important;
+    }
+
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-filter-item,
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-filter-item label,
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-filter-item label.body-font,
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-filter-item label.font-size-14,
+    body.template-collection-emergency-supplies .filter-popup-container select,
+    body.template-collection-emergency-supplies .filter-popup-container select option {
+      font-style: normal !important;
+    }
+
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container .filter-popup-content,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container .gullfoss-filter-item,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container .gullfoss-filter-item label,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container .gullfoss-filter-item label.body-font,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container .gullfoss-filter-item label.font-size-14,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container .gullfoss-reset-filter-button,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container select,
+    body.template-collection-emergency-supplies.template-collection-ppe .filter-popup-container option {
+      font-style: normal !important;
+    }
+
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-reset-filter-button,
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-reset-filter-button.body-font,
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-reset-filter-button.font-size-14 {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      min-height: 52px !important;
+      height: 52px !important;
+      margin: 0 !important;
+      padding: 14px 18px !important;
+      border: 1px solid #d73630 !important;
+      border-radius: 0 !important;
+      background: #d73630 !important;
+      color: #fff !important;
+      font-family: Inter, var(--typeBasePrimary), sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      font-style: normal !important;
+      line-height: 1.4 !important;
+      letter-spacing: 0 !important;
+      text-align: center !important;
+      text-transform: none !important;
+      box-sizing: border-box !important;
+    }
+
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-reset-filter-button::before,
+    body.template-collection-emergency-supplies .filter-popup-container .gullfoss-reset-filter-button::after {
+      content: none !important;
+      display: none !important;
+    }
+  }
+
+  @media screen and (min-width: 1025px) {
+    body.template-collection-emergency-supplies .adrelate-recommendations {
+      margin-top: -8px !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .product-recommendations-main {
+      display: grid !important;
+      grid-template-columns: 280px 955px !important;
+      column-gap: 45px !important;
+      align-items: start !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .product-recommendations-header {
+      height: 48px !important;
+      min-height: 48px !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .product-recommendations-header > .adrelate-page-width {
+      height: 24px !important;
+      min-height: 24px !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .product-grid-container,
+    body.template-collection-emergency-supplies .adrelate-recommendations .collection {
+      width: 955px !important;
+      max-width: 955px !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .adrelate-grid.product-grid {
+      display: flex !important;
+      width: 955px !important;
+      max-width: 955px !important;
+      gap: 20px !important;
+      align-items: flex-start !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .adrelate-grid__item {
+      flex: 0 0 305px !important;
+      width: 305px !important;
+      max-width: 305px !important;
+    }
+
+    body.template-collection-emergency-supplies .adrelate-recommendations .adrelate-sort-bar {
+      padding-left: 325px !important;
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .emergency-supplies-categories {
+      padding: {{ section.settings.padding_top_mobile }}px 0 {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 12px;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__title {
+      padding-top: 10px;
+      font-size: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__collection-heading {
+      height: auto;
+      margin: 32px 0 0;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__product-count {
+      position: static;
+      margin-top: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .emergency-supplies-categories__collection-title {
+      font-size: 26px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="emergency-supplies-categories">
+  <div class="page-width">
+    <ul class="emergency-supplies-categories__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign card_collection = block.settings.collection
+          assign card_link = block.settings.link
+          if card_link == blank and card_collection != blank
+            assign card_link = card_collection.url
+          endif
+          assign card_title = block.settings.title | default: card_collection.title
+          assign card_image = block.settings.image | default: card_collection.image | default: card_collection.products.first.featured_image
+          assign current_collection_path = '/collections/' | append: collection.handle
+          assign is_active = false
+          if card_link == collection.url or card_link contains current_collection_path
+            assign is_active = true
+          endif
+        -%}
+        {%- if card_title != blank and card_link != blank -%}
+          <li class="emergency-supplies-categories__item" {{ block.shopify_attributes }}>
+            <a
+              class="emergency-supplies-categories__link{% if is_active %} is-active{% endif %}"
+              href="{{ card_link }}"
+              title="{{ card_title | escape }}"
+              {% if is_active %}aria-current="page"{% endif %}
+            >
+              <span class="emergency-supplies-categories__media">
+                {%- if card_image != blank -%}
+                  {{ card_image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '180, 260, 360, 480, 600',
+                      sizes: '(min-width: 1025px) 197px, (min-width: 769px) 25vw, 50vw',
+                      class: 'emergency-supplies-categories__image',
+                      alt: card_title
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </span>
+              <span class="emergency-supplies-categories__title">{{ card_title }}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.body.classList.add('template-collection-water');
+    var collectionHandle = {{ collection.handle | json }};
+
+    function syncNativeEmergencyGrid() {
+      var collectionFilter = document.querySelector('.collection-filter');
+      if (collectionFilter) collectionFilter.classList.add('collection-filter--water');
+
+      var gridWrapper = document.querySelector('.collection-grid__wrapper');
+      if (gridWrapper && !gridWrapper.querySelector('.collection-grid__title--emergency-supplies')) {
+        var heading = document.createElement('h2');
+        heading.className = 'collection-grid__title collection-grid__title--emergency-supplies';
+        heading.textContent = {{ collection.title | json }};
+        gridWrapper.insertBefore(heading, gridWrapper.firstChild);
+      }
+
+      var productGrid = document.getElementById('Huratips-Loop');
+      if (productGrid) productGrid.setAttribute('data-view', 'small');
+
+      document.querySelectorAll('.collection-filter__grid-view .grid-view-btn').forEach(function (button) {
+        button.classList.toggle('is-active', button.getAttribute('data-view') === 'small');
+      });
+    }
+
+    function selectCurrentEmergencyCollection() {
+      var app = document.querySelector('body.template-collection-emergency-supplies .trio-commerce-app');
+      if (!app || !collectionHandle || app.getAttribute('data-emergency-collection') === collectionHandle) return;
+
+      var buttons = app.querySelectorAll('.gullfoss-category-side-button');
+      var suffix = '_' + collectionHandle;
+      var currentButton = null;
+
+      for (var i = 0; i < buttons.length; i += 1) {
+        if (buttons[i].id && buttons[i].id.slice(-suffix.length) === suffix) {
+          currentButton = buttons[i];
+          break;
+        }
+      }
+
+      if (!currentButton || !currentButton.gullfoss_collection_class) return;
+
+      if (!currentButton.classList.contains('gullfoss-gray-out')) {
+        currentButton.click();
+      }
+
+      if (currentButton.gullfoss_collection_class.getCurrentCategoryHandle() === collectionHandle) {
+        app.setAttribute('data-emergency-collection', collectionHandle);
+      }
+    }
+
+    function syncEmergencyTitle() {
+      var target = document.querySelector('body.template-collection-emergency-supplies .trio-commerce-app > .gullfoss-filter-sort-container-outer');
+      if (target) {
+        target.setAttribute('data-emergency-title', {{ collection.title | json }});
+        target.setAttribute('data-ppe-title', {{ collection.title | json }});
+      }
+    }
+    function syncEmergencyMobile() {
+      var mobile = window.matchMedia('(max-width: 768px)').matches;
+      document.body.classList.toggle('template-collection-ppe', mobile);
+      if (!mobile) return;
+
+      var toolbar = document.querySelector('body.template-collection-emergency-supplies .trio-commerce-app .gullfoss-filter-sort-container');
+      var source = document.querySelector('#shopify-section-{{ section.id }} .emergency-supplies-categories__grid');
+      if (!toolbar || !source || toolbar.querySelector('.gullfoss-mobile-category-pills')) return;
+
+      var pills = document.createElement('div');
+      pills.className = 'gullfoss-mobile-category-pills';
+      var grid = source.cloneNode(true);
+      grid.className = 'ppe-category-list__grid';
+      grid.querySelectorAll('.emergency-supplies-categories__item').forEach(function (item) {
+        item.className = 'ppe-category-list__item';
+      });
+      grid.querySelectorAll('.emergency-supplies-categories__link').forEach(function (link) {
+        var isActive = link.classList.contains('is-active');
+        link.className = 'ppe-category-list__link' + (isActive ? ' is-active' : '');
+      });
+      grid.querySelectorAll('.emergency-supplies-categories__media').forEach(function (media) {
+        media.className = 'ppe-category-list__image-wrap';
+      });
+      grid.querySelectorAll('.emergency-supplies-categories__image').forEach(function (image) {
+        image.className = 'ppe-category-list__image';
+      });
+      grid.querySelectorAll('.emergency-supplies-categories__title').forEach(function (title) {
+        title.className = 'ppe-category-list__title';
+      });
+      pills.appendChild(grid);
+      toolbar.appendChild(pills);
+    }
+    function syncEmergencyFilters() {
+      var app = document.querySelector('body.template-collection-emergency-supplies .trio-commerce-app');
+      if (!app) return;
+      app.querySelectorAll('.gullfoss-filter-item label').forEach(function (label) {
+        label.textContent = (label.textContent || '').replace(/\s*\(\d+\)\s*$/, '').replace('®', '').trim();
+      });
+    }
+    function syncEmergencyUi() {
+      syncNativeEmergencyGrid();
+      selectCurrentEmergencyCollection();
+      syncEmergencyTitle();
+      syncEmergencyFilters();
+      syncEmergencyMobile();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncEmergencyUi);
+    } else {
+      syncEmergencyUi();
+    }
+    document.addEventListener('shopify:section:load', syncEmergencyUi);
+    setTimeout(syncEmergencyUi, 600);
+    setTimeout(syncEmergencyUi, 1600);
+    setTimeout(syncEmergencyUi, 2600);
+    window.addEventListener('resize', syncEmergencyMobile);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Emergency category list",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Mobile top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Mobile bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Optional when a collection is selected." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Emergency category list" }]
+}
+{% endschema %}

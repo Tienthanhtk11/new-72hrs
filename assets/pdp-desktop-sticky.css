@@ -1,0 +1,26 @@
+/**
+ * PDP desktop — căn theo 72hours.ca (production):
+ * - Theme gốc: cả 2 cột .product-single__sticky đều dùng position:sticky (theme.css), KHÔNG có file này trên store live.
+ * - Chrome: .grid__item { float:left } cùng phần tử với sticky khiến sticky không dính. Chuyển hàng sản phẩm sang flex + bỏ float.
+ * - KHÔNG đặt cột phải position:static (tránh lệch hành vi so với production).
+ * Chỉ min-width 769px. Chỉ #MainContent.
+ */
+@media only screen and (min-width: 769px) {
+  body.enhanced-product-scroll #MainContent .page-content--product,
+  body.enhanced-product-scroll #MainContent .product-section,
+  body.enhanced-product-scroll #MainContent .product-section .page-width,
+  body.enhanced-product-scroll #MainContent .product-section .product-grid__container {
+    overflow: visible !important;
+  }
+
+  body.enhanced-product-scroll #MainContent .product-section .product-grid__container.grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  body.enhanced-product-scroll #MainContent .product-section .product-grid__container.grid > .grid__item {
+    float: none !important;
+  }
+}

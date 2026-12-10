@@ -1,0 +1,86 @@
+<script>
+	var is_admin_interface={{ is_admin_interface }};
+	var template_name='{{ template.name }}';
+	var canonical_url='{{ canonical_url }}';
+	var request_path='{{ request.path }}';
+	var timerStart = Date.now();
+
+	var __engine_loaded=[];
+	var __engine_scriptspreloading=[];	
+	var __engine_scriptsloading=[];
+	var __engine_scriptsloaded=[];
+	var __engine_other=[];
+	var __engine_asyncloading=[];
+	var __engine_event=[];
+	var __engine_objects_queue = [];
+	var __engine_scripts_queue=[];
+	var __exceptions = [];
+
+	var shogun_page=false;
+
+	/* CONFIG_START */
+	console.log('%c Speed Optimization by SpeedUP.GURU ', 'background: #bada55; color: #000000');
+	console.log('build 4.05');
+
+	//textarea #1 - config
+	var engine = {}; engine.settings = {
+		'global': {
+			'debug': true,
+			'fend': {
+				'files': true,
+				'inline': true,
+			},
+			'l': 'NzJob3Vycy5jYWd0Z3RjTEEzQA=='
+			//,'l': ''
+		},
+		'__opt1': {'p': 1500,'s': 3500,'o': 2200,'a': 4500},
+		'__opt2': {'p': 100,'s': 150,'o': 100,'a': 3500}
+	}
+
+	if(template_name == 'collection')
+	{
+		engine.settings['__opt1']['p'] = 2700;
+	}
+
+	engine.settings["global"]['time'] = 1840633182;
+
+	//textarea #2 - queue
+	__engine_objects_queue['loaded'] = ['loaded', '__fend_hook_qbreaks'];
+	__engine_objects_queue['scriptspreloading'] = ['lazypreload'];
+	__engine_objects_queue['scriptsloading'] = ['recaptcha'];
+	__engine_objects_queue['scriptsloaded'] = [];
+	__engine_objects_queue['other'] = ['__fend_trekkie.integrations'];
+	__engine_objects_queue['event'] = ['buyitnow', 'video-native', '__app_searchserverapi', '__app_shopify_chat', '__app_stamped.io', '__fend_aaaaqqqq1'];
+
+	if(template_name == 'index')
+	{
+		__engine_objects_queue['event'].push('slideshow');
+	}
+
+	//textarea #3 - exceptions
+	__exceptions['js'] = [];
+	__exceptions['js']['preloading'] = ['vendor-scripts-v2.js', 'theme.js', 'custom.js'];
+	__exceptions['js']['app-preloading'] = [];
+	__exceptions['js']['class'] = ['__init'];
+	__exceptions['js']['id'] = [''];
+	__exceptions['js']['src'] = [];
+	__exceptions['js']['data-src'] = ['option_selection'];
+	__exceptions['js']['innerHTML'] = [
+		'var Shopify = Shopify',
+		'window.theme = window.theme',
+		'window.productStrings',
+		'window.ShopifyAnalytics = window.ShopifyAnalytics'
+	];
+
+	window.lazySizesConfig = {
+		init: true,
+		loadMode: 1,
+		loadHidden: false,
+		hFac: 0.5,
+		expFactor: 2,
+		ricTimeout: 150,
+		lazyClass: 'lazyload',
+		loadingClass: 'lazyloading',
+		loadedClass: 'lazyloaded'
+	};
+</script>

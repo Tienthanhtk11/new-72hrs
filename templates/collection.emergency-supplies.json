@@ -1,0 +1,447 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "title": "EMERGENCY SUPPLIES",
+        "title_size": 45,
+        "subheading": "After an emergency, you may need to survive on your own for several days. Being prepared means having your own food, water and other supplies to last for at least 72 hours and is a collection of basic items your household needs in the event of an emergency.",
+        "enable_popup": false,
+        "link": "#",
+        "link_text": "See All Products",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#d3232a",
+        "btn_text": "#ffffff",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/Banner5_a52688cd-4e92-499a-a1a6-594baa6b1ca3.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 50
+      }
+    },
+    "text_columns_slideshow_drNEVe": {
+      "type": "text-columns-slideshow",
+      "disabled": true,
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/shop_all_1_1.png",
+            "image_width": 500,
+            "title": "Shop All Emergency supplies",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/shop-all-emergency-supplies"
+          }
+        },
+        "text_block_NrygFA": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/emergency_kits_5e3c7ce6-cfe9-4b2f-8f1d-a45320a4e502.jpg",
+            "image_width": 500,
+            "title": "Emergency Kits",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/emergency-kits"
+          }
+        },
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/food_and_water.png",
+            "image_width": 500,
+            "title": "Food & Water",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/food-water"
+          }
+        },
+        "text_block_C96gMN": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Radio_communication_540x_jpg.png",
+            "image_width": 500,
+            "title": "Radio and Communication",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/radio-and-communication"
+          }
+        },
+        "text_block_ker89B": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Background.png",
+            "image_width": 500,
+            "title": "Emergency Blanket",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/10-can"
+          }
+        },
+        "1652957950c61bad10-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Background_1.png",
+            "image_width": 500,
+            "title": "Flashlights and Lighting",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/flashlights-and-lighting"
+          }
+        },
+        "1652957950c61bad10-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/fire_blanket.png",
+            "image_width": 500,
+            "title": "Fire Blankets",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/fire-blanket"
+          }
+        },
+        "text_block_KTQ3B4": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/fire_starting_kit_d97f453c-d0d0-4e3c-8517-568363d7cd37.jpg",
+            "image_width": 420,
+            "title": "Fire Starting Kit",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/fire-starting-kit"
+          }
+        },
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Tube_Tent_1.png",
+            "image_width": 650,
+            "title": "Shelter",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/shelter"
+          }
+        },
+        "cd0a4443-dd64-461b-8edd-0507ef95783e": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/GenesisBasecampsystemmain_1.png",
+            "image_width": 420,
+            "title": "Cooking",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/cooking"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Link_1.png",
+            "image_width": 650,
+            "title": "Pet Emergency Supplies",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/pet-emergency-supplies"
+          }
+        },
+        "040a8928-625f-49b5-9d47-db984621e90e": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/storage_7411d9a3-4fbf-49f8-978a-5a6cb6c051f6.jpg",
+            "image_width": 650,
+            "title": "Storage",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/storage"
+          }
+        },
+        "text_block_GkMBCE": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/rain_poncho.jpg",
+            "image_width": 650,
+            "title": "Rain Poncho",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/rain-poncho"
+          }
+        },
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/rabbit_hole.jpg",
+            "image_width": 650,
+            "title": "Portable Toilet",
+            "title_top": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/toilet"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "text_block_NrygFA",
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d",
+        "text_block_C96gMN",
+        "text_block_ker89B",
+        "1652957950c61bad10-1",
+        "1652957950c61bad10-2",
+        "text_block_KTQ3B4",
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc",
+        "cd0a4443-dd64-461b-8edd-0507ef95783e",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82",
+        "040a8928-625f-49b5-9d47-db984621e90e",
+        "text_block_GkMBCE",
+        "1f41ca78-89d7-4ec7-9026-823a9e711124"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "grid-width": "7",
+        "grid-mobile-width": "2",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": false,
+        "enable_outline": false,
+        "enable_slideshow": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "emergency_categories": {
+      "type": "emergency-supplies-category-list",
+      "blocks": {
+        "emergency_supplies": { "type": "category", "settings": { "image": "shopify://shop_images/shop_all_1_1.png", "title": "Emergency Supplies", "link": "shopify://collections/shop-all-emergency-supplies" } },
+        "radio_communication": { "type": "category", "settings": { "image": "shopify://shop_images/Radio_communication_540x_jpg.png", "title": "Radio and Communication", "link": "shopify://collections/radio-and-communication" } },
+        "emergency_blanket": { "type": "category", "settings": { "image": "shopify://shop_images/Background.png", "title": "Emergency Blanket", "link": "shopify://collections/emergency-blanket" } },
+        "wool_blanket": { "type": "category", "settings": { "title": "Wool Blanket", "link": "shopify://collections/wool-blanket" } },
+        "flashlights": { "type": "category", "settings": { "image": "shopify://shop_images/Background_1.png", "title": "Flashlights and Lighting", "link": "shopify://collections/flashlights-and-lighting" } },
+        "fire_starting": { "type": "category", "settings": { "image": "shopify://shop_images/fire_starting_kit_d97f453c-d0d0-4e3c-8517-568363d7cd37.jpg", "title": "Fire Starting Kit", "link": "shopify://collections/fire-starting-kit" } },
+        "emergency_shelter": { "type": "category", "settings": { "image": "shopify://shop_images/Tube_Tent_1.png", "title": "Emergency Shelter", "link": "shopify://collections/shelter" } },
+        "tick_kit": { "type": "category", "settings": { "title": "Tick Kit", "link": "shopify://collections/tick-kit" } },
+        "storage": { "type": "category", "settings": { "image": "shopify://shop_images/storage_7411d9a3-4fbf-49f8-978a-5a6cb6c051f6.jpg", "title": "Storage", "link": "shopify://collections/storage" } },
+        "rain_poncho": { "type": "category", "settings": { "image": "shopify://shop_images/rain_poncho.jpg", "title": "Rain Poncho", "link": "shopify://collections/rain-poncho" } },
+        "portable_toilet": { "type": "category", "settings": { "image": "shopify://shop_images/rabbit_hole.jpg", "title": "Portable Toilet", "link": "shopify://collections/toilet" } }
+      },
+      "block_order": ["emergency_supplies", "radio_communication", "emergency_blanket", "wool_blanket", "flashlights", "fire_starting", "emergency_shelter", "tick_kit", "storage", "rain_poncho", "portable_toilet"],
+      "settings": { "padding_top": 40, "padding_bottom": 40, "padding_top_mobile": 24, "padding_bottom_mobile": 24 }
+    },
+    "17310943273693eb2c": {
+      "type": "apps",
+      "disabled": true,
+      "blocks": {
+        "adrelate_beta_product_recommendations_YMpzG3": {
+          "type": "shopify://apps/adrelate-beta/blocks/product-recommendations/f2a62e29-0fb0-4634-ac06-a04dbc6b4d0a",
+          "disabled": true,
+          "settings": {
+            "gullfoss_title": "Recommended products",
+            "rows_per_page": 4,
+            "columns_desktop": 4,
+            "columns_mobile": "2",
+            "scroll_type": "endless-scroll",
+            "collection_tabs_position": "top",
+            "collection_list": [
+              "featured",
+              "shop-all-emergency-supplies",
+              "emergency-kits",
+              "food",
+              "radio-and-communication",
+              "flashlights-and-lighting",
+              "fire-blanket",
+              "fire-starting-kit",
+              "shelter",
+              "cooking",
+              "pet-emergency-supplies",
+              "storage",
+              "rain-poncho"
+            ],
+            "collection_list_concat": [],
+            "merged_title": "Mega Collection",
+            "enable_filtering": true,
+            "filter_type": "left",
+            "prefilter_tags": "",
+            "recently_viewed": false,
+            "show_secondary_image": false,
+            "compare_at_price": false,
+            "show_vendor": false,
+            "show_rating": false,
+            "custom_card": true,
+            "show_out_of_stock": false,
+            "enable_sorting": true,
+            "use_best_selling_sort": false
+          }
+        },
+        "trio_commerce_72_hours_gullfoss_col_N7V7ek": {
+          "type": "shopify://apps/tc-72-hours-ca/blocks/gullfoss-col/b421c2a3-e777-4ac1-9214-52c5fd2d7e55",
+          "settings": {
+            "gullfoss_title": "Emergency Supplies",
+            "collection_list": [
+              "shop-all-emergency-supplies",
+              "radio-and-communication",
+              "emergency-blanket",
+              "wool-blanket",
+              "flashlights-and-lighting",
+              "fire-starting-kit",
+              "shelter",
+              "tick-kit",
+              "storage",
+              "rain-poncho",
+              "toilet"
+            ],
+            "recently_viewed": false,
+            "recommended": true,
+            "custom_product_category_handle": "Custom Product Category",
+            "custom_product_list": [],
+            "custom_collection_category_handle": "Custom Collection Category!",
+            "custom_collection_list": [],
+            "category_position": "top",
+            "products_per_page": 50,
+            "load_strategy": "load_button",
+            "out_of_stock": true,
+            "default_sort_algo": "date-dec",
+            "filter_position": "left",
+            "app_font": "inter_n4",
+            "capatilize_category_headings": true,
+            "button_color": "#d73630",
+            "left_arrow_image": "shopify://shop_images/app_arrow_left.png",
+            "right_arrow_image": "shopify://shop_images/app_arrow.png",
+            "tag_filtering": "Gluten Free",
+            "custom_scroll_code": "this.ajaxinate = new Ajaxinate({  // For 72 Hours\n      container: '#gullfoss_col_page_container_{{block.id}}',\n    });",
+            "custom_styling": "<style>\n.trio-commerce-app .page-width {\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-filter-sort-container {\n  width: 100%;\n}\n\n.trio-commerce-app img {\n  vertical-align: middle;\n}\n\n.trio-commerce-app .gullfoss-main-grid-container {\n  column-gap: 20px;\n}\n\n.trio-commerce-app .gullfoss-main-grid-left {\n  width: 20%;\n  position: sticky;\n  top: 0;\n  height: 100%;\n}\n\n.trio-commerce-app .gullfoss-main-grid-right {\n  flex: 1 1 auto;\n}\n\n.trio-commerce-app .filter-position-left {\n  width: 100%;\n  max-width: 100%;\n}\n\n.trio-commerce-app .gullfoss-filter-outer-block {\n  width: 100%;\n}\n\n.trio-commerce-app .sidebar-hr {\n  width: 100%;\n  transform: translate(0);\n}\n\n.trio-commerce-app .gullfoss-category-item label {\n  margin-bottom: 0.25em;\n}\n\n.trio-commerce-app .gullfoss-category-title-container {\n  margin-top: 20px;\n}\n\n.trio-commerce-app .gullfoss-filter-item label {\n  font-size: var(--typeBaseSize);\n}\n\n.trio-commerce-app .gullfoss-filter-item input[type='checkbox']:not(:checked) + label {\n  font-weight: 500;\n}\n\n.trio-commerce-app .gullfoss-filter-item label::before {\n  min-width: 17px;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:focus, \n.trio-commerce-app .gullfoss-category-side-button:focus-visible {\n  border: none;\n  outline: none;\n}\n\n.trio-commerce-app .gullfoss-category-side-button {\n  color: rgba(var(--color-foreground), 1);\n  /* font-size: var(--typeBaseSize); */\n  text-transform: capitalize;\n  white-space: normal;\n  text-align: left;\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:not(.gullfoss-gray-out) {\n  font-weight: 500;\n}\n\n.trio-commerce-app .active-filter-hr {\n  width: 100%;\n  transform: translate(0);\n  -webkit-transform: translate(0);\n  -moz-transform: translate(0);\n  -ms-transform: translate(0);\n  -o-transform: translate(0);\n}\n\n.trio-commerce-app .active-filter-item {\n  border: none;\n  max-width: 100%;\n  color: var(--colorBody);\n}\n\n.trio-commerce-app .active-filter-item h4 {\n  margin: 0;\n  padding: 7px 15px;\n}\n\n.trio-commerce-app .slide-container .slider-track {\n  height: 5px;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"] {\n  border: 0;\n  padding: 1px 0;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  height: 5px;\n  appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track {\n  -moz-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  -webkit-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-thumb {\n  appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .gullfoss-grid-container {\n  padding: 10px 0;\n}\n\n@media screen and (max-width: 768px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(2, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 769px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(3, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 1025px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(4, 1fr) !important;\n  }\n}\n\n.trio-commerce-app .flex-carousel-container-outer {\n  width: 100%;\n  margin: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button {\n  height: 3rem;\n  border-radius: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out) {\n  color: white;\n  border-color: transparent;\n  background-color: #333333;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out):hover {\n  background-color: #d73630;\n}\n</style><style>\n.trio-commerce-app .page-width {\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-filter-sort-container {\n  width: 100%;\n}\n\n.trio-commerce-app img {\n  vertical-align: middle;\n}\n\n.trio-commerce-app .gullfoss-main-grid-container {\n  column-gap: 20px;\n}\n\n.trio-commerce-app .gullfoss-main-grid-left {\n  width: 20%;\n}\n\n.trio-commerce-app .gullfoss-main-grid-right {\n  flex: 1 1 auto;\n}\n\n.trio-commerce-app .filter-position-left {\n  width: 100%;\n  max-width: 100%;\n}\n\n.trio-commerce-app .gullfoss-filter-outer-block {\n  width: 100%;\n}\n\n.trio-commerce-app .sidebar-hr {\n  width: 100%;\n  transform: translate(0);\n}\n\n.trio-commerce-app .gullfoss-category-item label {\n  margin-bottom: 0.25em;\n}\n\n.trio-commerce-app .gullfoss-category-title-container {\n  margin-top: 20px;\n}\n\n.trio-commerce-app .gullfoss-filter-item label {\n  font-size: var(--typeBaseSize);\n}\n\n.trio-commerce-app .gullfoss-filter-item input[type='checkbox']:not(:checked) + label {\n  font-weight: 500;\n}\n\n.trio-commerce-app .gullfoss-filter-item label::before {\n  min-width: 17px;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:focus, \n.trio-commerce-app .gullfoss-category-side-button:focus-visible {\n  border: none;\n  outline: none;\n}\n\n.trio-commerce-app .gullfoss-category-side-button {\n  color: rgba(var(--color-foreground), 1);\n  /* font-size: var(--typeBaseSize); */\n  text-transform: capitalize;\n  white-space: normal;\n  text-align: left;\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:not(.gullfoss-gray-out) {\n  font-weight: 500;\n}\n\n.trio-commerce-app .active-filter-hr {\n  width: 100%;\n  transform: translate(0);\n  -webkit-transform: translate(0);\n  -moz-transform: translate(0);\n  -ms-transform: translate(0);\n  -o-transform: translate(0);\n}\n\n.trio-commerce-app .active-filter-item {\n  border: none;\n  max-width: 100%;\n  color: var(--colorBody);\n}\n\n.trio-commerce-app .active-filter-item h4 {\n  margin: 0;\n  padding: 7px 15px;\n}\n\n.trio-commerce-app .slide-container .slider-track {\n  height: 5px;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"] {\n  border: 0;\n  padding: 1px 0;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  height: 5px;\n  appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track {\n  -moz-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  -webkit-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-thumb {\n  appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .gullfoss-grid-container {\n  padding: 10px 0;\n}\n\n@media screen and (max-width: 768px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(2, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 769px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(3, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 1025px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(4, 1fr) !important;\n  }\n}\n\n.trio-commerce-app .flex-carousel-container-outer {\n  width: 100%;\n  margin: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button {\n  height: 3rem;\n  border-radius: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out) {\n  color: white;\n  border-color: transparent;\n  background-color: #333333;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out):hover {\n  background-color: #d73630;\n}\n</style>",
+            "default_style": false,
+            "debug_mode": false
+          }
+        }
+      },
+      "block_order": [
+        "adrelate_beta_product_recommendations_YMpzG3",
+        "trio_commerce_72_hours_gullfoss_col_N7V7ek"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": false,
+        "disable_redeem_rewards": false
+      }
+    },
+    "1652966630862572ad": {
+      "type": "rich-text",
+      "blocks": {
+        "1652966629d3cac1f0-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<p>Preparation is the key to facing any disaster or emergency. In order to survive, and be ready, you will need to have an emergency preparedness plan. Keep in mind the importance of food, water, shelter, and light in mind when selecting your emergency supplies as basic services such as electricity, gas, water, sewage treatment, and telephones may be cut off for days or longer. At 72HOURs, we offer a comprehensive inventory of essential survival and emergency preparedness tools and supplies for you to handle any emergency. We also offer pre-packed essential and deluxe emergency kits for individuals, families, and groups, which will help you focus on preparing for your own preparedness needs.<br/></p><p><br/>A core component of your emergency preparations should focus on obtaining the basic tools and emergency supplies that are ready and stocked. Basic provisions such as food should be included to ensure proper nutrition during times of emergency or after a natural disaster. Water, as a critical part of the essence of life, should be included as well as water treatment solution. While a person can survive several days without food, inadequate hydration can lead to death. At 72HOURS, we offer a diverse inventory of water rations, water filtration, and water storage options to assist you with your emergency preparedness plans.<br/></p><p><br/>In times of emergency or disaster, power sources can become a premium resource. That is why your emergency gear should include a reliable flashlight and other alternative power sources. Seeing your way in an emergency can help you find your way and prevent further accidents from occurring. Shelter and warmth options should also be considered, especially for evacuation or outdoor adventures. A durable sleeping bag and a portable tent will provide you the shelter you will need for outdoor emergencies.</p><p><br/>When disaster or emergencies occur, there is little time to gather yourself. Having an emergency kit that is packed and ready to go will allow you to have the necessary food, water, shelter, and light you will need to survive for several days. By making sure you have an emergency plan and a complete emergency pack for your entire family, you can be ready to face any disaster or emergency. With our 72HOURS essential and deluxe emergency kits, you can find it easy to be prepared for everyday emergencies or natural disasters.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "1652966629d3cac1f0-1"
+      ],
+      "settings": {
+        "align_text": "left",
+        "narrow_column": false,
+        "color_scheme": "none",
+        "divider": false
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": false,
+        "category_link_style": "none",
+        "enable_collection_category_button": false,
+        "category_list": ""
+      }
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "text_columns_slideshow_drNEVe",
+    "emergency_categories",
+    "main-collection",
+    "17310943273693eb2c",
+    "1652966630862572ad",
+    "recently-viewed"
+  ]
+}

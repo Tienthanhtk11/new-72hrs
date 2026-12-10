@@ -1,0 +1,281 @@
+
+.section--loyalty-banner {
+  position: relative;
+}
+
+.section--loyalty-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.loyalty-banner {
+  --box-content-offset: 20px;
+  max-width: var(--loyalty-banner-container, 1920px);
+  position: relative;
+  margin: 0 auto;
+}
+
+.loyalty--media {
+  position: relative;
+  z-index: 1;
+}
+
+.loyalty--media::before {
+  content: '';
+  display: block;
+  padding-top: var(--image-ratio);
+}
+
+.loyalty--media > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loyalty-banner--content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.loyalty-banner--content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.loyalty--heading {
+  display: inline-block;
+  position: relative;
+  font-size: 32px;
+  line-height: 1.21;
+  font-weight: var(--typeBaseWeight);
+  font-family: var(--typeBasePrimary);
+  padding: 12px var(--box-content-offset);
+  color: var(--color-heading);
+}
+
+.loyalty--heading strong {
+  font-family: var(--font-inter-bold);
+  font-weight: var(--typeHeaderNavWeight);
+}
+
+.loyalty--heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%);
+  z-index: 1;
+}
+
+.loyalty--heading::before {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  background-color: var(--color-heading-bg);
+}
+
+.loyalty--heading > span {
+  position: relative;
+  z-index: 3;
+}
+
+.loyalty-content--box {
+  padding-left: var(--box-content-offset);
+}
+
+.loyalty--side-content {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 900;
+  font-family: var(--font-inter-bold);
+}
+
+.loyalty--side__content {
+  display: flex;
+  /* flex-wrap: wrap; */
+  column-gap: 15px;
+}
+
+.loyalty-align-vertical--middle {
+  align-items: center;
+}
+
+.loyalty-align-vertical--bottom {
+  align-items: end;
+}
+
+.loyalty--side__content .loyalty--content {
+  flex: 1 1 auto;
+}
+
+.loyalty--side__content + .loyalty--side__content {
+  margin-top: 10px;
+}
+
+.loyalty--content {
+  line-height: 1.3;
+  letter-spacing: 0.84px;
+}
+
+.loyalty--content strong {
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-family: var(--font-inter-bold);
+}
+
+.loyalty--content em {
+  font-size: 10px;
+}
+
+.loyalty--content strong ~ em {
+  display: block;
+  margin-top: -5px;
+}
+
+@media screen and (min-width: 490px) {
+  .loyalty--media {
+    min-height: 300px;
+  }
+}
+
+/* @media screen and (min-width: 769px) {
+  .loyalty--side-content {
+    font-size: 44px;
+  }
+} */
+
+@media screen and (min-width: 1025px) {
+  .loyalty-banner {
+    --box-content-offset: 30px;
+  }
+
+  .loyalty--heading {
+    font-size: 44px;
+    margin-bottom: 30px;
+  }
+
+  .loyalty--side-content {
+    font-size: 50px;
+  }
+
+  .loyalty--content strong {
+    font-size: 24px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .loyalty-banner {
+    --box-content-offset: 50px;
+    position: relative;
+  }
+
+  .loyalty--heading {
+    font-size: 64px;
+    margin-bottom: 50px;
+  }
+
+  .loyalty--side-content {
+    font-size: 60px;
+  }
+
+  .loyalty--content em {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+
+  .loyalty--content strong {
+    font-size: 32px;
+  }
+  .loyalty--content  {
+    font-size: 32px;
+    font-weight: 800;
+  }
+}
+
+@media screen and (min-width: 1700px) {
+  .loyalty-banner {
+    --box-content-offset: 120px;
+  }
+}
+
+@media screen and (min-width: 1900px) {
+  .loyalty-banner {
+    --box-content-offset: 175px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .loyalty--heading {
+    font-size: 24px;
+    padding-right: calc(var(--box-content-offset) * 2);
+  }
+
+  .loyalty--heading strong {
+    display: block;
+  }
+
+  .loyalty--side__content {
+    column-gap: 10px;
+  }
+
+  .loyalty--side-content {
+    font-size: 24px;
+  }
+
+  .loyalty--content strong {
+    /* font-size: 14px; */
+    font-size: 10px;
+    font-size: 16px;
+  }
+
+  .loyalty--content em {
+    font-size: 7px;
+    max-width: 160px;
+  }
+
+  .loyalty--content strong ~ em {
+    margin-top: -3px;
+  }
+
+
+  .loyalty-banner--content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    margin-top: 19px;
+}
+
+
+.loyalty--content{
+  font-weight: 800;
+
+}
+
+.loyalty--content em {
+  font-size: 7px;
+  max-width: 100%;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.custom--3 .loyalty--content strong {
+  display: block;
+}
+
+}

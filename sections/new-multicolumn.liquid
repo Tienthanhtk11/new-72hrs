@@ -1,0 +1,444 @@
+
+{{ 'component-custom-grid.css' | asset_url | stylesheet_tag }}
+
+
+
+<style>
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --testimonial-bg: {{ section.settings.bg_color }};
+    --testimonial-title: {{ section.settings.title_color }};
+    --testimonial-card-bg: {{ section.settings.card_color_bg }};
+    --testimonial-text: {{ section.settings.card_text_color }};
+    --testimonial-ratings: {{ section.settings.card_ratings_color }};
+  }
+
+  .new-multicolumn-img {
+    border: 3px solid #D73630;
+    display: flex;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.new-multicolumn-heading {
+    color: #D73630;
+}
+.new-multicolumn-content-wrap {
+    margin-top: 20px;
+}
+.new-multicolumn-content-wrap ul {
+    line-height: normal;
+    font-size: 14px;
+}
+.new-multicolumn-heading h3 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 600;
+}
+
+
+.new-multicolumn-wrap .custom-grid--heading strong  {
+ display: block;
+}
+.custom-grid--columns.custom-grid--columns--wrap .new-multicolumn-wrap .custom-grid--header .custom-grid--heading {
+  font-family: var(--typeHeaderPrimary),var(--typeHeaderFallback);
+  margin-bottom: 40px;
+}
+
+
+</style>
+
+
+{% liquid
+  assign enable_review = false
+  assign review_product = all_products[section.settings.review_product]
+  if section.settings.enable_review and review_product != blank
+    assign enable_review = true
+  endif
+
+  assign columns_mobile = 'one-whole'
+  if section.settings.columns_mobile == '2'
+    assign columns_mobile = 'one-half'
+  endif
+
+  assign columns_desktop = 'one-whole'
+  case section.settings.columns_desktop
+    when 2
+      assign columns_desktop = 'one-half'
+    when 3
+      assign columns_desktop = 'one-third'
+    when 4
+      assign columns_desktop = 'one-quarter'
+  endcase
+%}
+
+<div class="page-width new-multicolumn-wrap  section-{{ section.id }}-padding custom-grid-slider-wrap  gggg" {% if
+        section.settings.section_id != blank %}id="custom-{{ section.settings.section_id | handleize }}-js"{% endif %}>
+  {% if section.settings.subheading != blank or section.settings.heading != blank or enable_review %}
+    <div class="custom-grid--header text-{{ section.settings.align_header_content }}{% if section.settings.below_heading %} custom-grid--heading-top{% endif %}">
+      {% if section.settings.subheading != blank %}
+        <h3 class="custom-grid--subheading">{{ section.settings.subheading }}</h3>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="custom-grid--heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if enable_review %}
+        <div class="custom-grid--review grid--ratings">
+          <span
+            class="stamped-product-reviews-badge"
+            data-id="{{ review_product.id }}"
+            data-product-sku="{{ review_product.selected_or_first_available_variant.sku }}"
+            data-product-type="{{ review_product.type }}"
+            data-product-title="{{ review_product.title }}"
+            data-product-sku="{{ product.selected_or_first_available_variant.sku }}"
+            style="display:block;">
+          </span>
+          <a href="#stamped-main-widget" class="link--overlay js-scroll-into-view"></a>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if section.blocks.size > 0 %}
+    {% liquid
+      assign enable_swiper = false
+      if section.settings.swiper_desktop and section.settings.swiper_mobile
+        assign enable_swiper = true
+      endif
+
+      assign swiper_mobile = section.settings.swiper_mobile
+      assign swiper_desktop = section.settings.swiper_desktop
+    %}
+    <swiper-component-tt
+      class="swiper-component-tt"
+      data-swiper="{{ enable_swiper }}"
+      data-swiper-mobile="{{ section.settings.swiper_mobile }}"
+      data-swiper-desktop="{{ section.settings.swiper_desktop }}"
+      data-columns-desktop="{{ section.settings.columns_desktop }}"
+      data-columns-mobile="{{ section.settings.columns_mobile }}"
+    >
+      <div
+        class="custom-grid--wrap{% if swiper_mobile or swiper_desktop %} swiper{% endif %} {% unless swiper_desktop %} desktop-swiper-off{% endunless %}"
+        {% if swiper_mobile or swiper_desktop %}
+          id="Swiper-{{ section.id }}"
+        {% endif %}
+      >
+        <div class="custom-grid--list{% if swiper_mobile or swiper_desktop %} swiper-wrapper{% endif %}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'column' %}
+                <div class="custom-grid--column {{ columns_mobile }} medium-up--{{ columns_desktop }}{% if swiper_mobile or swiper_desktop %} swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+                  <div class="grid-column--inner--custom">
+                    <div class="new-multicolumn-img">
+                      <div class="new-multicolumn-img-wrap" >
+                        <img style=" height:{{ block.settings.image_width }}px;" src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.product.title}}">
+                      </div>
+
+                        <div class="new-multicolumn-heading">
+                          <h3>{{ block.settings.heading }}</h3>
+                        </div>
+                    </div>
+                    <div class="new-multicolumn-content-wrap">
+                      {{ block.settings.content }}
+                  </div>
+                </div>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+      <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination{% unless section.settings.enable_pagination %} swiper-pagination--hidden{% endunless %}"></div>
+
+      <div class="swiper-buttons">
+        <div id="SwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev medium-hide large-up-hide">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-prev">
+            <path d="M16 28L3 15L16 2" stroke="currentColor" stroke-width="4"/>
+          </svg>
+        </div>
+        <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next medium-hide large-up-hide">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-next">
+            <path d="M2 2L15 15L2 28" stroke="currentColor" stroke-width="4"/>
+          </svg>
+        </div>
+      </div> 
+
+    </swiper-component-tt>
+  {% endif %}
+  
+</div>
+
+
+
+<script src="{{ 'swiper-component.js' | asset_url }}" defer="defer"></script>
+
+{% comment %} 
+{%- if section.settings.section_id != blank -%}
+  <div id="{{ section.settings.section_id }}"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+      // Call the function with the ID of the target element
+      activateStickyForElement('{{ section.settings.section_id }}');
+
+      function activateStickyForElement(elementId) {
+        var targetElement = document.getElementById(elementId);
+        var header = document.querySelector('.{{ section.settings.section_id }}-js');
+
+        // Get the offset position of the target element
+        var offsetTop = targetElement.offsetTop;
+
+        // Function to handle scroll events
+        function handleScroll() {
+          if (window.pageYOffset >= offsetTop) {
+            // Add a class to the header when scrolled to or past the target element
+            header.classList.add('active');
+          } else {
+            // Remove the class when scrolled above the target element
+            header.classList.remove('active');
+          }
+        }
+        // Add scroll event listener to window
+        window.addEventListener('scroll', handleScroll);
+      }
+    });
+  </script>
+{%- endif -%} 
+{% endcomment %}
+
+<script>
+  const elementsToScroll = document.querySelectorAll('.js-scroll-into-view');
+  const targetElement = document.querySelector('#stamped-main-widget');
+
+  if(elementsToScroll.length == 0 || !targetElement) return;
+  // Smooth scroll for each element in elementsToScroll
+  elementsToScroll.forEach(element => {
+    element.addEventListener('click', () => {
+      element.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Smooth scroll for the target element
+  targetElement.addEventListener('click', () => {
+    targetElement.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "New multicolumn slider",
+  "class": "custom-grid--columns custom-grid--swiper custom-grid--columns--wrap",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Sub heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "below_heading",
+      "label": "Heading top",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_review",
+      "label": "Show review",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "review_product",
+      "label": "Review product"
+    },
+    {
+      "type": "select",
+      "id": "align_header_content",
+      "label": "Align header content",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns per row desktop",
+      "default": 4,
+      "step": 1,
+      "max": 4,
+      "min": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "swiper_desktop",
+      "label": "Swiper desktop",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row mobile",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 columns"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "swiper_mobile",
+      "label": "Swiper mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Swiper controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pagination",
+      "label": "Swiper pagination",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Columns"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_columns_review",
+      "label": "Show review on columns",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Unique section ID",
+      "info": "your-id"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "transparent"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Column",
+      "type": "column",
+      "settings": [
+        
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "label": "t:sections.text-columns.blocks.column.settings.image_width.label",
+          "default": 100,
+          "min": 60,
+          "max": 650,
+          "step": 10,
+          "unit": "px"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Column title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New multicolumn slider",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

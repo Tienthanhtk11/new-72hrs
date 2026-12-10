@@ -1,0 +1,163 @@
+.product-section.template-product-bzk-product-template[data-product-template="bzk-product-template"] {
+  --bzk-accent: #16a34a;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-pdp {
+  container-type: inline-size;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-order-controls .flxwrap__qty {
+  display: grid !important;
+  grid-template-columns: minmax(0, 201fr) minmax(0, 221fr) !important;
+  width: 100% !important;
+  max-width: 439px !important;
+  gap: 17px !important;
+  justify-content: start !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-order-controls .flxwrap__qty > .product__quantity {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-order-controls .qty__wrapper,
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-order-controls .ttlholder #sliderttl {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  box-sizing: border-box !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-table__title {
+  margin: 0 0 22px !important;
+  color: #c00 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls label:has(input[value="subscription"])::before {
+  content: "Save 5%" !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .bzk-subscription-copy {
+  margin: 16px 0 0 !important;
+  color: #374151 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-delivery-options__choices {
+  min-width: 0 !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls .subscription-delivery-options__choice span {
+  min-width: 0 !important;
+  padding-inline: 8px !important;
+  white-space: normal !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-subscriber-offer,
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] #savdtotal,
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-table__subscribe-pct-off {
+  display: none !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-pct-off {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  font-weight: 500 !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] bulk-pricing-table {
+  display: block !important;
+  overflow: hidden;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 4%) !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] bulk-pricing-table .bulk-pricing-table__header-cell {
+  padding: 14px 16px !important;
+  background: #f3f4f6 !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] bulk-pricing-table .bulk-pricing-table__cell {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] bulk-pricing-table .bulk-pricing-table__cell:last-child {
+  padding-right: 16px !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.template-product-bzk-product-template[data-product-template="bzk-product-template"] bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell {
+  background: #eff6ff !important;
+}
+
+@container (max-width: 480px) {
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls fieldset {
+    gap: 10px !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls label span {
+    font-size: 14px !important;
+    white-space: normal !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls fieldset > label {
+    grid-template-columns: 20px minmax(0, 1fr) !important;
+    column-gap: 10px !important;
+    padding: 12px 10px !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls fieldset > label > input[type="radio"] {
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls label::after {
+    font-size: 11px !important;
+    white-space: normal !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-best-price {
+    font-size: 10px !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-delivery-options {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 10px !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .subscription-delivery-options__choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .template-product-bzk-product-template[data-product-template="bzk-product-template"] .bulk-pricing-subscription-controls .subscription-delivery-options__choice span {
+    padding: 6px 3px !important;
+    font-size: 12px !important;
+    white-space: normal !important;
+  }
+}

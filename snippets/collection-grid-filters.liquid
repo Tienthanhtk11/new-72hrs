@@ -1,0 +1,466 @@
+{% comment %}
+- collection: Liquid 'collection' or 'search' object
+- enable_sidebar: boolean
+- enable_color_swatches: boolean
+- tags_combine: boolean
+- enable_sort: boolean
+- collapse_filters: boolean
+{% endcomment %}
+
+{%- liquid
+  assign show_sidebar = true
+  assign total_tags = 0
+
+  if enable_sidebar == false
+    assign show_sidebar = false
+  endif
+
+  assign is_collection_hub = false
+  assign collection_hub_modifier = ''
+  assign is_gloves_collection = false
+  assign is_car_emergency_collection = false
+  assign is_emergency_supplies_collection = false
+
+  if template.suffix == 'car-emergency-kit'
+    assign is_car_emergency_collection = true
+  elsif template.suffix == 'emergency-supplies'
+    assign is_emergency_supplies_collection = true
+  endif
+
+  if collection and collection.handle contains 'gloves'
+    assign is_gloves_collection = true
+  elsif template.suffix == 'gloves' or template.suffix == 'gloves-generic' or template.suffix == 'gloves-nitrile' or template.suffix == 'gloves-vinyl'
+    assign is_gloves_collection = true
+  endif
+
+  if collection.handle == 'sale' or collection.handle == 'first-aid-kit-clearance' or collection.handle == 'slightly-defective-products' or collection.handle == 'blowout-sale'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'sale'
+  elsif template.suffix == 'first-aid-kits-sub' or collection.handle == 'home-first-aid-kit' or collection.handle == 'travel-first-aid-kits' or collection.handle == 'molle-first-aid-kit' or collection.handle == 'csa-type-1' or collection.handle == 'csa-type-2' or collection.handle == 'csa-type-3' or collection.handle == 'csa-refill-kits' or collection.handle == 'csa-first-aid-kit' or collection.handle == 'federal-type-a-b-c-d-first-aid-kits-and-supplies' or collection.handle == 'provincial-first-aid-kits-1' or collection.handle == 'pet-emergency-kit'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-kits'
+  elsif collection.handle == 'british-columbia-regulation-first-aid-kit' or collection.handle == 'alberta-regulation-first-aid-kits' or collection.handle == 'saskatchewan-regulation-first-aid-kits' or collection.handle == 'manitoba-first-aid-kit-contents-requirements' or collection.handle == 'ontario-regulation-first-aid-kit-requirements-1' or collection.handle == 'quebec-first-aid-kit-contents-requirements' or collection.handle == 'new-brunswick-regulation-first-aid-kits' or collection.handle == 'prince-edward-island-first-aid-kit-contents-requirements' or collection.handle == 'nova-scotia-regulation-first-aid-kits-1' or collection.handle == 'yukon-and-nunavut-regulation-first-aid-kits' or collection.handle == 'northwest-territories-first-aid-kit-contents-requirements' or collection.handle == 'newfoundland-and-labrador-regulation-first-aid-kits'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'provincial-first-aid-kits'
+  elsif template.suffix == 'first-aid-supplies' or collection.handle == 'first-aid-supplies' or collection.handle == 'compact-first-aid-kits' or collection.handle == 'adhesive-bandages' or collection.handle == 'antiseptics-ointments-medicated-wipes-sanitizing-products' or collection.handle == 'elastic-support-compression-bandage' or collection.handle == 'empty-first-aid-storage-options' or collection.handle == 'eye-care' or collection.handle == 'first-aid-sundries' or collection.handle == 'gauze-and-absorbent-dressings' or collection.handle == 'triangular-bandages' or collection.handle == 'ice-packs' or collection.handle == 'sanitation-and-hygiene' or collection.handle == 'adhesive-medical-tapes' or collection.handle == 'hot-and-cold-therapy' or collection.handle == 'sports-tape-and-athletic-tape'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-supplies'
+  elsif template.suffix == 'first-aid-equipment' or collection.handle == 'cpr-masks-and-cpr-barrier-devices' or collection.handle == 'blankets' or collection.handle == 'instrument' or collection.handle == 'immobilization-devices' or collection.handle == 'splints' or collection.handle == 'tourniquet-1'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-equipment'
+  elsif collection.handle == 'camping' or collection.handle == 'camping-cot' or collection.handle == 'camping-toilet-from-72hours-ca' or collection.handle == 'utensils' or collection.handle == 'camping-shovel' or collection.handle == 'hiking-trekking' or collection.handle == 'backpack-1' or collection.handle == 'molle-bag'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'outdoor'
+  elsif template.suffix == 'by-brand'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'by-brand'
+  elsif collection.handle == 'pepper-spray' or collection.handle == 'safety-and-security-gear' or collection.handle == 'macks-ear-plugs'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'safety'
+  elsif collection.handle == 'mylar-bag-pouches' or collection.handle == 'packaging-1' or collection.handle == 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or collection.handle == 'open-end-mylar-bag' or collection.handle == 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or collection.handle == 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or collection.handle == 'oxygen-absorbers' or collection.handle == 'food-grade-bucket' or collection.handle == 'gamma-seal-lids'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'packaging'
+  elsif collection.handle == 'bird-feed' or collection.handle == 'fertilizers'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'garden'
+  endif
+-%}
+
+{%- if enable_sidebar or enable_sort -%}
+  {%- assign location = 'CollectionSidebar' -%}
+
+  <div id="CollectionSidebar" >
+    <div class="collection-sidebar small--hide" id="CollectionSidebarFilterWrap">
+      <div class="filter-wrapper{% if is_car_emergency_collection or is_emergency_supplies_collection %} filter-wrapper--water{% elsif template.suffix == 'food' or template.suffix == 'water' %} filter-wrapper--{{ template.suffix }}{% elsif is_gloves_collection %} filter-wrapper--gloves{% elsif is_collection_hub %} filter-wrapper--{{ collection_hub_modifier }}{% endif %}">
+        {%- if template.suffix == 'food' or template.suffix == 'water' or is_car_emergency_collection or is_emergency_supplies_collection -%}
+          <div class="collection-mobile-filter-header medium-up--hide">
+            <div class="collection-mobile-filter-header__title-wrap">
+              <h3 class="collection-mobile-filter-header__title">Filter</h3>
+            </div>
+            <button type="button" class="close-filter-js medium-up--hide" aria-label="Close filters">x</button>
+          </div>
+        {%- else -%}
+          <div class="close-filter-js medium-up--hide">x</div>
+        {%- endif -%}
+
+
+        {%- unless is_collection_hub or template.suffix == 'food' or template.suffix == 'water' or is_gloves_collection or is_car_emergency_collection or is_emergency_supplies_collection -%}
+          {%- if enable_collection_category -%}
+            {% render 'collection-category-menu', collection: collection, collection_menu: collection_menu, default_collection_menu: default_collection_menu  %}
+          {%- endif -%}
+        {%- endunless -%}
+
+
+        {%- if enable_sidebar -%}
+          {%- if is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+            {%- assign brand_hub_handles = '72hours-1|mre-star|wise-food-storage|mountain-house|datrex|s-o-s|lifestraw|berkey-water-filter-system' | split: '|' -%}
+            <div class="collection-sidebar__group--brand-hub brand-hub-sidebar-filter">
+              <div class="collection-sidebar__group">
+                {%- assign brand_filter_id = 'filter-brand-hub' -%}
+                {%- render 'collection-sidebar-filter-trigger',
+                      id: brand_filter_id,
+                      location: location,
+                      title: 'Brand',
+                      index: brand_filter_id,
+                      collapsed_state: false -%}
+                <div
+                  data-id="{{ location }}-brand-hub"
+                  data-collapsible-id="{{ brand_filter_id }}"
+                  class="collapsible-content collapsible-content--all is-open"
+                  style="height: auto;">
+                  <div class="collapsible-content__inner">
+                    <ul class="no-bullets tag-list tag-list--checkboxes brand-hub-filter-list">
+                      {%- for handle in brand_hub_handles -%}
+                        {%- assign brand_coll = collections[handle] -%}
+                        {%- if brand_coll != blank -%}
+                          <li class="tag brand-hub-filter__item{% if collection.handle == handle %} tag--active{% endif %}">
+                            <a href="{{ brand_coll.url }}"
+                               class="brand-hub-filter__link tag__checkbox-wrapper{% if collection.handle == handle %} is-active{% endif %}">
+                              <span class="brand-hub-filter__checkbox tag__checkbox" aria-hidden="true"></span>
+                              <span class="brand-hub-filter__text tag__text">{{ brand_coll.title }}</span>
+                            </a>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {%- render 'collection-wise-category-filter', collection: collection, location: location -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {% comment %}{% render 'collection-sidebar-menu',  collection_menu_title: section.settings.collection_menu_title, collection_menu: section.settings.collection_menu %}{% endcomment %}
+
+        {%- liquid
+          assign hub_active_filter_count = 0
+          if template.suffix == 'food' or template.suffix == 'water' or is_car_emergency_collection or is_emergency_supplies_collection or is_gloves_collection or is_collection_hub and collection_hub_modifier == 'by-brand'
+            for filter in collection.filters
+              assign hub_active_filter_count = hub_active_filter_count | plus: filter.active_values.size
+              if filter.type == 'price_range'
+                if filter.min_value.value != blank or filter.max_value.value != blank
+                  assign hub_active_filter_count = hub_active_filter_count | plus: 1
+                endif
+              endif
+            endfor
+          endif
+
+          assign hide_active_tags = false
+          if hub_active_filter_count == 0
+            if template.suffix == 'food' or template.suffix == 'water' or is_car_emergency_collection or is_emergency_supplies_collection
+              assign hide_active_tags = true
+            elsif is_gloves_collection
+              assign hide_active_tags = true
+            elsif is_collection_hub and collection_hub_modifier == 'by-brand'
+              assign hide_active_tags = true
+            endif
+          endif
+        -%}
+
+        {%- unless hide_active_tags -%}
+        <ul class="no-bullets tag-list tag-list--active-tags">
+          {%- for filter in collection.filters -%}
+            {%- for filter_value in filter.active_values -%}
+              {%- liquid
+                assign active_filter_value_label = filter_value.label
+                assign active_filter_label_downcase = filter.label | downcase
+                if collection.handle == 'alcohol-prep-pads' and active_filter_label_downcase == 'brand' and filter_value.label == '72HRS'
+                  assign active_filter_value_label = 'Promedix'
+                endif
+              -%}
+              <li class="tag tag--remove">
+                <a class="btn btn--small js-no-transition" href="{{ filter_value.url_to_remove }}">
+                  {{ active_filter_value_label | escape }}
+                </a>
+                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><defs><style>.cls-1{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="cls-1" d="M19 17.61l27.12 27.13m0-27.13L19 44.74"/></svg>
+              </li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+        {%- endunless -%}
+
+        {%- unless is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+        {%- liquid
+          assign sort_title = 'collections.sorting.title' | t
+          assign sort_by = collection.sort_by | default: collection.default_sort_by
+          assign sort_id = 'CollectionSidebarSort'
+        -%}
+        <div class="collection-sidebar__group collection-sidebar__group--sort hide small-hide medium-up--hide">
+          {%- assign collapsed_state = section.settings.collapse_filters -%}
+          {%- render 'collection-sidebar-filter-trigger',id: sort_id, location: location, title: sort_title, index: sort_id, collapsed_state: collapsed_state -%}
+
+          <div data-collapsible-id="{{ sort_id }}"
+            data-id="{{ location }}-{{ sort_id }}"
+            class="collapsible-content collapsible-content--all{% unless collapsed_state %} is-open{% endunless %}"
+            {% unless collapsed_state %}style="height: auto;"{% endunless %}>
+            <div class="collapsible-content__inner">
+              <ul class="no-bullets tag-list">
+                {%- for option in collection.sort_options -%}
+                  <li class="tag{% if option.value == sort_by %} tag--active{% endif %}">
+                    <button type="button" data-value="{{ option.value }}" class="filter-sort">{{ option.name }}</button>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {%- endunless -%}
+
+        {%- if enable_sidebar -%}
+          <form class="filter-form">
+            {%- for filter in collection.filters -%}
+              {%- assign filter_label_downcase = filter.label | downcase -%}
+              {%- unless is_collection_hub and collection_hub_modifier == 'by-brand' and filter_label_downcase == 'brand' -%}
+              {%- capture filter_id -%}filter-{{ filter.label | handleize }}{%- endcapture -%}
+              {%- assign filter_index = forloop.index -%}
+              {%- assign collapsed_state = section.settings.collapse_filters -%}
+              <div class="collection-sidebar__group--{{ filter_index }} ">
+                <div class="collection-sidebar__group">
+                  {%- render 'collection-sidebar-filter-trigger',
+                        id: filter_id,
+                        location: location,
+                        title: filter.label,
+                        index: filter_index,
+                        collapsed_state: collapsed_state -%}
+                  <div
+                    data-id="{{ location }}-{{ filter_index }}"
+                    data-collapsible-id="{{ filter_id }}"
+                    class="collapsible-content collapsible-content--all{% unless collapsed_state %} is-open{% endunless %}"
+                    {% unless collapsed_state %}style="height: auto;"{% endunless %}>
+                    <div class="collapsible-content__inner">
+                      {%- case filter.type -%}
+                        {%- when 'list' -%}
+
+                          {%- liquid
+                            assign is_color = false
+                            assign swatch_file_extension = 'png'
+                            if enable_color_swatches
+                              assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                              assign downcased_label = filter.label | downcase
+                              if downcased_label contains swatch_trigger
+                                assign is_color = true
+                              elsif swatch_trigger == 'color' and downcased_label contains 'colour'
+                                assign is_color = true
+                              endif
+                            endif
+                          -%}
+
+                          <ul class="no-bullets{% if filter.values.size > 6 and template.suffix != 'food' and template.suffix != 'water' and template.suffix != 'ppe' and is_car_emergency_collection == false and is_emergency_supplies_collection == false %} add-show-more{% endif %}
+                          add-show-more-{{ filter.values.size }} tag-list{% if tags_combine %}
+                          tag-list--checkboxes{% endif %}{% if is_color %} tag-list--swatches{% endif %}">
+                            {%- assign tag_count = filter.values.size -%}
+                            {%- for filter_value in filter.values -%}
+                              {%- liquid
+                                assign tag_count = tag_count | plus: 1
+                                assign filter_value_index = forloop.index
+
+                                assign color_file_name = filter_value.label | handle | append: '.' | append: swatch_file_extension
+                                assign color_image = color_file_name | file_img_url: '50x50' | prepend: 'https:' | split: '?' | first
+                                assign color_swatch_fallback = filter_value.label | split: ' ' | last | handle
+                                assign filter_value_display_label = filter_value.label
+                                if collection.handle == 'alcohol-prep-pads' and filter_label_downcase == 'brand' and filter_value.label == '72HRS'
+                                  assign filter_value_display_label = 'Promedix'
+                                endif
+                              -%}
+
+                              <li class="{% if forloop.index > 6 and template.suffix != 'food' and template.suffix != 'water' and template.suffix != 'ppe' and is_car_emergency_collection == false and is_emergency_supplies_collection == false %}is-hide {% endif %}tag{% if filter_value.active
+                              %}
+                              tag--active{% endif %}{% if is_color %} tag--swatch{% endif %}{% if filter_value.count == 0%} hide{% endif %}">
+                                <label class="tag__checkbox-wrapper text-label">
+                                  <input
+                                    type="checkbox"
+                                    class="tag__input"
+                                    name="{{ filter_value.param_name }}"
+                                    value="{{ filter_value.value }}"
+                                    {% if filter_value.active -%}checked{% endif %}>
+                                  {%- if is_color -%}
+                                    <span
+                                      class="color-swatch color-swatch--filter color-swatch--{{ filter_value.label | handle }}"
+                                      title="{{ filter_value.label }}"
+                                      style="background-color: {{ color_swatch_fallback }};{% if images[color_file_name] != blank %}  background-image: url({{ color_image }});{% endif %}"
+                                    >
+                                      {{ filter_value_display_label }}
+                                    </span>
+                                    <span class="tag__text hide">{{ filter_value_display_label | escape }}</span>
+                                  {%- else -%}
+                                    <span class="tag__checkbox"></span>
+                                    <span>
+                                      <span class="tag__text">{{ filter_value_display_label | escape }}</span> {%- comment -%}({{ filter_value.count }}){%- endcomment -%}
+                                    </span>
+                                  {%- endif -%}
+                                </label>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                          {%- if filter.values.size > 6 and template.suffix != 'food' and template.suffix != 'water' and template.suffix != 'ppe' and is_car_emergency_collection == false and is_emergency_supplies_collection == false -%}
+                            <div>
+                              <a href="#" class="show-more-filter-js">
+                                <span>show more</span>
+                                <span class="less-more">show less</span>
+                              </a>
+                            </div>
+                          {%- endif -%}
+
+                          {%- assign total_tags = total_tags | plus: tag_count -%}
+
+                          {%- if tag_count == 0 -%}
+                            {%- style -%}
+                              .collection-sidebar__group--{{ filter_index }} { display: none; }
+                            {%- endstyle -%}
+                          {%- endif -%}
+                        {%- when 'price_range'-%}
+                          {% comment %} Comma code from Dawn {% endcomment %}
+                          {% liquid
+                            assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+                            assign uses_comma_decimals = false
+
+                            if currencies_using_comma_decimals contains cart.currency.iso_code
+                              assign uses_comma_decimals = true
+                            endif
+
+                            assign filter_min_value = filter.min_value.value | money_without_currency | replace: ',', ''
+                            assign filter_max_value = filter.max_value.value | money_without_currency | replace: ',', ''
+                            assign filter_range_min = filter.range_min | money_without_currency | replace: ',', ''
+                            assign filter_range_max = filter.range_max | money_without_currency | replace: ',', ''
+
+                            if uses_comma_decimals
+                              if filter.min_value.value
+                                assign filter_min_value = filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                              endif
+
+                              if filter.max_value.value
+                                assign filter_max_value = filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                              endif
+
+                              assign filter_range_min = filter.range_min | money_without_currency | replace: '.', '' | replace: ',', '.'
+                              assign filter_range_max = filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.'
+                            endif
+                          %}
+                          <div
+                            class="price-range"
+                            data-min-value="{{ filter_min_value }}"
+                            data-min-name="{{ filter.min_value.param_name }}"
+                            data-min="{{ filter_range_min }}"
+                            data-max-value="{{ filter_max_value }}"
+                            data-max-name="{{ filter.max_value.param_name }}"
+                            data-max="{{ filter_range_max }}">
+                            <div class="price-range__display-wrapper">
+                              <span class="price-range__display-min">{{ filter_min_value }}</span>
+                              <span class="price-range__display-max">{{ filter_max_value }}</span>
+                            </div>
+                            <div class="price-range__slider-wrapper">
+                              <div class="price-range__slider"></div>
+                            </div>
+                            <input
+                              class="price-range__input price-range__input-min"
+                              name="{{ filter.min_value.param_name }}"
+                              value="{{ filter_min_value }}"
+                              readonly>
+                            <input
+                              class="price-range__input price-range__input-max"
+                              name="{{ filter.max_value.param_name }}"
+                              value="{{ filter_max_value }}"
+                              readonly>
+                          </div>
+                      {%- endcase -%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {%- endunless -%}
+            {%- endfor -%}
+          </form>
+
+          {%- if template.suffix == 'food' or template.suffix == 'water' or is_car_emergency_collection or is_emergency_supplies_collection or is_gloves_collection or is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+            {%- assign active_filter_count = 0 -%}
+            {%- for filter in collection.filters -%}
+              {%- assign active_filter_count = active_filter_count | plus: filter.active_values.size -%}
+              {%- if filter.type == 'price_range' -%}
+                {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+                  {%- assign active_filter_count = active_filter_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <a href="{{ collection.url }}"
+               class="btn filter-reset-all small--hide{% if active_filter_count == 0 %} is-disabled{% endif %}">
+              Reset All Filters
+            </a>
+          {%- endif -%}
+
+        {%- endif -%}
+        {%- if template.suffix == 'food' or template.suffix == 'water' or is_car_emergency_collection or is_emergency_supplies_collection or is_gloves_collection or is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+          <div class="collection-mobile-filter-footer medium-up--hide">
+            <a href="#" class="view-all-close btn collection-mobile-filter-apply medium-up--hide center text-center btn--full">View All Items</a>
+          </div>
+        {%- else -%}
+        <a href="#" class="view-all-close btn medium-up--hide center text-center btn--full">View All Items</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- style -%}
+    @media screen and (min-width: 769px) {
+      .collection-filter__item--drawer {
+        display: none;
+      }
+      .collection-filter__item--count {
+        text-align: left;
+      }
+      html[dir="rtl"] .collection-filter__item--count {
+        text-align: right;
+      }
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+
+{%- liquid
+  if total_tags == 0 and is_collection_hub and collection_hub_modifier == 'by-brand'
+    assign total_tags = 1
+  endif
+
+  if total_tags == 0
+    assign show_sidebar = false
+  endif
+-%}
+
+
+
+{%- if show_sidebar == false -%}
+  {% comment %}
+    Disable sidebar & filter features
+  {% endcomment %}
+  {%- style -%}
+    .collection-content .grid__item--sidebar,
+    .search-content .grid__item--sidebar  {
+      display: none;
+    }
+    .collection-content .grid__item--content,
+    .search-content .grid__item--content {
+      width: 100% !important;
+    }
+    {%- if enable_sort == false -%}
+      .collection-filter__item--drawer {
+        display: none;
+      }
+    {%- endif -%}
+    .collection-filter__item--count {
+      text-align: left;
+    }
+    html[dir="rtl"] .collection-filter__item--count {
+      text-align: right;
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+{%- unless enable_sort -%}
+  {%- style -%}
+    .collection-filter__sort,
+    .collection-sidebar__group--sort {
+      display: none;
+    }
+  {%- endstyle -%}
+{%- endunless -%}

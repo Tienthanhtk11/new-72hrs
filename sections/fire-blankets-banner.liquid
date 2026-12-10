@@ -1,0 +1,308 @@
+<style>
+  header.section-header.section-header--flush .section-header__title {
+    font-size: 25.8px;
+    line-height: 1.15;
+  }
+
+  .collection-hide-desktop{
+    display: unset;
+  }
+  .collection-hide-mobile{
+    display: none;
+  }
+  .fire-product-price{
+    font-weight: bold;
+  }
+  #fire-product-price {
+    color: var(--colorBtnPrimary);
+  }
+  .fire-blanket-product--buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .custom-grid--columns .fire-blanket-product-form span.btn.btn--icon.btn--full{
+    font-weight: bold;
+    text-transform: capitalize;
+  }
+  @media (min-width:769px){
+    .fire-blanket-product--buttons {
+      width: unset;
+      display: unset;
+      justify-content: center;
+      align-items: center;
+      gap: unset;
+    }
+    .fire-blanket-product--buttons{
+      text-align: center;
+    }
+
+    .custom-grid--columns .fire-blanket-product-form button.quick-add-btn{
+      min-width: 240px;
+    }
+    .collection-hide-desktop {
+      display: none;
+    }
+    .collection-hide-mobile{
+      display: unset;
+    }
+    header.section-header.section-header--flush .section-header__title {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+{%- if section.settings.collection_image_enable -%}
+  {% style %}
+    @media screen and (min-width: 769px) {
+      .collection-content {
+        border: 0;
+        margin-top: 0;
+      }
+    }
+  {% endstyle %}
+
+  {% if section.settings.enable_breadcrumbs %}
+    <div class="page-width">
+      <header class="section-header section-header--flush">
+        {%- render 'breadcrumbs' -%}
+      </header>
+    </div>
+  {% endif %}
+
+  <div
+    id="CollectionHeaderSection"
+    data-section-id="{{ section.id }}"
+    data-section-type="collection-header"
+  >
+    {%- liquid
+      assign img_blank = ""
+      assign collection_img = collection.image
+
+      assign mobile_collection_img = section.settings.mobile_image
+
+      if section.settings.image != blank
+        assign collection_img = section.settings.image
+      endif
+
+      if collection.image == blank and section.settings.image == blank
+        assign img_blank = "collection-hero-no-bg"
+      endif
+    -%}
+    <div class="collection-hero loading {{ img_blank }}">
+      <picture>
+        <source media="(min-width: 1920px)" srcset="{{ collection_img | img_url: '1920x' }}">
+        <source media="(min-width: 1600px)" srcset="{{ collection_img | img_url: '1600x' }}">
+        <source media="(min-width: 1400px)" srcset="{{ collection_img | img_url: '1400x' }}">
+        <source media="(min-width: 1100px)" srcset="{{ collection_img | img_url: '1100x' }}">
+        {% if mobile_collection_img == blank %}
+          <source media="(min-width: 769px)" srcset="{{ collection_img | img_url: '720x' }}">
+        {% endif %}
+        <img alt="{{ collection_img.alt }}" class="lcp collection-hero__image image-fit lazyload{% if mobile_collection_img != blank %} collection-hide-mobile{% endif %}" src="{{ collection_img | img_url: 'master' }}" style="object-position: {{ block.setting.focal_point }}"/>
+        {%- if mobile_collection_img != blank -%}
+          <source media="(min-width: 769px)" srcset="{{ mobile_collection_img | img_url: '720x' }}">
+          <img alt="{{ mobile_collection_img.alt }}" class="lcp collection-hero__image image-fit lazyload collection-hide-desktop" src="{{ mobile_collection_img | img_url: 'large' }}"/>
+        {%- endif -%}
+      </picture>
+
+      <noscript>
+        <img class="collection-hero__image image-fit"
+          src="{{ collection.image | img_url: '1400x' }}"
+          alt="{{ collection.image.alt | escape }}">
+      </noscript>
+
+      <div class="collection-hero__content">
+        <div class="page-width">
+          <div class="collection__content-inner text-{{ section.settings.align_content }}">
+            {% if section.settings.enable_title %}
+              <header class="section-header section-header--flush">
+                <h1 class="section-header__title">
+                  {{ collection.title }}
+                </h1>
+              </header>
+            {% endif %}
+
+            {% if section.blocks.size > 0 %}
+              <div class="collection-blocks--box">
+                {% for block in section.blocks %}
+                  {% case block.type %}
+                    {% when 'heading' %}
+                      {% if block.settings.heading != blank %}
+                        <h2 class="collection-block--heading">{{ block.settings.heading }}</h2>
+                      {% endif %}
+
+                    {% when 'content' %}
+                      {% if block.settings.content != blank %}
+                        <div class="collection-block--content rte">
+                          {{ block.settings.content }}
+                        </div>
+                      {% endif %}
+
+                    {% when 'button' %}
+                      {% if block.settings.button_label != blank and block.settings.button_link %}
+                        <div class="collection-block--button-wrap">
+                          <a href="{{ block.settings.button_link }}" class="collection-block--button btn btn--full">
+                            {{ block.settings.button_label }}
+                          </a>
+                        </div>
+                      {% endif %}
+
+                  {% endcase %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  {%- assign disable_sticky_header = true -%}
+  <div class="page-width page-content page-content--top">
+    <div class="collection__content-inner text-{{ section.settings.align_content }}">
+      {% if section.settings.enable_title or section.settings.enable_breadcrumbs %}
+        <header class="section-header section-header--flush">
+          {% if section.settings.enable_breadcrumbs %}
+            {%- render 'breadcrumbs' -%}
+          {% endif %}
+          {% if section.settings.enable_title %}
+            <h1 class="section-header__title">
+              {{ collection.title }}
+            </h1>
+          {% endif %}
+        </header>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <div class="collection-blocks--box">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'heading' %}
+                {% if block.settings.heading != blank %}
+                  <h2 class="collection-block--heading">{{ block.settings.heading }}</h2>
+                {% endif %}
+
+              {% when 'content' %}
+                {% if block.settings.content != blank %}
+                  <div class="collection-block--content rte">
+                    {{ block.settings.content }}
+                  </div>
+                {% endif %}
+
+              {% when 'button' %}
+                {% if block.settings.button_label != blank and block.settings.button_link %}
+                  <div class="collection-block--button-wrap">
+                    <a href="{{ block.settings.button_link }}" class="collection-block--button btn btn--full">
+                      {{ block.settings.button_label }}
+                    </a>
+                  </div>
+                {% endif %}
+
+            {% endcase %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Fire blanket banner",
+  "class": "fire-blanket--banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_title",
+      "label": "Show title",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "align_content",
+      "label": "Align content",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "collection_image_enable",
+      "label": "t:sections.collection-header.settings.collection_image_enable.label",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Collection image will be shown by default if no image is selected."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<p>Safeguard Your Loved Ones</p>"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Content",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Experience state-of-the-art fire safety with 72HRS's suite of home fire protection solutions.</p>"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

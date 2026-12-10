@@ -1,0 +1,74 @@
+
+<div class="category-table--wrap">
+  <div class="category--table">
+    <table>
+      <thead>
+        <tr>
+          {% for block in section.blocks %}
+            {% if block.settings.heading != blank %}
+              <th>
+                {% if block.settings.icon != blank %}
+                  <div class="table-icon">
+                    <img alt="{{ block.settings.icon.alt }}" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+
+                {% if block.settings.heading != blank %}
+                  <span>{{ block.settings.heading }}</span>
+                {% endif %}
+              </th>
+            {% endif %}
+          {% endfor %}
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          {% for block in section.blocks %}
+            {% if block.settings.heading != blank and block.settings.text_1 != blank %}
+              <td>
+                <span>{{ block.settings.text_1 | newline_to_br }}</span>
+              </td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+
+        <tr>
+          {% for block in section.blocks %}
+            {% if block.settings.heading != blank and block.settings.text_2 != blank %}
+              <td>
+                <span>{{ block.settings.text_2 | newline_to_br }}</span>
+              </td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+
+        <tr>
+          {% for block in section.blocks %}
+            {% if block.settings.heading != blank and block.settings.text_3 != blank %}
+              <td>
+                <span>{{ block.settings.text_3 | newline_to_br }}</span>
+              </td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+
+        <tr>
+          {% for block in section.blocks %}
+            {% if block.settings.heading != blank and block.settings.text_4 != blank %}
+              <td>
+                <span>{{ block.settings.text_4 | newline_to_br }}</span>
+              </td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  {% if section.settings.category_note != blank %}
+    <div class="category--note rte text-center">
+      {{ section.settings.category_note }}
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,76 @@
+{% liquid
+  assign enable_subscription_quantity_controls = false
+  if product.template_suffix == 'product-subscription' or product.template_suffix == 'trio-gloves-subscription' or product.template_suffix == 'kn95-mask-subscription'
+    assign enable_subscription_quantity_controls = true
+  endif
+  if product.template_suffix == 'bzk-product-template'
+    assign enable_subscription_quantity_controls = true
+  endif
+%}
+
+<div class="subscription-order-controls">
+  <div class="flxwrap__qty">
+    <div class="product__quantity product__quantity--{{ settings.variant_type }}">
+      <label for="SubscriptionQuantity-{{ section_id }}-{{ product.id }}">
+        {{ 'products.product.quantity' | t }}
+      </label>
+      <div class="qty__wrapper{% if enable_subscription_quantity_controls %} js-qty__wrapper{% endif %}">
+        <input
+          type="text"
+          id="SubscriptionQuantity-{{ section_id }}-{{ product.id }}"
+          class="js-qty__num sliderqty"
+          value="1"
+          min="1"
+          aria-label="{{ 'products.product.quantity' | t }}"
+          pattern="[0-9]*"
+          name="quantity"
+          form="{{ form_id }}"
+        >
+        <button
+          type="button"
+          class="js-qty__adjust{% if enable_subscription_quantity_controls %} js-qty__adjust--minus{% endif %} qty-input-minus"
+          aria-label="{{ 'cart.general.reduce_quantity' | t }}"
+        >
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 64 64">
+            <path class="cls-1" d="M55 32H9"/>
+          </svg>
+          <span class="icon__fallback-text" aria-hidden="true">&minus;</span>
+        </button>
+        <button
+          type="button"
+          class="js-qty__adjust{% if enable_subscription_quantity_controls %} js-qty__adjust--plus{% endif %} qty-input-plus"
+          aria-label="{{ 'cart.general.increase_quantity' | t }}"
+        >
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 64 64">
+            <path class="cls-1" d="M32 9v46m23-23H9"/>
+          </svg>
+          <span class="icon__fallback-text" aria-hidden="true">+</span>
+        </button>
+        {% if enable_subscription_quantity_controls %}
+          <button
+            type="button"
+            class="js-qty__adjust js-qty__adjust--remove"
+            aria-hidden="true"
+            tabindex="-1"
+            style="display: none"
+          >
+            REMOVE
+          </button>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="product__quantity ttlholder">
+      <label class="qty-label" for="SubscriptionTotal-{{ section_id }}-{{ product.id }}">Total Cost</label>
+      <input
+        disabled
+        type="text"
+        id="sliderttl"
+        class="slidertotal"
+        value="{{ product.selected_or_first_available_variant.price | money }}"
+      >
+    </div>
+  </div>
+
+  <div class="qty-table-saved" id="savdtotal"></div>
+</div>

@@ -1,0 +1,423 @@
+{% comment %}
+  Custom HTML Text Component
+  Cho phép nhập HTML và hiển thị text với nhiều tùy chọn styling
+{% endcomment %}
+
+<style>
+  .custom-html-text-wrapper-{{ section.id }} {
+    width: 100%;
+    {% if section.settings.bg_color != blank %}
+      background-color: {{ section.settings.bg_color }};
+    {% endif %}
+    {% if section.settings.padding_top != blank %}
+      padding-top: {{ section.settings.padding_top }}px;
+    {% endif %}
+    {% if section.settings.padding_bottom != blank %}
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {% endif %}
+    {% if section.settings.padding_left != blank %}
+      padding-left: {{ section.settings.padding_left }}px;
+    {% endif %}
+    {% if section.settings.padding_right != blank %}
+      padding-right: {{ section.settings.padding_right }}px;
+    {% endif %}
+    {% if section.settings.margin_top != blank %}
+      margin-top: {{ section.settings.margin_top }}px;
+    {% endif %}
+    {% if section.settings.margin_bottom != blank %}
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    {% endif %}
+  }
+
+  .custom-html-text-container-{{ section.id }} {
+    max-width: {{ section.settings.max_width | default: 1200 }}px;
+    margin: 0 auto;
+    {% if section.settings.text_align != blank %}
+      text-align: {{ section.settings.text_align }};
+    {% endif %}
+  }
+
+  .custom-html-text-content-{{ section.id }} {
+    {% if section.settings.text_color != blank %}
+      color: {{ section.settings.text_color }};
+    {% endif %}
+    {% if section.settings.font_size != blank %}
+      font-size: {{ section.settings.font_size }}px;
+    {% endif %}
+    {% if section.settings.line_height != blank %}
+      line-height: {{ section.settings.line_height }};
+    {% endif %}
+  }
+
+  .custom-html-text-content-{{ section.id }} p {
+    margin: 0;
+    {% if section.settings.text_color != blank %}
+      color: {{ section.settings.text_color }};
+    {% endif %}
+  }
+
+  .custom-html-text-content-{{ section.id }} p + p {
+    margin-top: 1em;
+  }
+
+  {% if section.settings.custom_css != blank %}
+    {{ section.settings.custom_css }}
+  {% endif %}
+
+  /* Responsive - Tablet & Mobile */
+  @media screen and (max-width: 768px) {
+    .custom-html-text-wrapper-{{ section.id }} {
+      {% if section.settings.padding_top_mobile != blank %}
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+      {% endif %}
+      {% if section.settings.padding_bottom_mobile != blank %}
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      {% endif %}
+      {% if section.settings.padding_left_mobile != blank %}
+        padding-left: {{ section.settings.padding_left_mobile }}px;
+      {% endif %}
+      {% if section.settings.padding_right_mobile != blank %}
+        padding-right: {{ section.settings.padding_right_mobile }}px;
+      {% endif %}
+    }
+
+    .custom-html-text-container-{{ section.id }} {
+      max-width: 100%;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .custom-html-text-content-{{ section.id }} {
+      {% if section.settings.font_size_mobile != blank %}
+        font-size: {{ section.settings.font_size_mobile }}px;
+      {% else %}
+        font-size: 16px;
+      {% endif %}
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+      hyphens: auto;
+    }
+
+    .custom-html-text-content-{{ section.id }} p {
+      margin-bottom: 0.8em;
+    }
+
+    .custom-html-text-content-{{ section.id }} p + p {
+      margin-top: 0.8em;
+    }
+
+    .custom-html-text-content-{{ section.id }} img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .custom-html-text-content-{{ section.id }} svg {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  /* Responsive - Small Mobile */
+  @media screen and (max-width: 480px) {
+    .custom-html-text-wrapper-{{ section.id }} {
+      {% if section.settings.padding_top_mobile != blank %}
+        padding-top: {{ section.settings.padding_top_mobile | times: 0.8 | round }}px;
+      {% endif %}
+      {% if section.settings.padding_bottom_mobile != blank %}
+        padding-bottom: {{ section.settings.padding_bottom_mobile | times: 0.8 | round }}px;
+      {% endif %}
+      {% if section.settings.padding_left_mobile != blank %}
+        padding-left: {{ section.settings.padding_left_mobile | times: 0.8 | round }}px;
+      {% endif %}
+      {% if section.settings.padding_right_mobile != blank %}
+        padding-right: {{ section.settings.padding_right_mobile | times: 0.8 | round }}px;
+      {% endif %}
+    }
+
+    .custom-html-text-container-{{ section.id }} {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .custom-html-text-content-{{ section.id }} {
+      {% if section.settings.font_size_mobile != blank %}
+        font-size: {{ section.settings.font_size_mobile | times: 0.9 | round }}px;
+      {% else %}
+        font-size: 14px;
+      {% endif %}
+      line-height: 1.4;
+    }
+
+    .custom-html-text-content-{{ section.id }} p {
+      margin-bottom: 0.6em;
+    }
+
+    .custom-html-text-content-{{ section.id }} p + p {
+      margin-top: 0.6em;
+    }
+  }
+
+  /* Responsive - Extra Small Mobile */
+  @media screen and (max-width: 360px) {
+    .custom-html-text-container-{{ section.id }} {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .custom-html-text-content-{{ section.id }} {
+      {% if section.settings.font_size_mobile != blank %}
+        font-size: {{ section.settings.font_size_mobile | times: 0.85 | round }}px;
+      {% else %}
+        font-size: 13px;
+      {% endif %}
+      line-height: 1.35;
+    }
+  }
+</style>
+
+<div class="custom-html-text-wrapper-{{ section.id }} {{ section.settings.custom_class }}">
+  <div class="custom-html-text-container-{{ section.id }}">
+    <div class="custom-html-text-content-{{ section.id }}">
+      {% if section.settings.html_content != blank %}
+        {{ section.settings.html_content }}
+      {% else %}
+        <p>{{ section.settings.placeholder_text | default: 'Nhập nội dung HTML của bạn ở đây...' }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom HTML Text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "HTML Content"
+    },
+    {
+      "type": "html",
+      "id": "html_content",
+      "label": "HTML Content",
+      "info": "Nhập HTML của bạn ở đây. Bạn có thể sử dụng các thẻ HTML như <p>, <div>, <span>, <strong>, <em>, <a>, v.v."
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Placeholder Text",
+      "default": "Nhập nội dung HTML của bạn ở đây...",
+      "info": "Text hiển thị khi không có nội dung HTML"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "text",
+      "id": "max_width",
+      "label": "Max Width (px)",
+      "default": "1200",
+      "info": "Chiều rộng tối đa của container (để trống để full width)"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "info": "Màu nền của section"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "info": "Màu chữ"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size (Desktop)",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font Size (Mobile)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "line_height",
+      "label": "Line Height",
+      "default": "1.5",
+      "info": "Ví dụ: 1.5, 1.6, 24px, etc."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding Left (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding Right (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Padding Left (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Padding Right (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS Class",
+      "info": "Thêm custom CSS class cho wrapper"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Thêm custom CSS. Sử dụng selector .custom-html-text-wrapper-{{ section.id }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom HTML Text"
+    }
+  ]
+}
+{% endschema %}
+

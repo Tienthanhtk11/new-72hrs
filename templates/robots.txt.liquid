@@ -1,0 +1,122 @@
+# we use Shopify as our ecommerce platform
+{%- comment -%}
+# Caution! Please read https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt before proceeding to make changes to this file.
+{% endcomment %}
+{% for group in robots.default_groups %}
+  {{- group.user_agent -}}
+
+  {% for rule in group.rules %}
+    {{- rule -}}
+  {% endfor %}
+
+  {%- comment -%}
+    Keep the existing legacy restrictions scoped to AdsBot explicitly rather
+    than attaching them to whichever default group Shopify renders last.
+    First Aid Kits pagination is crawlable for both Search and AdsBot.
+  {%- endcomment -%}
+  {% assign seo_rules_agent = group.user_agent.value | downcase %}
+  {% if seo_rules_agent == 'adsbot-google' %}
+Disallow: /collections/types?page=15&q
+Disallow: /collections/sanitation-and-hygiene?page=2
+Disallow: /collections/first-aid?page=2&display=list
+Disallow: /collections/survival-kits?page=3
+Disallow: /collections/canada-day-2021?page=9
+Disallow: /collections/vendors?page=8&q=72hrs
+Disallow: /collections/canada-day-2021?page=3
+Disallow: /blogs/72hours-blog/tagged/water
+Disallow: /collections/covid-test-kit
+Disallow: /collections/72hrs-survival-canada
+Disallow: /collections/preparedness-seeds
+Disallow: /collections/wise-gluten-free
+Disallow: /collections/blemished-berkey-water-systems
+Disallow: /collections/all/2-people
+Disallow: /collections/n99-mask
+Disallow: /collections/canada-day-2021/backpack
+Disallow: /collections/reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch
+Disallow: /collections/25-years
+Disallow: /collections/cabinet-group-emergency-kits/40-people
+Disallow: /collections/cabinet-group-emergency-kits/100-people
+Disallow: /collections/emergency-water/berkey-parts-and-accessories
+Disallow: /collections/accessories
+Disallow: /collections/sanitation-and-hygiene/medium-size
+Disallow: /collections/masks/standard-size
+Disallow: /collections/12-months/12-months
+Disallow: /collections/group-emergency-kits-5/pet-emergency-preparedness
+Disallow: /products/mira-safety-cbrn-gas-mask-filter-nbc-77-sof-40mm-thread-20-year-shelf-life
+Disallow: /products/400-calorie-s-o-s-emergency-ration-raspberry
+Disallow: /products/portable-camping-cot-72hrs
+Disallow: /products/stainless-steel-travel-mug-with-red-3-carabiner-handle-300ml
+Disallow: /products/earthquake-detector-quake-alarm
+Disallow: /products/fingertip-pulse-oximeter
+Disallow: /products/zap-straps-quick-straps-fracture-straps
+Disallow: /products/ready-fid-aid-orange-folding-portable-stretcher-durable-waterproof-fireproof
+Disallow: /products/lab-safety-goggles-indirect-ventilation-clear-with-anti-fog-lenses
+Disallow: /products/antiseptic-wipes-loris-0-13-bzk
+Disallow: /products/nail-brush
+Disallow: /products/1-quart-with-1-black-berkey-filter-and-black-berkey-primer
+Disallow: /products/pry-crow-bar-16-inch
+Disallow: /products/heavy-weight-flexible-fabric-dressing-strip-3-x-1-yd-7-6-cm-x-0-9-m-american-white-cross
+Disallow: /products/wcb-level-3-add-on-kit
+Disallow: /products/mira-safety-cm-6m-tactical-gas-mask-full-face-respirator-for-cbrn-defense
+Disallow: /products/oral-thermometer
+Disallow: /products/wet-naps-hand-cleaning-towelettes
+Disallow: /products/heavy-duty-emergency-sleeping-bag-waterproof-82x-58-blue-color
+Disallow: /products/the-voyager-kaito
+Disallow: /products/lifestraw-go-water-bottle
+Disallow: /products/72hrs-rolling-duffel-bag
+Disallow: /products/glow-sticks
+Disallow: /products/gamma-seal-lid-white-2-0-gallon-bucket
+Disallow: /products/3600-calorie-sos-emergency-food-ration-case-of-20-open-box
+Disallow: /products/10-litre-water-kit
+Disallow: /products/7-1-2-tall-15-led-green-hurricane-lantern-with-compass-and-dimmer-switch
+Disallow: /products/road-flare-led-6pc
+Disallow: /products/4-person-72hrs-tactical-deluxe-backpack-kit-with-noaa-weatherband-radio-open-box
+Disallow: /products/72hrs-molle-first-aid-kit-camo-large
+Disallow: /products/freeze-dried-blueberries-34g
+Disallow: /products/abdominal-pads-12-7cm-x-22-9cm-amd-ritemed
+Disallow: /products/lentil-stew-with-potatoes-and-ham-mre-star
+Disallow: /products/n95-mask-particulate-respirator-box-of-20-makrite
+Disallow: /products/early-expiration-400-calorie-sos-millennium-emergency-ration-apricot
+Disallow: /products/facial-and-body-soap-2fl-oz
+Disallow: /products/4-lbs-sledge-hammer
+Disallow: /products/72hrs-water-proof-pop-up-individual-tent-3-4-person
+Disallow: /products/readywise-120-servings-emergency-freeze-dried-meat
+Disallow: /products/eyewash-solution-with-sterile-eye-cup-500ml
+Disallow: /pages/request-pricing
+Disallow: /products/gamma-seal-lid-5-0-blue
+Disallow: /products/automotive-escape-multi-tool-charger
+Disallow: /products/disposable-airway-device-guedel-style-6-kit-sterile
+Disallow: /products/omeals-vegetarian-chili-expiration-date-06-01-2025
+Disallow: /products/red-basic-backpack
+Disallow: /products/jetboil-stash
+Disallow: /products/jetboil-stash
+Disallow: /products/gamma-seal-lid-5-0-yellow
+Disallow: /products/swiss-army-knife-adventurer-red-victorinox
+Disallow: /products/berkey-wellspring-easy-replace-shower-filter-cartridge
+Disallow: /products/3600-calorie-datrex-emergency-food-ration-1
+Disallow: /products/collapsible-portable-toilet-with-bucket-60-toilet-bags-and-60-toilet-powder
+Disallow: /products/royal-berkey
+Disallow: /products/gamma-seal-lid-5-0-red
+Disallow: /products/aluminum-body-utility-knife-with-retractable-blade
+Disallow: /products/eyewash-station-w-500ml-eyewash-eyecup-mirror
+Disallow: /products/72hrs-molle-first-aid-kit-black-large
+Disallow: /products/conforming-stretch-bandage-3-7-6-cm-x-4-5-m-ready-first-aid
+Disallow: /products/tongue-depressor-wood-dukal-corporation
+Disallow: /products/3600-calorie-sos-emergency-food-ration-open-box
+Disallow: /products/readywise-720-servings-emergency-freeze-dried-meat
+Disallow: /products/pop-up-privacy-tent
+Disallow: /products/9-led-waterproof-flashlight-rated-up-to-6-feet
+Disallow: /products/free-gift-reusable-face-mask-3-layer-black-v2-pack-of-3-extra-large-ready-first-aid
+Disallow: /products/disinfectant-wipes-mycolio-160-wipes-maxill
+Disallow: /products/adhesive-extra-large-bandage-dukal-100-box
+Disallow: /products/s-o-s-emergency-drinking-water-125ml-open-box-2
+Disallow: /products/mountain-house-pasta-primavera-pouch-one-serving-open-box
+Disallow: /products/72hrs-12-hour-green-lightstick-early-expiration-2027
+Disallow: /products/1-2-gallon-ziplock-mylar-bag
+Disallow: /pages/emergency-survival-kits
+  {% endif %}
+
+  {%- if group.sitemap != blank -%}
+    {{ group.sitemap }}
+  {%- endif -%}
+{% endfor %}

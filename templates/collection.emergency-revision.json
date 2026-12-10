@@ -1,0 +1,327 @@
+{
+  "layout": "emergency-kit-collection",
+  "sections": {
+    "main": {
+      "type": "emergency-kits-collection",
+      "settings": {
+        "eyebrow": "Emergency preparedness · Assembled in Canada",
+        "intro": "Pre-packed 72-hour kits with food, water, shelter, light and first aid from a single grab-and-go backpack to group and cabinet kits for schools, offices and communities of up to 1,000 people.",
+        "shipping_note": "Ships from our Canadian warehouse; see shipping updates",
+        "proof_shipping": "Ships from our Canadian warehouse",
+        "proof_reviews": "1,500+ positive reviews",
+        "proof_shelf": "5-year shelf life on food & water",
+        "quote_image_asset": "ek-collection-request_pricing.webp",
+        "quote_intro": "Bulk discounts, personalized branding & customized kits. Tell us what you need and our team will prepare a quote.",
+        "about_heading": "Importance of Having A Emergency Survival Kit",
+        "menu": "main-menu",
+        "review_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+        "breadcrumb": "Emergency Kits"
+      },
+      "blocks": {
+        "kit_line_1": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "deluxe-emergency-survival-kit",
+            "heading": "Deluxe Emergency Survival Kit",
+            "description": "Comprehensive gear for long-term safety. Equipped for extreme weather conditions.",
+            "image_asset": "ek-collection-lines-deluxe.webp",
+            "price_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+            "price_label": ""
+          }
+        },
+        "kit_line_2": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "essential-emergency-survival-kit",
+            "heading": "Essential Emergency Survival Kit",
+            "description": "Necessary tools for immediate response. Compact, efficient and ready to use.",
+            "image_asset": "ek-collection-lines-essential.webp",
+            "price_product": "1-person-72hrs-essential-backpack-emergency-survival-kit",
+            "price_label": ""
+          }
+        },
+        "kit_line_3": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "real-meal-emergency-survival-kit",
+            "heading": "Real Meal Emergency Survival Kit",
+            "description": "Nutritious, gourmet freeze-dried meals. Long shelf life for sustained preparedness.",
+            "image_asset": "ek-collection-lines-realmeal.webp",
+            "price_product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+            "price_label": ""
+          }
+        },
+        "kit_line_4": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "group-emergency-kits-5",
+            "heading": "Group Emergency Kit (5+)",
+            "description": "All-in-one solution for schools and offices. Organized for efficient group response.",
+            "image_asset": "ek-collection-lines-group.webp",
+            "price_product": "10-person-essential-kit",
+            "price_label": ""
+          }
+        },
+        "kit_line_5": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "school-survival-kits",
+            "heading": "School Emergency Kit",
+            "description": "Safety and survival gear tailored for students, teachers and staff.",
+            "image_asset": "ek-collection-lines-school.webp",
+            "price_product": "",
+            "price_label": "Classroom kits"
+          }
+        },
+        "kit_line_6": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "pet-emergency-preparedness",
+            "heading": "Pet Emergency Preparedness",
+            "description": "Keep your pets safe in any situation. Vet-approved supplies for pet emergencies.",
+            "image_asset": "ek-collection-lines-pet.webp",
+            "price_product": "pet-first-aid-kit-deluxe-veterinarian-approved",
+            "price_label": ""
+          }
+        },
+        "kit_line_7": {
+          "type": "kit_line",
+          "settings": {
+            "collection": "food-and-water-refill-kit",
+            "heading": "Food and Water Refill Kit",
+            "description": "Replace the food ration and water pouches in any 72HRS kit every 5 years.",
+            "image_asset": "ek-collection-lines-refill.webp",
+            "price_product": "1-person-food-and-water-refill-kit",
+            "price_label": ""
+          }
+        },
+        "offer_8": {
+          "type": "offer",
+          "settings": {
+            "heading": "Request pricing",
+            "description": "Bulk discounts, personalized branding & customized kits",
+            "url": "#pricing",
+            "button_label": "Get a quote →"
+          }
+        },
+        "offer_9": {
+          "type": "offer",
+          "settings": {
+            "heading": "price beat guarantee",
+            "description": "Found the same product for less within 30 days? We beat it by 10%.*",
+            "url": "",
+            "button_label": "",
+            "accent": "10%"
+          }
+        },
+        "offer_10": {
+          "type": "offer",
+          "settings": {
+            "heading": "back in points",
+            "description": "On every order with the 72HRS rewards program.",
+            "url": "",
+            "button_label": "",
+            "accent": "2%"
+          }
+        },
+        "video_11": {
+          "type": "video",
+          "settings": {
+            "image_asset": "ek-deluxe-ugc-v1.webp",
+            "alt": "Couple on a forest trail wearing the 72HRS backpack",
+            "url": "https://streamable.com/14q6dm"
+          }
+        },
+        "video_12": {
+          "type": "video",
+          "settings": {
+            "image_asset": "ek-deluxe-ugc-v3.webp",
+            "alt": "Customer explaining why pre-made bug-out bags are useful",
+            "url": "https://streamable.com/rdv28t"
+          }
+        },
+        "video_13": {
+          "type": "video",
+          "settings": {
+            "image_asset": "ek-deluxe-ugc-v2.webp",
+            "alt": "Customer showing the red Deluxe backpack in her garage",
+            "url": "https://streamable.com/mm2zv2"
+          }
+        },
+        "video_14": {
+          "type": "video",
+          "settings": {
+            "image_asset": "ek-deluxe-ugc-v4.webp",
+            "alt": "Two 72HRS backpacks stored in a family camper van",
+            "url": "https://streamable.com/1r1ko1"
+          }
+        },
+        "comparison_15": {
+          "type": "comparison",
+          "settings": {
+            "heading": "Essential Kit",
+            "subtitle": "The basics, done right",
+            "features": "72-hour food & water\nThermal blanket, poncho & 108-pc first aid\nCrusader Mini NOAA radio · 1 to 4 people",
+            "price_product": "1-person-72hrs-essential-backpack-emergency-survival-kit",
+            "collection": "essential-emergency-survival-kit",
+            "button_label": "View Essential kits",
+            "badge": ""
+          }
+        },
+        "comparison_16": {
+          "type": "comparison",
+          "settings": {
+            "heading": "Deluxe Kit",
+            "subtitle": "Everything in Essential, plus more shelter & tools",
+            "features": "Sleeping bag, tube tent & Aquatabs\nCrusader One radio with phone charger\nRed or Tactical Black · 1 to 4 people",
+            "price_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+            "collection": "deluxe-emergency-survival-kit",
+            "button_label": "View Deluxe kits",
+            "badge": "Most popular"
+          }
+        },
+        "comparison_17": {
+          "type": "comparison",
+          "settings": {
+            "heading": "Real Meal Kit",
+            "subtitle": "Higher-capacity kit for extended emergencies",
+            "features": "Gourmet freeze-dried meals\nTactical-style backpack\nLonger-term support",
+            "price_product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+            "collection": "real-meal-emergency-survival-kit",
+            "button_label": "View Real Meal kits",
+            "badge": ""
+          }
+        },
+        "comparison_18": {
+          "type": "comparison",
+          "settings": {
+            "heading": "Group & Cabinet Kits",
+            "subtitle": "For workplaces, schools and communities",
+            "features": "Duffel group kits for 5–100 people\nWall cabinets for 20–1,000 people\nBranding & bulk pricing available",
+            "price_product": "10-person-essential-kit",
+            "collection": "group-emergency-kits-5",
+            "button_label": "View Group kits",
+            "badge": ""
+          }
+        },
+        "guide_19": {
+          "type": "guide",
+          "settings": {
+            "heading": "Earthquake",
+            "url": "https://cdn.shopify.com/s/files/1/0077/1092/files/72_Hour_Earthquake_emergency_guide.pdf",
+            "image_asset": "ek-collection-guide-earthquake.svg"
+          }
+        },
+        "guide_20": {
+          "type": "guide",
+          "settings": {
+            "heading": "Hurricane",
+            "url": "https://cdn.shopify.com/s/files/1/0077/1092/files/72_Hour_hurricane_emergency_guide.pdf",
+            "image_asset": "ek-collection-guide-hurricane.svg"
+          }
+        },
+        "guide_21": {
+          "type": "guide",
+          "settings": {
+            "heading": "Snowstorm",
+            "url": "https://cdn.shopify.com/s/files/1/0077/1092/files/72_Hour_emergency_snowstorm_guide.pdf",
+            "image_asset": "ek-collection-guide-snowstorm.svg"
+          }
+        },
+        "guide_22": {
+          "type": "guide",
+          "settings": {
+            "heading": "Tornado",
+            "url": "https://cdn.shopify.com/s/files/1/0077/1092/files/72_Hour_tornado_emergency_guide.pdf",
+            "image_asset": "ek-collection-guide-tornado.svg"
+          }
+        },
+        "guide_23": {
+          "type": "guide",
+          "settings": {
+            "heading": "Flood",
+            "url": "https://cdn.shopify.com/s/files/1/0077/1092/files/72_Hour_flood_emergency_guide.pdf",
+            "image_asset": "ek-collection-guide-flood.svg"
+          }
+        },
+        "guide_24": {
+          "type": "guide",
+          "settings": {
+            "heading": "Fire",
+            "url": "https://cdn.shopify.com/s/files/1/0077/1092/files/72_Hour_fire_emergency_guide.pdf",
+            "image_asset": "ek-collection-guide-fire.svg"
+          }
+        },
+        "faq_25": {
+          "type": "faq",
+          "settings": {
+            "heading": "What is the shelf-life of the food and water?",
+            "answer": "<p>All our Food and water have up to a 5-year shelf life (delivered within 1-6 months after the manufacturing date). The food &amp; water will need to be replenished after the expiration date. We have our own food &amp; water refill kits, so it saves you the convenience of having to find the items yourselves!</p><p><a href=\"https://72hours.ca/collections/food-and-water-refill-kit\">Food and Water Refill Kit</a></p>"
+          }
+        },
+        "faq_26": {
+          "type": "faq",
+          "settings": {
+            "heading": "What is the difference between the red deluxe kit and black deluxe kit?",
+            "answer": "<p>The difference is that specifications between both backpacks in the kits are slightly different. The radios also come in the colours of red for the Red Deluxe Kit and the colour of black for the Black Deluxe kit. Our black backpack has some extra smaller storage components within the bag as the red backpack does not have as many.</p>"
+          }
+        },
+        "faq_27": {
+          "type": "faq",
+          "settings": {
+            "heading": "What are the major differences between the essential and deluxe kit?",
+            "answer": "<p>The biggest difference between the two kits is that the Deluxe Kit has more shelter items included like the \"Emergency Tube Tent\" and \"Sleeping Bag\" while the Essential only has an \"Extra Large Thermal Blanket\" &amp; the “Hooded Poncho”. There are of course additional items that are also added to the Deluxe Kits which Essential Kits does not have.</p>"
+          }
+        },
+        "faq_28": {
+          "type": "faq",
+          "settings": {
+            "heading": "How many days of supplies does the kit provide?",
+            "answer": "<p>The kit is designed to provide supplies for a range of 3 to 5 days. This duration is based on the general guideline for emergency preparedness, considering the average time it might take for help or resources to arrive during common disaster scenarios. While individual needs may vary, the kit is carefully curated to include essentials like food, water, shelter, first aid, and tools to sustain you and your family during this critical window. Keep in mind that it's essential to periodically check and replenish items to ensure you're adequately prepared for unexpected situations.</p>"
+          }
+        },
+        "faq_29": {
+          "type": "faq",
+          "settings": {
+            "heading": "Are there any warranty or satisfaction guarantee policies in place?",
+            "answer": "<p>Please review our current <a href=\"/pages/refund-policy\">Return and Exchange Policy</a> for eligibility, time limits and instructions, or contact our team for help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "kit_line_1",
+        "kit_line_2",
+        "kit_line_3",
+        "kit_line_4",
+        "kit_line_5",
+        "kit_line_6",
+        "kit_line_7",
+        "offer_8",
+        "offer_9",
+        "offer_10",
+        "video_11",
+        "video_12",
+        "video_13",
+        "video_14",
+        "comparison_15",
+        "comparison_16",
+        "comparison_17",
+        "comparison_18",
+        "guide_19",
+        "guide_20",
+        "guide_21",
+        "guide_22",
+        "guide_23",
+        "guide_24",
+        "faq_25",
+        "faq_26",
+        "faq_27",
+        "faq_28",
+        "faq_29"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

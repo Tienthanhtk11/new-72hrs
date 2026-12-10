@@ -1,0 +1,47 @@
+<div class="geo-location-wrap{% if request.design_mode %} geo-location--editor{% endif %}" style="display: none">
+  <div class="geo-location">
+    <div class="geo-location--inner">
+      {% if heading != blank or content != blank %}
+        <div class="geo-location--header">
+          {% if heading != blank %}
+            <h2 class="geo-location--heading">{{ heading }}</h2>
+          {% endif %}
+
+          {% if content != blank %}
+            <div class="geo-location--content rte">
+              {{ content }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="geo--content">
+        {% if store_heading != blank %}
+          <h3 class="geo-locations--subheading">{{ store_heading }}</h3>
+        {% endif %}
+
+        <div class="flag--locations">
+          {% for block in section.blocks %}
+            {% if block.settings.image != blank or block.settings.title != blank %}
+              <div data-href="{{ block.settings.link }}" class="flag--location flag-link">
+                {% if block.settings.image != blank %}
+                  <div class="flag--icon">
+                    <img alt="{{ block.settings.image.alt }}" src="{{ block.settings.image | img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+
+                {% if block.settings.title != blank %}
+                  <h4 class="flag--name">{{ block.settings.title }}</h4>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        {% comment %} <p>Don’t see your country? International customers can shop on Olliehomegoods.com</p> {% endcomment %}
+      </div>
+      <a href="" onclick="closePopup()" class="btn btn--full geo-url geo-close geo-close-js">{{ section.settings.store_button }}</a>
+    </div>
+  </div>
+  <div class="geo-overlay-close geo-close-js"></div>
+</div>

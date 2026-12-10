@@ -1,0 +1,209 @@
+{%- capture form_id -%}AddToCartForm-{{ section_id }}{%- endcapture -%}
+{% assign fluoride_filter = all_products['berkey-fluoride-arsenic-filter'] %}
+{% assign fluoride_fliter_variants = fluoride_filter.variants | slice: 0,product.variants.size%}
+{% assign primer = all_products['black-berkey-primer'] %}
+{% assign steel_spigot = all_products['berkey-stainless-steel-spigot'] %}
+{% assign steel_base = all_products['stainless-steel-berkey-base']%}
+{% assign glass_spigot = all_products['sight-glass-spigot-for-stainless-steel-berkey-systems']%}
+{% assign tote_bag = all_products['berkey-tote-bag'] %}
+
+{% case product.handle %}
+    {% when 'factory-blemished-big-berkey-system-2-25-gallon' %}
+        {% assign steel_base_variant = all_products['stainless-steel-berkey-base'].variants[1] %}
+        {% assign glass_spigot_variant = all_products['sight-glass-spigot-for-stainless-steel-berkey-systems'].variants[0] %}
+    {% when 'factory-blemished-crown-berkey-system-6-gallon' %}
+        {% assign steel_base_variant = all_products['stainless-steel-berkey-base'].variants[3] %}
+        {% assign glass_spigot_variant = all_products['sight-glass-spigot-for-stainless-steel-berkey-systems'].variants[2] %}
+    {% when 'factory-blemished-imperial-berkey-system-4-5-gallon' %}
+        {% assign steel_base_variant = all_products['stainless-steel-berkey-base'].variants[3] %}
+        {% assign glass_spigot_variant = all_products['sight-glass-spigot-for-stainless-steel-berkey-systems'].variants[1] %}
+    {% when 'factory-blemished-royal-berkey-system-3-25-gallon' %}
+        {% assign steel_base_variant = all_products['stainless-steel-berkey-base'].variants[2] %}
+        {% assign glass_spigot_variant = all_products['sight-glass-spigot-for-stainless-steel-berkey-systems'].variants[1] %}
+{% endcase %}
+{% if product.available %}
+    {% assign sold_out = false %}
+{% else %}
+    {% assign sold_out = true %}
+{% endif %}
+
+
+<div id="pfblemberkey" >
+
+
+
+    {%- form 'product', product, id: form_id, class: 'product-single__form' -%}
+        {% if product.variants.size > 1 %}
+            <div class='variantSelectTitle secnttl'>
+                Select Filter Options
+            </div>
+            <div class='secndsc'>
+                The Big Berkey comes with 2 filters. Add additional filters for longer lifespan and shorter filter cycles
+            </div>
+            <div class='radiowrap'>
+                {% for variant in product.variants %}
+                    {% if variant.available %}
+                        <label class='labelbkyfl variantSelectItem availableVariant {% if variant == product.selected_or_first_available_variant %} berkeyselected {% endif %} '>
+                            <input class='bkyfl' type="radio" name="id[]" {% if variant == product.selected_or_first_available_variant %} checked {% endif %}   value="{{ variant.id }}" data-price={{variant.price}} data-sku={{variant.sku}} />
+                            <div class="title">{{ variant.option1 }} </div>
+                            <div class="price right">{{ variant.price | money_with_currency }}</div>
+                            <div class="desc">Lifespan: {{variant.option2}} | Filtration Rate: {{variant.option3}}</div>
+                            </input>
+                        </label>
+                    {% else %}
+                        <div class='variantSelectItem nonavailableVariant'>
+                            <input disabled type="radio" name="id[]" value="{{ variant.id }}">{{ variant.title }} - {{ variant.price | money_with_currency }}</input><br/>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <p class="space10" />
+        {% else %}
+            <input class='bkyfl' type="radio" name="id[]"  checked  value="{{ product.selected_or_first_available_variant.id }}" data-price={{product.selected_or_first_available_variant.price}} data-sku={{product.selected_or_first_available_variant.sku}} />
+        {%endif%}
+
+
+        {% if product.variants.size > 0 %}
+            <div class='variantSelectTitle secnttl'>
+                Add Fluoride Filters (Optional)
+            </div>
+            <div class='secndsc'>
+                Add on to reduce fluoride and other potentially harmful chemicals!
+            </div>
+            <div class='radiowrap1'>
+                {% for variant in fluoride_fliter_variants %}
+                    <label class='variantSelectItem availableVariant labelfluofl'>
+                        <input class='fluofl' type="checkbox" name="id[]"  value="{{ variant.id }}" data-price={{variant.price}} />
+                        <div class="title">{{ variant.title }}</div>
+                        <div class="price right">{{ variant.price  | money_with_currency }}</div>
+                        <div class="desc">Removes : Up to 95% of fluoride | Lifespan : 12 months
+                            <span class="saving right"></span>
+                        </div>
+                    </label>
+                {%endfor%}
+            </div>
+            <p class="space10" />
+        {% endif %}
+        <div class='variantSelectTitle secnttl'>
+            Additional Accessories
+        </div>
+        <div class='secndsc'>
+            &nbsp;
+        </div>
+        {% if primer.available %}
+            <label class='variantSelectItem availableVariant labeladdon'>
+                <div class='grid'>
+                    <div class='grid__item one-eighth nopadding'><img class="lazyload" data-src="{{ primer.featured_image.src | img_url: '40x40' }}" alt="{{ primer.featured_image.alt | escape }}"  /></div>
+                    <div class='grid__item seven-eighths nopadding'>
+                        <input class='addonn' type="checkbox" name="id[]"  value="{{primer.selected_or_first_available_variant.id}}"  data-price={{primer.price}} />
+                        <div class="title">{{primer.title}}</div>
+                        <div class="price right">{{primer.price | money_with_currency}}</div>
+                        <div class="desc">Prime your Black Berkey™ filters faster than ever.
+                            <span class="saving right"></span>
+                        </div>
+                    </div>
+                </div>
+            </label>
+        {%endif%}
+        {%if product.handle!='berkey-light-without-led-base'%}
+            {% if steel_spigot.available %}
+                <label class='variantSelectItem availableVariant  labeladdon'>
+                    <div class='grid'>
+                        <div class='grid__item one-eighth nopadding'><img class="lazyload" data-src="{{ steel_spigot.featured_image.src | img_url: '40x40' }}" alt="{{ steel_spigot.featured_image.alt | escape }}"  /></div>
+                        <div class='grid__item seven-eighths nopadding'>
+                            <input class='addonn' type="checkbox" name="id[]"  value="{{steel_spigot.selected_or_first_available_variant.id}}"  data-price={{steel_spigot.price}} />
+                            <div class="title">{{steel_spigot.title}}</div>
+                            <div class="price right">{{steel_spigot.price | money_with_currency}}</div>
+                            <div class="desc">Upgrade from the included plastic spigot.
+                                <span class="saving right"></span>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+            {%endif%}
+            {% if steel_base.available %}
+                <label class='variantSelectItem availableVariant  labeladdon'>
+                    <div class='grid'>
+                        <div class='grid__item one-eighth nopadding'><img class="lazyload" data-src="{{ steel_base.featured_image.src | img_url: '40x40' }}" alt="{{ steel_base.featured_image.alt | escape }}"  /></div>
+                        <div class='grid__item seven-eighths nopadding'>
+                            <input class='addonn' type="checkbox" name="id[]"  value="{{steel_base_variant.id}}" data-price={{steel_base_variant.price}}  />
+                            <div class="title">{{steel_base.title}}</div>
+                            <div class="price right">{{steel_base_variant.price | money_with_currency}}</div>
+                            <div class="desc">Elevate your Berkey®.
+                                <span class="saving right"></span>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+            {%endif%}
+            {% if glass_spigot.available %}
+                <label class='variantSelectItem availableVariant  labeladdon'>
+                    <div class='grid'>
+                        <div class='grid__item one-eighth nopadding'><img class="lazyload" data-src="{{ glass_spigot.featured_image.src | img_url: '40x40' }}" alt="{{ glass_spigot.featured_image.alt | escape }}"  /></div>
+                        <div class='grid__item seven-eighths nopadding'>
+                            <input class='addonn' type="checkbox" name="id[]"  value="{{glass_spigot_variant.id}}" data-price={{glass_spigot_variant.price}} />
+                            <div class="title">{{glass_spigot.title}}</div>
+                            <div class="price right">{{glass_spigot_variant.price | money_with_currency}}</div>
+                            <div class="desc">View the lower chamber water level with ease.
+                                <span class="saving right"></span>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+            {%endif%}
+        {%endif%}
+
+        {% if product.tags contains 'totebag' and tote_bag.available %}
+            <label class='variantSelectItem availableVariant  labeladdon'>
+                <div class='grid'>
+                    <div class='grid__item one-eighth nopadding'><img class="lazyload" data-src="{{ tote_bag.featured_image.src | img_url: '40x40' }}" alt="{{ tote_bag.featured_image.alt | escape }}"  /></div>
+                    <div class='grid__item seven-eighths nopadding'>
+                        <input class='addonn' type="checkbox" name="id[]"  value="{{tote_bag.selected_or_first_available_variant.id}}"  data-price={{tote_bag.price}} />
+                        <div class="title">{{tote_bag.title}}</div>
+                        <div class="price right">{{tote_bag.price | money_with_currency}}</div>
+                        <div class="desc">
+                            <span class="saving right"></span>
+                        </div>
+                    </div>
+                </div>
+            </label>
+        {%endif%}
+
+
+        <p class="space10" />
+
+
+
+        <input id='berkyttl' style="padding: 11px 20px" value='0' disabled />
+        <button type="submit" name="add" id="AddToCart" class="btn btnAddtocart berkey  add-to-cart"  {% if sold_out %}disabled{% endif %}>
+            <span id="AddToCartText">{% if sold_out %}Sold out{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}</span>
+        </button>
+        <div class="payment-buttons">
+            {{ form | payment_button }}
+        </div>
+        <div class="more-payment-options">
+            <button type="button" class="more-payment-options__trigger">More payment options</button>
+        </div>
+        <script>
+            (function () {
+                var form = document.getElementById({{ form_id | json }});
+                if (!form) return;
+
+                var trigger = form.querySelector('.more-payment-options__trigger');
+                if (!trigger) return;
+
+                trigger.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    var nativeBtn = form.querySelector('.shopify-payment-button__more-options');
+                    if (nativeBtn) nativeBtn.click();
+                });
+            })();
+        </script>
+        <div id='savdtotal' style='padding-top: 10px !important; font-size: 18px !important'>&nbsp;</div>
+        <input type="hidden"  id="Quantity" name="quantity" value="1" min="1" class="xquantity-selector" />
+
+
+
+
+    {% endform %}
+</div>

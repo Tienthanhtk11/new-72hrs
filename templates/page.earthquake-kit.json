@@ -1,0 +1,328 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "earthquake_landing": {
+      "type": "earthquake-landing",
+      "blocks": {
+        "why_item_1": {
+          "type": "why_item",
+          "settings": {
+            "text": "Purpose-built for earthquakes & blackouts"
+          }
+        },
+        "why_item_2": {
+          "type": "why_item",
+          "settings": {
+            "text": "Durable tools + warmth, light, and communication"
+          }
+        },
+        "why_item_3": {
+          "type": "why_item",
+          "settings": {
+            "text": "Clear labeling for 1- to 4-person kits"
+          }
+        },
+        "why_item_4": {
+          "type": "why_item",
+          "settings": {
+            "text": "Easy to store; grab-and-go bags"
+          }
+        },
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Built for the West Coast",
+            "description": "Addresses aftershocks, blackouts, debris, and road closures common to CA/OR/WA."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Simple & Complete",
+            "description": "Balanced mix of food, water, first aid, light, warmth, and tools."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "From a Preparedness Brand You Know",
+            "description": "Clear instructions, responsive support, easy restock."
+          }
+        },
+        "product_1": {
+          "type": "product_card",
+          "settings": {
+            "title": "72HRS Essential 1 Person Kit",
+            "features": "Ready-to-eat rations + water pouches|First aid basics, whistle, light, poncho, blanket|Multi-tool, gloves, masks for debris & dust",
+            "price": "$132.99",
+            "url": "/products/1-person-72hrs-essential-backpack-emergency-survival-kit",
+            "button_text": "Shop Now",
+            "featured": false
+          }
+        },
+        "product_2": {
+          "type": "product_card",
+          "settings": {
+            "title": "72HRS Deluxe 1 Person Kit",
+            "features": "Everything in ESSENTIAL plus expanded hygiene & lighting|More tools (duct tape, rope/paracord, extra masks)|Better organization for multi-scenario use",
+            "price": "$259.99",
+            "url": "/products/1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+            "button_text": "Shop Now",
+            "featured": true
+          }
+        },
+        "product_3": {
+          "type": "product_card",
+          "settings": {
+            "title": "72HRS Real Meal 1 Person Kit",
+            "features": "Ready-to-eat meals (with heating solution) & utensils|Hand-crank/solar NOAA Weatherband radio + phone charging|UPGRADED first aid, light, warmth, and water",
+            "price": "$269.99",
+            "url": "/products/1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+            "button_text": "Shop Now",
+            "featured": false
+          }
+        },
+        "pick_item_1": {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Keep a disaster preparedness kit in your home with enough supplies for at least 3 days.",
+            "link_text": "Learn More",
+            "link": "#"
+          }
+        },
+        "pick_item_2": {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Store one gallon of water per person per day for several days.",
+            "link_text": "Learn More",
+            "link": "#"
+          }
+        },
+        "pick_item_3": {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Store at least 1 gallon per person, per day for 3 days. Try to store a 2-week supply if possible.",
+            "link_text": "Learn More",
+            "link": "#"
+          }
+        },
+        "pick_item_4": {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Drop, Cover, and Hold On is the recommended safety action during an earthquake.",
+            "link_text": "Learn More",
+            "link": "#"
+          }
+        },
+        "pick_item_5": {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Have three days' water and nonperishable food for each family member; include first aid kits for home and autos.",
+            "link_text": "Learn More",
+            "link": "#"
+          }
+        },
+        "grid_feature_1": {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Quality checked",
+            "description": "Precision-engineered kits tested beyond industry standards"
+          }
+        },
+        "grid_feature_2": {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Fast, Reliable Shipping",
+            "description": "All orders will ship out in 1–2 business days."
+          }
+        },
+        "grid_feature_3": {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Secure, Easy Checkout",
+            "description": "Major cards, Shop Pay, PayPal accepted."
+          }
+        },
+        "grid_feature_4": {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Helpful Support",
+            "description": "Real people, plain-language guidance."
+          }
+        },
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Our order arrived very quickly and we're very happy with the product. It seems to be a very complete emergency kit compared with others available in the market. Having it at home makes us feel much better prepared. Of course, we're hoping we never need to use it!",
+            "name": "Christine K.",
+            "product": "4 Person 72HRS Deluxe Backpack – Emergency Survival Kit"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I was happy to receive this well-priced emergency survival kit for my family. It's exactly as described and the sturdy backpacks make it easier to imagine being able to 'grab it and go.' I hope we never have to use these, but it provides peace of mind to know that they are in our home.",
+            "name": "Elana B.",
+            "product": "3 Person 72HRS Deluxe Backpack – Emergency Survival Kit"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the shelf life of food and water in your earthquake emergency kits?",
+            "answer": "<p>Our earthquake emergency kit food and water have up to a 5-year shelf life and are typically delivered within 1–6 months of the manufacturing date. Replace rations and water pouches once they reach their expiration date. We supply our own 72HRS emergency food and water, so you don't have to hunt for items separately—just grab the backpack and go. Store in a cool, dry place to maximize shelf life.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What's the difference between the Red Deluxe Earthquake Kit and the Black Deluxe Earthquake Kit?",
+            "answer": "<p>Both Deluxe earthquake preparedness kits include the same core essentials (food, water, first aid, light, warmth, tools). Differences are mainly in bag design and radio color:</p><p>Backpack layout: the Black Deluxe backpack has additional small organizer pockets; the Red Deluxe has a simpler internal layout.</p><p>Radio color: Red Deluxe includes a red radio; Black Deluxe includes a black radio.</p><p>Choose the style you prefer—the contents of the earthquake survival kit remain comparable.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How many calories per day does the food supply provide?",
+            "answer": "<p>Our standard kits provide approximately 2,400 calories per person per day for 3 days. The Real Meal kits include Mountain House freeze-dried meals that offer more variety and higher calorie counts. All food items are designed to be consumed without cooking, though the Real Meal kits include heating solutions for hot meals.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I customize my earthquake kit?",
+            "answer": "<p>Yes! While our pre-assembled kits are designed to cover essential needs, you can add individual items from our store to customize your kit. Many customers add extra water, medications, pet supplies, or personal documents. We also offer refill kits to replace expired food and water.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are the backpacks waterproof?",
+            "answer": "<p>Our backpacks are water-resistant, not fully waterproof. They can handle light rain and splashes but shouldn't be submerged. For added protection in wet conditions, we recommend storing important items in waterproof bags inside the backpack.</p>"
+          }
+        },
+        "video_1": {
+          "type": "video_card",
+          "settings": {
+            "tagline": "Solo",
+            "title": "Video 1",
+            "description": "Select the right kit to protect what matters most when disaster strikes"
+          }
+        },
+        "video_2": {
+          "type": "video_card",
+          "settings": {
+            "tagline": "Duo",
+            "title": "Video 2",
+            "description": "Preparedness for couples and small households"
+          }
+        },
+        "video_3": {
+          "type": "video_card",
+          "settings": {
+            "tagline": "Family",
+            "title": "Video 3",
+            "description": "Comprehensive protection for your entire family"
+          }
+        },
+        "badge_1": {
+          "type": "trust_badge",
+          "settings": {
+            "text": "FREE SHIPPING ON ORDERS OVER $99"
+          }
+        },
+        "badge_2": {
+          "type": "trust_badge",
+          "settings": {
+            "text": "NO DUTIES ON ANY ORDER"
+          }
+        },
+        "badge_3": {
+          "type": "trust_badge",
+          "settings": {
+            "text": "100% SAFE & SECURE PAYMENTS"
+          }
+        },
+        "badge_4": {
+          "type": "trust_badge",
+          "settings": {
+            "text": "EXCELLENT CUSTOMER SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "why_item_1",
+        "why_item_2",
+        "why_item_3",
+        "why_item_4",
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "product_1",
+        "product_2",
+        "product_3",
+        "pick_item_1",
+        "pick_item_2",
+        "pick_item_3",
+        "pick_item_4",
+        "pick_item_5",
+        "grid_feature_1",
+        "grid_feature_2",
+        "grid_feature_3",
+        "grid_feature_4",
+        "testimonial_1",
+        "testimonial_2",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "video_1",
+        "video_2",
+        "video_3",
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
+      "settings": {
+        "hero_title": "West Coast–Ready Earthquake Emergency Kits",
+        "hero_subtitle": "Grab-and-go backpacks with food, water, first aid, light, warmth, and tools, built for California, Oregon, and Washington.",
+        "hero_button_text": "Shop Earthquake Kits",
+        "hero_button_url": "/collections/emergency-kits",
+        "why_title": "Why This Kit",
+        "why_description": "<p>When the shaking stops, power, water, and cell networks can be down for days. 72HRS backpacks keep essentials in ONE place so you can act fast: signal for help, treat minor injuries, stay warm, and get reliable updates (with NOAA radio in our Tactical kit).</p>",
+        "products_title": "Earthquake Kits",
+        "products_subtitle": "Precision-engineered survival solutions for critical moments",
+        "comparison_title": "How to pick your earthquake kit",
+        "comparison_subtitle": "Choose the right survival solution for your specific emergency needs",
+        "strategies_title": "West Coast emergency survival strategies",
+        "strategies_subtitle": "Survival demands precision. Each region presents unique challenges that require targeted preparedness.",
+        "stats_title": "Earthquake Kit Reviews from U.S. Families",
+        "stats_subtitle": "Real feedback from customers across California, Oregon, and Washington who upgraded their earthquake emergency kit with 72HRS.",
+        "testimonials_title": "Earthquake Kit Reviews from U.S Families",
+        "cta_title": "Get Your CA Earthquake Kit Today",
+        "cta_description": "When a quake hits, minutes matter. A 72-hour earthquake emergency kit gives your family food, water, first aid, light, warmth, and tools built for California, Oregon, and Washington.",
+        "cta_button_text": "Shop Now",
+        "cta_button_url": "/collections/emergency-kits"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "earthquake_landing"
+  ]
+}

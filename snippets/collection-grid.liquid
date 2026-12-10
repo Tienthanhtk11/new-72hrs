@@ -1,0 +1,2020 @@
+{% comment %}
+- collection: Liquid 'collection' or 'search' object
+- items: Paginated 'collection.products' or 'search.results' list. Cannot be pulled from the the 'collection' object passed in above
+- grid_style
+- quick_shop_enable
+{% endcomment %}
+
+{% liquid
+  if collection.products
+    assign count = collection.products_count
+    assign count_label = 'collections.general.items_with_count'
+  endif
+
+  if collection.results
+    assign count = collection.results_count
+    assign count_label = 'general.search.result_count'
+  endif
+
+  assign current_filter_size = 0
+  for filter in collection.filters
+    assign current_filter_size = current_filter_size | plus: filter.active_values.size
+  endfor
+
+  assign is_collection_hub = false
+  assign collection_hub_modifier = ''
+  assign is_gloves_collection = false
+  assign has_gloves_category_cards = false
+
+  if collection and collection.handle contains 'gloves'
+    assign is_gloves_collection = true
+  elsif template.suffix == 'gloves' or template.suffix == 'gloves-generic' or template.suffix == 'gloves-nitrile' or template.suffix == 'gloves-vinyl'
+    assign is_gloves_collection = true
+  endif
+
+  if collection.handle == 'sale' or collection.handle == 'first-aid-kit-clearance' or collection.handle == 'slightly-defective-products' or collection.handle == 'blowout-sale' or collection.handle == 'black-friday-deals'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'sale'
+  elsif template.suffix == 'first-aid-kits-sub' or collection.handle == 'home-first-aid-kit' or collection.handle == 'travel-first-aid-kits' or collection.handle == 'molle-first-aid-kit' or collection.handle == 'csa-type-1' or collection.handle == 'csa-type-2' or collection.handle == 'csa-type-3' or collection.handle == 'csa-refill-kits' or collection.handle == 'csa-first-aid-kit' or collection.handle == 'federal-type-a-b-c-d-first-aid-kits-and-supplies' or collection.handle == 'provincial-first-aid-kits-1' or collection.handle == 'pet-emergency-kit'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-kits'
+  elsif collection.handle == 'british-columbia-regulation-first-aid-kit' or collection.handle == 'alberta-regulation-first-aid-kits' or collection.handle == 'saskatchewan-regulation-first-aid-kits' or collection.handle == 'manitoba-first-aid-kit-contents-requirements' or collection.handle == 'ontario-regulation-first-aid-kit-requirements-1' or collection.handle == 'quebec-first-aid-kit-contents-requirements' or collection.handle == 'new-brunswick-regulation-first-aid-kits' or collection.handle == 'prince-edward-island-first-aid-kit-contents-requirements' or collection.handle == 'nova-scotia-regulation-first-aid-kits-1' or collection.handle == 'yukon-and-nunavut-regulation-first-aid-kits' or collection.handle == 'northwest-territories-first-aid-kit-contents-requirements' or collection.handle == 'newfoundland-and-labrador-regulation-first-aid-kits'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'provincial-first-aid-kits'
+  elsif template.suffix == 'first-aid-supplies' or collection.handle == 'first-aid-supplies' or collection.handle == 'compact-first-aid-kits' or collection.handle == 'adhesive-bandages' or collection.handle == 'antiseptics-ointments-medicated-wipes-sanitizing-products' or collection.handle == 'elastic-support-compression-bandage' or collection.handle == 'empty-first-aid-storage-options' or collection.handle == 'eye-care' or collection.handle == 'first-aid-sundries' or collection.handle == 'gauze-and-absorbent-dressings' or collection.handle == 'triangular-bandages' or collection.handle == 'ice-packs' or collection.handle == 'sanitation-and-hygiene' or collection.handle == 'adhesive-medical-tapes' or collection.handle == 'hot-and-cold-therapy' or collection.handle == 'sports-tape-and-athletic-tape'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-supplies'
+  elsif template.suffix == 'first-aid-equipment' or collection.handle == 'cpr-masks-and-cpr-barrier-devices' or collection.handle == 'blankets' or collection.handle == 'instrument' or collection.handle == 'immobilization-devices' or collection.handle == 'splints' or collection.handle == 'tourniquet-1'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-equipment'
+  elsif collection.handle == 'camping' or collection.handle == 'camping-cot' or collection.handle == 'camping-toilet-from-72hours-ca' or collection.handle == 'utensils' or collection.handle == 'camping-shovel' or collection.handle == 'hiking-trekking' or collection.handle == 'backpack-1' or collection.handle == 'molle-bag'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'outdoor'
+  elsif template.suffix == 'by-brand'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'by-brand'
+  elsif collection.handle == 'pepper-spray' or collection.handle == 'safety-and-security-gear' or collection.handle == 'macks-ear-plugs'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'safety'
+  elsif collection.handle == 'mylar-bag-pouches' or collection.handle == 'packaging-1' or collection.handle == 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or collection.handle == 'open-end-mylar-bag' or collection.handle == 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or collection.handle == 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or collection.handle == 'oxygen-absorbers' or collection.handle == 'food-grade-bucket' or collection.handle == 'gamma-seal-lids'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'packaging'
+  elsif collection.handle == 'bird-feed' or collection.handle == 'fertilizers'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'garden'
+  endif
+
+  if is_gloves_collection and section != blank
+    for blk in section.blocks
+      if blk.type == 'gloves_category_card'
+        assign has_gloves_category_cards = true
+        break
+      endif
+    endfor
+  endif
+%}
+
+{%- capture LoopContent -%}
+  {%- if collection.metafields.custom.request_pricing_content != blank -%}
+    {{ collection.metafields.custom.request_pricing_content }}
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="collection-grid__wrapper">
+  {%- if is_gloves_collection and collection.title != blank -%}
+    <h2 class="collection-grid__title collection-grid__title--gloves">{{ collection.title }}</h2>
+  {%- elsif template.suffix == 'food' and collection.title != blank -%}
+    <h2 class="collection-grid__title">{{ collection.title }}</h2>
+  {%- elsif template.suffix == 'water' and collection.title != blank -%}
+    <h2 class="collection-grid__title">{{ collection.title }}</h2>
+  {%- elsif is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+    {%- liquid
+      if collection.handle == 'by-brand'
+        assign hub_mobile_heading = 'By Brand'
+      else
+        assign hub_mobile_heading = collection.title
+      endif
+    -%}
+    <h2 class="collection-filter__mobile-heading collection-filter__mobile-heading--{{ collection_hub_modifier }} medium-up--hide">{{ hub_mobile_heading }}</h2>
+  {%- elsif is_collection_hub and collection.title != blank and collection.handle != 'first-aid-supplies' and collection.handle != 'csa-first-aid-kit' and collection.handle != 'british-columbia-regulation-first-aid-kit' -%}
+    <h2 class="collection-grid__title collection-grid__title--{{ collection_hub_modifier }}">{{ collection.title }}</h2>
+  {%- endif -%}
+
+  <div class="collection-filter{% if template.suffix == 'food' %} collection-filter--food{% elsif template.suffix == 'water' %} collection-filter--water{% elsif is_gloves_collection %} collection-filter--gloves{% elsif is_collection_hub %} collection-filter--{{ collection_hub_modifier }}{% endif %}">
+    <div class="collection-filter__inner">
+      {%- if is_collection_hub and collection_hub_modifier == 'by-brand' and collection.title != blank -%}
+        <div class="collection-filter__item collection-filter__item--title small--hide">
+          <h2 class="collection-filter__title collection-filter__title--{{ collection_hub_modifier }}">{{ collection.title }}</h2>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'safety' and collection.title != blank -%}
+        <div class="collection-filter__item collection-filter__item--title small--hide">
+          <h2 class="collection-filter__title collection-filter__title--{{ collection_hub_modifier }}">{{ collection.title }}</h2>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'packaging' and collection.title != blank -%}
+        <div class="collection-filter__item collection-filter__item--title small--hide">
+          <h2 class="collection-filter__title collection-filter__title--{{ collection_hub_modifier }}">{{ collection.title }}</h2>
+        </div>
+      {%- endif -%}
+
+      <div class="collection-filter__item collection-filter__item--drawer">
+        <button
+                type="button"
+                class="collection-filter__btn text-link"
+        >
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-filter" viewBox="0 0 64 64"><path d="M48 42h10">.</path><path d="M48 42a5 5 0 1 1-5-5 5 5 0 0 1 5 5z"/><path d="M7 42h31">.</path><path d="M16 22H6">.</path><path d="M16 22a5 5 0 1 1 5 5 5 5 0 0 1-5-5z"/><path d="M57 22H26">.</path></svg>
+          <span class="collection-filter__btn-text">
+            {{ 'collections.filters.title_tags' | t }}
+            {%- if current_filter_size > 0 -%}
+              ({{ current_filter_size }})
+            {%- endif -%}
+          </span>
+          {%- if is_collection_hub or template.suffix == 'food' or is_gloves_collection -%}
+            {%- if current_filter_size > 0 -%}
+            <span class="collection-filter__btn-badge medium-up--hide" aria-hidden="true">{{ current_filter_size }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </button>
+      </div>
+
+      {%- if template.suffix == 'food' -%}
+        {%- assign has_food_cards = false -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'food_category_card' -%}
+            {%- assign has_food_cards = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="Food categories">
+              {%- if has_food_cards -%}
+                {%- for blk in section.blocks -%}
+                  {%- if blk.type == 'food_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_gloves_collection -%}
+        {%- if has_gloves_category_cards -%}
+          <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+            <div class="collection-mobile-category-scroller">
+              <ul class="collection-mobile-category-list no-bullets" aria-label="Gloves categories">
+                {%- for blk in section.blocks -%}
+                  {%- if blk.type == 'gloves_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign card_title = blk.settings.title
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ card_title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ card_title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- else -%}
+          {%- assign selected_menu_handle = category_list | default: default_collection_menu -%}
+          {%- assign selected_menu = linklists[selected_menu_handle] -%}
+          {%- if selected_menu.links.size > 0 -%}
+            <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+              <div class="collection-mobile-category-scroller">
+                <ul class="collection-mobile-category-list no-bullets" aria-label="Gloves categories">
+                  {%- for link in selected_menu.links -%}
+                    {%- if link.links != blank and link.links.size > 0 -%}
+                      {%- for childlink in link.links -%}
+                        <li class="collection-mobile-category-list__item">
+                          <a href="{{ childlink.url }}"
+                             class="collection-mobile-category-list__link{% if childlink.active %} is-active{% endif %}"
+                             title="{{ childlink.title | escape }}">
+                            <span class="collection-mobile-category-list__text">{{ childlink.title }}</span>
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    {%- elsif link.url != '#' -%}
+                      <li class="collection-mobile-category-list__item">
+                        <a href="{{ link.url }}"
+                           class="collection-mobile-category-list__link{% if link.active %} is-active{% endif %}"
+                           title="{{ link.title | escape }}">
+                          <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- elsif is_collection_hub and collection_hub_modifier == 'sale' -%}
+        {%- liquid
+          assign hub_section = section
+          assign has_sale_cards = false
+          assign mobile_sale_count = 0
+
+          if hub_section != blank
+            for blk in hub_section.blocks
+              if blk.type == 'sale_category_card'
+                assign has_sale_cards = true
+                break
+              endif
+            endfor
+          endif
+        -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="Sale categories">
+              {%- if has_sale_cards -%}
+                {%- for blk in hub_section.blocks -%}
+                  {%- if blk.type == 'sale_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                      assign mobile_sale_count = mobile_sale_count | plus: 1
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign hub_menu = linklists['Sale'] | default: linklists['sale'] -%}
+                {%- if hub_menu.links.size > 0 -%}
+                  {%- for link in hub_menu.links -%}
+                    {%- assign mobile_sale_count = mobile_sale_count | plus: 1 -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ link.url }}"
+                         class="collection-mobile-category-list__link{% if link.active or link.child_active %} is-active{% endif %}"
+                         title="{{ link.title | escape }}">
+                        <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {%- if mobile_sale_count == 0 -%}
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/first-aid-kit-clearance"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'first-aid-kit-clearance' %} is-active{% endif %}"
+                     title="Clearance">
+                    <span class="collection-mobile-category-list__text">Clearance</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/slightly-defective-products"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'slightly-defective-products' %} is-active{% endif %}"
+                     title="Open Box">
+                    <span class="collection-mobile-category-list__text">Open Box</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/sale"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'sale' %} is-active{% endif %}"
+                     title="All Sale">
+                    <span class="collection-mobile-category-list__text">All Sale</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'outdoor' -%}
+        {%- assign has_outdoor_cards = false -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'outdoor_category_card' -%}
+            {%- assign has_outdoor_cards = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="Outdoor categories">
+              {%- if has_outdoor_cards -%}
+                {%- for blk in section.blocks -%}
+                  {%- if blk.type == 'outdoor_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign hub_menu = linklists['Outdoor'] | default: linklists['outdoor'] -%}
+                {%- for link in hub_menu.links -%}
+                  <li class="collection-mobile-category-list__item">
+                    <a href="{{ link.url }}"
+                       class="collection-mobile-category-list__link{% if link.active or link.child_active %} is-active{% endif %}"
+                       title="{{ link.title | escape }}">
+                      <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+            {%- elsif is_collection_hub and collection_hub_modifier == 'first-aid-kits' -%}
+        {%- liquid
+          assign fak_workplace_handles = 'csa-type-1,csa-type-2,csa-type-3,csa-refill-kits,federal-type-a-b-c-d-first-aid-kits-and-supplies,provincial-first-aid-kits-1'
+          assign fak_workplace_lookup = fak_workplace_handles | prepend: ',' | append: ','
+          assign fak_personal_handles = 'home-first-aid-kit,travel-first-aid-kits,molle-first-aid-kit,tick-kit'
+          assign fak_personal_lookup = ',home-first-aid-kit,travel-first-aid-kits,molle-first-aid-kit,tick-kit,tick-kit-2,'
+          assign current_fak_lookup = collection.handle | prepend: ',' | append: ','
+          assign has_fak_card = false
+          assign current_fak_group = ''
+
+          if section != blank
+            for blk in section.blocks
+              if blk.type == 'fak_category_card'
+                assign has_fak_card = true
+                assign block_handle = blk.settings.link | split: '?' | first | split: '#' | first | split: '/' | last
+                if block_handle == blank and blk.settings.title != blank
+                  assign block_handle = blk.settings.title | handleize
+                endif
+                assign block_group = blk.settings.group
+                if block_group == blank or block_group == 'auto'
+                  assign block_handle_lookup = block_handle | prepend: ',' | append: ','
+                  if fak_workplace_lookup contains block_handle_lookup
+                    assign block_group = 'workplace'
+                  else
+                    assign block_group = 'personal'
+                  endif
+                endif
+                if block_handle == collection.handle
+                  assign current_fak_group = block_group
+                endif
+                if collection.handle == 'tick-kit' or collection.handle == 'tick-kit-2'
+                  if block_handle == 'tick-kit' or block_handle == 'tick-kit-2'
+                    assign current_fak_group = block_group
+                  endif
+                endif
+              endif
+            endfor
+          endif
+
+          if current_fak_group == blank
+            if fak_personal_lookup contains current_fak_lookup
+              assign current_fak_group = 'personal'
+            else
+              assign current_fak_group = 'workplace'
+            endif
+          endif
+        -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="First aid kits categories">
+              {%- if has_fak_card -%}
+                {%- for blk in section.blocks -%}
+                  {%- if blk.type == 'fak_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign card_group = blk.settings.group
+                      if card_group == blank or card_group == 'auto'
+                        assign card_handle_lookup = card_handle | prepend: ',' | append: ','
+                        if fak_workplace_lookup contains card_handle_lookup
+                          assign card_group = 'workplace'
+                        else
+                          assign card_group = 'personal'
+                        endif
+                      endif
+                    -%}
+                    {%- if card_group == current_fak_group -%}
+                      {%- liquid
+                        assign card_title = blk.settings.title
+                        assign is_active = false
+                        if card_handle != blank and card_handle == collection.handle
+                          assign is_active = true
+                        endif
+                        if card_handle == 'tick-kit' or card_handle == 'tick-kit-2'
+                          if collection.handle == 'tick-kit' or collection.handle == 'tick-kit-2'
+                            assign is_active = true
+                          endif
+                        endif
+                      -%}
+                      <li class="collection-mobile-category-list__item">
+                        <a href="{{ card_link | default: '#' }}"
+                           class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                           title="{{ card_title | escape }}"
+                           {{ blk.shopify_attributes }}>
+                          <span class="collection-mobile-category-list__text">{{ card_title }}</span>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- liquid
+                  if current_fak_group == 'personal'
+                    assign fak_handles = fak_personal_handles | split: ','
+                    assign fak_labels = 'Home First Aid Kits,Travel First Aid Kits,Molle Trauma Kits,Tick Kit' | split: ','
+                  else
+                    assign fak_handles = fak_workplace_handles | split: ','
+                    assign fak_labels = 'CSA Type 1,CSA Type 2,CSA Type 3,CSA Refill Kits,Federal First Aid Kits,Provincial First Aid Kits' | split: ','
+                  endif
+                -%}
+                {%- for card_handle in fak_handles -%}
+                  {%- liquid
+                    assign card_title = fak_labels[forloop.index0]
+                    assign card_link = card_handle | prepend: '/collections/'
+                    assign is_active = false
+                    if card_handle != blank and card_handle == collection.handle
+                      assign is_active = true
+                    endif
+                  -%}
+                  <li class="collection-mobile-category-list__item">
+                    <a href="{{ card_link | default: '#' }}"
+                       class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                       title="{{ card_title | escape }}">
+                      <span class="collection-mobile-category-list__text">{{ card_title }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'provincial-first-aid-kits' -%}
+        {%- liquid
+          assign hub_section = section
+          assign has_pfak_cards = false
+          assign mobile_pfak_count = 0
+
+          if hub_section != blank
+            for blk in hub_section.blocks
+              if blk.type == 'pfak_category_card'
+                assign has_pfak_cards = true
+                break
+              endif
+            endfor
+          endif
+        -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="Provincial first aid kits categories">
+              {%- if has_pfak_cards -%}
+                {%- for blk in hub_section.blocks -%}
+                  {%- if blk.type == 'pfak_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                      assign mobile_pfak_count = mobile_pfak_count | plus: 1
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign hub_menu = linklists['Provincial First Aid Kits'] | default: linklists['provincial-first-aid-kits'] -%}
+                {%- if hub_menu.links.size > 0 -%}
+                  {%- for link in hub_menu.links -%}
+                    {%- assign mobile_pfak_count = mobile_pfak_count | plus: 1 -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ link.url }}"
+                         class="collection-mobile-category-list__link{% if link.active or link.child_active %} is-active{% endif %}"
+                         title="{{ link.title | escape }}">
+                        <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {%- if mobile_pfak_count == 0 -%}
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/british-columbia-regulation-first-aid-kit"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'british-columbia-regulation-first-aid-kit' %} is-active{% endif %}"
+                     title="BC First Aid Kits">
+                    <span class="collection-mobile-category-list__text">BC First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/alberta-regulation-first-aid-kits"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'alberta-regulation-first-aid-kits' %} is-active{% endif %}"
+                     title="Alberta First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Alberta First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/saskatchewan-regulation-first-aid-kits"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'saskatchewan-regulation-first-aid-kits' %} is-active{% endif %}"
+                     title="Saskatchewan First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Saskatchewan First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/manitoba-first-aid-kit-contents-requirements"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'manitoba-first-aid-kit-contents-requirements' %} is-active{% endif %}"
+                     title="Manitoba First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Manitoba First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/ontario-regulation-first-aid-kit-requirements-1"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'ontario-regulation-first-aid-kit-requirements-1' %} is-active{% endif %}"
+                     title="Ontario First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Ontario First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/quebec-first-aid-kit-contents-requirements"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'quebec-first-aid-kit-contents-requirements' %} is-active{% endif %}"
+                     title="Quebec First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Quebec First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/new-brunswick-regulation-first-aid-kits"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'new-brunswick-regulation-first-aid-kits' %} is-active{% endif %}"
+                     title="New Brunswick First Aid Kits">
+                    <span class="collection-mobile-category-list__text">New Brunswick First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/prince-edward-island-first-aid-kit-contents-requirements"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'prince-edward-island-first-aid-kit-contents-requirements' %} is-active{% endif %}"
+                     title="PEI First Aid Kits">
+                    <span class="collection-mobile-category-list__text">PEI First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/nova-scotia-regulation-first-aid-kits-1"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'nova-scotia-regulation-first-aid-kits-1' %} is-active{% endif %}"
+                     title="Nova Scotia First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Nova Scotia First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/yukon-and-nunavut-regulation-first-aid-kits"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'yukon-and-nunavut-regulation-first-aid-kits' %} is-active{% endif %}"
+                     title="Yukon & Nunavut First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Yukon & Nunavut First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/northwest-territories-first-aid-kit-contents-requirements"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'northwest-territories-first-aid-kit-contents-requirements' %} is-active{% endif %}"
+                     title="NWT First Aid Kits">
+                    <span class="collection-mobile-category-list__text">NWT First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/newfoundland-and-labrador-regulation-first-aid-kits"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'newfoundland-and-labrador-regulation-first-aid-kits' %} is-active{% endif %}"
+                     title="Newfoundland & Labrador First Aid Kits">
+                    <span class="collection-mobile-category-list__text">Newfoundland & Labrador First Aid Kits</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'first-aid-supplies' -%}
+        {%- liquid
+          assign hub_section = section
+          assign has_fas_cards = false
+          assign mobile_fas_count = 0
+
+          if hub_section != blank
+            for blk in hub_section.blocks
+              if blk.type == 'fas_category_card'
+                assign has_fas_cards = true
+                break
+              endif
+            endfor
+          endif
+        -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="First aid supplies categories">
+              {%- if has_fas_cards -%}
+                {%- for blk in hub_section.blocks -%}
+                  {%- if blk.type == 'fas_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                      assign mobile_fas_count = mobile_fas_count | plus: 1
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign allowed_fas_handles = '|alcohol-prep-pads|ice-packs|antiseptics-ointments-medicated-wipes-sanitizing-products|gauze-and-absorbent-dressings|elastic-support-compression-bandage|triangular-bandages|adhesive-medical-tapes|sports-tape-and-athletic-tape|empty-first-aid-storage-options|' -%}
+                {%- assign hub_menu = linklists['First Aid Supplies'] | default: linklists['first-aid-supplies'] -%}
+                {%- if hub_menu.links.size > 0 -%}
+                  {%- for link in hub_menu.links -%}
+                    {%- assign link_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last -%}
+                    {%- assign link_handle_key = link_handle | prepend: '|' | append: '|' -%}
+                    {%- unless allowed_fas_handles contains link_handle_key -%}
+                      {%- continue -%}
+                    {%- endunless -%}
+                    {%- assign mobile_fas_count = mobile_fas_count | plus: 1 -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ link.url }}"
+                         class="collection-mobile-category-list__link{% if link.active or link.child_active %} is-active{% endif %}"
+                         title="{{ link.title | escape }}">
+                        <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {%- if mobile_fas_count == 0 -%}
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/compact-first-aid-kits"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'compact-first-aid-kits' %} is-active{% endif %}"
+                     title="First Aid Kits">
+                    <span class="collection-mobile-category-list__text">First Aid Kits</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/adhesive-bandages"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'adhesive-bandages' %} is-active{% endif %}"
+                     title="Bandages">
+                    <span class="collection-mobile-category-list__text">Bandages</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/antiseptics-ointments-medicated-wipes-sanitizing-products"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'antiseptics-ointments-medicated-wipes-sanitizing-products' %} is-active{% endif %}"
+                     title="Antiseptics">
+                    <span class="collection-mobile-category-list__text">Antiseptics</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/elastic-support-compression-bandage"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'elastic-support-compression-bandage' %} is-active{% endif %}"
+                     title="Compression Bandages">
+                    <span class="collection-mobile-category-list__text">Compression Bandages</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/empty-first-aid-storage-options"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'empty-first-aid-storage-options' %} is-active{% endif %}"
+                     title="First Aid Storage">
+                    <span class="collection-mobile-category-list__text">First Aid Storage</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/eye-care"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'eye-care' %} is-active{% endif %}"
+                     title="Eye Care">
+                    <span class="collection-mobile-category-list__text">Eye Care</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/first-aid-sundries"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'first-aid-sundries' %} is-active{% endif %}"
+                     title="First Aid Accessories">
+                    <span class="collection-mobile-category-list__text">First Aid Accessories</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/gauze-and-absorbent-dressings"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'gauze-and-absorbent-dressings' %} is-active{% endif %}"
+                     title="Gauze & Dressings">
+                    <span class="collection-mobile-category-list__text">Gauze & Dressings</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/triangular-bandages"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'triangular-bandages' %} is-active{% endif %}"
+                     title="Triangular Bandages">
+                    <span class="collection-mobile-category-list__text">Triangular Bandages</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/splints"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'splints' %} is-active{% endif %}"
+                     title="Splints">
+                    <span class="collection-mobile-category-list__text">Splints</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/ice-packs"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'ice-packs' %} is-active{% endif %}"
+                     title="Cold Packs">
+                    <span class="collection-mobile-category-list__text">Cold Packs</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/sanitation-and-hygiene"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'sanitation-and-hygiene' %} is-active{% endif %}"
+                     title="Hygiene Supplies">
+                    <span class="collection-mobile-category-list__text">Hygiene Supplies</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/adhesive-medical-tapes"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'adhesive-medical-tapes' %} is-active{% endif %}"
+                     title="Medical Tapes">
+                    <span class="collection-mobile-category-list__text">Medical Tapes</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'first-aid-equipment' -%}
+        {%- liquid
+          assign hub_section = section
+          assign has_fae_cards = false
+          assign mobile_fae_count = 0
+
+          if hub_section != blank
+            for blk in hub_section.blocks
+              if blk.type == 'fae_category_card'
+                assign has_fae_cards = true
+                break
+              endif
+            endfor
+          endif
+        -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="First aid equipment categories">
+              {%- if has_fae_cards -%}
+                {%- for blk in hub_section.blocks -%}
+                  {%- if blk.type == 'fae_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                      assign mobile_fae_count = mobile_fae_count | plus: 1
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign allowed_fae_handles = '|instrument|immobilization-devices|splints|tourniquet-1|' -%}
+                {%- assign hub_menu = linklists['First Aid Equipment'] | default: linklists['first-aid-equipment'] -%}
+                {%- if hub_menu.links.size > 0 -%}
+                  {%- for link in hub_menu.links -%}
+                    {%- assign link_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last -%}
+                    {%- assign link_handle_key = link_handle | prepend: '|' | append: '|' -%}
+                    {%- unless allowed_fae_handles contains link_handle_key -%}
+                      {%- continue -%}
+                    {%- endunless -%}
+                    {%- assign mobile_fae_count = mobile_fae_count | plus: 1 -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ link.url }}"
+                         class="collection-mobile-category-list__link{% if link.active or link.child_active %} is-active{% endif %}"
+                         title="{{ link.title | escape }}">
+                        <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {%- if mobile_fae_count == 0 -%}
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/cpr-masks-and-cpr-barrier-devices"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'cpr-masks-and-cpr-barrier-devices' %} is-active{% endif %}"
+                     title="CPR Masks and CPR Barrier Devices">
+                    <span class="collection-mobile-category-list__text">CPR Masks</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/blankets"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'blankets' %} is-active{% endif %}"
+                     title="Blankets">
+                    <span class="collection-mobile-category-list__text">Blankets</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/instrument"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'instrument' %} is-active{% endif %}"
+                     title="Instruments">
+                    <span class="collection-mobile-category-list__text">Instruments</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/immobilization-devices"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'immobilization-devices' %} is-active{% endif %}"
+                     title="Immobilization Devices">
+                    <span class="collection-mobile-category-list__text">Immobilization</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/splints"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'splints' %} is-active{% endif %}"
+                     title="Splints">
+                    <span class="collection-mobile-category-list__text">Splints</span>
+                  </a>
+                </li>
+                <li class="collection-mobile-category-list__item">
+                  <a href="/collections/tourniquet-1"
+                     class="collection-mobile-category-list__link{% if collection.handle == 'tourniquet-1' %} is-active{% endif %}"
+                     title="Tourniquet">
+                    <span class="collection-mobile-category-list__text">Tourniquet</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'garden' -%}
+        {%- assign has_garden_cards = false -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'garden_category_card' -%}
+            {%- assign has_garden_cards = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="Garden categories">
+              {%- if has_garden_cards -%}
+                {%- for blk in section.blocks -%}
+                  {%- if blk.type == 'garden_category_card' -%}
+                    {%- liquid
+                      assign card_link = blk.settings.link
+                      assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                      if card_link == blank and blk.settings.title != blank
+                        assign card_handle = blk.settings.title | handleize
+                        assign card_link = card_handle | prepend: '/collections/'
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_link | default: '#' }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ blk.settings.title | escape }}"
+                         {{ blk.shopify_attributes }}>
+                        <span class="collection-mobile-category-list__text">{{ blk.settings.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign garden_hub_handles = 'fertilizers|bird-feed' | split: '|' -%}
+                {%- for handle in garden_hub_handles -%}
+                  {%- assign card_coll = collections[handle] -%}
+                  {%- if card_coll != blank -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_coll.url }}"
+                         class="collection-mobile-category-list__link{% if collection.handle == handle %} is-active{% endif %}"
+                         title="{{ card_coll.title | escape }}">
+                        <span class="collection-mobile-category-list__text">{{ card_coll.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="Brand categories">
+              {%- assign brand_hub_handles = '72hours-1|mre-star|wise-food-storage|mountain-house|datrex|s-o-s|lifestraw|berkey-water-filter-system' | split: '|' -%}
+              {%- for handle in brand_hub_handles -%}
+                {%- assign brand_coll = collections[handle] -%}
+                {%- if brand_coll != blank -%}
+                  <li class="collection-mobile-category-list__item">
+                    <a href="{{ brand_coll.url }}"
+                       class="collection-mobile-category-list__link{% if collection.handle == handle %} is-active{% endif %}"
+                       title="{{ brand_coll.title | escape }}">
+                      <span class="collection-mobile-category-list__text">{{ brand_coll.title }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      {%- elsif is_collection_hub and collection_hub_modifier == 'safety' or is_collection_hub and collection_hub_modifier == 'packaging' -%}
+        {%- liquid
+          assign has_hub_cards = false
+          for blk in section.blocks
+            if blk.type == 'hub_category_card' and blk.settings.hub == collection_hub_modifier
+              assign has_hub_cards = true
+              break
+            endif
+          endfor
+        -%}
+        <div class="collection-filter__item collection-filter__item--mobile-categories medium-up--hide">
+          <div class="collection-mobile-category-scroller">
+            <ul class="collection-mobile-category-list no-bullets" aria-label="{{ collection_hub_modifier | capitalize }} categories">
+              {%- if has_hub_cards -%}
+                {%- for blk in section.blocks -%}
+                  {%- if blk.type == 'hub_category_card' and blk.settings.hub == collection_hub_modifier -%}
+                    {%- liquid
+                      assign card_coll = blk.settings.collection
+                      assign card_handle = ''
+                      assign card_link = blk.settings.link
+                      if card_coll != blank
+                        assign card_handle = card_coll.handle
+                        if card_link == blank
+                          assign card_link = card_coll.url
+                        endif
+                      endif
+                      if card_handle == blank and card_link != blank
+                        assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                        if card_coll == blank
+                          assign card_coll = collections[card_handle]
+                        endif
+                      endif
+                      if card_link == blank and card_coll != blank
+                        assign card_link = card_coll.url
+                      endif
+                      assign card_title = blk.settings.title
+                      if card_title == blank and card_coll != blank
+                        assign card_title = card_coll.title
+                      endif
+                      assign is_active = false
+                      if card_handle != blank and card_handle == collection.handle
+                        assign is_active = true
+                      endif
+                      if blk.settings.additional_active_handles != blank
+                        assign extra_handles = blk.settings.additional_active_handles | split: ','
+                        for extra_handle in extra_handles
+                          assign extra_handle_trim = extra_handle | strip
+                          if extra_handle_trim != blank and collection.handle == extra_handle_trim
+                            assign is_active = true
+                          endif
+                        endfor
+                      endif
+                    -%}
+                    {%- if card_link != blank and card_title != blank -%}
+                      <li class="collection-mobile-category-list__item">
+                        <a href="{{ card_link }}"
+                           class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                           title="{{ card_title | escape }}"
+                           {{ blk.shopify_attributes }}>
+                          <span class="collection-mobile-category-list__text">{{ card_title }}</span>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- elsif collection_hub_modifier == 'safety' -%}
+                {%- assign hub_menu = linklists['safety-supplies'] -%}
+                {%- for link in hub_menu.links -%}
+                  <li class="collection-mobile-category-list__item">
+                    <a href="{{ link.url }}"
+                       class="collection-mobile-category-list__link{% if link.active or link.child_active %} is-active{% endif %}"
+                       title="{{ link.title | escape }}">
+                      <span class="collection-mobile-category-list__text">{{ link.title }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- elsif collection_hub_modifier == 'packaging' -%}
+                {%- assign hub_handles = 'mylar-bag-pouches|food-grade-bucket|gamma-seal-lids' | split: '|' -%}
+                {%- for handle in hub_handles -%}
+                  {%- assign card_coll = collections[handle] -%}
+                  {%- if card_coll != blank -%}
+                    {%- liquid
+                      assign is_active = false
+                      if collection.handle == handle
+                        assign is_active = true
+                      elsif handle == 'mylar-bag-pouches'
+                        if collection.handle == 'packaging-1' or collection.handle == 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or collection.handle == 'open-end-mylar-bag' or collection.handle == 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or collection.handle == 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or collection.handle == 'oxygen-absorbers'
+                          assign is_active = true
+                        endif
+                      endif
+                    -%}
+                    <li class="collection-mobile-category-list__item">
+                      <a href="{{ card_coll.url }}"
+                         class="collection-mobile-category-list__link{% if is_active %} is-active{% endif %}"
+                         title="{{ card_coll.title | escape }}">
+                        <span class="collection-mobile-category-list__text">{{ card_coll.title }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if is_collection_hub or template.suffix == 'food' or template.suffix == 'water' or is_gloves_collection -%}
+        <div class="collection-filter__item collection-filter__item--count small--hide">
+          {{ count_label | t: count: count }}
+        </div>
+      {%- else -%}
+      {%- comment -%}
+      <div class="collection-filter__item collection-filter__item--count small--hide">
+        {{ count_label | t: count: count }}
+      </div>
+      {%- endcomment -%}
+      {%- endif -%}
+
+      <div class="collection-filter__item collection-filter__item--right{% if dropdown_menu != blank %} horizontal-filter-active{% endif %}">
+
+
+        {%- if dropdown_menu != blank -%}
+          <ul class="horizontal-filter no-bullets horizontal-filter-desktop">
+            {% for link in dropdown_menu.links %}
+              <li class="{{ link.title | handleize }} filter-list-item">
+                <div>
+                  {{ link.title }}
+                  <span class="arrow"></span>
+                </div>
+                {% if link.links != blank %}
+                  <ul class="filter-nav-menu no-bullets">
+                    {% for child_link in link.links %}
+                      <li><a href= "{{ child_link.url }}">{{ child_link.title }}</a>
+                        {% if child_link.links != blank %}
+                          <ul class="grandchild">
+                            {% for grandchild_link in child_link.links %}
+                              <li><a href= "{{ grandchild_link.url }}">{{ grandchild_link.title }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+
+          </ul>
+        {%- endif -%}
+
+
+        {% assign query_string = request.query_string %}
+
+        {% if query_string contains 'sort_by=' %}
+          {% assign sort_by_value = query_string | split: 'sort_by=' | last %}
+          {% assign sort_by_value = sort_by_value | split: '&' | first %} <!-- In case there are additional query params -->
+          {{ sort_by_value }}
+        {% endif %}
+
+
+
+
+
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        <div class="collection-filter__sort">
+          <label for="SortBy" class="hidden-label">{{ 'collections.sorting.title' | t }}</label>
+          <select name="SortBy" id="SortBy" data-default-sortby="{{ collection.default_sort_by }}">
+            {%- unless is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+              <option value="title-ascending"{% if sort_by == collection.default_sort_by %} selected="selected"{% endif %}>{{ 'collections.sorting.title' | t }}</option>
+            {%- endunless -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+
+        {%- liquid
+          assign productGridView = grid_style
+          if cart.attributes.product_view != blank
+            assign productGridView = cart.attributes.product_view
+          endif
+        -%}
+
+        <ul class="collection-filter__grid-view no-bullets inline-list text-right{% if template.suffix == 'food' %} collection-filter__grid-view--food{% elsif is_gloves_collection %} collection-filter__grid-view--gloves{% elsif is_collection_hub %} collection-filter__grid-view--{{ collection_hub_modifier }}{% endif %}">
+          <li class="single__grid-view">
+            <button type="button" class="grid-view-btn{% if productGridView == 'large' %} is-active{% endif %}" data-view="large" title="{{ 'collections.general.large' | t }}">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-view-large" viewBox="0 0 35 35"><path d="M0 0h35v35H0z"/></svg>
+              <span class="icon__fallback-text">{{ 'collections.general.large' | t }}</span>
+            </button>
+          </li>
+          <li class="tripple__grid-view">
+            <button type="button" class="grid-view-btn{% if productGridView == 'medium' %} is-active{% endif %}" data-view="medium" title="Medium">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-view-small" viewBox="0 0 35 35"><path d="M0 0h15v15H0zM20 0h15v15H20zM0 20h15v15H0zM20 20h15v15H20z"/></svg>
+              <span class="icon__fallback-text">Medium</span>
+            </button>
+          </li>
+          <li class="multiple__grid-view">
+            <button type="button" class="grid-view-btn{% if productGridView == 'small' %} is-active{% endif %}" data-view="small" title="{{ 'collections.general.small' | t }}">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-view-small" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <g clip-path="url(#clip0_1788_14386)">
+                  <rect width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect y="5.55566" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect y="11.1111" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect y="16.6667" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="5.55566" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="5.55566" y="5.55566" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="5.55566" y="11.1111" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="5.55566" y="16.6667" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="11.1113" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="11.1113" y="5.55566" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="11.1113" y="11.1111" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="11.1113" y="16.6667" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="16.667" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="16.667" y="5.55566" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="16.667" y="11.1111" width="3.33333" height="3.33333" fill="#333333"/>
+                  <rect x="16.667" y="16.6667" width="3.33333" height="3.33333" fill="#333333"/>
+                </g>
+              </svg>
+              <span class="icon__fallback-text">{{ 'collections.general.small' | t }}</span>
+            </button>
+          </li>
+          <li>
+            <button id="mobile-list-view" type="button" class="grid-view-btn{% if productGridView == 'list' %} is-active{% endif %}" data-view="list" title="{{ 'collections.general.list' | t }}">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-view-list" viewBox="0 0 35 35"><g id="Layer_2" data-name="Layer 2"><path d="M0 0h35v8H0zM0 13h35v8H0zM0 27h35v8H0z"/></g></svg>
+              <span class="icon__fallback-text">{{ 'collections.general.list' | t }}</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="no-bullets tag-list tag-list--active-tags collection-list--active-tags small--hide">
+      {% assign trackActive = false %}
+      {%- for filter in collection.filters -%}
+        {%- for filter_value in filter.active_values -%}
+          <li class="tag tag--remove">
+            <a class="btn btn--small js-no-transition" href="{{ filter_value.url_to_remove }}">
+              {{ filter_value.label | escape }}
+            </a>
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><defs><style>.cls-1{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="cls-1" d="M19 17.61l27.12 27.13m0-27.13L19 44.74"/></svg>
+            {% assign trackActive = true %}
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+
+    <div class="collection-mobile-filters medium-up--hide">
+      <div class="collection-mobile-filters__holder" id="CollectionInlineFilterWrap"></div>
+    </div>
+  </div>
+
+  {%- if items == blank -%}
+    <div class="index-section">{{ 'collections.general.no_matches' | t }}</div>
+  {%- endif -%}
+
+  <div data-trackActive="{{ trackActive }}"
+       id="Huratips-Loop"
+       class="new-grid product-grid collection-grid{% if collection.handle == "csa-first-aid-kit" %}
+    collection-grid-flex{% endif %}"
+       data-view="{{ productGridView }}"
+       data-scroll-to
+  >
+    {%- if collection.handle == "csa-first-aid-kit" -%}
+      {%- for item in items limit: 2 -%}
+        {%- if forloop.index == 1 -%}
+          <div class=" grid-item custom_grid-item"{% if trackActive %} style="display: none"{% endif %}>
+            <div class="csa-banner-wrap">
+              {% for block in section.blocks %}
+                {% if block.settings.image_1  != blank %}
+                  <div class="csa-banner-image">
+                    <img alt="" src="{{ block.settings.image_1 |  img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+                {% if block.settings.Title_1 != blank or block.settings.Sub_1 != blank %}
+                  <div class="csa-banner-title">
+                    <h2>{{ block.settings.Title_1 }}</h2>
+                    <div class="sub_title">
+                      {{ block.settings.Sub_1 }}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        {%- if item.object_type == 'product' -%}
+          {% liquid
+            assign count = collection.metafields.custom.request_pricing_row_number
+            if grid_style != productGridView
+              case productGridView
+                when 'large'
+                  assign columns_per_row = 2
+                  assign count = columns_per_row | times: 2
+                  if count > collection.products_count
+                    assign count = columns_per_row
+                  endif
+                when 'medium'
+                  assign columns_per_row = 3
+                  assign count = columns_per_row | times: 2
+                  if count > collection.products_count
+                    assign count = columns_per_row
+                  endif
+                when 'small'
+                  assign columns_per_row = 4
+                  assign count = columns_per_row | times: 2
+                  if count > collection.products_count
+                    assign count = columns_per_row
+                  endif
+              endcase
+            endif
+          %}
+
+          {% assign loop_index = forloop.index %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'collection_review' %}
+                {% if loop_index == block.settings.review_column %}
+                  {% assign collection_reviews = collection.metafields.custom.collection_review.value %}
+                  {% for collection_review in collection_reviews %}
+                    {% if paginate_current_page == forloop.index %}
+                      <div class="grid-item grid__item--review" {{ block.shopify_attributes }}>
+                        <div
+                                class="collection__review--wrap"
+                                style="
+                                        --collection-review-card-bg: {{ block.settings.color_bg }};
+                                        --collection-review-card-text: {{ block.settings.color_text }};
+                                        --collection-review-card-radius: {{ block.settings.border_radius }}px;
+                                        "
+                        >
+                          <div class="collection__review--card">
+                            <div class="collection__review-ratings ratings--wrap">
+                              {% for i in (1..5) %}
+                                <span class="rating--icon">{% render 'icon-star' %}</span>
+                              {% endfor %}
+                            </div>
+
+                            {% if collection_review.title != blank %}
+                              <h2 class="collection__review-heading">{{ collection_review.title }}</h2>
+                            {% endif %}
+
+                            {% if collection_review.image != blank %}
+                              <div class="collection__review-image">
+                                <img alt="{{ collection_review.image.alt }}" class="lazyload" src="{{ collection_review.image.value | img_url: 'master' }}"/>
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.review != blank %}
+                              <div class="collection__review-content rte">
+                                {{ collection_review.review | metafield_tag }}
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.name != blank %}
+                              <h3 class="collection__review-name">
+                                {{ collection_review.name }}
+                                <span class="collection__review-verified">{% render 'icon-verified' %}</span>
+                              </h3>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
+            {% endcase %}
+          {% endfor %}
+
+          {% comment %}{{ item.template_suffix }}{% endcomment %}
+
+          {% unless item.tags contains 'hideproduct' %}
+            {%- if template contains "collection-category" -%}
+              {%- if item.object_type == 'product' and item.template_suffix == "" -%}
+                {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile, loading_strategy: 'eager' -%}
+              {%- endif -%}
+            {%- else-%}
+              {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile, loading_strategy: 'eager' -%}
+            {%- endif -%}
+
+          {% endunless %}
+
+          {% if forloop.index == count and collection.metafields.custom.request_pricing_row_number != blank %}
+            {% if collection.metafields.custom.request_pricing != blank %}
+              <div class="grid__item-img-text">
+                {% render 'request-pricing', request_pricing: collection.metafields.custom.request_pricing.value %}
+              </div>
+            {% else %}
+              {{ LoopContent }}
+            {% endif %}
+          {% endif %}
+
+          {%- if quick_shop_enable -%}
+            {%- render 'quick-shop-modal', product: item -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'search-grid-item', item: item -%}
+        {%- endif -%}
+
+        {%- if forloop.index == 2 -%}
+          {% for block in section.blocks %}
+
+            {% if block.settings.items_grid != blank %}
+              <div class="grid-item grid_layout small--hide">
+                {{ block.settings.items_grid }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {%- endfor -%}
+
+      {%- for item in items offset: 2 limit: 3  -%}
+        {%- if forloop.index == 1 -%}
+          <div class="grid-item custom_grid-item "{% if trackActive %} style="display: none"{% endif %}>
+            <div class="csa-banner-wrap">
+              {% for block in section.blocks %}
+                {% if block.settings.image_2  != blank %}
+                  <div class="csa-banner-image">
+                    <img alt="" src="{{ block.settings.image_2 |  img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+                {% if block.settings.Title_2 != blank or block.settings.Sub_2 != blank %}
+                  <div class="csa-banner-title">
+                    <h2>{{ block.settings.Title_2 }}</h2>
+                    <div class="sub_title">
+                      {{ block.settings.Sub_2 }}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        {%- if item.object_type == 'product' -%}
+          {% liquid
+            assign count = collection.metafields.custom.request_pricing_row_number
+            if grid_style != productGridView
+              case productGridView
+                when 'large'
+                  assign columnsPerRow = 2
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+                when 'medium'
+                  assign columnsPerRow = 3
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+                when 'small'
+                  assign columnsPerRow = 4
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+              endcase
+            endif
+          %}
+
+          {% assign loop_index = forloop.index %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'collection_review' %}
+                {% if loop_index == block.settings.review_column %}
+                  {% assign collection_reviews = collection.metafields.custom.collection_review.value %}
+                  {% for collection_review in collection_reviews %}
+                    {% if paginate_current_page == forloop.index %}
+                      <div class="grid-item grid__item--review" {{ block.shopify_attributes }}>
+                        <div
+                                class="collection__review--wrap"
+                                style="
+                                        --collection-review-card-bg: {{ block.settings.color_bg }};
+                                        --collection-review-card-text: {{ block.settings.color_text }};
+                                        --collection-review-card-radius: {{ block.settings.border_radius }}px;
+                                        "
+                        >
+                          <div class="collection__review--card">
+                            <div class="collection__review-ratings ratings--wrap">
+                              {% for i in (1..5) %}
+                                <span class="rating--icon">{% render 'icon-star' %}</span>
+                              {% endfor %}
+                            </div>
+
+                            {% if collection_review.title != blank %}
+                              <h2 class="collection__review-heading">{{ collection_review.title }}</h2>
+                            {% endif %}
+
+                            {% if collection_review.image != blank %}
+                              <div class="collection__review-image">
+                                <img alt="{{ collection_review.image.alt }}" class="lazyload" src="{{ collection_review.image.value | img_url: 'master' }}"/>
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.review != blank %}
+                              <div class="collection__review-content rte">
+                                {{ collection_review.review | metafield_tag }}
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.name != blank %}
+                              <h3 class="collection__review-name">
+                                {{ collection_review.name }}
+                                <span class="collection__review-verified">{% render 'icon-verified' %}</span>
+                              </h3>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
+            {% endcase %}
+          {% endfor %}
+
+          {% comment %}{{ item.template_suffix }}{% endcomment %}
+
+          {% unless item.tags contains 'hideproduct' %}
+            {%- if template contains "collection-category" -%}
+              {%- if item.object_type == 'product' and item.template_suffix == "" -%}
+                {%- liquid
+                  assign loading_strategy = 'lazy'
+                  if forloop.index <= 2
+                    assign loading_strategy = 'eager'
+                  endif
+                -%}
+                {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile, loading_strategy: loading_strategy -%}
+              {%- endif -%}
+            {%- else-%}
+              {%- liquid
+                  assign loading_strategy = 'lazy'
+                  if forloop.index <= 2
+                    assign loading_strategy = 'eager'
+                  endif
+                -%}
+              {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile, loading_strategy: loading_strategy -%}
+            {%- endif -%}
+
+          {% endunless %}
+
+          {% if forloop.index == count and collection.metafields.custom.request_pricing_row_number != blank %}
+            {% if collection.metafields.custom.request_pricing != blank %}
+              <div class="grid__item-img-text">
+                {% render 'request-pricing', request_pricing: collection.metafields.custom.request_pricing.value %}
+              </div>
+            {% else %}
+              {{ LoopContent }}
+            {% endif %}
+          {% endif %}
+
+          {%- if quick_shop_enable -%}
+            {%- render 'quick-shop-modal', product: item -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'search-grid-item', item: item -%}
+        {%- endif -%}
+
+        {%- if forloop.index == 3 -%}
+          {% for block in section.blocks %}
+
+            {% if block.settings.items_grid != blank %}
+              <div class="grid-item grid_layout medium-up--hide">
+                {{ block.settings.items_grid }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {%- endfor -%}
+
+
+
+      {%- for item in items offset: 5 -%}
+        {%- if forloop.index == 1 -%}
+          <div class="grid-item custom_grid-item"{% if trackActive %} style="display: none"{% endif %}>
+            <div class="csa-banner-wrap">
+              {% for block in section.blocks %}
+                {% if block.settings.image_3  != blank %}
+                  <div class="csa-banner-image">
+                    <img alt="" src="{{ block.settings.image_3 |  img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+                {% if block.settings.Title_3 != blank or block.settings.Sub_3 != blank %}
+                  <div class="csa-banner-title">
+                    <h2>{{ block.settings.Title_3 }}</h2>
+                    <div class="sub_title">
+                      {{ block.settings.Sub_3 }}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        {%- if item.object_type == 'product' -%}
+          {% liquid
+            assign count = collection.metafields.custom.request_pricing_row_number
+            if grid_style != productGridView
+              case productGridView
+                when 'large'
+                  assign columnsPerRow = 2
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+                when 'medium'
+                  assign columnsPerRow = 3
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+                when 'small'
+                  assign columnsPerRow = 4
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+              endcase
+            endif
+          %}
+
+          {% assign loop_index = forloop.index %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'collection_review' %}
+                {% if loop_index == block.settings.review_column %}
+                  {% assign collection_reviews = collection.metafields.custom.collection_review.value %}
+                  {% for collection_review in collection_reviews %}
+                    {% if paginate_current_page == forloop.index %}
+                      <div class="grid-item grid__item--review" {{ block.shopify_attributes }}>
+                        <div
+                                class="collection__review--wrap"
+                                style="
+                                        --collection-review-card-bg: {{ block.settings.color_bg }};
+                                        --collection-review-card-text: {{ block.settings.color_text }};
+                                        --collection-review-card-radius: {{ block.settings.border_radius }}px;
+                                        "
+                        >
+                          <div class="collection__review--card">
+                            <div class="collection__review-ratings ratings--wrap">
+                              {% for i in (1..5) %}
+                                <span class="rating--icon">{% render 'icon-star' %}</span>
+                              {% endfor %}
+                            </div>
+
+                            {% if collection_review.title != blank %}
+                              <h2 class="collection__review-heading">{{ collection_review.title }}</h2>
+                            {% endif %}
+
+                            {% if collection_review.image != blank %}
+                              <div class="collection__review-image">
+                                <img alt="{{ collection_review.image.alt }}" class="lazyload" src="{{ collection_review.image.value | img_url: 'master' }}"/>
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.review != blank %}
+                              <div class="collection__review-content rte">
+                                {{ collection_review.review | metafield_tag }}
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.name != blank %}
+                              <h3 class="collection__review-name">
+                                {{ collection_review.name }}
+                                <span class="collection__review-verified">{% render 'icon-verified' %}</span>
+                              </h3>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
+            {% endcase %}
+          {% endfor %}
+
+          {% comment %}{{ item.template_suffix }}{% endcomment %}
+
+          {% unless item.tags contains 'hideproduct' %}
+            {%- if template contains "collection-category" -%}
+              {%- if item.object_type == 'product' and item.template_suffix == "" -%}
+                {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile -%}
+
+              {%- endif -%}
+            {%- else-%}
+              {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile -%}
+            {%- endif -%}
+
+          {% endunless %}
+
+          {% if forloop.index == count and collection.metafields.custom.request_pricing_row_number != blank %}
+            {% if collection.metafields.custom.request_pricing != blank %}
+              <div class="grid__item-img-text">
+                {% render 'request-pricing', request_pricing: collection.metafields.custom.request_pricing.value %}
+              </div>
+            {% else %}
+              {{ LoopContent }}
+            {% endif %}
+          {% endif %}
+
+          {%- if quick_shop_enable -%}
+            {%- render 'quick-shop-modal', product: item -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'search-grid-item', item: item -%}
+        {%- endif -%}
+
+
+        {%- if forloop.index == 1 -%}
+          {% for block in section.blocks %}
+            {% if block.settings.items_grid_1 != blank %}
+              <div class="grid-item grid_layout grid_layout-custom medium-up--hide">
+                {{ block.settings.items_grid_1 }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {%- if forloop.index == 6 -%}
+          {% for block in section.blocks %}
+            {% if block.settings.items_grid_1 != blank %}
+              <div class="grid-item grid_layout grid_layout-custom small--hide">
+                {{ block.settings.items_grid_1 }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {%- assign counter = counter | plus: 1 -%}
+        {%- if counter == 8 -%}
+          <div class="grid-item {{ trackActive }} grid-product tt-product-grid recommendation-popup-js spacer-gap small--hide"{% if trackActive %} style="display: none"{% endif %}></div>
+          {%- assign counter = 0 -%}  <!-- Reset the counter after every 5th item -->
+        {%- endif -%}
+      {%- endfor -%}
+
+
+    {%- elsif collection.handle == block.settings.name_collection -%}
+
+      {%- for item in items -%}
+
+        {%- if item.object_type == 'product' -%}
+          {% liquid
+            assign count = collection.metafields.custom.request_pricing_row_number
+            if grid_style != productGridView
+              case productGridView
+                when 'large'
+                  assign columnsPerRow = 2
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+                when 'medium'
+                  assign columnsPerRow = 3
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+                when 'small'
+                  assign columnsPerRow = 4
+                  assign count = columnsPerRow | times: 2
+                  if count > collection.products_count
+                    assign count = columnsPerRow
+                  endif
+              endcase
+            endif
+          %}
+
+          {% assign loop_index = forloop.index %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'collection_review' %}
+                {% if loop_index == block.settings.review_column %}
+                  {% assign collection_reviews = collection.metafields.custom.collection_review.value %}
+                  {% for collection_review in collection_reviews %}
+                    {% if paginate_current_page == forloop.index %}
+                      <div class="grid-item grid__item--review " {{ block.shopify_attributes }}>
+                        <div
+                                class="collection__review--wrap"
+                                style="
+                                        --collection-review-card-bg: {{ block.settings.color_bg }};
+                                        --collection-review-card-text: {{ block.settings.color_text }};
+                                        --collection-review-card-radius: {{ block.settings.border_radius }}px;
+                                        "
+                        >
+                          <div class="collection__review--card">
+                            <div class="collection__review-ratings ratings--wrap">
+                              {% for i in (1..5) %}
+                                <span class="rating--icon">{% render 'icon-star' %}</span>
+                              {% endfor %}
+                            </div>
+
+                            {% if collection_review.title != blank %}
+                              <h2 class="collection__review-heading">{{ collection_review.title }}</h2>
+                            {% endif %}
+
+                            {% if collection_review.image != blank %}
+                              <div class="collection__review-image">
+                                <img alt="{{ collection_review.image.alt }}" class="lazyload" src="{{ collection_review.image.value | img_url: 'master' }}"/>
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.review != blank %}
+                              <div class="collection__review-content rte">
+                                {{ collection_review.review | metafield_tag }}
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.name != blank %}
+                              <h3 class="collection__review-name">
+                                {{ collection_review.name }}
+                                <span class="collection__review-verified">{% render 'icon-verified' %}</span>
+                              </h3>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
+            {% endcase %}
+          {% endfor %}
+
+          {% comment %}{{ item.template_suffix }}{% endcomment %}
+
+          {% unless item.tags contains 'hideproduct' %}
+            {%- if template contains "collection-category" -%}
+              {%- if item.object_type == 'product' and item.template_suffix == "" -%}
+                {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile -%}
+
+              {%- endif -%}
+            {%- else-%}
+              {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile -%}
+            {%- endif -%}
+
+          {% endunless %}
+
+          {% if forloop.index == count and collection.metafields.custom.request_pricing_row_number != blank %}
+            {% if collection.metafields.custom.request_pricing != blank %}
+              <div class="grid__item-img-text">
+                {% render 'request-pricing', request_pricing: collection.metafields.custom.request_pricing.value %}
+              </div>
+            {% else %}
+              {{ LoopContent }}
+            {% endif %}
+          {% endif %}
+
+          {%- if quick_shop_enable -%}
+            {%- render 'quick-shop-modal', product: item -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'search-grid-item', item: item -%}
+        {%- endif -%}
+
+        {%- if forloop.index == block.settings.position -%}
+          {% for block in section.blocks %}
+            {% if block.settings.items_grid != blank %}
+
+              <div class="grid-item grid_layout grid_layout-custom tt-global-banner">
+                {{ block.settings.items_grid }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {%- endfor -%}
+
+
+
+
+
+
+    {% else %}
+
+      {%- for item in items -%}
+        {%- if item.object_type == 'product' -%}
+          {% liquid
+            assign count = collection.metafields.custom.request_pricing_row_number
+            if grid_style != productGridView
+              case productGridView
+                when 'large'
+                  assign columns_per_row = 2
+                  assign count = columns_per_row | times: 2
+                  if count > collection.products_count
+                    assign count = columns_per_row
+                  endif
+                when 'medium'
+                  assign columns_per_row = 3
+                  assign count = columns_per_row | times: 2
+                  if count > collection.products_count
+                    assign count = columns_per_row
+                  endif
+                when 'small'
+                  assign columns_per_row = 4
+                  assign count = columns_per_row | times: 2
+                  if count > collection.products_count
+                    assign count = columns_per_row
+                  endif
+              endcase
+            endif
+          %}
+
+          {% assign loop_index = forloop.index %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'collection_review' %}
+                {% if loop_index == block.settings.review_column %}
+                  {% assign collection_reviews = collection.metafields.custom.collection_review.value %}
+                  {% for collection_review in collection_reviews %}
+                    {% if paginate_current_page == forloop.index %}
+                      <div class="grid-item grid__item--review" {{ block.shopify_attributes }}>
+                        <div
+                                class="collection__review--wrap"
+                                style="
+                                        --collection-review-card-bg: {{ block.settings.color_bg }};
+                                        --collection-review-card-text: {{ block.settings.color_text }};
+                                        --collection-review-card-radius: {{ block.settings.border_radius }}px;
+                                        "
+                        >
+                          <div class="collection__review--card">
+                            <div class="collection__review-ratings ratings--wrap">
+                              {% for i in (1..5) %}
+                                <span class="rating--icon">{% render 'icon-star' %}</span>
+                              {% endfor %}
+                            </div>
+
+                            {% if collection_review.title != blank %}
+                              <h2 class="collection__review-heading">{{ collection_review.title }}</h2>
+                            {% endif %}
+
+                            {% if collection_review.image != blank %}
+                              <div class="collection__review-image">
+                                <img alt="{{ collection_review.image.alt }}" class="lazyload" src="{{ collection_review.image.value | img_url: 'master' }}"/>
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.review != blank %}
+                              <div class="collection__review-content rte">
+                                {{ collection_review.review | metafield_tag }}
+                              </div>
+                            {% endif %}
+
+                            {% if collection_review.name != blank %}
+                              <h3 class="collection__review-name">
+                                {{ collection_review.name }}
+                                <span class="collection__review-verified">{% render 'icon-verified' %}</span>
+                              </h3>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
+            {% endcase %}
+          {% endfor %}
+
+          {% comment %}{{ item.template_suffix }}{% endcomment %}
+
+          {% unless item.tags contains 'hideproduct' and collection.handle != 'emergency-supplies' %}
+            {%- liquid
+              assign loading_strategy = 'lazy'
+              if forloop.index <= 4
+                assign loading_strategy = 'eager'
+              endif
+            -%}
+            {%- if template contains "collection-category" -%}
+              {%- if item.object_type == 'product' and item.template_suffix == "" -%}
+                {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile, loading_strategy: loading_strategy -%}
+              {%- endif -%}
+            {%- else-%}
+              {%- render 'product-grid-item', product: item, grid_style_mobile: grid_style_mobile, loading_strategy: loading_strategy -%}
+            {%- endif -%}
+          {% endunless %}
+
+          {% if forloop.index == count and collection.metafields.custom.request_pricing_row_number != blank %}
+            {% if collection.metafields.custom.request_pricing != blank %}
+              <div class="grid__item-img-text">
+                {% render 'request-pricing', request_pricing: collection.metafields.custom.request_pricing.value %}
+              </div>
+            {% else %}
+              {{ LoopContent }}
+            {% endif %}
+          {% endif %}
+
+          {%- if quick_shop_enable -%}
+            {%- render 'quick-shop-modal', product: item -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'search-grid-item', item: item -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  const mediaQuery = window.matchMedia('(max-width: 768px)')
+  if(mediaQuery.matches){
+    document.getElementById('Huratips-Loop').setAttribute('data-view', 'small')
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const sortByValue = urlParams.get('sort_by');
+  if (sortByValue) {
+    $(".custom_grid-item,.spacer-gap").hide();
+  }
+
+  const adrelateContainer = document.getElementById('gullfoss_main_grid_container');
+  if (adrelateContainer && Ajaxinate) {
+      this.ajaxinate = new Ajaxinate({
+      container: '#gullfoss_main_grid_container'
+    })
+  }
+</script>

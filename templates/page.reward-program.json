@@ -1,0 +1,554 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_text_6BTjCz": {
+      "type": "custom-text",
+      "settings": {
+        "title": "FREE SHIPPING AND A FREE GIFT ON ALL ORDERS OVER $99 CAD*",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "padding_top": 9,
+        "padding_bottom": 7
+      }
+    },
+    "custom_breadcrumb_3mVaU7": {
+      "type": "custom_breadcrumb",
+      "settings": {
+        "title_collection": "Emergency Supplies",
+        "link_collection": "shopify://collections/emergency-supplies",
+        "padding_top": 17,
+        "padding_bottom": 27
+      }
+    },
+    "rewards_program_9NDpPj": {
+      "type": "rewards-program",
+      "blocks": {
+        "heading_n3eehn": {
+          "type": "heading",
+          "settings": {
+            "heading": "REWARDS PROGRAM"
+          }
+        },
+        "content_XFaEtq": {
+          "type": "content",
+          "settings": {
+            "content": "<p><a href=\"#\" title=\"#\">Earn 2% money back</a> on every purchase </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_n3eehn",
+        "content_XFaEtq"
+      ],
+      "settings": {
+        "content_centered": true,
+        "bg_img": "shopify://shop_images/Frame_6.png",
+        "bg_img_1": "shopify://shop_images/Frame_7_1.png",
+        "color_bg": "rgba(0,0,0,0)",
+        "color_text": "#ffffff"
+      }
+    },
+    "points_chart_tmJRKA": {
+      "type": "points-chart",
+      "settings": {}
+    },
+    "17280795758575587a": {
+      "type": "apps",
+      "blocks": {
+        "okendo_loyalty_embedded_profile_TPQUdU": {
+          "type": "shopify://apps/okendo/blocks/loyalty-embedded-profile/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "okendo_loyalty_embedded_profile_TPQUdU"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "1728079541f726338d": {
+      "type": "apps",
+      "blocks": {
+        "okendo_loyalty_embedded_achievements_rXtiHc": {
+          "type": "shopify://apps/okendo/blocks/loyalty-embedded-achievements/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "padding_top": 11,
+            "padding_bottom": 64
+          }
+        }
+      },
+      "block_order": [
+        "okendo_loyalty_embedded_achievements_rXtiHc"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "rewards_points_QPd8LA": {
+      "type": "rewards-points",
+      "blocks": {
+        "column_xp99rE": {
+          "type": "column",
+          "settings": {
+            "heading": "<p>WRITE A <br/>REVIEW</p>",
+            "image": "shopify://shop_images/Layer_5_4.png",
+            "image_width": 190,
+            "image_width_mobile": 101,
+            "content": "<p>250 POINTS  <strong>$2.50</strong></p>"
+          }
+        },
+        "column_CNRNkG": {
+          "type": "column",
+          "settings": {
+            "heading": "<p>UPLOAD A <br/>PHOTO REVIEW</p>",
+            "image": "shopify://shop_images/Frame_2.png",
+            "image_width": 222,
+            "image_width_mobile": 104,
+            "content": "<p>350 POINTS <strong> $3.50</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_xp99rE",
+        "column_CNRNkG"
+      ],
+      "settings": {
+        "heading": "REWARDS",
+        "heading_user": "<em>YOUR REWARDS</em>",
+        "content": "<p>EVERY $1 SPENT <strong>= 2 POINTS</strong></p>",
+        "content_centered": true,
+        "row_columns": 4,
+        "columns_content_centered": true,
+        "color_bg": "#ffffff",
+        "color_text": "#000000"
+      }
+    },
+    "rewards_points_fr3yW4": {
+      "type": "rewards-points",
+      "blocks": {
+        "column_3V7nCh": {
+          "type": "column",
+          "settings": {
+            "heading": "<p>SIGN UP</p>",
+            "image": "shopify://shop_images/Layer_8.png",
+            "image_width": 142,
+            "image_width_mobile": 66,
+            "content": "<p>500 POINTS <strong> $5</strong></p>"
+          }
+        },
+        "column_yLkk8Y": {
+          "type": "column",
+          "settings": {
+            "heading": "<p>UPLOAD A <br/>VIDEO REVIEW</p>",
+            "image": "shopify://shop_images/Layer_7.png",
+            "image_width": 184,
+            "image_width_mobile": 91,
+            "content": "<p>1000 POINTS <strong> $10</strong></p>"
+          }
+        },
+        "column_XpCrDr": {
+          "type": "column",
+          "settings": {
+            "heading": "<p>REFER A FRIEND</p>",
+            "image": "shopify://shop_images/Layer_8_1.png",
+            "image_width": 204,
+            "image_width_mobile": 118,
+            "content": "<p>2500 POINTS <strong> $25</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_3V7nCh",
+        "column_yLkk8Y",
+        "column_XpCrDr"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_user": "YOUR REWARDS",
+        "content": "",
+        "content_centered": true,
+        "row_columns": 4,
+        "columns_content_centered": true,
+        "color_bg": "#ffffff",
+        "color_text": "#000000"
+      }
+    },
+    "video_text_slider_desktop_MDppCY": {
+      "type": "video-text--desktop",
+      "blocks": {
+        "column_Yd9f7E": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/create an account.mp4",
+            "poster": "shopify://shop_images/desktop_frame_4.png",
+            "heading": "<a href=\"https://72hours.ca/account/register\" title=\"https://72hours.ca/account/register\">CREATE AN ACCOUNT</a>",
+            "content": "<p>Create an account today and join our community of prepared shoppers.</p>"
+          }
+        },
+        "column_Aen7xX": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/earn points.mp4",
+            "poster": "shopify://shop_images/desktop_frame_4.png",
+            "heading": "EARN POINTS",
+            "content": "<p>Accumulate points on every purchase, review, or referral, transforming all your interactions into valuable rewards.</p>"
+          }
+        },
+        "column_fDfqVR": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/redeem points.mp4",
+            "poster": "shopify://shop_images/desktop_frame_4.png",
+            "heading": "GET $ OFF ORDERS",
+            "content": "<p>Redeem your accumulated points for valuable discounts on future buys.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_Yd9f7E",
+        "column_Aen7xX",
+        "column_fDfqVR"
+      ],
+      "settings": {
+        "enable_slider": true,
+        "heading": "HOW TO <strong>REDEEM POINTS</strong>",
+        "note": "",
+        "columns_desktop": 1,
+        "contents_centered": true,
+        "enable_poster": true,
+        "columns_mobile": "1"
+      }
+    },
+    "video_text_slider_TeYjf8": {
+      "type": "video-text--slider",
+      "blocks": {
+        "column_GpxnRk": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/create an account_mobile.mp4",
+            "poster": "shopify://shop_images/Mobile-Frame.png",
+            "heading": "<a href=\"https://72hours.ca/account/register\" title=\"https://72hours.ca/account/register\">CREATE AN ACCOUNT</a>",
+            "content": "<p>Create an account today and join our community of prepared shoppers.</p>"
+          }
+        },
+        "column_JELhRe": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/earn points_mobile.mp4",
+            "poster": "shopify://shop_images/Mobile-Frame.png",
+            "heading": "EARN POINTS",
+            "content": "<p>Accumulate points on every purchase, review, or referral, transforming all your interactions into valuable rewards.</p>"
+          }
+        },
+        "column_bVCjwr": {
+          "type": "column",
+          "settings": {
+            "video": "shopify://files/videos/redeem points_mobile.mp4",
+            "poster": "shopify://shop_images/Mobile-Frame.png",
+            "heading": "GET $ OFF ORDERS",
+            "content": "<p>Redeem your accumulated points for valuable discounts on future buys.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_GpxnRk",
+        "column_JELhRe",
+        "column_bVCjwr"
+      ],
+      "settings": {
+        "desktop_hide": true,
+        "heading": "<strong>HOW TO</strong> REDEEM POINTS",
+        "color_heading": "#000000",
+        "heading_secondery": false,
+        "heading_centered": true,
+        "note": "",
+        "columns_desktop": 3,
+        "contents_centered": true,
+        "enable_poster": true,
+        "enable_step": false,
+        "columns_mobile": "1"
+      }
+    },
+    "rich_text_yXDKTd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LtET8b": {
+          "type": "heading",
+          "settings": {
+            "title": "They get $20 off their first order"
+          }
+        },
+        "text_P3HctY": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>You get 2,500 Points After they place their first order*</p>"
+          }
+        },
+        "text_nAfDeW": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>*Note: Reward codes require a minimum purchase and only one can be used per order</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LtET8b",
+        "text_P3HctY",
+        "text_nAfDeW"
+      ],
+      "name": "t:sections.rich-text.presets.rich_text.name",
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "1",
+        "divider": false
+      }
+    },
+    "1708701453d1ffad09": {
+      "type": "apps",
+      "blocks": {
+        "okendo_loyalty_embedded_redeem_HC4mjB": {
+          "type": "shopify://apps/okendo/blocks/loyalty-embedded-redeem/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 64
+          }
+        },
+        "okendo_loyalty_embedded_refer_friends_hRA6Ue": {
+          "type": "shopify://apps/okendo/blocks/loyalty-embedded-refer-friends/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "okendo_loyalty_embedded_redeem_HC4mjB",
+        "okendo_loyalty_embedded_refer_friends_hRA6Ue"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".index-section {background: linear-gradient( 91.06deg, #ba2415 7.67%, #e52c1a 43.01%, #ba2415 92.15% );}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": true
+      }
+    },
+    "17280605399ce3922c": {
+      "type": "apps",
+      "blocks": {
+        "okendo_referral_widget_fQGmbY": {
+          "type": "shopify://apps/okendo/blocks/referral-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "okendo_referral_widget_fQGmbY"
+      ],
+      "custom_css": [],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "loyalty_banner_dfyBMe": {
+      "type": "loyalty-banner",
+      "blocks": {
+        "heading_mRBTnm": {
+          "type": "heading",
+          "settings": {
+            "heading": "BUY MORE, <strong>SAVE MORE</strong>"
+          }
+        },
+        "content_3hYmCD": {
+          "type": "content",
+          "settings": {
+            "side_content": "10%",
+            "content": "<p><strong>Price Beat Guarantee</strong><br/><em>Terms and conditions apply, view footer for more details*</em></p>",
+            "align_content": "middle"
+          }
+        },
+        "content_LbaWEG": {
+          "type": "content",
+          "settings": {
+            "side_content": "2%",
+            "content": "<p>BACK IN POINTS<strong> ON ALL ORDERS</strong></p>",
+            "align_content": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "heading_mRBTnm",
+        "content_3hYmCD",
+        "content_LbaWEG"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/buy_more_save_more_banner_expanded_and_edited_2.png",
+        "image_mobile": "shopify://shop_images/Frame_8.png",
+        "container_full": false,
+        "container_size": 1920,
+        "container_fill": true,
+        "color_heading": "#ffffff",
+        "color_heading_bg": "#d73630",
+        "color_text": "#000000",
+        "color_bg": "linear-gradient(0deg, rgba(241, 239, 242, 1) 0.67%, rgba(233, 232, 235, 1) 26.86%, rgba(225, 224, 229, 1) 30.26%, rgba(240, 239, 244, 1) 55.58%, rgba(240, 239, 244, 1) 76.36%, rgba(238, 239, 243, 1) 100%)"
+      }
+    },
+    "faq_x7DHRd": {
+      "type": "faq",
+      "blocks": {
+        "faq_Cg6Dz4": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How can I sign up for the Rewards Program at 72hours.ca?</h4><p><a href=\"https://72hours.com/account/register\" target=\"_blank\" title=\"Create A 72hours Account\">create an account</a> on our website, and you'll be automatically enrolled in our Rewards Program. You'll receive <strong>500 points</strong> just for joining our community of prepared shoppers.</p>"
+          }
+        },
+        "faq_4QiwVw": {
+          "type": "FAQ",
+          "disabled": true,
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How can I see how many points I've earned?</h4><p>Simply log in to your account on our website. Your points balance will be displayed on your account dashboard.</p>"
+          }
+        },
+        "faq_AnqExW": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How does the 'Refer a Friend' process work?</h4><p>Our 'Refer a Friend' program rewards you when your referrals make their first purchase. Here's how it works: Share your unique link and message with friends. When they click the link, they'll be taken to our website to claim their reward. After they complete a purchase with the referral coupon, you get $25(2500 points) credited to your account, and they enjoy $20 off their order. The process is seamless, rewarding, and benefits both you and your friend!</p>"
+          }
+        },
+        "faq_cCQhdH": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>What can I do with the points I earn?</h4><p>Your accumulated points can be redeemed for discounts on future purchases. Every 1 point gives you $0.01 off, so the more you earn, the more you save! A minimum of 500 points ($5 off) is required to be included on your next purchase to be discounted.</p>"
+          }
+        },
+        "faq_EcqyPw": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Is there a limit to how many points I can earn?</h4><p>There's no limit! You can earn as many points as possible through purchases, reviews, and referrals. The more you engage, the more you earn.</p>"
+          }
+        },
+        "faq_wU7UaC": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Do my points ever expire?</h4><p>Our points do not expire. They will remain in your account until you choose to redeem them.</p>"
+          }
+        },
+        "faq_rxnknK": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>What happens to my points if I return an item?</h4><p>If you return an item, any points earned from that purchase will be deducted from your account. This applies to any order that is canceled, refunded, voided, partially refunded, or returned. It ensures that the points system remains fair and accurate, reflecting your actual purchase history with us.</p>"
+          }
+        },
+        "faq_3GwyXH": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How do I redeem my points for discounts?</h4><p>To redeem your points, simply follow these steps: </p><p>1. Locate the “Rewards” widget at the bottom left corner of our website.<br/>2. Log in to your account (if you haven’t already).<br/>3. Redeem the number of points you’d like, and a discount code will be generated.<br/>4. You can then use this code at checkout to apply your discount immediately or save it for a future purchase.</p><p>Note: A minimum of 500 points ($5 off) is required to be included on your next purchase to be discounted.</p>"
+          }
+        },
+        "faq_EydgQW": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Can I earn points for past purchases?</h4><p>Points can only be earned for purchases made after you've joined the Rewards Program. Be sure to log in to your account with every purchase to keep earning points.</p>"
+          }
+        },
+        "faq_yRfhML": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Who can I contact if I have questions about my points or account?</h4><p>If you have any questions regarding your points or account, please reach out to our customer service team. You can contact us through the <a href=\"https://72hours.com/pages/contact-us-form\" target=\"_blank\" title=\"Contact Us\">support form</a> on our website, via email at orders@72hours.com, or by calling us at 1-800-964-8699. Our team is ready to assist you with any inquiries or concerns you may have.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_Cg6Dz4",
+        "faq_4QiwVw",
+        "faq_AnqExW",
+        "faq_cCQhdH",
+        "faq_EcqyPw",
+        "faq_wU7UaC",
+        "faq_rxnknK",
+        "faq_3GwyXH",
+        "faq_EydgQW",
+        "faq_yRfhML"
+      ],
+      "settings": {
+        "section_id": "",
+        "title": "Have a Question? Let us help!",
+        "secondery_title": false,
+        "color_scheme": "1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_text_6BTjCz",
+    "custom_breadcrumb_3mVaU7",
+    "rewards_program_9NDpPj",
+    "points_chart_tmJRKA",
+    "17280795758575587a",
+    "1728079541f726338d",
+    "rewards_points_QPd8LA",
+    "rewards_points_fr3yW4",
+    "video_text_slider_desktop_MDppCY",
+    "video_text_slider_TeYjf8",
+    "rich_text_yXDKTd",
+    "1708701453d1ffad09",
+    "17280605399ce3922c",
+    "loyalty_banner_dfyBMe",
+    "faq_x7DHRd"
+  ]
+}

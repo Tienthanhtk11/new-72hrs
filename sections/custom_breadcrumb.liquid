@@ -1,0 +1,82 @@
+{{ 'custom_breadcrumb.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+  
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+  {%- endstyle -%}
+
+
+
+    
+<nav class="custom-breadcrumb section-{{ section.id }}-padding page-width">
+  <a href="{{ shop.url }}">HOME</a>
+
+    / <a href="{{ section.settings.link_collection }}">{{ section.settings.title_collection  | upcase }}</a>
+    / <span class="active">Rewards program</span>
+</nav>
+
+
+
+ 
+  
+
+
+
+{% schema %}
+{
+  "name": "Custom breadcrumb",
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "title_collection",
+      "label": "Title collection"
+    },
+    {
+      "type": "url",
+      "id": "link_collection",
+      "label": "Link collection"
+    },
+    {
+            "type": "header",
+            "content": "Section padding"
+            },
+            {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Padding top",
+            "default": 40
+            },
+            {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Padding bottom",
+            "default": 52
+            }
+  ],
+  "presets": [
+    {
+      "name": "Custom breadcrumb",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

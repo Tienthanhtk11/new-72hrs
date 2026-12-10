@@ -1,0 +1,94 @@
+{% assign bulk_discounts = product.metafields.pricing.bulk_discount.value %}
+
+{% if bulk_discounts %}
+  {% assign first_price = bulk_discounts[0].priceAfterDiscount %}
+  {% assign quantity_list = '' %}
+
+  {% assign last_index = bulk_discounts.size | minus: 1 %}
+
+  {% for tier in bulk_discounts %}
+    {% assign quantity_list = quantity_list | append: tier.qtyBreakpoint %}
+    {% if forloop.last == false %}
+      {% assign quantity_list = quantity_list | append: ',' %}
+    {% endif %}
+  {% endfor %}
+
+  {% if product.template_suffix == 'trio-mylar' %}
+    <p class="trio-mylar-bulk-pricing-title">Buy More, Save More</p>
+  {% endif %}
+
+  <qty-table>
+    {% comment %} {% if product.selling_plan_groups.size > 0 %}
+      <p class="qty-table__subscription-note">The subscription quantity price will be automatically updated to reflect a 10% discount in the cart.</p>
+    {% endif %} {% endcomment %}
+    <div class="dtldisplay">
+      <div class="gridiscstbl" data-base-price="{{ first_price }}">
+        <table class="gridiscstbl col2">
+          <thead>
+            <tr>
+              <td>{{ block.settings.thead_col_1 | default: 'Quantity' }}</td>
+              {% if bulk_discounts[0].bulkPrice %}
+                <td>Bulk Price</td>
+              {% endif %}
+              <td>{{ block.settings.thead_col_2 | default: 'Price' }}</td>
+
+               {%- assign show_col_3 = false -%}
+               {%- for discount in bulk_discounts -%}
+                 {%- if discount['unit price & savings'] != blank -%}
+                    {%- assign show_col_3 = true -%}
+                    {%- break -%}
+                 {%- endif -%}
+               {%- endfor -%}
+
+              {%- if show_col_3 -%}
+                <td>{{ block.settings.thead_col_3 | default: 'Unit Price & Savings' }}</td>
+              {%- endif -%}
+            </tr>
+          </thead>
+          <tbody>
+            {% for tier in bulk_discounts %}
+              {% assign current_qty = tier.qtyBreakpoint | plus: 0 %}
+
+              {% if forloop.last %}
+                {% assign display_qty = current_qty | append: ' +' %}
+              {% else %}
+                {% assign next_qty = bulk_discounts[forloop.index].qtyBreakpoint | plus: 0 %}
+                {% assign upper_bound = next_qty | minus: 1 %}
+                {% if upper_bound > current_qty %}
+                  {% assign display_qty = current_qty | append: ' - ' | append: upper_bound %}
+                {% else %}
+                  {% assign display_qty = current_qty %}
+                {% endif %}
+              {% endif %}
+
+              <tr
+                {% if forloop.first %}
+                  class="actv"
+                {% endif %}
+                tabindex="0"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-qty="{{ current_qty }}"
+                {% comment %} %kriz customize {% endcomment %}
+                data-bulk-price="{{ tier.bulkPrice }}"
+                {% comment %} %kriz end customize {% endcomment %}
+              >
+                <td data-tier-price="{{ tier.priceAfterDiscount }}">
+                  {{ display_qty }}
+                </td>
+                {% if bulk_discounts[0].bulkPrice %}
+                  <td>
+                    <strike>${{ tier.bulkPrice | times: 100  | money_without_currency }}</strike>
+                  </td>
+                {% endif %}
+                <td>${{ tier.priceAfterDiscount | times: 100  | money_without_currency }}</td>
+                {%- if show_col_3 -%}
+                  <td>{{ tier['unit price & savings'] }}</td>
+                {%- endif -%}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </qty-table>
+{% endif %}

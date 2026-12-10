@@ -1,0 +1,71 @@
+{% liquid
+   assign  uploaded_image = block.settings.image
+   assign uploaded_text = blank
+
+   if product != blank and product.metafields.my_fields[block.settings.mfname_img] != blank
+    assign uploaded_image = product.metafields['my_fields'][block.settings.mfname_img].value
+   endif
+   if product != blank and product.metafields.my_fields[block.settings.mfname_html] != blank
+    assign  uploaded_text = product.metafields['my_fields'][block.settings.mfname_html].value
+   endif
+%}
+{%- if uploaded_image != blank -%}
+<div class="color-scheme-{{ block.settings.color_scheme }}"">
+  {%- if block.settings.color_scheme != 'none' -%}
+    {%- render 'color-scheme-texture', color_scheme: block.settings.color_scheme -%}
+  {%- endif -%}
+
+  <div class="page-width">
+    {%- capture image_layout -%}
+      <div class="feature-row__item">
+        <div style="margin: 0 auto; max-width: {{ block.settings.image_width }}px;">
+          {%- if uploaded_image != blank -%}
+            {%- if block.settings.button_label != blank and block.settings.button_link != blank %}<a href="{{ block.settings.button_link }}">{% endif -%}
+            <div class="image-wrap" style="height: 0; padding-bottom: {{ 100 | divided_by: uploaded_image.aspect_ratio }}%;">
+              {%- assign img_url = uploaded_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+              <img class="feature-row__image lazyload"
+                  data-src="{{ img_url }}"
+                  data-widths="[180, 360, 540, 720, 900, 1080]"
+                  data-aspectratio="{{ uploaded_image.aspect_ratio }}"
+                  data-sizes="auto"
+                  alt="{{ uploaded_image.alt }}">
+            </div>
+            {%- if block.settings.button_label != blank and block.settings.button_link != blank %}</a>{% endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endcapture -%}
+
+    <div class="feature-row">
+      {%- if block.settings.layout == 'left' -%}
+        {{ image_layout }}
+      {%- endif -%}
+
+      <div class="feature-row__item feature-row__text feature-row__text--{{ block.settings.layout }}">
+        {% if uploaded_text == blank %}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="accent-subtitle">{{ block.settings.subtitle }}</p>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <p class="h3">{{ block.settings.title | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="rte featured-row__subtext">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <a href="{{ block.settings.button_link }}" class="btn">
+                  {{ block.settings.button_label }}
+                </a>
+              {%- endif -%}
+        {%else %}
+          {{ uploaded_text }}
+        {%endif%}
+      </div>
+
+      {%- if block.settings.layout == 'right' -%}
+        {{ image_layout }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}

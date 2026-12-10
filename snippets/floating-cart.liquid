@@ -1,0 +1,212 @@
+{% liquid
+    assign current_variant2 = product.selected_or_first_available_variant
+%}
+
+<div id="cart-button-switch"></div>
+
+{% unless product.tags contains 'gift_products_hide' %}
+    <div id="product-floating-cart-wrap">
+        <div class="page-width">
+
+
+            <div class="product-floating-cart-wrap">
+
+                <button class="btn btn--full product-floating-cart-btn-mobile"{% unless product.available %} disabled{% endunless %}>
+                    {% if product.available %}
+                        add to cart
+                    {% else %}
+                        out of stock
+                    {% endif %}
+                </button>
+
+                <div class="grid">
+                    <div class="grid__item medium-up--two-thirds">
+
+                        <div class="product-floating-cart">
+                            <div class="product-floating-cart-image small--hide">
+                                <img src="{{ product.featured_image | img_url: "medium" }}" alt="">
+                            </div>
+                            <div class="product-floating-cart-content">
+
+                                {%- if current_variant2.sku != blank -%}
+                                    <span data-sku class="product-single__sku small--hide{% if current_variant2.sku == blank %} hide{% endif %}">
+                                            ITEM: <span data-sku-id>{{ current_variant2.sku }}</span>
+                                        </span>
+                                {%- endif -%}
+                                <h3 class="product-single__title">{{ product.title }}</h3>
+
+                                <div class="small--hide">
+                                    {% comment %}{%- render 'stamped-badge' -%}{% endcomment %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid__item medium-up--one-third ">
+
+                        <div class="hmm-{% if product.tags contains 'bulkdisc' %} product--buy-more{% endif %}">
+                            {% unless product.tags contains 'bulkdisc' %}
+                                <div class="hmm__">
+                                    <div class="hmm-div">Price:</div>
+                                    <p>
+                                        <span id="floating-reg-price">{{product.price | money }}</span>
+
+                                        {%- assign hide_sale_price = true -%}
+                                        {%  assign current_variant = product.selected_or_first_available_variant %}
+                                        {%- if product.compare_at_price_max > product.price -%}
+                                        {%- if current_variant.compare_at_price > current_variant.price -%}
+                                            {%- assign hide_sale_price = false -%}
+                                        {%- endif -%}
+
+
+
+
+                                        {%- assign hide_sale_price = true -%}
+                                        {%- if product.compare_at_price_max > product.price -%}
+                                            {%- if current_variant.compare_at_price > current_variant.price -%}
+                                                {%- assign hide_sale_price = false -%}
+                                            {%- endif -%}
+                                            <span
+                                                    data-a11y-price
+                                                    class="visually-hidden"
+                                                    aria-hidden="{{ hide_sale_price }}">
+                                                    {{ 'products.general.regular_price' | t }}
+                                                </span>
+                                            <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
+                                                <span data-compare-price class="product__price product__price--compare">
+                                                    {%- if current_variant.compare_at_price > current_variant.price -%}
+                                                        {%- render 'price' with current_variant.compare_at_price -%}
+                                                    {%- endif -%}
+                                                </span>
+                                                </span>
+                                            <span data-compare-price-a11y class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+                                        {%- else -%}
+                                            <span id="PriceA11y-{{ section_id }}" class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+                                        {%- endif -%}
+
+
+                                        {%- if settings.product_save_type == 'dollar' -%}
+                                            {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | money_without_trailing_zeros }}{%- endcapture -%}
+                                        {%- else -%}
+                                            {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%{%- endcapture -%}
+                                        {%- endif -%}
+
+
+                                        <span data-save-price class="product__price-savings{% if hide_sale_price %} hide{% endif %}">
+                                            {%- unless hide_sale_price -%}
+                                                {%- capture saved_amount2 -%}{{ current_variant.compare_at_price | minus: current_variant.price | money_without_trailing_zeros }}{%- endcapture -%}
+                                                <span class="grid-product__price--savings">
+                                                {{ 'products.general.save_html' | t: saved_amount: saved_amount }} ({{ saved_amount2 }})
+                                                </span>
+                                            {%- endunless -%}
+                                            {%- endif -%}
+                                    </p>
+                                </div>
+                            {% endunless %}
+                            <div class="price--quantity">
+                                {% if product.tags contains 'bulkdisc' %}
+                                    <div class="hmm__">
+                                        <div class="hmm-div">Price:</div>
+                                        <p>
+                                            <span id="floating-reg-price">{{product.price | money }}</span>
+
+                                            {%- assign hide_sale_price = true -%}
+                                            {%  assign current_variant = product.selected_or_first_available_variant %}
+                                            {%- if product.compare_at_price_max > product.price -%}
+                                            {%- if current_variant.compare_at_price > current_variant.price -%}
+                                                {%- assign hide_sale_price = false -%}
+                                            {%- endif -%}
+
+
+
+
+                                            {%- assign hide_sale_price = true -%}
+                                            {%- if product.compare_at_price_max > product.price -%}
+                                                {%- if current_variant.compare_at_price > current_variant.price -%}
+                                                    {%- assign hide_sale_price = false -%}
+                                                {%- endif -%}
+                                                <span
+                                                        data-a11y-price
+                                                        class="visually-hidden"
+                                                        aria-hidden="{{ hide_sale_price }}">
+                                                        {{ 'products.general.regular_price' | t }}
+                                                    </span>
+                                                <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
+                                                    <span data-compare-price class="product__price product__price--compare">
+                                                        {%- if current_variant.compare_at_price > current_variant.price -%}
+                                                            {%- render 'price' with current_variant.compare_at_price -%}
+                                                        {%- endif -%}
+                                                    </span>
+                                                    </span>
+                                                <span data-compare-price-a11y class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+                                            {%- else -%}
+                                                <span id="PriceA11y-{{ section_id }}" class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+                                            {%- endif -%}
+
+
+                                            {%- if settings.product_save_type == 'dollar' -%}
+                                                {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | money_without_trailing_zeros }}{%- endcapture -%}
+                                            {%- else -%}
+                                                {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%{%- endcapture -%}
+                                            {%- endif -%}
+
+
+                                            <span data-save-price class="product__price-savings{% if hide_sale_price %} hide{% endif %}">
+                                                {%- unless hide_sale_price -%}
+                                                    {%- capture saved_amount2 -%}{{ current_variant.compare_at_price | minus: current_variant.price | money_without_trailing_zeros }}{%- endcapture -%}
+                                                    <span class="grid-product__price--savings">
+                                                    {{ 'products.general.save_html' | t: saved_amount: saved_amount }} ({{ saved_amount2 }})
+                                                    </span>
+                                                {%- endunless -%}
+                                                {%- endif -%}
+                                        </p>
+                                    </div>
+                                {% endif %}
+
+                                <div class="product__quantity">
+                                    <div class="js-qty__wrapper floating-product-qty">
+                                        <input type="text" id="floating-Quantity"
+                                               class="js-qty__num count"
+                                               value="1"
+                                               min="1"
+                                               aria-label="quantity"
+                                               pattern="[0-9]*"
+                                               name="quantity">
+                                        <button type="button"
+                                                class="js-qty__adjust js-qty__adjust--minus"
+                                                aria-label="{{ 'cart.general.reduce_quantity' | t }}">
+                                            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 64 64"><path class="cls-1" d="M55 32H9"/></svg>
+                                            <span class="icon__fallback-text" aria-hidden="true">&minus;</span>
+                                        </button>
+                                        <button type="button"
+                                                class="js-qty__adjust js-qty__adjust--plus"
+                                                aria-label="{{ 'cart.general.increase_quantity' | t }}">
+                                            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 64 64"><path class="cls-1" d="M32 9v46m23-23H9"/></svg>
+                                            <span class="icon__fallback-text" aria-hidden="true">+</span>
+                                        </button>
+
+                                        <button type="button" class="js-qty__adjust js-qty__adjust--remove" style="display:none">REMOVE</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="buy-more-save-txt">
+                                {% if product.tags contains 'bulkdisc' %}
+                                    <p class="h4">Buy more, save more!</p>
+                                {% endif %}
+                                <button class="btn btn--full add-to-cart product-floating-cart-btn"{% unless product.available %} disabled{% endunless %}>
+                                    {% if product.available %}
+                                        add to cart
+                                    {% else %}
+                                        out of stock
+                                    {% endif %}
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endunless %}

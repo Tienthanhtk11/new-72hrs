@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": false,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "1731705717dd1978c0": {
+      "type": "apps",
+      "blocks": {
+        "trio_commerce_72_hours_gullfoss_col_aqxKgz": {
+          "type": "shopify://apps/tc-72-hours-ca/blocks/gullfoss-col/b421c2a3-e777-4ac1-9214-52c5fd2d7e55",
+          "settings": {
+            "gullfoss_title": "Check Out Our First Aid Kit Collection",
+            "collection_list": [
+              "first-aid-kits",
+              "home-first-aid-kit",
+              "travel-first-aid-kits",
+              "csa-first-aid-kit",
+              "federal-first-aid-kits",
+              "provincial-first-aid-kits-1",
+              "pet-emergency-kit",
+              "molle-first-aid-kit"
+            ],
+            "recently_viewed": false,
+            "recommended": true,
+            "custom_product_category_handle": "Custom Product Category",
+            "custom_product_list": [],
+            "custom_collection_category_handle": "Custom Collection Category!",
+            "custom_collection_list": [],
+            "category_position": "top",
+            "products_per_page": 50,
+            "load_strategy": "load_button",
+            "out_of_stock": false,
+            "default_sort_algo": "a-z",
+            "filter_position": "left",
+            "app_font": "inter_n4",
+            "capatilize_category_headings": false,
+            "button_color": "#d73630",
+            "tag_filtering": "",
+            "custom_scroll_code": "this.ajaxinate = new Ajaxinate({  // For 72 Hours\n      container: '#gullfoss_col_page_container_{{block.id}}',\n    });",
+            "custom_styling": "",
+            "default_style": false,
+            "debug_mode": true
+          }
+        }
+      },
+      "block_order": [
+        "trio_commerce_72_hours_gullfoss_col_aqxKgz"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "customize_video_gallery_8YzjwP": {
+      "type": "customize-video-gallery",
+      "blocks": {
+        "custom_influencer_video_n39eL7": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/14q6dm",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-26_at_14.37.02.png"
+          }
+        },
+        "custom_influencer_video_GkGVmz": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/evu1f8",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.05.44.png"
+          }
+        },
+        "custom_influencer_video_A9WAY9": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/rdv28t",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.06.55.png"
+          }
+        },
+        "custom_influencer_video_UnWmQF": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/1r1ko1",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.08.17.png"
+          }
+        }
+      },
+      "block_order": [
+        "custom_influencer_video_n39eL7",
+        "custom_influencer_video_GkGVmz",
+        "custom_influencer_video_A9WAY9",
+        "custom_influencer_video_UnWmQF"
+      ],
+      "name": "Custom Influencer Video",
+      "settings": {
+        "title": "LOVED BY FAMILIES",
+        "subtitle": "ACROSS CANADA & USA"
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "main-collection",
+    "recently-viewed",
+    "1731705717dd1978c0",
+    "customize_video_gallery_8YzjwP"
+  ]
+}

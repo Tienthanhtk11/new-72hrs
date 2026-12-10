@@ -1,0 +1,1511 @@
+{% comment %}
+  Earthquake Landing Page Section
+  Converted from Figma design: 72 US Landing Page
+{% endcomment %}
+
+{{ 'earthquake-landing.css' | asset_url | stylesheet_tag }}
+
+<div class="earthquake-landing">
+  <!-- Hero Section -->
+  <section class="eq-hero" style="{% if section.settings.hero_image %}background-image: url('{{ section.settings.hero_image | image_url: width: 1920 }}');{% endif %}">
+    <div class="eq-hero__overlay"></div>
+    <div class="eq-hero__container">
+      <div class="eq-hero__content">
+        <h1 class="eq-hero__title">{{ section.settings.hero_title }}</h1>
+        <p class="eq-hero__subtitle">{{ section.settings.hero_subtitle }}</p>
+        <div class="eq-hero__actions">
+          {% if section.settings.hero_badge_image %}
+            <img src="{{ section.settings.hero_badge_image | image_url: width: 150 }}" alt="Badge" class="eq-hero__badge">
+          {% endif %}
+          <a href="{{ section.settings.hero_button_url }}" class="eq-btn eq-btn--primary">
+            {{ section.settings.hero_button_text }}
+          </a>
+        </div>
+        <p class="eq-hero__note">
+          See how our <a href="/collections/survival-kits">72HRS EMERGENCY KITS</a> have helped real families stay safe in emergencies.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why This Kit Section -->
+  <section class="eq-why-kit">
+    {% if section.settings.why_bg_image %}
+      <div class="eq-why-kit__bg" style="background-image: url('{{ section.settings.why_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-why-kit__header">
+        <h2 class="eq-section-title">{{ section.settings.why_title }}</h2>
+        <div class="eq-why-kit__description">
+          {{ section.settings.why_description }}
+          <ul class="eq-why-kit__checklist">
+            {% for block in section.blocks %}
+              {% if block.type == 'why_item' %}
+                <li>✓ {{ block.settings.text }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+          <p class="eq-why-kit__disclaimer">{{ section.settings.why_disclaimer }}</p>
+        </div>
+      </div>
+      <div class="eq-why-kit__features">
+        {% for block in section.blocks %}
+          {% if block.type == 'feature' %}
+            <div class="eq-feature" {{ block.shopify_attributes }}>
+              {% if block.settings.icon %}
+                <img src="{{ block.settings.icon | image_url: width: 200 }}" alt="" class="eq-feature__icon">
+              {% endif %}
+              <h3 class="eq-feature__title">{{ block.settings.title }}</h3>
+              <p class="eq-feature__text">{{ block.settings.description }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section (Earthquake Kits) -->
+  <section class="eq-products">
+    {% if section.settings.products_bg_image %}
+      <div class="eq-products__bg" style="background-image: url('{{ section.settings.products_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-products__header">
+        <h2 class="eq-products__title">{{ section.settings.products_title }}</h2>
+        {% if section.settings.products_arrow_image %}
+          <img src="{{ section.settings.products_arrow_image | image_url: width: 150 }}" alt="" class="eq-products__arrow">
+        {% endif %}
+      </div>
+      <p class="eq-products__subtitle">{{ section.settings.products_subtitle }}</p>
+      <div class="eq-products__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'product_card' %}
+            <div class="eq-product-card {% if block.settings.featured %}eq-product-card--featured{% endif %}" {{ block.shopify_attributes }}>
+              <div class="eq-product-card__image">
+                {% if block.settings.image %}
+                  <img src="{{ block.settings.image | image_url: width: 500 }}" alt="{{ block.settings.title }}">
+                {% endif %}
+              </div>
+              <div class="eq-product-card__content">
+                <h3 class="eq-product-card__title">{{ block.settings.title }}</h3>
+                <ul class="eq-product-card__features">
+                  {% assign features = block.settings.features | split: '|' %}
+                  {% for feature in features %}
+                    <li>{{ feature }}</li>
+                  {% endfor %}
+                </ul>
+                <p class="eq-product-card__price">{{ block.settings.price }}</p>
+                <a href="{{ block.settings.url }}" class="eq-btn eq-btn--primary eq-btn--full">
+                  {{ block.settings.button_text }}
+                </a>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pick Section (Image + Content) -->
+  <section class="eq-pick-section">
+    <div class="eq-pick-section__image">
+      {% if section.settings.pick_image %}
+        <img src="{{ section.settings.pick_image | image_url: width: 1000 }}" alt="">
+      {% endif %}
+    </div>
+    <div class="eq-pick-section__content">
+      <div class="eq-pick-section__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'pick_item' %}
+            <div class="eq-pick-item" {{ block.shopify_attributes }}>
+              {% if block.settings.icon %}
+                <div class="eq-pick-item__icon">
+                  <img src="{{ block.settings.icon | image_url: width: 48 }}" alt="">
+                </div>
+              {% endif %}
+              <blockquote class="eq-pick-item__quote">"{{ block.settings.quote }}"</blockquote>
+              {% if block.settings.link_text %}
+                <a href="{{ block.settings.link }}" class="eq-pick-item__link">
+                  {{ block.settings.link_text }}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                  </svg>
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid (Quality checked, etc.) -->
+  <section class="eq-features-grid">
+    <div class="eq-features-grid__content">
+      <div class="eq-features-grid__list">
+        {% for block in section.blocks %}
+          {% if block.type == 'grid_feature' %}
+            <div class="eq-grid-feature" {{ block.shopify_attributes }}>
+              {% if block.settings.icon %}
+                <div class="eq-grid-feature__icon">
+                  <img src="{{ block.settings.icon | image_url: width: 48 }}" alt="">
+                </div>
+              {% endif %}
+              <div class="eq-grid-feature__text">
+                <h4 class="eq-grid-feature__title">{{ block.settings.title }}</h4>
+                <p class="eq-grid-feature__desc">{{ block.settings.description }}</p>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="eq-features-grid__image">
+      {% if section.settings.features_image %}
+        <img src="{{ section.settings.features_image | image_url: width: 1000 }}" alt="">
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="eq-comparison">
+    <div class="eq-container">
+      <div class="eq-comparison__header">
+        <span class="eq-tagline">Compare</span>
+        <h2 class="eq-comparison__title">{{ section.settings.comparison_title }}</h2>
+        <p class="eq-comparison__subtitle">{{ section.settings.comparison_subtitle }}</p>
+      </div>
+      <div class="eq-comparison__table desktop-only">
+        <div class="eq-table">
+          <!-- Header Row -->
+          <div class="eq-table__row eq-table__row--header">
+            <div class="eq-table__cell eq-table__cell--feature">Feature</div>
+            <div class="eq-table__cell eq-table__cell--product">
+              {% if section.settings.compare_product1_image %}
+                <img src="{{ section.settings.compare_product1_image | image_url: width: 300 }}" alt="">
+              {% endif %}
+              <h4>Essential Kit</h4>
+              <p>Basic survival gear for emergencies</p>
+            </div>
+            <div class="eq-table__cell eq-table__cell--product eq-table__cell--featured">
+              {% if section.settings.compare_product2_image %}
+                <img src="{{ section.settings.compare_product2_image | image_url: width: 300 }}" alt="">
+              {% endif %}
+              <h4>Deluxe Kit</h4>
+              <p>Advanced emergency preparedness solution</p>
+            </div>
+            <div class="eq-table__cell eq-table__cell--product">
+              {% if section.settings.compare_product3_image %}
+                <img src="{{ section.settings.compare_product3_image | image_url: width: 300 }}" alt="">
+              {% endif %}
+              <h4>Tactical + NOAA</h4>
+              <p>Comprehensive multi-scenario survival package</p>
+            </div>
+          </div>
+          <!-- Comparison Rows -->
+          <div class="eq-table__row">
+            <div class="eq-table__cell eq-table__cell--feature">Calories & water</div>
+            <div class="eq-table__cell">✓</div>
+            <div class="eq-table__cell eq-table__cell--featured">✓ (more comfort items)</div>
+            <div class="eq-table__cell eq-table__cell--last">✓ Real meals + heat</div>
+          </div>
+          <div class="eq-table__row">
+            <div class="eq-table__cell eq-table__cell--feature">First aid</div>
+            <div class="eq-table__cell">Core</div>
+            <div class="eq-table__cell eq-table__cell--featured">Expanded</div>
+            <div class="eq-table__cell eq-table__cell--last">Expanded +</div>
+          </div>
+          <div class="eq-table__row">
+            <div class="eq-table__cell eq-table__cell--feature">Light & power</div>
+            <div class="eq-table__cell">Flashlight</div>
+            <div class="eq-table__cell eq-table__cell--featured">Multi-light Options</div>
+            <div class="eq-table__cell eq-table__cell--last">Radio + phone charge</div>
+          </div>
+          <div class="eq-table__row">
+            <div class="eq-table__cell eq-table__cell--feature">Hygiene & sanitation</div>
+            <div class="eq-table__cell">Core</div>
+            <div class="eq-table__cell eq-table__cell--featured">Expanded</div>
+            <div class="eq-table__cell eq-table__cell--last">Expanded</div>
+          </div>
+          <div class="eq-table__row">
+            <div class="eq-table__cell eq-table__cell--feature">Tools & safety</div>
+            <div class="eq-table__cell">Core</div>
+            <div class="eq-table__cell eq-table__cell--featured">Upgraded</div>
+            <div class="eq-table__cell eq-table__cell--last">Upgraded</div>
+          </div>
+          <div class="eq-table__row eq-table__row--footer">
+            <div class="eq-table__cell eq-table__cell--feature">Best for</div>
+            <div class="eq-table__cell">Commuters/Starters</div>
+            <div class="eq-table__cell eq-table__cell--featured">Home/Car Base</div>
+            <div class="eq-table__cell eq-table__cell--last">Full Capability + communications</div>
+          </div>
+        </div>
+      </div>
+      {% if section.settings.comparison_mobile_image %}
+        <div class="eq-comparison__mobile-image mobile-only">
+          <img src="{{ section.settings.comparison_mobile_image | image_url: width: 800 }}" alt="{{ section.settings.comparison_title }}">
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- West Coast Strategies -->
+  <section class="eq-strategies">
+    {% if section.settings.strategies_bg_image %}
+      <div class="eq-strategies__bg" style="background-image: url('{{ section.settings.strategies_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-strategies__header">
+        {% if section.settings.strategies_icon %}
+          <div class="eq-strategies__icon">
+            <img src="{{ section.settings.strategies_icon | image_url: width: 48 }}" alt="">
+          </div>
+        {% endif %}
+        <h2 class="eq-strategies__title">{{ section.settings.strategies_title }}</h2>
+        <p class="eq-strategies__subtitle">{{ section.settings.strategies_subtitle }}</p>
+      </div>
+      <div class="eq-strategies__tabs">
+        <div class="eq-tabs">
+          <button class="eq-tab eq-tab--active" data-tab="california">
+            <strong>California:</strong> {{ section.settings.tab_california_text }}
+          </button>
+          <button class="eq-tab" data-tab="oregon">
+            <strong>Oregon:</strong> {{ section.settings.tab_oregon_text }}
+          </button>
+          <button class="eq-tab" data-tab="washington">
+            <strong>Washington:</strong> {{ section.settings.tab_washington_text }}
+          </button>
+        </div>
+        <div class="eq-tab-content">
+          <!-- California Pane -->
+          <div class="eq-tab-pane eq-tab-pane--active" id="california">
+            {% if section.settings.tab_california_image %}
+              <img src="{{ section.settings.tab_california_image | image_url: width: 1280 }}" alt="California Strategy">
+            {% endif %}
+            <p class="eq-tab-pane__caption">{{ section.settings.tab_california_caption }}</p>
+          </div>
+          <!-- Oregon Pane -->
+          <div class="eq-tab-pane" id="oregon">
+            {% if section.settings.tab_oregon_image %}
+              <img src="{{ section.settings.tab_oregon_image | image_url: width: 1280 }}" alt="Oregon Strategy">
+            {% endif %}
+            <p class="eq-tab-pane__caption">{{ section.settings.tab_oregon_caption }}</p>
+          </div>
+          <!-- Washington Pane -->
+          <div class="eq-tab-pane" id="washington">
+            {% if section.settings.tab_washington_image %}
+              <img src="{{ section.settings.tab_washington_image | image_url: width: 1280 }}" alt="Washington Strategy">
+            {% endif %}
+            <p class="eq-tab-pane__caption">{{ section.settings.tab_washington_caption }}</p>
+          </div>
+        </div>
+        <div class="eq-strategies__actions">
+          <a href="{{ section.settings.strategies_button_url }}" class="eq-btn eq-btn--primary">
+            {{ section.settings.strategies_button_text }}
+          </a>
+        </div>
+        <div class="eq-strategies__dots">
+          <span class="eq-dot eq-dot--active"></span>
+          <span class="eq-dot"></span>
+          <span class="eq-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="eq-stats">
+    {% if section.settings.stats_bg_image %}
+      <div class="eq-stats__bg" style="background-image: url('{{ section.settings.stats_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-stats__header">
+        <h2 class="eq-stats__title">{{ section.settings.stats_title }}</h2>
+        <p class="eq-stats__subtitle">{{ section.settings.stats_subtitle }}</p>
+      </div>
+      <div class="eq-stats__grid">
+        <div class="eq-stat-card eq-stat-card--large">
+          <span class="eq-stat-card__number">{{ section.settings.stat1_number }}</span>
+          <p class="eq-stat-card__text">{{ section.settings.stat1_text }}</p>
+        </div>
+        <div class="eq-stats__column">
+          <div class="eq-stats__image">
+            {% if section.settings.stats_image1 %}
+              <img src="{{ section.settings.stats_image1 | image_url: width: 500 }}" alt="">
+            {% endif %}
+          </div>
+          <div class="eq-stat-card">
+            <span class="eq-stat-card__number">{{ section.settings.stat2_number }}</span>
+            <p class="eq-stat-card__text">{{ section.settings.stat2_text }}</p>
+          </div>
+        </div>
+        <div class="eq-stats__column">
+          <div class="eq-stat-card">
+            <span class="eq-stat-card__number">{{ section.settings.stat3_number }}</span>
+            <p class="eq-stat-card__text">{{ section.settings.stat3_text }}</p>
+          </div>
+          <div class="eq-stats__image">
+            {% if section.settings.stats_image2 %}
+              <img src="{{ section.settings.stats_image2 | image_url: width: 500 }}" alt="">
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="eq-testimonials">
+    <div class="eq-container">
+      <h2 class="eq-testimonials__title">{{ section.settings.testimonials_title }}</h2>
+      <div class="eq-testimonials__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'testimonial' %}
+            <div class="eq-testimonial" {{ block.shopify_attributes }}>
+              <div class="eq-testimonial__stars">
+                {% if section.settings.stars_image %}
+                  <img src="{{ section.settings.stars_image | image_url: width: 150 }}" alt="5 stars">
+                {% else %}
+                  ★★★★★
+                {% endif %}
+              </div>
+              <blockquote class="eq-testimonial__quote">"{{ block.settings.quote }}"</blockquote>
+              <div class="eq-testimonial__author">
+                {% if block.settings.avatar %}
+                  <img src="{{ block.settings.avatar | image_url: width: 80 }}" alt="" class="eq-testimonial__avatar">
+                {% endif %}
+                <div class="eq-testimonial__info">
+                  <strong>{{ block.settings.name }} – Verified buyer</strong>
+                  <span>{{ block.settings.product }}</span>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="eq-faq">
+    <div class="eq-faq__layout">
+      <div class="eq-faq__header">
+        <h2 class="eq-faq__title">FAQs</h2>
+        <p class="eq-faq__subtitle">{{ section.settings.faq_subtitle }}</p>
+      </div>
+      <div class="eq-faq__list">
+        {% for block in section.blocks %}
+          {% if block.type == 'faq' %}
+            <details class="eq-faq-item" {{ block.shopify_attributes }}>
+              <summary class="eq-faq-item__question">
+                {{ block.settings.question }}
+                <span class="eq-faq-item__icon">▼</span>
+              </summary>
+              <div class="eq-faq-item__answer">
+                {{ block.settings.answer }}
+              </div>
+            </details>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Influencers Section (Video Reviews) -->
+  <section class="eq-influencers">
+    {% if section.settings.influencers_bg_image %}
+      <div class="eq-influencers__bg" style="background-image: url('{{ section.settings.influencers_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-influencers__header">
+        <span class="eq-tagline">Video Reviews</span>
+        <h2 class="eq-influencers__title">{{ section.settings.influencers_title }}</h2>
+        <p class="eq-influencers__subtitle">{{ section.settings.influencers_subtitle }}</p>
+      </div>
+      <div class="eq-influencers__cards">
+        {% for block in section.blocks %}
+          {% if block.type == 'video_card' %}
+            <div class="eq-video-card" {{ block.shopify_attributes }}{% if block.settings.video_url %} data-video-url="{{ block.settings.video_url }}"{% endif %}>
+              {% if block.settings.image %}
+                <div class="eq-video-card__bg" style="background-image: url('{{ block.settings.image | image_url: width: 600 }}');"></div>
+              {% endif %}
+              <div class="eq-video-card__overlay"></div>
+              {% if block.settings.video_url %}
+                <div class="eq-video-card__play-btn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              {% endif %}
+              <div class="eq-video-card__content">
+                <div class="eq-video-card__top">
+                  <span class="eq-video-card__tagline">{{ block.settings.tagline }}</span>
+                  <h3 class="eq-video-card__title">{{ block.settings.title }}</h3>
+                </div>
+                <div class="eq-video-card__bottom">
+                  <p class="eq-video-card__desc">{{ block.settings.description }}</p>
+                  <a href="{{ block.settings.link | default: '#' }}" class="eq-video-card__link"{% if block.settings.video_url %} onclick="event.preventDefault();"{% endif %}>
+                    {{ block.settings.link_text | default: 'Details' }}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div class="eq-video-modal" id="eq-video-modal">
+    <button class="eq-video-modal__close" aria-label="Close video">&times;</button>
+    <div class="eq-video-modal__content">
+      <iframe id="eq-video-iframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <section class="eq-cta">
+    {% if section.settings.cta_bg_image %}
+      <div class="eq-cta__bg" style="background-image: url('{{ section.settings.cta_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-cta__row">
+        <div class="eq-cta__left">
+          <div class="eq-cta__header">
+            <span class="eq-cta__label">{{ section.settings.cta_label }}</span>
+            <h2 class="eq-cta__title">{{ section.settings.cta_title }}</h2>
+          </div>
+          <div class="eq-cta__main-image">
+            {% if section.settings.cta_main_image %}
+              <img src="{{ section.settings.cta_main_image | image_url: width: 700 }}" alt="">
+            {% endif %}
+          </div>
+        </div>
+        <div class="eq-cta__right">
+          <div class="eq-cta__images">
+            <div class="eq-cta__image eq-cta__image--1">
+              {% if section.settings.cta_image_1 %}
+                <img src="{{ section.settings.cta_image_1 | image_url: width: 350 }}" alt="">
+              {% endif %}
+            </div>
+            <div class="eq-cta__image eq-cta__image--2">
+              {% if section.settings.cta_image_2 %}
+                <img src="{{ section.settings.cta_image_2 | image_url: width: 350 }}" alt="">
+              {% endif %}
+            </div>
+          </div>
+          <div class="eq-cta__content">
+            <p class="eq-cta__desc">{{ section.settings.cta_description }}</p>
+            <a href="{{ section.settings.cta_button_url }}" class="eq-btn eq-btn--primary">
+              {{ section.settings.cta_button_text }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges Section -->
+  <section class="eq-trust-badges">
+    {% if section.settings.badges_bg_image %}
+      <div class="eq-trust-badges__bg" style="background-image: url('{{ section.settings.badges_bg_image | image_url: width: 1920 }}');"></div>
+    {% endif %}
+    <div class="eq-container">
+      <div class="eq-trust-badges__grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'trust_badge' %}
+            <div class="eq-trust-badge" {{ block.shopify_attributes }}>
+              {% if block.settings.icon %}
+                <div class="eq-trust-badge__icon">
+                  <img src="{{ block.settings.icon | image_url: width: 120 }}" alt="">
+                </div>
+              {% endif %}
+              <p class="eq-trust-badge__text">{{ block.settings.text }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Tab functionality
+  document.querySelectorAll('.eq-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      // Toggle active class on buttons
+      document.querySelectorAll('.eq-tab').forEach(t => t.classList.remove('eq-tab--active'));
+      this.classList.add('eq-tab--active');
+      
+      // Show/Hide corresponding panes
+      const tabId = this.dataset.tab;
+      document.querySelectorAll('.eq-tab-pane').forEach(pane => {
+        pane.classList.remove('eq-tab-pane--active');
+      });
+      document.getElementById(tabId).classList.add('eq-tab-pane--active');
+    });
+  });
+
+  // Video Modal functionality
+  (function() {
+    const videoCards = document.querySelectorAll('.eq-video-card[data-video-url]');
+    const modal = document.getElementById('eq-video-modal');
+    const iframe = document.getElementById('eq-video-iframe');
+    const closeBtn = modal ? modal.querySelector('.eq-video-modal__close') : null;
+
+    function getEmbedUrl(url) {
+      // YouTube
+      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        let videoId = '';
+        if (url.includes('youtu.be')) {
+          videoId = url.split('youtu.be/')[1].split('?')[0];
+        } else if (url.includes('watch?v=')) {
+          videoId = url.split('watch?v=')[1].split('&')[0];
+        } else if (url.includes('embed/')) {
+          videoId = url.split('embed/')[1].split('?')[0];
+        }
+        return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+      }
+      // Vimeo
+      if (url.includes('vimeo.com')) {
+        const videoId = url.split('vimeo.com/')[1].split('?')[0];
+        return `https://player.vimeo.com/video/${videoId}?autoplay=1`;
+      }
+      return url;
+    }
+
+    function openModal(videoUrl) {
+      if (modal && iframe) {
+        iframe.src = getEmbedUrl(videoUrl);
+        modal.classList.add('is-active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal() {
+      if (modal && iframe) {
+        modal.classList.remove('is-active');
+        iframe.src = '';
+        document.body.style.overflow = '';
+      }
+    }
+
+    videoCards.forEach(card => {
+      card.addEventListener('click', function(e) {
+        e.preventDefault();
+        const videoUrl = this.dataset.videoUrl;
+        if (videoUrl) {
+          openModal(videoUrl);
+        }
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Earthquake Landing Page",
+  "tag": "section",
+  "class": "earthquake-landing-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Background Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "West Coast–Ready Earthquake Emergency Kits"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Grab-and-go backpacks with food, water, first aid, light, warmth, and tools, built for California, Oregon, and Washington."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_badge_image",
+      "label": "Hero Badge Image (Arrow)"
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Hero Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_url",
+      "label": "Hero Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Why This Kit Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "why_bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "why_title",
+      "label": "Section Title",
+      "default": "Why This Kit"
+    },
+    {
+      "type": "richtext",
+      "id": "why_description",
+      "label": "Description",
+      "default": "<p>When the shaking stops, power, water, and cell networks can be down for days. 72HRS backpacks keep essentials in ONE place so you can act fast: signal for help, treat minor injuries, stay warm, and get reliable updates (with NOAA radio in our Tactical kit).</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "why_disclaimer",
+      "label": "Disclaimer Text",
+      "default": "* Compliance with the highest industry standards gives you confidence in our survival kits, verified through rigorous testing and quality assurance to be ready for any emergency."
+    },
+    {
+      "type": "header",
+      "content": "Products Section (Earthquake Kits)"
+    },
+    {
+      "type": "image_picker",
+      "id": "products_bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "products_title",
+      "label": "Products Title",
+      "default": "Earthquake Kits"
+    },
+    {
+      "type": "image_picker",
+      "id": "products_arrow_image",
+      "label": "Arrow Image (after title)"
+    },
+    {
+      "type": "text",
+      "id": "products_subtitle",
+      "label": "Products Subtitle",
+      "default": "Precision-engineered survival solutions for critical moments"
+    },
+    {
+      "type": "header",
+      "content": "Pick Section (Left Image)"
+    },
+    {
+      "type": "image_picker",
+      "id": "pick_image",
+      "label": "Left Section Image"
+    },
+    {
+      "type": "header",
+      "content": "Features Grid (Right Image)"
+    },
+    {
+      "type": "image_picker",
+      "id": "features_image",
+      "label": "Right Section Image"
+    },
+    {
+      "type": "header",
+      "content": "Comparison Section"
+    },
+    {
+      "type": "text",
+      "id": "comparison_title",
+      "label": "Comparison Title",
+      "default": "How to pick your earthquake kit"
+    },
+    {
+      "type": "text",
+      "id": "comparison_subtitle",
+      "label": "Comparison Subtitle",
+      "default": "Choose the right survival solution for your specific emergency needs"
+    },
+    {
+      "type": "image_picker",
+      "id": "comparison_mobile_image",
+      "label": "Comparison Table Image (Mobile Only)"
+    },
+    {
+      "type": "image_picker",
+      "id": "compare_product1_image",
+      "label": "Essential Kit Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "compare_product2_image",
+      "label": "Deluxe Kit Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "compare_product3_image",
+      "label": "Tactical Kit Image"
+    },
+    {
+      "type": "header",
+      "content": "West Coast Strategies"
+    },
+    {
+      "type": "image_picker",
+      "id": "strategies_icon",
+      "label": "Section Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "strategies_bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "strategies_title",
+      "label": "Title",
+      "default": "West Coast emergency survival strategies"
+    },
+    {
+      "type": "text",
+      "id": "strategies_subtitle",
+      "label": "Subtitle",
+      "default": "Survival demands precision. Each region presents unique challenges that require targeted preparedness."
+    },
+    {
+      "type": "textarea",
+      "id": "tab_california_text",
+      "label": "California Tab Text",
+      "default": "Expect strong aftershocks and power shutoffs. Store one kit per adult + extra water at home."
+    },
+    {
+      "type": "textarea",
+      "id": "tab_oregon_text",
+      "label": "Oregon Tab Text",
+      "default": "Cascadia risk and coastal evacuations—keep a kit in the car in case bridges are compromised."
+    },
+    {
+      "type": "textarea",
+      "id": "tab_washington_text",
+      "label": "Washington Tab Text",
+      "default": "Liquefaction zones around Puget Sound—gloves, masks, and a radio are must-haves."
+    },
+    {
+      "type": "header",
+      "content": "California Tab"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_california_image",
+      "label": "California Image"
+    },
+    {
+      "type": "textarea",
+      "id": "tab_california_caption",
+      "label": "California Caption",
+      "default": "California emergency preparedness visualization."
+    },
+    {
+      "type": "header",
+      "content": "Oregon Tab"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_oregon_image",
+      "label": "Oregon Image"
+    },
+    {
+      "type": "textarea",
+      "id": "tab_oregon_caption",
+      "label": "Oregon Caption",
+      "default": "Netarts Bay in Cape Lookout state park in northern Oregon."
+    },
+    {
+      "type": "header",
+      "content": "Washington Tab"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_washington_image",
+      "label": "Washington Image"
+    },
+    {
+      "type": "textarea",
+      "id": "tab_washington_caption",
+      "label": "Washington Caption",
+      "default": "Washington state emergency readiness."
+    },
+    {
+      "type": "text",
+      "id": "strategies_button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "strategies_button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Stats Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "stats_bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "stats_title",
+      "label": "Stats Title",
+      "default": "Earthquake Kit Reviews from U.S. Families"
+    },
+    {
+      "type": "text",
+      "id": "stats_subtitle",
+      "label": "Stats Subtitle",
+      "default": "Real feedback from customers across California, Oregon, and Washington who upgraded their earthquake emergency kit with 72HRS."
+    },
+    {
+      "type": "text",
+      "id": "stat1_number",
+      "label": "Stat 1 Number",
+      "default": "97%"
+    },
+    {
+      "type": "textarea",
+      "id": "stat1_text",
+      "label": "Stat 1 Text",
+      "default": "Said they feel more prepared after getting their 72HRS earthquake kit"
+    },
+    {
+      "type": "text",
+      "id": "stat2_number",
+      "label": "Stat 2 Number",
+      "default": "95%"
+    },
+    {
+      "type": "textarea",
+      "id": "stat2_text",
+      "label": "Stat 2 Text",
+      "default": "Said the kit had everything they needed for emergencies"
+    },
+    {
+      "type": "text",
+      "id": "stat3_number",
+      "label": "Stat 3 Number",
+      "default": "97%"
+    },
+    {
+      "type": "textarea",
+      "id": "stat3_text",
+      "label": "Stat 3 Text",
+      "default": "Said they would recommend 72HRS earthquake kits to friends & family"
+    },
+    {
+      "type": "image_picker",
+      "id": "stats_image1",
+      "label": "Stats Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "stats_image2",
+      "label": "Stats Image 2"
+    },
+    {
+      "type": "header",
+      "content": "Testimonials Section"
+    },
+    {
+      "type": "text",
+      "id": "testimonials_title",
+      "label": "Testimonials Title",
+      "default": "Earthquake Kit Reviews from U.S Families"
+    },
+    {
+      "type": "image_picker",
+      "id": "stars_image",
+      "label": "5 Stars Image"
+    },
+    {
+      "type": "header",
+      "content": "FAQ Section"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_subtitle",
+      "label": "FAQ Subtitle",
+      "default": "Common questions about emergency preparedness and our survival kits"
+    },
+    {
+      "type": "header",
+      "content": "Influencers Section (Video Reviews)"
+    },
+    {
+      "type": "image_picker",
+      "id": "influencers_bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "influencers_title",
+      "label": "Title",
+      "default": "See Why Influencers & Families Choose 72HRS"
+    },
+    {
+      "type": "text",
+      "id": "influencers_subtitle",
+      "label": "Subtitle",
+      "default": "Perfect stories for your household needs"
+    },
+    {
+      "type": "header",
+      "content": "CTA Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Label",
+      "default": "10% OFF + FREE FIRE BLANKET TODAY!"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA Title",
+      "default": "GET YOUR US EARTHQUAKE KIT TODAY"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_main_image",
+      "label": "Main Product Image (Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_image_1",
+      "label": "Small Image 1 (Right Top)"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_image_2",
+      "label": "Small Image 2 (Right Bottom)"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_description",
+      "label": "Description",
+      "default": "When a quake hits, minutes matter. A 72-hour earthquake emergency kit gives your family food, water, first aid, light, warmth, and tools built for California, Oregon, and Washington."
+    },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "CTA Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_url",
+      "label": "CTA Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Trust Badges Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "badges_bg_image",
+      "label": "Background Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "why_item",
+      "name": "Why Checklist Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Checklist Text"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Feature Icon Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features (separated by |)",
+          "info": "Example: Feature 1|Feature 2|Feature 3"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Product URL"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Essential"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured Product (glow effect)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "pick_item",
+      "name": "Pick Item (Quote)",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote Text"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Button"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "grid_feature",
+      "name": "Grid Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name"
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product Purchased"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    },
+    {
+      "type": "video_card",
+      "name": "Video Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image / Video Thumbnail",
+          "info": "Recommended size: 405x630px"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "label": "Video URL",
+          "accept": ["youtube", "vimeo"],
+          "info": "YouTube or Vimeo URL. Leave empty for static card."
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "Solo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Video 1"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Details"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL",
+          "info": "Only used when video URL is empty"
+        }
+      ]
+    },
+    {
+      "type": "trust_badge",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Badge Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Earthquake Landing Page",
+      "blocks": [
+        {
+          "type": "why_item",
+          "settings": { "text": "Purpose-built for earthquakes & blackouts" }
+        },
+        {
+          "type": "why_item",
+          "settings": { "text": "Durable tools + warmth, light, and communication" }
+        },
+        {
+          "type": "why_item",
+          "settings": { "text": "Clear labeling for 1- to 4-person kits" }
+        },
+        {
+          "type": "why_item",
+          "settings": { "text": "Easy to store; grab-and-go bags" }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Built for the West Coast",
+            "description": "Addresses aftershocks, blackouts, debris, and road closures common to CA/OR/WA."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Simple & Complete",
+            "description": "Balanced mix of food, water, first aid, light, warmth, and tools."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "From a Preparedness Brand You Know",
+            "description": "Clear instructions, responsive support, easy restock."
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "72HRS Essential 1 Person Kit",
+            "features": "Ready-to-eat rations + water pouches|First aid basics, whistle, light, poncho, blanket|Multi-tool, gloves, masks for debris & dust",
+            "price": "$132.99",
+            "button_text": "Shop Essential",
+            "featured": false
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "72HRS Deluxe 1 Person Kit",
+            "features": "Everything in ESSENTIAL plus expanded hygiene & lighting|More tools (duct tape, rope/paracord, extra masks)|Better organization for multi-scenario use",
+            "price": "$259.99",
+            "button_text": "Shop Deluxe",
+            "featured": true
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "72HRS Real Meal 1 Person Kit",
+            "features": "Ready-to-eat meals (with heating solution) & utensils|Hand-crank/solar NOAA Weatherband radio + phone charging|UPGRADED first aid, light, warmth, and water",
+            "price": "$269.99",
+            "button_text": "Shop Tactical",
+            "featured": false
+          }
+        },
+        {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Keep a disaster preparedness kit in your home with enough supplies for at least 3 days.",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Store one gallon of water per person per day for several days.",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Store at least 1 gallon per person, per day for 3 days. Try to store a 2-week supply if possible.",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Drop, Cover, and Hold On is the recommended safety action during an earthquake.",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "pick_item",
+          "settings": {
+            "quote": "Have three days' water and nonperishable food for each family member; include first aid kits for home and autos.",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Quality checked",
+            "description": "Precision-engineered kits tested beyond industry standards"
+          }
+        },
+        {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Fast, Reliable Shipping",
+            "description": "All orders will ship out in 1–2 business days."
+          }
+        },
+        {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Secure, Easy Checkout",
+            "description": "Major cards, Shop Pay, PayPal accepted."
+          }
+        },
+        {
+          "type": "grid_feature",
+          "settings": {
+            "title": "Helpful Support",
+            "description": "Real people, plain-language guidance."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Our order arrived very quickly and we're very happy with the product. It seems to be a very complete emergency kit compared with others available in the market. Having it at home makes us feel much better prepared. Of course, we're hoping we never need to use it!",
+            "name": "Christine K.",
+            "product": "4 Person 72HRS Deluxe Backpack – Emergency Survival Kit"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I was happy to receive this well-priced emergency survival kit for my family. It's exactly as described and the sturdy backpacks make it easier to imagine being able to 'grab it and go.' I hope we never have to use these, but it provides peace of mind to know that they are in our home.",
+            "name": "Elana B.",
+            "product": "3 Person 72HRS Deluxe Backpack – Emergency Survival Kit"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What is the shelf life of food and water in your earthquake emergency kits?",
+            "answer": "<p>Our earthquake emergency kit food and water have up to a 5-year shelf life and are typically delivered within 1–6 months of the manufacturing date. Replace rations and water pouches once they reach their expiration date.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What's the difference between the Red Deluxe Earthquake Kit and the Black Deluxe Earthquake Kit?",
+            "answer": "<p>Both Deluxe earthquake preparedness kits include the same core essentials (food, water, first aid, light, warmth, tools). Differences are mainly in bag design and radio color.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How many calories per day does the food supply provide?",
+            "answer": "<p>Our standard kits provide approximately 2,400 calories per person per day for 3 days.</p>"
+          }
+        },
+        {
+          "type": "video_card",
+          "settings": {
+            "tagline": "Solo",
+            "title": "Video 1",
+            "description": "Select the right kit to protect what matters most when disaster strikes",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "video_card",
+          "settings": {
+            "tagline": "Duo",
+            "title": "Video 2",
+            "description": "Precision-engineered for individual and family survival needs",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "video_card",
+          "settings": {
+            "tagline": "Family",
+            "title": "Video 3",
+            "description": "Compact, comprehensive protection tailored to your specific emergency requirements",
+            "link_text": "Button"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "Fast U.S. Shipping"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "30-Day Satisfaction Guarantee"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "100% Safe and Secure Payment"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "Excellent Customer Service"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

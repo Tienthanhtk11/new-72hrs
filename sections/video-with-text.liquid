@@ -1,0 +1,700 @@
+
+{{ 'component-video-text.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .video-text--section-custom {
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  }
+</style>
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% liquid
+  assign video_controls = true
+  if section.settings.enable_poster
+    assign video_controls = false
+  endif
+  assign video_text_heading = false
+  for block in section.blocks
+    case block.type
+      when 'heading', 'heading_bg', 'icon_heading'
+        assign video_text_heading = true
+    endcase
+  endfor
+%}
+
+<div  id="{{ section.settings.scroll_id }}" class="{{ section.settings.scroll_id | handleize }} video-with-text page-width section-{{ section.id }}-padding {% if section.settings.layout_mobile_custom %}video-text--mobile-custom{% endif %}">
+  {% if video_text_heading and section.settings.layout_mobile == false %}
+    <div class="video-text__heading--mobile video-text--position-{{ section.settings.layout_desktop }} medium-up--hide">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'heading' %}
+            <h2 class="video-text__heading text-center" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+            {% when 'arrow_content' %}
+              <div
+                class="video-text__arrow-content animation-contents{% if block.settings.enable_arrow %} video-text__arrow{% endif %}"
+                {% if block.settings.no_space_top %}
+                  style="margin-top: 0;"
+                {% endif %}
+              >
+                <div class="text__arrow-content rte">
+                  {{ block.settings.content }}
+                </div>
+              </div>
+          {% when 'heading_bg' %}
+            {% if block.settings.enable_top_heading %}
+              <div
+                {{ block.shopify_attributes }}
+                class="video-text__heading-bg-wrap animation-contents" 
+                style="
+                  --video-text-heading: {{ block.settings.color }};
+                  --video-text-heading-bg: {{ block.settings.color_bg }};
+                "
+               
+              >
+                <div class="video-text__heading-bg">
+                  {{ block.settings.heading }}
+                </div>
+              </div>
+            {% endif %}
+
+          {% when 'icon_heading' %}
+            <div
+              class="video-text__icon-heading{% if block.settings.enable_icon %} video-heading__icon video-heading__icon-{{ block.settings.icon_position }}{% if block.settings.match_desktop_with_mobile %} video-heading__icon-match{% endif %}{% endif %}"
+                style="
+                --video-heading__icon: {{ block.settings.icon_width }}px;
+                --video-heading__icon-mobile: {{ block.settings.icon_width_mobile }}px;
+                --video-heading__icon-heading: {{ block.settings.color_heading }};
+                --video-heading__icon-text: {{ block.settings.color_text }};
+              "
+            >
+              {% if block.settings.enable_icon %}
+                <div class="heading__icon">
+                  <img alt="{{ block.settings.icon.alt }}" class="hs-lazyload hs-id-be6fe513" loading="lazy" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                </div>
+              {% endif %}
+
+              <div class="video-heading__content">
+                {{ block.settings.heading }}
+              </div>
+            </div>
+
+        {% endcase %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="video-text__row video-text--position-{{ section.settings.layout_desktop }}{% if section.settings.center_align_row %} video-text-vertical--centered{% endif %}{% if section.settings.layout_mobile %} video-text--position-same-mobile{% endif %}">
+    <div class="video-text--item one-whole medium-up--one-half">
+      <div class="video-text__video{% if section.settings.enable_poster %} text__video--popup{% endif %}{% if section.settings.video == blank %} text__video-show-poster{% endif %}">
+        {% if section.settings.video != blank %}
+          {% if section.settings.enable_poster and section.settings.poster == blank %}
+            {{ section.settings.video | video_tag: controls: video_controls, muted: true, autoplay: true, loop: true, preload: 'none', class: 'video-element', poster: section.settings.video.preview_image }}
+          {% else %}
+            {{ section.settings.video | video_tag: controls: video_controls, muted: true, autoplay: true, loop: true, preload: 'none', class: 'video-element' }}
+          {% endif %}
+        {% endif %}
+
+        {% if section.settings.enable_poster and section.settings.poster != blank %}
+          <div class="video-element--poster{% if section.settings.small_poster %} video-element--poster__small{% endif %}">
+            <img alt="{{ section.settings.poster.alt }}" class="lazyload hs-lazyload hs-id-ec91d275" loading="lazy" src="{{ section.settings.poster | img_url: 'master' }}"/>
+          </div>
+        {% endif %}
+
+        {% if section.settings.enable_poster and section.settings.video == blank and section.settings.poster == blank %}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+        {% endif %}
+
+        {% if section.settings.icon_badge != blank %}
+          <div class="video-element--badge">
+            <img alt="{{ section.settings.icon_badge.alt }}" class="hs-lazyload hs-id-a4d1d8d8" loading="lazy" src="{{ section.settings.icon_badge | img_url: 'master' }}"/>
+          </div>
+        {% endif %}
+
+        {% if section.settings.video != blank and section.settings.enable_poster %}
+          <video-popup class="video-popup{% unless section.settings.enable_poster %} video-popup--transparent{% endunless %}" data-target="video-model-{{ section.id }}">
+            <span class="play--btn">{% render 'icon-play' %}</span>
+          </video-popup>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="video-text--item one-whole medium-up--one-half">
+      <div class="video-text__box">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'heading' %}
+              <h2 class="video-text__heading {% unless block.settings.secondery_font %} hero__title-secondery{% endunless %} animation-contents small--hide" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+
+            {% when 'heading_bg' %}
+              <div
+              id="custom-{{ block.id }}"
+                {{ block.shopify_attributes }}
+                class="video-text__heading-bg-wrap animation-contents{% if block.settings.enable_top_heading %} small--hide{% endif %}"
+                style="
+                  --video-text-heading: {{ block.settings.color }};
+                  --video-text-heading-bg: {{ block.settings.color_bg }};
+                "
+              >
+                <div class="video-text__heading-bg">
+                  {{ block.settings.heading }}
+                </div>
+              </div>
+
+            {% when 'subheading' %}
+              <h2
+                {{ block.shopify_attributes }}
+                class="video-text__subheading {% unless block.settings.secondery_font %} hero__title-secondery{% endunless %} animation-contents"
+                style="--video-subheading-color: {{ block.settings.color }}"
+              >
+                {{ block.settings.heading }}
+              </h2>
+
+            {% when 'content' %}
+              <div class="video-text__content animation-contents rte{% if block.settings.enlarge_content %} video-text__content-enlarge{% endif %}{% if block.settings.enlarge_bold_content %} video-text__content-bold-enlarge{% endif %}" {{ block.shopify_attributes }}>
+                {{ block.settings.content }}
+              </div>
+            {% when 'button' %}
+          {%- if block.settings.link_text != blank -%}
+            <a href="{{ block.settings.link }}" class="btn{% if block.settings.rounded_button %} btn--rounded{% endif %}" {% if block.settings.section_id != blank %}id="{{ block.settings.section_id | handleize }}"{% endif %}>
+              {{ block.settings.link_text }}
+            </a>
+          {%- endif -%}
+
+            {% when 'arrow_content' %}
+              <div
+                class="video-text__arrow-content animation-contents{% if block.settings.enable_arrow %} video-text__arrow{% endif %} small--hide "
+                {% if block.settings.no_space_top %}
+                  style="margin-top: 0;"
+                {% endif %}
+              >
+                <div class="text__arrow-content rte">
+                  {{ block.settings.content }}
+                </div>
+              </div>
+
+            {% when 'icon_content' %}
+              <div
+                class="video-text__icon-content animation-contents{% if block.settings.enable_icon %} video-text__icon{% endif %}"
+                style="
+                  --video-text__icon-text: {{ block.settings.color_text }};
+                  --video-text__icon-background: {{ block.settings.color_bg }};
+                "
+              >
+                {% if block.settings.enable_icon and block.settings.icon != blank %}
+                  <div class="text__icon">
+                    <img alt="{{ block.settings.icon.alt }}" class="hs-lazyload hs-id-6acc769e" loading="lazy" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+
+                <div class="text__icon-content">
+                  {{ block.settings.content }}
+                </div>
+              </div>
+
+            {% when 'icon_heading' %}
+              <div
+                class="video-text__icon-heading animation-contents{% if block.settings.enable_icon %} video-heading__icon video-heading__icon-{{ block.settings.icon_position }}{% if block.settings.match_desktop_with_mobile %} video-heading__icon-match{% endif %}{% endif %}{% unless section.settings.layout_mobile %} small--hide{% endunless %}"
+                style="
+                  --video-heading__icon: {{ block.settings.icon_width }}px;
+                  --video-heading__icon-mobile: {{ block.settings.icon_width_mobile }}px;
+                  --video-heading__icon-heading: {{ block.settings.color_heading }};
+                  --video-heading__icon-text: {{ block.settings.color_text }};
+                "
+              >
+                {% if block.settings.enable_icon and block.settings.icon != blank %}
+                  <div class="heading__icon">
+                    <img alt="{{ block.settings.icon.alt }}" class="hs-lazyload hs-id-8aaa4f49" loading="lazy" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+
+                <div class="video-heading__content">
+                  {{ block.settings.heading }}
+                </div>
+              </div>
+
+            {% when 'icon_with_text' %}
+              {% liquid
+                assign icon_contents = false
+                if block.settings.heading != blank or block.settings.content != blank
+                  assign icon_contents = true
+                endif
+              %}
+
+              {% if block.settings.icon != blank or icon_contents %}
+                <div class="icon_text--inner{% if block.settings.icon != blank %} icon_text--grid{% endif %}">
+                  {% if block.settings.icon != blank %}
+                    <div class="icon_text--icon">
+                      <img alt="{{ block.settings.icon.alt }}" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.heading != blank or block.settings.content != blank %}
+                    <div class="icon_text--box">
+                      {% if block.settings.heading != blank %}
+                        <h3 class="icon_text--title">{{ block.settings.heading }}</h3>
+                      {% endif %}
+
+                      {% if block.settings.subheading != blank %}
+                        <h4 class="icon_text--subtitle">{{ block.settings.subheading }}</h4>
+                      {% endif %}
+
+                      {% if block.settings.content != blank %}
+                        <div class="icon_text--content rte">
+                          {{ block.settings.content }}
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if section.settings.enable_poster and section.settings.video != blank %}
+  <video-model id="video-model-{{ section.id }}" class="video-model" aria-expanded="false">
+    <div class="video-model--inner">
+      <div class="video-model--overlay js-model-close"></div>
+      <div class="video-text__video">
+        {{ section.settings.video | video_tag: controls: true, muted: true, preload: 'none', class: 'video-element' }}
+        <button class="video__model-btn-close js-model-close">{% render 'icon-close' %}</button>
+      </div>
+    </div>
+  </video-model>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Video with text TT",
+  "class": "video-text--section index-section video-text--section-custom ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "layout_mobile_custom",
+      "label": "mobile layout",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "info": "Scroll target ID"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Poster"
+    },
+    {
+      "type": "checkbox",
+      "id": "small_poster",
+      "label": "Small poster mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show poster",
+      "info": "Use 'Show poster' to enable video popup. Placeholder will be poster when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_badge",
+      "label": "Icon badge"
+    },
+    {
+      "type": "select",
+      "id": "layout_desktop",
+      "label": "Layout dekstop",
+      "default": "video_first",
+      "options": [
+        {
+          "value": "video_first",
+          "label": "Video first"
+        },
+        {
+          "value": "text_first",
+          "label": "Text first"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "center_align_row",
+      "label": "Center align row",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "layout_mobile",
+      "label": "Keep mobile layout same as desktop",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "limit": 1,
+      "type": "heading_bg",
+      "name": "Heading with Background",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<h2>Heading</h2>"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_top_heading",
+          "label": "Show heading on top for mobile",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "color_bg",
+          "label": "Background",
+          "default": "#D73630"
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+        "type": "checkbox",
+        "id": "secondery_font",
+        "label": "Secondery font",
+        "default": false
+      }
+      ]
+    },
+    {
+      "limit": 1,
+      "type": "subheading",
+      "name": "Sub Heading",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color",
+          "default": "#D73630"
+        },
+        {
+        "type": "checkbox",
+        "id": "secondery_font",
+        "label": "Secondery font",
+        "default": false
+      }
+      ]
+    },
+    {
+      "limit": 1,
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enlarge_content",
+          "label": "Enlarge content",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enlarge_bold_content",
+          "label": "Enlarge bold content",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        }
+      ]
+    },
+    {
+      "limit": 3,
+      "type": "arrow_content",
+      "name": "Arrow content",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "no_space_top",
+          "label": "No space on top",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_arrow",
+          "label": "Show arrow",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        }
+      ]
+    },
+    {
+      "limit": 4,
+      "type": "icon_content",
+      "name": "Icon content",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_icon",
+          "label": "Show icon",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Colors",
+          "info": "Colors only available for desktop"
+        },
+        {
+          "type": "color",
+          "id": "color_bg",
+          "label": "Background",
+          "default": "#404040"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text",
+          "default": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "type": "icon_heading",
+      "name": "Icon heading",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "match_desktop_with_mobile",
+          "label": "Match desktop with mobile",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_icon",
+          "label": "Show icon",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "range",
+          "id": "icon_width",
+          "label": "Icon width",
+          "default": 75,
+          "unit": "px",
+          "max": 150,
+          "step": 1,
+          "min": 50
+        },
+        {
+          "type": "range",
+          "id": "icon_width_mobile",
+          "label": "Icon width mobile",
+          "default": 55,
+          "unit": "px",
+          "max": 100,
+          "step": 1,
+          "min": 50
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Icon position desktop",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First"
+            },
+            {
+              "value": "last",
+              "label": "Last"
+            }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "color_heading",
+          "label": "Heading",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text",
+          "default": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "type": "button",
+      "limit": 1,
+      "settings": [
+        {
+        "type": "text",
+        "id": "section_id",
+        "label": "Unique section ID",
+        "info": "your-id"
+      },
+      {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.slideshow.blocks.hero.settings.link.label"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "t:sections.slideshow.blocks.hero.settings.link_text.label",
+          "default": "Optional button"
+        }
+      ]
+    },
+    {
+      "type": "icon_with_text",
+      "name": "Icon with text",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "subheading",
+          "label": "Sub Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video with text TT",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

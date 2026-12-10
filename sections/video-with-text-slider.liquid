@@ -1,0 +1,285 @@
+{{ 'component-video-text-columns.css' | asset_url | stylesheet_tag }}
+
+
+{% liquid
+  assign columns_mobile = 'one-whole'
+  if section.settings.columns_mobile == '2'
+    assign columns_mobile = 'one-half'
+  endif
+
+  assign columns_desktop = 'one-whole'
+  case section.settings.columns_desktop
+    when 2
+      assign columns_desktop = 'one-half'
+    when 3
+      assign columns_desktop = 'one-third'
+    when 4
+      assign columns_desktop = 'one-quarter'
+  endcase
+%}
+
+<component-swiper-video class="video-text-columns page-width">
+  {% if section.settings.heading != blank %}
+    <div class="video-text--header{% if section.settings.heading_centered %} text-center{% endif %}">
+      <h2 
+        class="video-text--heading{% if section.settings.heading_secondery %} video-text--secondery-heading{% endif %}"
+        style="color: {{ section.settings.color_heading }};"
+      >
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+  {% endif %}
+
+
+    <div class="component-swiper-video page-width"
+      data-columns-mobile="{{ section.settings.columns_mobile }}"
+      data-columns-desktop="{{ section.settings.columns_desktop }}"
+    >
+      <div id="Swiper-{{ section.id }}" class="swiper">
+        <div class="video-text--columns__list swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide video-text--column {{ columns_mobile }} medium-up--{{ columns_desktop }}" {{ block.shopify_attributes }}>
+              <div class="video-text--column__inner{% if section.settings.contents_centered %} text-center{% endif %} video-text__row-custom">
+                <div class="video-text--item one-whole medium-up--one-half">
+                    <div class="video-element--poste-custom">
+                        {% if block.settings.poster != blank %}
+                            <img src="{{ block.settings.poster |  img_url: 'master' }}" alt="">
+                            {% else %}
+                            {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+                        {% endif %}
+                    </div>
+                </div>
+
+    <div class="video-text--item one-whole medium-up--one-half">
+        <div class="video-text__box">
+            <h2 class="video-text__subheading" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+       
+          <div class="video-text__content animation-contents rte{% if block.settings.enlarge_content %} video-text__content-enlarge{% endif %}{% if block.settings.enlarge_bold_content %} video-text__content-bold-enlarge{% endif %}" {{ block.shopify_attributes }}>
+            {{ block.settings.content }}
+          </div>
+        </div>
+      </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination"></div>
+        
+      </div>
+      <div id="SwiperPrev-{{ sectin.id }}" class="swiper-button swiper-button-prev custom-swiper-button-prev">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-prev">
+          <path d="M16 28L3 15L16 2" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+      <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next custom-swiper-button-next">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-next">
+          <path d="M2 2L15 15L2 28" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+      </div>
+
+     
+      </component-swiper-video>
+
+
+    <script>
+        class LandingImageBanner extends HTMLElement {
+          constructor() {
+            super();
+        
+            // Select the swiper element within the custom element
+            this.swiperElement = this.querySelector('[id^="Swiper-"]');
+          }
+        
+          connectedCallback() {
+            if (this.swiperElement) {
+              this.initSwiper();
+            }
+          }
+        
+          initSwiper() {
+            new Swiper(this.swiperElement, {
+              slidesPerView: 1,
+              spaceBetween: 0,
+              pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+              },
+              navigation: {
+                prevEl: this.querySelector('[id^="SwiperPrev-"]'),
+                nextEl: this.querySelector('[id^="SwiperNext-"]')
+          },
+            });
+          }
+        }
+        
+        // Define the custom element
+        customElements.define('component-swiper-video', LandingImageBanner);
+        </script>
+    
+{% schema %}
+{
+  "name": "Video with text slider",
+  "class": "video-text--slider video--columns-mobile index-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use bold text to make them small on mobile and create new line."
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_secondery",
+      "label": "Use secondery heading",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_centered",
+      "label": "Align heading center",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "checkbox",
+      "id": "contents_centered",
+      "label": "Align column contents center",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show poster",
+      "info": "Placeholder will be poster when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_step",
+      "label": "Show steps",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row mobile",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 columns"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Poster"
+    },
+    {
+      "type": "checkbox",
+      "id": "small_poster",
+      "label": "Small poster mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show poster",
+      "info": "Use 'Show poster' to enable video popup. Placeholder will be poster when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_badge",
+      "label": "Icon badge"
+    },
+    {
+      "type": "select",
+      "id": "layout_desktop",
+      "label": "Layout dekstop",
+      "default": "video_first",
+      "options": [
+        {
+          "value": "video_first",
+          "label": "Video first"
+        },
+        {
+          "value": "text_first",
+          "label": "Text first"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "center_align_row",
+      "label": "Center align row",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "layout_mobile",
+      "label": "Keep mobile layout same as desktop",
+      "default": false
+    },
+    {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video with text slider",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

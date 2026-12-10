@@ -1,0 +1,65 @@
+<script>
+  const redirectMap = {
+      '/collections/stackable-shoe-boxes': 'https://ca.olliehomegoods.com/collections/shoe-box',
+      '/products/copy-of-ollie-soft-stackable-shoe-box-organizer-black-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-black',
+      '/products/ollie-hard-solid-shoe-box-organizer-clear-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-hard-solid-shoe-box-organizer',
+      '/products/ollie-hard-stackable-open-front-shoe-box-organizer-clear':
+        'https://ca.olliehomegoods.com/products/ollie-open-front-hard-stackable-shoe-box-organizer-black',
+      '/products/ollie-hard-solid-shoe-box-organizer-clear':
+        'https://ca.olliehomegoods.com/products/ollie-hard-solid-shoe-box-organizer',
+      '/products/copy-of-ollie-xl-shoe-box-organizer-with-magnet-door-ultra-clear-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-ultra-clear-shoe-box-organizer',
+      '/products/ollie-soft-stackable-shoe-box-organizer-clear-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-clear',
+      '/products/ollie-hard-solid-shoe-box-organizer-black-open-box-1':
+        'https://ca.olliehomegoods.com/products/ollie-xl-shoe-box-organizer-black',
+      '/products/ollie-soft-stackable-shoe-box-organizer-black-open-box-1':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-black',
+      '/products/ollie-soft-stackable-shoe-box-organizer-black-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-black',
+      '/products/ollie-hard-stackable-open-front-shoe-box-organizer-clear-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-hard-solid-shoe-box-organizer',
+      '/products/ollie-hard-solid-shoe-box-organizer-black-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-xl-shoe-box-organizer-black',
+      '/products/ollie-shoe-box-pet-with-magnet-door-36x28x22cm-clear-pack-of-48':
+        'https://ca.olliehomegoods.com/products/ollie-ultra-clear-shoe-box-organizer',
+      '/products/ollie-shoe-box-pet-with-magnet-door-36x28x22cm-clear-pack-of-24':
+        'https://ca.olliehomegoods.com/products/ollie-ultra-clear-shoe-box-organizer',
+      '/products/ollie-shoe-box-pet-with-magnet-door-36x28x22cm-clear-pack-of-8':
+        'https://ca.olliehomegoods.com/products/ollie-ultra-clear-shoe-box-organizer',
+      '/products/ollie-shoe-box-pet-with-magnet-door-36x28x22cm-clear-pack-of-4':
+        'https://ca.olliehomegoods.com/products/ollie-ultra-clear-shoe-box-organizer',
+      '/products/ollie-shoe-box-pet-with-magnet-door-36x28x22cm-clear-pack-of-1':
+        'https://ca.olliehomegoods.com/products/ollie-ultra-clear-shoe-box-organizer',
+      '/products/ollie-hard-stackable-open-front-shoe-box-organizer-black':
+        'https://ca.olliehomegoods.com/products/ollie-hard-stackable-open-front-shoe-box-organizer-black',
+      '/products/ollie-open-front-hard-stackable-shoe-box-organizer-black':
+        'https://ca.olliehomegoods.com/products/ollie-open-front-hard-stackable-shoe-box-organizer-black',
+      '/products/ollie-soft-stackable-shoe-box-organizer':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-clear',
+      '/products/copy-of-ollie-hard-solid-shoe-box-organizer-clear-open-box':
+        'https://ca.olliehomegoods.com/products/ollie-hard-solid-shoe-box-organizer',
+      '/products/ollie-soft-stackable-shoe-box-organizer-black':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-black',
+      '/products/copy-of-ollie-soft-stackable-shoe-box-organizer-clear':
+        'https://ca.olliehomegoods.com/products/ollie-soft-stackable-shoe-box-organizer-clear',
+      '/products/ollie-hard-solid-shoe-box-organizer-black':
+        'https://ca.olliehomegoods.com/products/ollie-xl-shoe-box-organizer-black',
+      '/products/ollie-hard-solid-shoe-box-organizer':
+        'https://ca.olliehomegoods.com/products/ollie-hard-solid-shoe-box-organizer',
+      '/products/72hrs-fire-blanket-meets-astm-f1989-2005-standards': '/products/fire-blanket-1-2-m-x-1-2-m-72hrs',
+      '/products/72hrs-deluxe-backpack-emergency-survival-kit':
+        '/products/1-person-72hrs-deluxe-backpack-emergency-survival-kit',
+      '/collections/nitrile-gloves-canada': '/collections/nitrile-gloves',
+    },
+    path = window.location.pathname.toLowerCase(),
+    targetUrl = redirectMap[path];
+
+  function insertMetaRefresh(o) {
+    const e = document.createElement('meta');
+    e.setAttribute('http-equiv', 'refresh'), e.setAttribute('content', '0;url=' + o), document.head.appendChild(e);
+  }
+  targetUrl && (insertMetaRefresh(targetUrl), (window.location.href = targetUrl));
+</script>

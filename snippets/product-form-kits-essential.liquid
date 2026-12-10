@@ -1,0 +1,101 @@
+{% liquid
+  assign bkpkred = "-person-72hrs-essential-backpack-emergency-survival-kit"
+  assign bkpkblk = "-person-72hrs-essential-backpack-emergency-survival-kit-black"
+  assign people = "1,2,3,4,"
+  assign current = bkpkred
+  if product.handle contains 'black'
+    assign current = bkpkblk
+  endif
+  assign current_color_label = 'Red'
+  if product.handle contains 'black'
+    assign current_color_label = 'Black'
+  endif
+  assign replacement = current | append: ','
+  assign prodlist = people | replace: ',', replacement
+  if product.handle contains 'black'
+    assign peer_hdl = product.handle | replace: bkpkblk, bkpkred
+    assign pred = all_products[peer_hdl]
+    assign pblack = product 
+  else
+    assign peer_hdl = product.handle | replace: bkpkred, bkpkblk
+    assign pblack = all_products[peer_hdl]
+    assign pred = product 
+  endif
+
+  assign people = prodlist | split: ','
+%}
+
+<div class="kits-essential">
+
+  <div class="secnttl secnttl--color">Choose Colour:<span class="secnttl-current">{{ current_color_label }}</span></div>
+
+  <div class="secncontent">
+    <div class="swatch_options swatch clearfix kitcol">
+      {% if pred != blank %}
+        {%unless pred.handle == product.handle %}<a href="{{pred.url}}">{%endunless%}
+        <div class=" swatch-element {% if pred.available %}available{% else %}soldout{% endif %}">
+          <label class="bkpkred-ess bg-covered {%if pred.handle == product.handle %}selected{%endif%} newvarswatch " ><div>
+              <p>Red</p>
+            </div>
+          </label>
+        </div>
+        {%unless pred.handle == product.handle %}</a>{%endunless%}
+      {% endif %}
+      {% if pblack != blank %}
+        {%unless pblack.handle == product.handle %}<a href="{{pblack.url}}">{%endunless%}
+        <div class=" swatch-element {% if pblack.available %}available{% else %}soldout{% endif %}">
+          <label class="bkpkblack-ess bg-covered {%if pblack.handle == product.handle %}selected{%endif%} newvarswatch " ><div>
+              <p>Black</p>
+            </div>
+          </label>
+        </div>
+        {%unless pblack.handle == product.handle %}</a>{%endunless%}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="secnttl secnttl--people">How Many People Are You Preparing For?</div>
+
+  <div class="secncontent peerselll">
+    <div class='secndsc'>
+      How many people are you preparing for?
+    </div>
+
+    <div class="swatch_options swatch kitppl d-flex">
+
+      {% for peer in  people%}
+        {% liquid
+          assign produkt = all_products[peer]
+          assign lbl = peer | remove: current | replace: '-',''
+        %}
+
+        {% if produkt != blank %}
+          <div  class="pele swatch-element {% if produkt.available %}available{% else %}soldout{% endif %}" >
+            <a href="{{ produkt.url }}">
+							<label class="bg-covered {%if peer == product.handle %}selected{%endif%} newvarswatch " data-sku="{{produkt.selected_or_first_available_variant.sku}}" data-ttl="{{produkt.title}}" data-ppl="{{peer}}" data-price="{{produkt.selected_or_first_available_variant.price | money }}">
+								<p class="text-center">{{lbl}}</p>
+							</label>
+						</a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <hr class='hr--nomargin'/>
+  <span class="m24">&nbsp;</span>
+  {% comment %}{% render 'instock', product: product%}{% endcomment %}
+
+  {% unless current_variant.available %}
+    <a class="notifyPrdAvlbl klaviyo-bis-trigger btn" href="#">Notify Me When Available</a>
+  {% endunless %}
+  <div class="clearfix"></div>
+  <textarea id="VariantsJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Product JSON">
+  {{ product.variants | json }}
+</textarea>
+  {%- if product.options.size > 1 -%}
+    <textarea id="CurrentVariantJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Variant JSON">
+  {{ current_variant | json }}
+</textarea>
+  {%- endif -%}
+</div>

@@ -1,0 +1,272 @@
+{{ 'component-video-text-columns.css' | asset_url | stylesheet_tag }}
+
+<style>
+  @media screen and (max-width: 1024px) {
+    #shopify-section-{{ section.id }}.video--columns-desktop {
+      display: none;
+    }
+  }
+</style>
+
+{% liquid
+  assign columns_mobile = 'one-whole'
+  if section.settings.columns_mobile == '2'
+    assign columns_mobile = 'one-half'
+  endif
+
+  assign columns_desktop = 'one-whole'
+  case section.settings.columns_desktop
+    when 2
+      assign columns_desktop = 'one-half'
+    when 3
+      assign columns_desktop = 'one-third'
+    when 4
+      assign columns_desktop = 'one-quarter'
+  endcase
+%}
+
+<div class="video-text-columns page-width">
+  {% if section.settings.heading != blank %}
+    <div class="video-text--header text-center">
+      <h2 class="video-text--heading">{{ section.settings.heading }}</h2>
+    </div>
+  {% endif %}
+
+
+  {% if section.blocks.size > 0 %}
+    {%if section.settings.enable_slider %}
+      <component-swiper
+      class="component-swiper"
+      data-columns-mobile="1"
+      data-columns-desktop="1"
+      >
+    {% endif %}
+    <div
+
+
+            {%if section.settings.enable_slider %}class="swiper swiper-video-text-desktop"  id="Swiper-{{ section.id }}"{% endif %}>
+      <div class="{%if section.settings.enable_slider %}swiper-wrapper{% endif %} video-text--columns__list">
+        {% for block in section.blocks %}
+          <div class="video-text--column {%if section.settings.enable_slider %}swiper-slide{% endif %} {{ columns_mobile }} medium-up--{{ columns_desktop }}" {{ block.shopify_attributes }}>
+            <div class="video-text--column__inner{% if section.settings.contents_centered %} text-center{% endif %}">
+              <div class="video-text--column__video text__video--popup{% if section.settings.enable_poster and block.settings.poster contains '.png' %} column__video-poster{% endif %}">
+                {% if block.settings.video != blank %}
+                  {% if section.settings.enable_poster and block.settings.poster == blank %}
+                    {{ block.settings.video | video_tag: controls: false, muted: true, autoplay: true, loop: true, preload: 'none', class: 'video-element', poster: block.settings.video.preview_image }}
+                  {% else %}
+                    {{ block.settings.video | video_tag: controls: false, muted: true, autoplay: true, loop: true, preload: 'none', class: 'video-element' }}
+                  {% endif %}
+                {% endif %}
+
+                {% if section.settings.enable_poster and block.settings.poster != blank %}
+                  <div class="video-element--poster">
+                    <img alt="{{ block.settings.poster.alt }}" class="lazyload" src="{{ block.settings.poster | img_url: 'master' }}"/>
+                  </div>
+                {% endif %}
+
+                {% if section.settings.enable_poster and block.settings.video == blank and block.settings.poster == blank %}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+                {% endif %}
+
+                {% if block.settings.video != blank %}
+                  <video-popup class="video-popup{% unless section.settings.enable_poster %} video-popup--transparent{% endunless %}" data-target="video-model-{{ section.id }}" data-swiperIndexTarget="{{ forloop.index0 }}">
+                    <span class="play--btn">{% render 'icon-play' %}</span>
+                  </video-popup>
+                {% endif %}
+              </div>
+
+              {% if block.settings.heading != blank or block.settings.content != blank %}
+                
+                <div class="video-text--column__box">
+                  {% if block.settings.heading != blank %}
+                    <div class="video-text--column__heading-wrap">
+                      <span class="index-count">{{ forloop.index }}.</span> <h4 class="video-text--column__heading">{{ block.settings.heading }}</h4>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.content != blank %}
+                    <div class="video-text--column__content rte">
+                      {{ block.settings.content }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {%if section.settings.enable_slider %}
+        <div class="swiper-buttons">
+          <div id="SwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev"></div>
+          <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next"></div>
+        </div>
+      {% endif %}
+    </div>
+    {%if section.settings.enable_slider %}
+      </component-swiper>
+
+
+
+    {% endif %}
+  {% endif %}
+
+  {% if section.settings.note != blank %}
+    <div class="video-text--note rte small--hide">
+      {{ section.settings.note }}
+    </div>
+  {% endif %}
+</div>
+
+{% liquid
+  assign videoModel = false
+  for block in section.blocks
+    if block.settings.video != blank
+      assign videoModel = true
+    endif
+  endfor
+%}
+
+{% if videoModel %}
+  <video-model id="video-model-{{ section.id }}" class="video-model" aria-expanded="false" data-videoSwiper="true">
+    <div class="video-model--inner video-model--swiper">
+      <div class="video-model--overlay js-model-close"></div>
+      <video-popup-slider class="video-popup-slider">
+        <div id="VideoSwiper-{{ section.id }}" class="swiper">
+          <div class="video-model--list swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide">
+                <div class="video-text__video">
+                  {{ block.settings.video | video_tag: controls: true, muted: true, preload: 'none', class: 'video-element js-video-element' }}
+                  <button class="video__model-btn-close js-model-close">{% render 'icon-close' %}</button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-buttons">
+            <div id="VideoSwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev"></div>
+            <div id="VideoSwiperNext-{{ section.id }}" class="swiper-button swiper-button-next"></div>
+          </div>
+        </div>
+      </video-popup-slider>
+    </div>
+  </video-model>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Video text slider desktop",
+  "class": "video-text--slider video-text--columns video--columns-desktop index-section swiper-video-text-desktop-wrap",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable slider",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use bold text to make them small on mobile and create new line."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns per row desktop",
+      "info": "2 columns is default for tablet (769px - 1024px) devices.",
+      "default": 4,
+      "step": 1,
+      "max": 4,
+      "min": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "contents_centered",
+      "label": "Align column contents center",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show poster",
+      "info": "Placeholder will be poster when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row mobile",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 columns"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Make all the videos size / ratio same."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster",
+          "info": "Keep the poster ratio same as video ratio."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video text slider desktop",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

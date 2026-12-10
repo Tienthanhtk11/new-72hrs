@@ -1,0 +1,171 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "main-collection-category": {
+      "type": "main-collection-category",
+      "blocks": {
+        "27c2e7e5-2b3a-48a5-8406-dfd47502278c": {
+          "type": "table_column",
+          "settings": {
+            "heading": "Cable Type",
+            "text_1": "10 AWG",
+            "text_2": "6 AWG",
+            "text_3": "4 AWG",
+            "text_4": "0 AWG"
+          }
+        },
+        "af47fe82-1c28-4d3a-adf8-b17053be5fb7": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Group_8_1.png",
+            "heading": "Length (ft\/m)",
+            "text_1": "12 ft \/ 3.66 m",
+            "text_2": "16 ft\/ 4.88 m & \n12 ft \/ 3.66 m",
+            "text_3": "20 ft\/ 6.1 m",
+            "text_4": "25 ft\/ 7.62 m"
+          }
+        },
+        "77fb7103-5d62-4ac9-8dfc-ad90b234db80": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Vector_1.png",
+            "heading": "Ideal For",
+            "text_1": "Compact Cars",
+            "text_2": "SUV’s Sedans",
+            "text_3": "Trucks, SUVs",
+            "text_4": "Semis, Heavy \nTrucks"
+          }
+        },
+        "f288c66f-6733-445d-9188-c971e0639709": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Wintertime.png",
+            "heading": "Winter Suitability",
+            "text_1": "Good in Winter",
+            "text_2": "Versatile for Snow",
+            "text_3": "Strong for Big \nVehicles",
+            "text_4": "Excellent for Large \nTrucks"
+          }
+        },
+        "162fe840-7e2a-4df0-aec2-a36b65e41f9b": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Vector_2.png",
+            "heading": "User-Friendly",
+            "text_1": "Quick Starts",
+            "text_2": "Flexible",
+            "text_3": "Long Reach",
+            "text_4": "High Power"
+          }
+        },
+        "e7cf63a4-6747-406c-a964-a3110df1e623": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Vector_3.png",
+            "heading": "Durability",
+            "text_1": "Sturdy for Small \nBatteries",
+            "text_2": "Reliable in Cold",
+            "text_3": "Powers Large \nBatteries",
+            "text_4": "Endures Extreme \nCold"
+          }
+        },
+        "c3ab5132-59a3-4dd7-bf0d-ad492c150da4": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Send_Letter.png",
+            "heading": "Best Use",
+            "text_1": "City Driving",
+            "text_2": "Diverse Uses",
+            "text_3": "Tough \nConditions",
+            "text_4": "Heavy-Duty Use"
+          }
+        },
+        "6cee1fc6-5289-4df9-91c6-962c0bf8b063": {
+          "type": "table_column",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Do_not_touch.png",
+            "heading": "Limitation",
+            "text_1": "Not for Big Cars",
+            "text_2": "Bulky at Longer \nLength",
+            "text_3": "Tough \nConditions",
+            "text_4": "Higher Cost"
+          }
+        }
+      },
+      "block_order": [
+        "27c2e7e5-2b3a-48a5-8406-dfd47502278c",
+        "af47fe82-1c28-4d3a-adf8-b17053be5fb7",
+        "77fb7103-5d62-4ac9-8dfc-ad90b234db80",
+        "f288c66f-6733-445d-9188-c971e0639709",
+        "162fe840-7e2a-4df0-aec2-a36b65e41f9b",
+        "e7cf63a4-6747-406c-a964-a3110df1e623",
+        "c3ab5132-59a3-4dd7-bf0d-ad492c150da4",
+        "6cee1fc6-5289-4df9-91c6-962c0bf8b063"
+      ],
+      "settings": {
+        "enable_category": true,
+        "enable_table": true,
+        "category_note": "<p>*Larger cables offer safer, more versatile power handling for various vehicles<\/p>"
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small"
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "collection-header",
+    "main-collection-category",
+    "main-collection",
+    "recently-viewed"
+  ]
+}

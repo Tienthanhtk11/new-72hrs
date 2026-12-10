@@ -1,0 +1,1277 @@
+{% liquid
+ assign content = collection.metafields.custom.collection_content.value
+ assign filter_form_id = 'ek-filters-' | append: section.id
+ assign quote_form_id = 'ek-quote-' | append: section.id
+ assign newsletter_id = 'ek-newsletter-' | append: section.id
+ assign selected_sort = collection.sort_by | default: collection.default_sort_by
+ assign clear_url = collection.url | append: '?sort_by=' | append: selected_sort
+ assign review_product = section.settings.review_product
+ assign active_count = 0
+ for filter in collection.filters
+  assign active_count = active_count | plus: filter.active_values.size
+  if filter.type == 'price_range'
+   if filter.min_value.value != nil or filter.max_value.value != nil
+    assign active_count = active_count | plus: 1
+   endif
+  endif
+ endfor
+%}
+<emergency-kits-collection class="ek-collection theme-light" data-section-id="{{ section.id }}" data-cart-add="{{ routes.cart_add_url }}.js" data-cart-json="{{ routes.cart_url }}.js" data-added="{{ 'ek_collection.added' | t | escape }}" data-adding="{{ 'ek_collection.adding' | t | escape }}" data-error="{{ 'ek_collection.error' | t | escape }}" style="--ek-newsletter-image:url({{ 'ek-deluxe-pdp-nl_bg.webp' | asset_url }})">
+<a href="#MainContent" class="ek-skip">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+<div class="announce" role="region" aria-label="Store announcements">
+  <div class="announce__track">
+    <span>Free shipping + a free gift on orders over $99 CAD</span>
+    <span class="announce__dot" aria-hidden="true"></span>
+    <span>{{ section.settings.shipping_note | escape }}</span>
+    <span class="announce__dot" aria-hidden="true"></span>
+    <span>100% Canadian company · No duties on any order</span>
+  </div>
+</div>
+
+<header class="header header--col" id="header">
+  <div class="container header__inner">
+    <button class="header__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a href="{{ routes.root_url }}" class="header__brand" aria-label="72HRS home">
+      <img src="{{ 'ek-deluxe-logo_600.png' | asset_url }}" alt="72HRS" width="56" height="56" />
+    </a>
+
+    <form class="header__search" role="search" action="{{ routes.search_url }}" method="get">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="hsearch" class="sr-only">Search</label>
+      <input id="hsearch" name="q" type="search" placeholder="Search..." autocomplete="off" />
+    </form>
+
+    <div class="header__actions">
+      <button class="icon-btn header__search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="icon-btn hide-mobile" href="{{ routes.account_login_url }}" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="{{ 'ek_collection.cart' | t }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartN" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="header__navrow" aria-label="Primary">
+    <div class="container header__navrow-inner">
+      <a href="{{ routes.root_url }}collections/emergency-kits-supplies">Emergency Preparedness</a>
+      <a href="{{ routes.root_url }}collections/gloves">Gloves</a>
+      <a href="{{ routes.root_url }}collections/ppe">PPE</a>
+      <a href="{{ routes.root_url }}collections/food">Food &amp; Water</a>
+      <a href="{{ routes.root_url }}collections/first-aid-kits">First Aid</a>
+      <a href="{{ routes.root_url }}collections/mylar-bag-pouches">Packaging</a>
+      <a href="{{ routes.root_url }}collections/pepper-spray">Safety</a>
+      <a href="{{ routes.root_url }}collections/camping-shovel">Outdoor</a>
+      <a href="{{ routes.root_url }}collections/blowout-sale" class="is-sale">Sale</a>
+    </div>
+  </nav>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="{{ routes.root_url }}collections/emergency-kits-supplies">Emergency Preparedness</a>
+    <a href="{{ routes.root_url }}collections/gloves">Gloves</a>
+    <a href="{{ routes.root_url }}collections/ppe">PPE</a>
+    <a href="{{ routes.root_url }}collections/food">Food &amp; Water</a>
+    <a href="{{ routes.root_url }}collections/first-aid-kits">First Aid</a>
+    <a href="{{ routes.root_url }}collections/mylar-bag-pouches">Packaging</a>
+    <a href="{{ routes.root_url }}collections/pepper-spray">Safety</a>
+    <a href="{{ routes.root_url }}collections/camping-shovel">Outdoor</a>
+    <a href="{{ routes.root_url }}collections/blowout-sale" class="is-sale">Sale</a>
+    <a href="{{ routes.account_login_url }}" class="mobile-nav__minor">Account</a>
+    <a href="{{ routes.root_url }}pages/request-pricing" class="mobile-nav__minor">Request bulk pricing</a>
+  </nav>
+</header>
+
+<main class="pdp col" id="MainContent">
+<nav class="container crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">›</span><span aria-current="page">{{ content.breadcrumb | default: section.settings.breadcrumb | default: collection.title | escape }}</span></nav>
+<section class="container cintro" aria-labelledby="c-title">
+ <div class="cintro__copy"><p class="eyebrow">{{ content.eyebrow | default: section.settings.eyebrow | escape }}</p><h1 id="c-title" class="cintro__title">{{ collection.title | escape }}</h1><p class="lead">{{ content.intro | default: section.settings.intro | escape }}</p></div>
+ <ul class="cintro__proof"><li><span><span class="stars" aria-hidden="true">★★★★★</span> {% assign review_words = section.settings.proof_reviews | split: ' ' %}<b>{{ review_words.first | escape }}</b>{{ section.settings.proof_reviews | remove_first: review_words.first | escape }}</span></li><li><span>{% assign shelf_words = section.settings.proof_shelf | split: ' ' %}<b>{{ shelf_words.first | escape }}</b>{{ section.settings.proof_shelf | remove_first: shelf_words.first | escape }}</span></li><li><span>{{ section.settings.proof_shipping | escape }}</span></li><li><span><a href="#pricing">Request bulk pricing</a> for groups</span></li></ul>
+</section>
+{% assign lines = section.blocks | where: 'type', 'kit_line' %}
+{% if lines.size > 0 %}<section class="lines" aria-labelledby="lines-title"><div class="container"><h2 id="lines-title" class="lines__title">Shop by kit line</h2><div class="lines__grid">
+{% for block in lines %}{% assign line = block.settings.collection %}{% assign price_product = block.settings.price_product %}
+<a class="ltile" href="{{ line.url }}" {{ block.shopify_attributes }}><span class="ltile__media">{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 800 | image_tag: widths: '240, 400, 600, 800', sizes: '(min-width: 1100px) 24vw, (min-width: 700px) 32vw, 112px', loading: 'lazy' }}{% elsif block.settings.image_asset != blank %}<img src="{{ block.settings.image_asset | asset_url }}" alt="" width="600" height="400" loading="lazy">{% elsif line.image != blank %}{{ line.image | image_url: width: 800 | image_tag: loading: 'lazy' }}{% endif %}</span><span class="ltile__body"><b>{{ block.settings.heading | default: line.title | escape }}</b><span>{{ block.settings.description | escape }}</span><em>{% if price_product != blank %}From {{ price_product.price_min | money }}{% else %}{{ block.settings.price_label | default: 'Explore kits' | escape }}{% endif %}<i aria-hidden="true">→</i></em></span></a>
+{% endfor %}</div></div></section>{% endif %}
+<section class="sim sim--col" id="grid" aria-labelledby="grid-title" data-collection-region>
+<div class="container"><h2 id="grid-title" class="sr-only">{{ collection.title | escape }} products</h2>
+<div class="sim__tabs-wrap"><nav class="sim__tabs" id="simTabs" aria-label="Browse collections"><a href="{{ collection.url }}" class="is-on" aria-current="page">{{ collection.title | escape }}</a>{% for block in lines %}{% assign line = block.settings.collection %}{% if line != blank and line.id != collection.id %}<a href="{{ line.url }}">{{ block.settings.heading | default: line.title | escape }}</a>{% endif %}{% endfor %}</nav><button type="button" class="sim__tabs-arrow" id="simTabsNext" aria-label="Scroll collections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+{% paginate collection.products by 16 %}
+<div class="sim__layout{% if collection.filters.size == 0 %} sim__layout--no-filters{% endif %}">
+{% if collection.filters.size > 0 %}<button type="button" class="sim__ftoggle" id="simFToggle" aria-expanded="false" aria-controls="simFilters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter products <span class="sim__fcount" {% if active_count == 0 %}hidden{% endif %}>{{ active_count }}</span></button>
+<aside class="sim__filters" id="simFilters" aria-label="Filter emergency kits">
+<form id="{{ filter_form_id }}" action="{{ collection.url }}" method="get" data-filter-form>
+ <div class="sim__fhead"><h3>Filter by</h3><a class="sim__clear" href="{{ clear_url }}" data-filter-link>Clear all</a></div>
+ {% for filter in collection.filters %}{% unless filter.param_name == 'filter.p.vendor' and filter.values.size == 1 %}
+ <fieldset class="fgroup{% if filter.type == 'price_range' %} fgroup--price{% endif %}" {% if filter.param_name contains 'people' %}data-people-filter{% endif %}><legend>{% if filter.param_name contains 'people' %}Number of people{% else %}{{ filter.label | escape }}{% endif %}</legend>
+ {% case filter.type %}{% when 'list', 'boolean' %}
+ <div class="{% if filter.param_name contains 'people' %}fpeople native-people{% endif %}">
+ {% for value in filter.values %}{% assign label_colour = value.label | downcase %}
+ <label class="{% if filter.param_name contains 'people' %}fpill{% else %}fcheck{% endif %}"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}><span>{% if filter.param_name contains 'colour' or filter.param_name contains 'color' %}{% if label_colour contains 'red' %}<i class="fswatch fswatch--red" aria-hidden="true"></i>{% elsif label_colour contains 'black' %}<i class="fswatch fswatch--black" aria-hidden="true"></i>{% endif %}{% endif %}{{ value.label | escape }}</span></label>
+ {% endfor %}</div>
+ {% when 'price_range' %}
+ <div class="fprice"><label><span>Min</span><span class="fprice__field"><em>{{ cart.currency.symbol }}</em><input type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" step="0.01" {% if filter.min_value.value != nil %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %} placeholder="0" inputmode="decimal" data-price-min></span></label><span class="fprice__dash" aria-hidden="true">–</span><label><span>Max</span><span class="fprice__field"><em>{{ cart.currency.symbol }}</em><input type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" step="0.01" {% if filter.max_value.value != nil %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %} placeholder="{{ filter.range_max | divided_by: 100.0 }}" inputmode="decimal" data-price-max></span></label></div>
+ <label class="fslider"><span class="sr-only">Maximum price</span><input type="range" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" step="1" value="{{ filter.max_value.value | default: filter.range_max | divided_by: 100.0 }}" data-price-slider><span class="fslider__ticks"><span>{{ 0 | money }}</span><span>{{ filter.range_max | money }}</span></span></label>
+ {% endcase %}</fieldset>{% endunless %}{% endfor %}
+ <button type="submit" class="btn btn--primary sim__apply">Apply filters</button>
+</form><button type="button" class="btn btn--primary sim__fdone" id="simFDone">Show results</button>
+</aside>{% endif %}
+<div class="sim__results"><div class="sim__bar"><p class="sim__count" id="simCount" role="status">{{ collection.products_count }} {% if collection.products_count == 1 %}Product{% else %}Products{% endif %}</p><label class="sim__sort"><span>Sort By:</span><select name="sort_by" form="{{ filter_form_id }}" aria-label="Sort products" data-sort>{% for option in collection.sort_options %}<option value="{{ option.value }}" {% if option.value == selected_sort %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select></label>{% if collection.filters.size == 0 %}<form action="{{ collection.url }}" id="{{ filter_form_id }}" method="get" data-filter-form><button class="btn btn--outline" type="submit">Sort</button></form>{% endif %}</div>
+{% if active_count > 0 %}<div class="active-filters" aria-label="Active filters">{% for filter in collection.filters %}{% for value in filter.active_values %}<a href="{{ value.url_to_remove }}" data-filter-link>{{ value.label | escape }} <span aria-hidden="true">×</span><span class="sr-only">Remove filter</span></a>{% endfor %}{% if filter.type == 'price_range' %}{% if filter.min_value.value != nil or filter.max_value.value != nil %}<a href="{{ filter.url_to_remove }}" data-filter-link>{{ filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money }} <span aria-hidden="true">×</span><span class="sr-only">Remove price filter</span></a>{% endif %}{% endif %}{% endfor %}</div>{% endif %}
+<div class="sim__grid" id="simGrid">
+{% for item in collection.products %}
+{% liquid
+ assign variant = item.selected_or_first_available_variant
+ assign count = item.metafields.okendo.summaryData.value.reviewCount | default: item.metafields.okendo.summaryData.reviewCount | default: 0 | plus: 0
+ assign average = item.metafields.okendo.summaryData.value.reviewAverageValue | default: item.metafields.okendo.summaryData.reviewAverageValue
+ assign short_title = item.title | remove: '72HRS ' | replace: ' - Emergency Survival Kit', ' Kit'
+ assign saving = item.compare_at_price | minus: item.price
+%}
+<article class="pcard" data-product-id="{{ item.id }}">
+<a class="pcard__media" href="{{ item.url }}">{% if item.featured_image != blank %}{{ item.featured_image | image_url: width: 900 | image_tag: widths: '240, 400, 600, 900', sizes: '(min-width: 1920px) 16vw, (min-width: 1180px) 18vw, (min-width: 900px) 23vw, 45vw', loading: 'lazy', alt: item.title }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'pcard__placeholder' }}{% endif %}</a>
+<p class="pcard__tags">{% if item.compare_at_price > item.price %}<span class="pcard__badge">{{ saving | times: 100.0 | divided_by: item.compare_at_price | round }}% off</span>{% endif %}</p>
+<h3><a href="{{ item.url }}">{{ item.metafields.custom.card_title.value | default: short_title | escape }}</a></h3>
+<p class="pcard__price"><strong>{% if item.price_varies %}From {% endif %}{{ item.price | money }}</strong>{% if item.compare_at_price > item.price %}<s>{{ item.compare_at_price | money }}</s><span>Save {{ saving | money_without_trailing_zeros }}</span>{% endif %}</p>
+{% if count > 0 and average != blank %}<p class="pcard__rating" aria-label="{{ average }} out of 5, {{ count }} reviews"><span class="stars" aria-hidden="true">★★★★★</span>{{ average }}<span class="pcard__rev" data-n="{{ count }}"> · {{ count }} reviews</span></p>{% elsif item.metafields.okendo.StarRatingSnippet != blank %}<div class="pcard__rating">{{ item.metafields.okendo.StarRatingSnippet }}</div>{% else %}<p class="pcard__rating pcard__rating--none">{{ item.vendor | escape }}</p>{% endif %}
+<p class="pcard__stock{% unless item.available %} pcard__stock--sold{% endunless %}">{% if item.available %}{% if variant.inventory_management != blank and variant.inventory_quantity <= 0 and variant.inventory_policy == 'continue' %}Available to order{% else %}Available{% endif %}{% else %}Sold out{% endif %}</p>
+{% if item.available and item.has_only_default_variant and variant.selling_plan_allocations.size == 0 %}
+<form action="{{ routes.cart_add_url }}" method="post" data-product-form><input type="hidden" name="id" value="{{ variant.id }}"><input type="hidden" name="quantity" value="{{ variant.quantity_rule.min | default: 1 }}"><button type="submit" class="btn btn--outline">Add to cart</button><p class="pcard__error" role="alert" hidden></p></form>
+{% elsif item.available %}<a href="{{ item.url }}" class="btn btn--outline">Choose options</a>{% else %}<button type="button" class="btn btn--outline" disabled>Sold out</button>{% endif %}
+</article>
+{% else %}<p class="sim__empty">No products match these filters. <a href="{{ clear_url }}" data-filter-link>Clear filters</a></p>{% endfor %}
+</div>
+<div class="sim__more" data-pagination>{% if paginate.next %}<a href="{{ paginate.next.url }}" class="btn btn--outline" data-load-more>Show more kits</a>{% endif %}<p class="sim__showing">Showing <span data-showing>{{ paginate.current_offset | plus: collection.products.size }}</span> of {{ collection.products_count }}</p><nav class="ek-pagination" aria-label="Pagination">{% if paginate.previous %}<a href="{{ paginate.previous.url }}" data-page-link>Previous page</a>{% endif %}{% for part in paginate.parts %}{% assign part_number = part.title | plus: 0 %}{% if part.is_link %}<a href="{{ part.url }}" data-page-link>{{ part.title }}</a>{% else %}<span {% if part_number == paginate.current_page %}aria-current="page"{% endif %}>{{ part.title }}</span>{% endif %}{% endfor %}</nav></div>
+</div></div>{% endpaginate %}
+<p class="collection-error" role="alert" hidden>We couldn’t update the results. <button type="button" data-retry>Try again</button></p>
+</div></section>
+{% assign offers = section.blocks | where: 'type', 'offer' %}{% if offers.size > 0 %}<section class="vals" aria-label="Offers"><div class="container vals__grid">{% for block in offers %}{% if block.settings.url != blank %}<a class="val" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{% else %}<div class="val" {{ block.shopify_attributes }}>{% endif %}<span class="val__big">{% if block.settings.accent != blank %}<strong>{{ block.settings.accent | escape }}</strong> {% endif %}{{ block.settings.heading | escape }}</span><span>{{ block.settings.description | escape }}</span>{% if block.settings.button_label != blank %}<em>{{ block.settings.button_label | escape }}</em>{% endif %}{% if block.settings.url != blank %}</a>{% else %}</div>{% endif %}{% endfor %}</div></section>{% endif %}
+{% assign videos = section.blocks | where: 'type', 'video' %}{% if videos.size > 0 %}<section class="ugc" aria-labelledby="ugc-title"><div class="container"><div class="s-head s-head--row"><div><p class="eyebrow">Real customers</p><h2 class="section-title" id="ugc-title">Loved by families <em>across Canada</em></h2></div>{% assign reviews = review_product.metafields.okendo.summaryData.value %}{% if reviews.reviewCount > 0 %}<a class="ugc__rating" href="{{ review_product.url }}#reviews"><span class="stars" aria-hidden="true">★★★★★</span><strong>{{ reviews.reviewAverageValue }}</strong><span>{{ reviews.reviewCount }} reviews</span></a>{% endif %}</div><div class="ugc__grid">{% for block in videos %}<a class="ugc__item" href="{{ block.settings.url }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.alt }}{% else %}<img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.alt | escape }}" width="600" height="1000" loading="lazy">{% endif %}<span class="ugc__play" aria-hidden="true"></span><span class="sr-only">Watch customer video</span></a>{% endfor %}</div></div></section>{% endif %}
+{% assign comparisons = section.blocks | where: 'type', 'comparison' %}{% if comparisons.size > 0 %}<section class="cmp" id="which" aria-labelledby="cmp-title"><div class="container"><div class="s-head"><p class="eyebrow">Which kit is right for you?</p><h2 id="cmp-title" class="section-title">Pick the kit that fits your household or team.</h2></div><div class="cmp__grid cmp__grid--4">{% for block in comparisons %}{% assign price_product = block.settings.price_product %}{% assign line = block.settings.collection %}<article class="kcard{% if block.settings.badge != blank %} kcard--on{% endif %}" {{ block.shopify_attributes }}>{% if block.settings.badge != blank %}<span class="kcard__tag">{{ block.settings.badge | escape }}</span>{% endif %}<h3>{{ block.settings.heading | escape }}</h3><p class="kcard__sub">{{ block.settings.subtitle | escape }}</p>{% assign features = block.settings.features | newline_to_br | split: '<br />' %}<ul>{% for point in features %}<li>{{ point | strip | escape }}</li>{% endfor %}</ul>{% if price_product != blank %}<p class="kcard__price">From {{ price_product.price_min | money }}</p>{% endif %}<a href="{{ line.url }}" class="btn {% if block.settings.badge != blank %}btn--primary{% else %}btn--outline{% endif %}">{{ block.settings.button_label | escape }}</a></article>{% endfor %}</div></div></section>{% endif %}
+<section aria-labelledby="price-title" class="cprice" id="pricing">
+<div class="container cprice__inner">
+<div class="cprice__intro">
+<p class="eyebrow">Schools, businesses &amp; communities</p>
+<h2 class="section-title" id="price-title">Request <em>pricing</em></h2>
+<p class="lead">{{ section.settings.quote_intro | escape }}</p>
+<figure class="cprice__media"><img alt="Two colleagues reviewing an emergency plan together" loading="lazy" src="{{ section.settings.quote_image_asset | asset_url }}" width="900" height="600"/></figure>
+<ul class="cprice__points">
+<li>Bulk discounts on volume orders</li>
+<li>Personalized branding with your logo</li>
+<li>Customized kit contents</li>
+<li>Or call <a href="tel:1-800-964-8699">1-800-964-8699</a></li>
+</ul>
+</div>
+{% form 'contact', id: quote_form_id, class: 'cprice__form' %}
+{% if form.posted_successfully? %}<p class="cprice__success" role="status">Thanks — your request has been sent. Our team will be in touch.</p>{% endif %}{% if form.errors %}<div class="cprice__err" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+
+<div class="field"><label for="f-name">Name<i>*</i></label><input autocomplete="name" id="f-name" name="contact[name]" value="{{ form.name | escape }}" required="" type="text"/></div>
+<div class="field"><label for="f-company">Company name<i>*</i></label><input autocomplete="organization" id="f-company" name="contact[company_name]" required="" type="text"/></div>
+<div class="field"><label for="f-phone">Phone number<i>*</i></label><input autocomplete="tel" id="f-phone" name="contact[phone]" required="" type="tel"/></div>
+<div class="field"><label for="f-email">Email<i>*</i></label><input autocomplete="email" id="f-email" name="contact[email]" value="{{ form.email | escape }}" required="" type="email"/></div>
+<div class="field"><label for="f-cat">Which product category are you interested in?</label><select id="f-cat" name="contact[category]"><option value="">Select category</option><option>Emergency Kits</option><option>Emergency Blankets</option><option>First Aid Kits</option><option>Mylar Bags</option><option>Hand Crank Flashlight</option><option>Other</option></select></div>
+<div class="field"><label for="f-qty">Quantity<i>*</i></label><input id="f-qty" inputmode="numeric" min="1" name="contact[quantity]" required="" type="number" value="1"/></div>
+<div class="field field--full"><label for="f-msg">Message</label><textarea id="f-msg" name="contact[body]" placeholder="Tell us about your site, how many people you need to cover and any branding you'd like." rows="5"></textarea></div>
+<div class="field field--full cprice__actions"><button class="btn btn--primary" type="submit">Request now</button><span class="cprice__note">Our team replies during business hours, Mon–Fri.</span></div>
+
+
+{% endform %}
+</div>
+</section>{% if collection.description != blank %}<section class="cabout" aria-labelledby="about-title"><div class="container cabout__inner"><div class="s-head"><p class="eyebrow">About this collection</p><h2 id="about-title" class="section-title">{{ content.about_heading | default: section.settings.about_heading | default: collection.title | escape }}</h2></div><div class="cabout__text" id="aboutText">{% assign description = collection.description | strip %}{% assign description_start = description | slice: 0, 3 %}{% if description_start == '<h2' and description contains '</h2>' %}{% assign old_heading = description | split: '</h2>' | first | append: '</h2>' %}{% assign description = description | remove_first: old_heading %}{% endif %}{{ description }}</div><button type="button" class="btn btn--outline cabout__more" id="aboutMore" aria-expanded="false" aria-controls="aboutText">Show more</button></div></section>{% endif %}
+{% assign guides = section.blocks | where: 'type', 'guide' %}{% if guides.size > 0 %}<section class="guides" aria-labelledby="guides-title"><div class="container"><div class="s-head"><p class="eyebrow">Free resources</p><h2 id="guides-title" class="section-title">Download our Ready Guides.</h2><p class="lead">Simple one-page plans for the emergencies most common in Canada. Print one and keep it with your kit.</p></div><div class="guides__grid">{% for block in guides %}<a class="guide" href="{{ block.settings.url }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}><img src="{{ block.settings.image_asset | asset_url }}" alt="" width="34" height="34" loading="lazy"><b>{{ block.settings.heading | escape }}</b><span>Download PDF</span></a>{% endfor %}</div></div></section>{% endif %}
+{% assign faqs = section.blocks | where: 'type', 'faq' %}{% if faqs.size > 0 %}<section class="faq" aria-labelledby="faq-title"><div class="container faq__inner"><div class="s-head"><h2 id="faq-title" class="section-title">Frequently Asked Questions</h2><p class="lead">Still unsure? Call us at <a href="tel:1-800-964-8699">1-800-964-8699</a>, Mon–Fri 9am–5pm PST.</p></div><div class="faq__list">{% for block in faqs %}<details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}><summary><span class="faq__q" aria-hidden="true">Q</span><span>{{ block.settings.heading | escape }}</span></summary><div class="faq__a"><span class="faq__q faq__q--a" aria-hidden="true">A</span><div>{{ block.settings.answer }}</div></div></details>{% endfor %}</div></div></section>{% endif %}
+<section class="newsletter nl-live" aria-labelledby="nl-title">
+  <div class="container nl-live__inner">
+    <h2 id="nl-title" class="nl-live__title">Join our mailing list today</h2>
+    <p class="nl-live__offer">Save 10% on your first order</p>
+    <p class="nl-live__sub">Be the first to get the latest news, newly launched products, and exclusive offers</p>
+{% form 'customer', id: newsletter_id, class: 'newsletter__form nl-live__form' %}<input type="hidden" name="contact[tags]" value="newsletter"><label for="ek-email-{{ section.id }}" class="sr-only">Email address</label><input id="ek-email-{{ section.id }}" name="contact[email]" type="email" autocomplete="email" placeholder="Email" required><button type="submit" class="nl-live__btn">Subscribe</button>{% if form.posted_successfully? %}<p role="status">{{ 'ek_collection.subscribed' | t }}</p>{% endif %}{{ form.errors | default_errors }}{% endform %}
+  </div>
+</section>
+
+<section class="promos" aria-label="Store promises">
+  <div class="container promos__grid">
+    <div class="promo"><img loading="lazy" src="{{ 'ek-deluxe-pdp-promo_1.png' | asset_url }}" alt="" width="40" height="40" /><div><h3>Free shipping on orders over $99</h3><p>See Full Details <a href="{{ routes.root_url }}pages/shipping-faq">HERE</a></p></div></div>
+    <div class="promo"><img loading="lazy" src="{{ 'ek-deluxe-pdp-promo_2.png' | asset_url }}" alt="" width="40" height="40" /><div><h3>No duties on any order</h3><p>100% Canadian Company</p></div></div>
+    <div class="promo"><img loading="lazy" src="{{ 'ek-deluxe-pdp-promo_3.png' | asset_url }}" alt="" width="40" height="40" /><div><h3>100% safe &amp; secure payments</h3><p>Secured By GeoTrust</p></div></div>
+    <div class="promo"><img loading="lazy" src="{{ 'ek-deluxe-pdp-promo_4.png' | asset_url }}" alt="" width="40" height="40" /><div><h3>Excellent customer service</h3><p>Read Our Reviews <a href="{{ routes.root_url }}pages/reviews">HERE</a></p></div></div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img loading="lazy" src="{{ 'ek-deluxe-logo_600.png' | asset_url }}" alt="72HRS" width="64" height="64" />
+      <p>Canada's emergency preparedness store since 2012. Kits, food, first aid and PPE shipped from our Canadian warehouse. No duties, ever.</p>
+      <ul class="footer__social" aria-label="Follow 72HRS">
+        <li><a href="https://www.instagram.com/_72hours_" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>
+        <li><a href="https://www.facebook.com/72hours.ca/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/channel/UC3t9fX-YkyV9q7e8OusG5TA" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></li>
+        <li><a href="https://twitter.com/72hours1" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a></li>
+      </ul>
+    </div>
+    <nav aria-label="About 72Hours">
+      <h4>About 72Hours</h4>
+      <a href="{{ routes.root_url }}pages/about-us">About Us</a>
+      <a href="{{ routes.root_url }}blogs/72hours-blog">Blog</a>
+      <a href="{{ routes.root_url }}pages/reviews">Our Reviews</a>
+      <a href="{{ routes.root_url }}pages/loyalty-points">Rewards Program</a>
+      <a href="{{ routes.root_url }}pages/privacy-policy">Privacy Policy</a>
+      <a href="{{ routes.root_url }}pages/terms-of-service">Terms of Service</a>
+    </nav>
+    <nav aria-label="Customer Service">
+      <h4>Customer Service</h4>
+      <a href="{{ routes.root_url }}pages/contact-us-form">Contact Us</a>
+      <a href="{{ routes.root_url }}pages/faq">FAQ's</a>
+      <a href="{{ routes.root_url }}pages/shipping-faq">Shipping &amp; Return Policies</a>
+      <a href="{{ routes.root_url }}pages/corporate-branding">Corporate Branding</a>
+      <a href="{{ routes.root_url }}pages/request-pricing">Request Pricing</a>
+      <a href="{{ routes.root_url }}pages/affirm">Finance with Affirm</a>
+    </nav>
+    <div class="footer__touch">
+      <h4>Get in touch</h4>
+      <div class="footer__contact">
+        <a href="tel:1-800-964-8699" class="footer__phone">1-800-964-8699</a>
+        <span>M–F 9am to 5pm PST</span>
+        <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a>
+      </div>
+      <ul class="footer__assure">
+        <li>Canadian owned &amp; operated</li>
+        <li>Ships from BC · no duties</li>
+        <li>10% price beat guarantee</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bar">
+    <div class="container footer__bottom">
+      <div class="footer__legal">
+        <span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+        <nav aria-label="Policies"><a href="{{ routes.root_url }}pages/contact-us-form">Contact Us</a><a href="{{ routes.root_url }}pages/shipping-faq">Shipping FAQ</a><a href="{{ routes.root_url }}pages/refund-policy">Return and Exchange Policy</a></nav>
+      </div>
+<div class="footer__pay" aria-label="Accepted payments">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>
+    </div>
+  </div>
+</footer>
+</emergency-kits-collection>
+
+{% stylesheet %}
+.ek-collection {
+  --red: #D2232A;
+  --red-dark: #A8161C;
+  --red-tint: #FBECEC;
+  --ink: #141414;
+  --ink-2: #3A3A3A;
+  --ink-3: #6B6B6B;
+  --line: #E6E3DE;
+  --paper: #FFFFFF;
+  --paper-2: #F6F5F2;
+  --paper-3: #EDEBE6;
+  --charcoal: #1A1A1A;
+  --green: #83C43D;
+  --green-dark: #5E9A24;
+  --green-tint: #EEF6E3;
+
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-body: 'Outfit', 'Inter', system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-hero: clamp(2.4rem, 5.2vw, 4.25rem);
+
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem;
+
+  --radius: 0.375rem;
+  --radius-lg: 0.75rem;
+  --container: 80rem;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+.ek-collection *,.ek-collection *::before,.ek-collection *::after{box-sizing:border-box}
+.ek-collection{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+.ek-collection{margin:0;font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.ek-collection img{display:block;max-width:100%}
+.ek-collection a{color:inherit;text-decoration:none}
+.ek-collection button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ek-collection h1,.ek-collection h2,.ek-collection h3,.ek-collection h4{margin:0;font-family:var(--font-display);font-weight:800;line-height:1.04;letter-spacing:-0.01em;text-transform:uppercase}
+.ek-collection p{margin:0}
+.ek-collection ul{margin:0;padding:0;list-style:none}
+.ek-collection .container{width:min(100% - 2.5rem, var(--container));margin-inline:auto}
+.ek-collection .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ek-collection .hide-mobile{display:none}
+@media(min-width:900px){.ek-collection .hide-mobile{display:inline-flex}}
+.ek-collection .eyebrow{font-family:var(--font-body);font-weight:700;font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:var(--s-3)}
+.ek-collection .section-title{font-size:clamp(1.9rem, 3.4vw, 2.75rem)}
+.ek-collection .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.6rem;font-weight:700;font-size:var(--text-sm);letter-spacing:.06em;text-transform:uppercase;border-radius:var(--radius);border:2px solid transparent;transition:transform .2s var(--ease), background .2s, color .2s, border-color .2s;white-space:nowrap}
+.ek-collection .btn:hover{transform:translateY(-1px)}
+.ek-collection .btn--primary{background:var(--red);color:#fff}
+.ek-collection .btn--primary:hover{background:var(--red-dark)}
+.ek-collection .btn--outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ek-collection .btn--outline:hover{background:var(--ink);color:#fff}
+.ek-collection .announce{background:var(--green);color:#fff;font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;overflow:hidden}
+.ek-collection .announce__track{display:flex;align-items:center;justify-content:center;gap:1.25rem;padding:.55rem 1rem;white-space:nowrap}
+.ek-collection .announce__dot{width:0.25rem;height:0.25rem;border-radius:50%;background:rgba(255,255,255,.75);flex:none}
+@media(max-width:760px){
+  .ek-collection .announce__track{justify-content:flex-start;width:max-content}
+  .ek-collection .announce__track{gap:2rem}
+}
+.ek-collection .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(0.625rem);border-bottom:1px solid var(--line)}
+.ek-collection .header__inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;height:4.5rem}
+.ek-collection .header__brand{display:flex;align-items:center;gap:.65rem}
+.ek-collection .header__brand img{width:2.75rem;height:2.75rem}
+.ek-collection .header__actions{display:flex;align-items:center;gap:.25rem;justify-self:end}
+.ek-collection .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:2.625rem;height:2.625rem;border-radius:50%;transition:background .2s}
+.ek-collection .icon-btn:hover{background:var(--paper-2)}
+.ek-collection .icon-btn svg{width:1.375rem;height:1.375rem}
+.ek-collection .cart-count{position:absolute;top:0.25rem;right:2px;min-width:1.125rem;height:1.125rem;padding:0 0.3125rem;border-radius:0.5625rem;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;display:grid;place-items:center}
+.ek-collection .header__burger{display:inline-flex;flex-direction:column;gap:0.3125rem;width:2.625rem;height:2.625rem;align-items:center;justify-content:center;border-radius:50%}
+.ek-collection .header__burger span{display:block;width:1.25rem;height:2px;background:var(--ink);transition:transform .25s var(--ease), opacity .2s}
+.ek-collection .header__burger[aria-expanded="true"] span:nth-child(1){transform:translateY(0.4375rem) rotate(45deg)}
+.ek-collection .header__burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.ek-collection .header__burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-0.4375rem) rotate(-45deg)}
+.ek-collection .mobile-nav{display:none;flex-direction:column;border-top:1px solid var(--line);background:#fff;padding:.5rem 1.25rem 1.25rem}
+.ek-collection .mobile-nav.is-open{display:flex}
+.ek-collection .mobile-nav a{padding:.9rem 0;border-bottom:1px solid var(--line);font-family:var(--font-display);font-weight:800;font-size:1.25rem;text-transform:uppercase}
+.ek-collection .mobile-nav a.is-sale{color:var(--red)}
+.ek-collection .mobile-nav__minor{font-family:var(--font-body)!important;font-weight:500!important;font-size:var(--text-sm)!important;text-transform:none!important;color:var(--ink-3)}
+@media(min-width:900px){
+  .ek-collection .header__inner{grid-template-columns:auto 1fr auto}
+  .ek-collection .header__burger{display:none}
+  .ek-collection .mobile-nav{display:none!important}
+}
+.ek-collection .stars{color:var(--red);letter-spacing:.1em}
+.ek-collection .newsletter{background:var(--charcoal);color:#fff;padding:var(--s-8) 0}
+.ek-collection .newsletter__form{display:flex;flex-wrap:wrap;gap:.6rem;position:relative}
+.ek-collection .newsletter__form input{flex:1 1 15rem;min-width:0;padding:.95rem 1.1rem;border-radius:var(--radius);border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.ek-collection .newsletter__form input::placeholder{color:rgba(255,255,255,.5)}
+.ek-collection .newsletter__form input:focus{outline:2px solid var(--red);outline-offset:2px}
+.ek-collection .footer{background:#fff;color:var(--ink-2);padding:var(--s-8) 0 0;font-size:var(--text-sm);border-top:0.3125rem solid var(--green)}
+.ek-collection .footer__grid{display:grid;gap:var(--s-7)}
+.ek-collection .footer__brand p{margin-top:var(--s-4);max-width:21.25rem;line-height:1.6}
+.ek-collection .footer__social{display:flex;gap:.5rem;margin-top:var(--s-5)}
+.ek-collection .footer__social a{display:inline-flex;width:2.625rem;height:2.625rem;border-radius:50%;align-items:center;justify-content:center;background:var(--green-tint);color:var(--green-dark);transition:background .2s,color .2s}
+.ek-collection .footer__social a:hover{background:var(--green);color:#fff}
+.ek-collection .footer__social svg{width:1.25rem;height:1.25rem}
+.ek-collection .footer h4{color:var(--ink);font-size:var(--text-base);letter-spacing:0;text-transform:none;margin-bottom:.75rem;padding-bottom:.65rem;position:relative}
+.ek-collection .footer h4::after{content:"";position:absolute;left:0;bottom:0;width:2rem;height:0.1875rem;background:var(--green);border-radius:2px}
+.ek-collection .footer nav{display:flex;flex-direction:column;gap:.6rem}
+.ek-collection .footer nav a{padding:.1rem 0;transition:color .2s}
+.ek-collection .footer nav a:hover{color:var(--red)}
+.ek-collection .footer__contact{display:flex;flex-direction:column;gap:.25rem}
+.ek-collection .footer__phone{font-family:var(--font-display);font-weight:700;font-size:1.35rem;color:var(--red);letter-spacing:-.01em}
+.ek-collection .footer__contact span{color:var(--ink-3);font-size:var(--text-xs)}
+.ek-collection .footer__assure{margin-top:var(--s-5);display:grid;gap:.45rem;font-size:var(--text-xs);color:var(--ink-2)}
+.ek-collection .footer__assure li{display:flex;align-items:center;gap:.5rem}
+.ek-collection .footer__assure li::before{content:"";width:1rem;height:1rem;border-radius:50%;flex:none;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/10px no-repeat}
+.ek-collection .footer__bar{margin-top:var(--s-8);background:var(--paper-2);border-top:1px solid var(--line)}
+.ek-collection .footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:var(--s-5) 0;font-size:var(--text-xs);color:var(--ink-3)}
+.ek-collection .footer__legal{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+.ek-collection .footer__legal a{color:var(--ink-2);font-weight:600}
+.ek-collection .footer__legal a:hover{color:var(--red)}
+.ek-collection .footer__legal nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:.4rem 1.1rem}
+.ek-collection .footer__legal nav a{position:relative}
+.ek-collection .footer__legal nav a+a::before{content:"";position:absolute;left:-.6rem;top:.35em;height:.9em;width:1px;background:var(--line)}
+.ek-collection .footer__pay{display:flex;flex-wrap:wrap;gap:.4rem}
+.ek-collection .footer__pay span{border:1px solid var(--line);background:#fff;border-radius:0.25rem;padding:.25rem .55rem;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+@media(min-width:900px){.ek-collection .footer__grid{grid-template-columns:1.5fr 1fr 1fr 1.1fr}}
+@media(prefers-reduced-motion:reduce){.ek-collection *{animation:none!important;transition:none!important}}
+.ek-collection{
+  --ink:#16181D; --ink-2:#3C3F45; --ink-3:#6A6E75;
+  --line:#E4E2DC; --paper:#FFFFFF; --paper-2:#F7F6F3; --paper-3:#EEECE7;
+  --text-base:1.0625rem; --text-sm:.9375rem; --text-xs:.8125rem; --text-lg:1.1875rem;
+  --radius:0.5rem; --radius-lg:1rem;
+  font-size:var(--text-base); line-height:1.6; color:var(--ink);
+}
+.ek-collection h1,.ek-collection h2,.ek-collection h3,.ek-collection h4{text-transform:none;letter-spacing:-.02em;font-weight:700;line-height:1.08}
+.ek-collection .section-title{font-size:clamp(2rem,3.6vw,3rem)}
+.ek-collection .eyebrow{font-size:.8125rem;letter-spacing:.12em}
+.ek-collection .btn{min-height:3.375rem;padding:.95rem 1.75rem;font-size:.9375rem;letter-spacing:.04em;text-transform:none;font-weight:600;border-radius:var(--radius)}
+.ek-collection :focus-visible{outline:0.1875rem solid var(--red);outline-offset:0.1875rem}
+.ek-collection .announce{font-size:.875rem;letter-spacing:.02em;text-transform:none;font-weight:600}
+.ek-collection .announce__track{padding:.65rem 1rem}
+.ek-collection .header{background:rgba(255,255,255,.96)}
+.ek-collection .header__inner{height:5rem}
+.ek-collection .mobile-nav a{text-transform:none;font-size:1.2rem;font-weight:600}
+.ek-collection .newsletter{background:var(--green-tint);color:var(--ink)}
+.ek-collection .newsletter__form input{background:#fff;color:var(--ink);border-color:#CFE3B5;min-height:3.375rem;font-size:1rem}
+.ek-collection .newsletter__form input::placeholder{color:var(--ink-3)}
+.ek-collection .footer{font-size:.9375rem}
+.ek-collection .footer nav{gap:.7rem}
+.ek-collection .footer__phone{font-size:1.5rem}
+.ek-collection .pdp .lead{font-size:var(--text-lg);color:var(--ink-2);margin-top:var(--s-4);max-width:38.75rem;line-height:1.6}
+.ek-collection .pdp .lead a{color:var(--red);font-weight:600}
+.ek-collection .pdp .s-head{max-width:47.5rem;margin-bottom:var(--s-6)}
+.ek-collection .pdp .stars{color:var(--red);letter-spacing:.08em}
+.ek-collection .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:1rem 0 .25rem;font-size:.9375rem;color:var(--ink-3)}
+.ek-collection .crumbs a:hover{color:var(--red)}
+.ek-collection .crumbs span[aria-current]{color:var(--ink);font-weight:600}
+.ek-collection .cmp{padding:var(--s-8) 0;background:#fff}
+.ek-collection .cmp__grid{display:grid;gap:1rem;align-items:stretch}
+.ek-collection .kcard{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:var(--radius-lg);padding:1.75rem 1.5rem 1.5rem;background:#fff}
+.ek-collection .kcard--on{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 1.5rem 3.125rem -1.875rem rgba(210,35,42,.35)}
+.ek-collection .kcard__tag{position:absolute;top:-.8rem;left:1.25rem;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .7rem;border-radius:62.4375rem}
+.ek-collection .kcard h3{font-size:1.4rem;font-weight:700}
+.ek-collection .kcard__sub{color:var(--ink-2);font-size:.9375rem;margin:.35rem 0 1rem}
+.ek-collection .kcard ul{display:grid;gap:.5rem;margin-bottom:1.25rem;flex:1}
+.ek-collection .kcard li{display:flex;gap:.6rem;align-items:flex-start;font-size:.9375rem;color:var(--ink-2);line-height:1.4}
+.ek-collection .kcard li::before{content:"";flex:none;width:1.125rem;height:1.125rem;margin-top:.1rem;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.ek-collection .kcard__price{font-family:var(--font-display);font-size:2rem;font-weight:700;letter-spacing:-.03em;margin-bottom:1rem}
+.ek-collection .kcard__price s{font-size:1.1rem;color:var(--ink-3);font-weight:500;margin-left:.4rem}
+.ek-collection .kcard .btn{width:100%}
+.ek-collection .kcard .btn[disabled]{opacity:.55;cursor:not-allowed}
+@media(min-width:900px){.ek-collection .cmp__grid{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.ek-collection .faq{padding:var(--s-8) 0 var(--s-9);background:var(--paper-2)}
+.ek-collection .faq__inner{display:grid;gap:var(--s-6)}
+.ek-collection .faq__list details{border-top:1px solid var(--line);background:transparent}
+.ek-collection .faq__list details:last-child{border-bottom:1px solid var(--line)}
+.ek-collection .faq__list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-weight:700;font-size:1.0625rem}
+.ek-collection .faq__list summary::-webkit-details-marker{display:none}
+.ek-collection .faq__list summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--red);line-height:1;flex:none}
+.ek-collection .faq__list details[open] summary::after{content:"–"}
+.ek-collection .faq__list p{padding:0 0 1.25rem;color:var(--ink-2);font-size:1rem;line-height:1.6;max-width:43.75rem}
+@media(min-width:900px){.ek-collection .faq__inner{grid-template-columns:5fr 7fr;gap:var(--s-9);align-items:start}.ek-collection .faq .s-head{position:sticky;top:6rem;margin:0}}
+
+@media(max-width:959px){
+  .ek-collection .announce__track{animation:none!important;width:auto!important;justify-content:center!important;gap:.6rem}
+  .ek-collection .announce__track span:nth-child(n+2){display:none}
+  .ek-collection .announce__track span:first-child{white-space:normal;text-align:center}
+  .ek-collection .kcard li{font-size:1rem}
+  .ek-collection .kcard--on{order:-1}
+  .ek-collection .cmp__grid{gap:1.25rem}
+  .ek-collection .kcard--on{margin-top:.6rem}
+  .ek-collection .faq__list summary{font-size:1.0625rem}
+}
+.ek-collection .faq__inner{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.ek-collection .faq__inner{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.ek-collection,.ek-collection{overflow-x:clip}
+.ek-collection .s-head--row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;max-width:none}
+.ek-collection .section-title em{font-style:normal;color:var(--red)}
+.ek-collection .ugc{padding:var(--s-8) 0;background:#fff}
+.ek-collection .ugc__rating{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border:1px solid var(--line);border-radius:62.4375rem;font-size:1rem;color:var(--ink-2)}
+.ek-collection .ugc__rating strong{font-family:var(--font-display);font-size:1.25rem;color:var(--ink)}
+.ek-collection .ugc__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.ek-collection .ugc__item{position:relative;display:block;aspect-ratio:9/14;border-radius:var(--radius-lg);overflow:hidden;background:var(--paper-2)}
+.ek-collection .ugc__item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ek-collection .ugc__item:hover img{transform:scale(1.04)}
+.ek-collection .ugc__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4rem;height:4rem;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0.625rem 1.875rem rgba(0,0,0,.3)}
+.ek-collection .ugc__play::after{content:"";position:absolute;left:55%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:0.75rem 0 0.75rem 1.25rem;border-color:transparent transparent transparent var(--red)}
+@media(min-width:800px){.ek-collection .ugc__grid{grid-template-columns:repeat(4,1fr);gap:1.25rem}}
+@media(min-width:1000px){.ek-collection #famMore{display:none}}
+.ek-collection .sim{padding:var(--s-8) 0;background:#fff}
+.ek-collection .sim__grid{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem;scrollbar-width:thin}
+.ek-collection .pcard{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1rem}
+.ek-collection .pcard__media{position:relative;display:block;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;background:var(--paper-2);margin-bottom:.4rem}
+.ek-collection .pcard__media img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.ek-collection .pcard__tags{position:absolute;left:1.6rem;top:1.6rem;z-index:1;margin:0}
+.ek-collection .pcard__badge{display:inline-block;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .6rem;border-radius:62.4375rem}
+.ek-collection .pcard h3{font-size:1.0625rem;font-weight:700;line-height:1.3;min-height:2.6em}
+@media(hover:hover){.ek-collection .pcard h3 a:hover{color:var(--red)}}
+.ek-collection .pcard__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem}
+.ek-collection .pcard__price strong{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--red)}
+.ek-collection .pcard__price s{color:var(--ink-3);font-size:.9375rem}
+.ek-collection .pcard__price span{font-size:.8125rem;font-weight:700;color:var(--green-dark)}
+.ek-collection .pcard__rating{font-size:.875rem;color:var(--ink-2);display:flex;align-items:center;gap:.4rem}
+.ek-collection .pcard__rating .stars{font-size:.8125rem}
+.ek-collection .pcard__stock{font-size:.875rem;font-weight:600;color:var(--green-dark)}
+.ek-collection .pcard .btn{margin-top:auto;width:100%;min-height:3rem}
+@media(min-width:600px){.ek-collection .sim__grid{grid-auto-columns:46%}}
+@media(min-width:900px){.ek-collection .sim__grid{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);gap:1.25rem;overflow:visible}}
+.ek-collection [hidden]{display:none!important}
+.ek-collection .pdp .s-head--row{max-width:none;align-items:flex-end}
+.ek-collection .pdp .s-head--row .section-title{margin-bottom:0}
+.ek-collection .ugc,.ek-collection .cmp,.ek-collection .sim{padding:var(--s-9) 0}
+.ek-collection .faq{padding:var(--s-9) 0 calc(var(--s-9) + var(--s-6))}
+.ek-collection .s-head{margin-bottom:var(--s-7)}
+@media(max-width:720px){.ek-collection .ugc,.ek-collection .cmp,.ek-collection .sim{padding:var(--s-8) 0}.ek-collection .faq{padding:var(--s-8) 0 var(--s-9)}.ek-collection .s-head{margin-bottom:var(--s-6)}}
+.ek-collection .ugc{background:var(--paper-2)}
+.ek-collection .faq__inner{max-width:60rem}
+.ek-collection .faq .s-head{text-align:left}
+.ek-collection .faq__list details{border-top:0;border-bottom:1px solid var(--line);background:transparent}
+.ek-collection .faq__list details:first-child{border-top:1px solid var(--line)}
+.ek-collection .faq__list summary{display:grid;grid-template-columns:2.75rem 1fr auto;align-items:center;gap:1rem;padding:1.05rem 0;font-weight:700;font-size:1.0625rem;line-height:1.35}
+.ek-collection .faq__q{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:0.75rem;background:var(--red);color:#fff;font-weight:800;font-size:1.0625rem;flex:none}
+.ek-collection .faq__q--a{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
+.ek-collection .faq__a{display:grid;grid-template-columns:2.75rem 1fr;gap:1rem;padding:.25rem 0 1.5rem}
+.ek-collection .faq__a div{color:var(--ink-2);font-size:1.0625rem;line-height:1.65;max-width:47.5rem}
+.ek-collection .faq__a p{margin:0 0 .75rem;padding:0;max-width:none}
+.ek-collection .faq__a p:last-child{margin-bottom:0}
+.ek-collection .faq__a a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:0.1875rem}
+.ek-collection .faq__list details[open] summary{color:var(--red-dark)}
+@media(max-width:600px){.ek-collection .faq__list summary{grid-template-columns:2.375rem 1fr auto;font-size:1rem}.ek-collection .faq__q{width:2.375rem;height:2.375rem;font-size:.95rem;border-radius:0.625rem}.ek-collection .faq__a{grid-template-columns:2.375rem 1fr}}
+.ek-collection .header--col .header__inner{grid-template-columns:auto auto 1fr auto;gap:1.25rem}
+.ek-collection .header--col .header__inner{height:5.25rem}
+.ek-collection .header--col .header__brand{justify-self:start}
+.ek-collection .header--col .header__brand img{width:3.5rem;height:3.5rem}
+.ek-collection .header__search{display:none;align-items:center;gap:.7rem;width:min(32.5rem,100%);min-height:3.125rem;padding:0 1.1rem;background:#EFEFEF;border-radius:0.25rem;color:var(--ink)}
+.ek-collection .header__search svg{width:1.5rem;height:1.5rem;color:var(--red);flex:none}
+.ek-collection .header__search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.0625rem;color:var(--ink);padding:.7rem 0}
+.ek-collection .header__search input::placeholder{color:#555}
+.ek-collection .header__search input:focus{outline:none}
+.ek-collection .header__search:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.ek-collection .header__navrow{display:none;border-top:1px solid var(--line);background:#fff}
+.ek-collection .header__navrow-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:0 clamp(1rem,2.2vw,2.1rem);min-height:3.25rem;align-items:center}
+.ek-collection .header__navrow a{position:relative;font-weight:700;font-size:.9375rem;letter-spacing:.06em;text-transform:uppercase;padding:.9rem 0;white-space:nowrap;color:var(--ink)}
+.ek-collection .header__navrow a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:0.1875rem;background:var(--red);transition:right .25s var(--ease)}
+.ek-collection .header__navrow a:hover::after,.ek-collection .header__navrow a[aria-current="true"]::after{right:0}
+.ek-collection .header__navrow a.is-sale{color:var(--red)}
+@media(min-width:900px){
+  .ek-collection .header--col .header__inner{grid-template-columns:auto minmax(0,1fr) auto;gap:1.75rem}
+  .ek-collection .header__navrow{display:block}
+  .ek-collection .header__search{display:flex;width:min(35rem,100%)}
+  .ek-collection .header__search-btn{display:none}
+}
+@media(min-width:1200px){.ek-collection .header__navrow a{font-size:1rem}}
+.ek-collection .sim__layout{display:grid;gap:1rem;align-items:start}
+.ek-collection .sim__ftoggle{display:inline-flex;align-items:center;gap:.55rem;min-height:3rem;padding:0 1.1rem;border:1.5px solid var(--ink);border-radius:var(--radius);background:#fff;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);cursor:pointer;justify-self:start}
+.ek-collection .sim__ftoggle svg{width:1.25rem;height:1.25rem}
+.ek-collection .sim__ftoggle[aria-expanded="true"]{background:var(--ink);color:#fff}
+.ek-collection .sim__fcount{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .4rem;border-radius:62.4375rem;background:var(--red);color:#fff;font-size:.8125rem}
+.ek-collection .sim__filters{display:none;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius-lg,0.875rem);padding:1.25rem}
+.ek-collection .sim__filters.is-open{display:block}
+.ek-collection .sim__fhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.ek-collection .sim__fhead h3{font-size:1.125rem;font-weight:800}
+.ek-collection .sim__clear{border:0;background:none;font:inherit;font-weight:700;font-size:.9375rem;color:var(--red);text-decoration:underline;text-underline-offset:0.1875rem;cursor:pointer;padding:.4rem 0;min-height:2.75rem}
+.ek-collection .fgroup{border:0;padding:1rem 0;margin:0;border-bottom:1px solid var(--line)}
+.ek-collection .fgroup:last-of-type{border-bottom:0}
+.ek-collection .fgroup legend{font-weight:800;font-size:1rem;padding:0;margin-bottom:.6rem;color:var(--ink)}
+.ek-collection .fcheck{display:flex;align-items:center;gap:.7rem;min-height:2.5rem;cursor:pointer;font-size:1rem;color:var(--ink-2)}
+.ek-collection .fcheck input{width:1.375rem;height:1.375rem;accent-color:var(--red);flex:none;margin:0;cursor:pointer}
+.ek-collection .fcheck span{display:inline-flex;align-items:center;gap:.5rem}
+.ek-collection .fcheck:has(input:checked){color:var(--ink);font-weight:600}
+.ek-collection .fswatch{width:1rem;height:1rem;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.ek-collection .fpeople{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.ek-collection .fpill{position:relative;display:block;cursor:pointer}
+.ek-collection .fpill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.ek-collection .fpill span{display:grid;place-items:center;min-height:2.875rem;border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;font-weight:700;font-size:1.0625rem;color:var(--ink);transition:all .15s}
+.ek-collection .fpill input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.ek-collection .fpill input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.ek-collection .fprice{display:flex;align-items:end;gap:.5rem}
+.ek-collection .fprice>label{flex:1;display:grid;gap:.3rem;font-size:.8125rem;font-weight:600;color:var(--ink-3)}
+.ek-collection .fprice__field{display:flex;align-items:center;gap:.25rem;border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;padding:0 .7rem;min-height:2.875rem}
+.ek-collection .fprice__field em{font-style:normal;color:var(--ink-3)}
+.ek-collection .fprice__field input{width:100%;min-width:0;border:0;background:transparent;font:inherit;font-size:1rem;font-weight:600;color:var(--ink);-moz-appearance:textfield}
+.ek-collection .fprice__field input::-webkit-outer-spin-button,.ek-collection .fprice__field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ek-collection .fprice__field:focus-within{border-color:var(--ink)}
+.ek-collection .fprice__dash{padding-bottom:.9rem;color:var(--ink-3)}
+.ek-collection .fslider{display:block;margin-top:.9rem}
+.ek-collection .fslider input{width:100%;accent-color:var(--red);height:1.75rem;cursor:pointer}
+.ek-collection .fslider__ticks{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--ink-3)}
+.ek-collection .sim__fdone{width:100%;margin-top:1rem}
+.ek-collection .sim__count{font-size:.9375rem;color:var(--ink-3);margin-bottom:.9rem}
+.ek-collection .sim__empty{padding:2rem 1rem;text-align:center;background:var(--paper-2);border-radius:var(--radius);color:var(--ink-2)}
+.ek-collection .sim .sim__grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;gap:.75rem;overflow:visible;scroll-snap-type:none;padding-bottom:0}
+.ek-collection .pcard[hidden]{display:none}
+.ek-collection .pcard[data-current="true"] .pcard__media::after{content:"Viewing";position:absolute;right:.6rem;top:.6rem;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .55rem;border-radius:62.4375rem}
+@media(max-width:599px){
+  .ek-collection .sim .sim__grid{gap:.625rem}
+  .ek-collection .pcard{padding:.625rem .625rem .75rem;gap:.3rem;border-radius:var(--radius)}
+  .ek-collection .pcard__media{margin-bottom:.15rem}
+  .ek-collection .pcard__tags{position:static;min-height:1.25rem;display:flex;gap:.3rem;align-items:center}
+  .ek-collection .pcard__badge{font-size:.6875rem;padding:.15rem .5rem}
+  .ek-collection .pcard h3{font-size:.875rem;line-height:1.25;min-height:3.75em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ek-collection .pcard__price{gap:.25rem .4rem;row-gap:.1rem}
+  .ek-collection .pcard__price strong{font-size:1.125rem}
+  .ek-collection .pcard__price s{font-size:.75rem}
+  .ek-collection .pcard__price span{font-size:.75rem;flex-basis:100%}
+  .ek-collection .pcard__rating{font-size:.75rem;gap:.25rem;white-space:nowrap}
+  .ek-collection .pcard__rating .stars{font-size:.6875rem;letter-spacing:-.06em}
+  .ek-collection .pcard__rev{font-size:0}.ek-collection .pcard__rev::after{content:"(" attr(data-n) ")";font-size:.75rem;margin-left:.2rem;color:var(--ink-3)}
+  .ek-collection .pcard__stock{font-size:.75rem}
+  .ek-collection .pcard .btn{min-height:2.625rem;padding:.5rem .6rem;font-size:.875rem;margin-top:.45rem;border-width:1.5px}
+  .ek-collection .pcard[data-current="true"] .pcard__media::after{font-size:.6875rem;padding:.2rem .5rem;right:.4rem;top:.4rem}
+}
+@media(min-width:900px){
+  .ek-collection .sim__layout{grid-template-columns:16.25rem minmax(0,1fr);gap:2rem}
+  .ek-collection .sim__ftoggle{display:none}
+  .ek-collection .sim__filters{display:block;position:sticky;top:9.5rem}
+  .ek-collection .sim__fdone{display:none}
+  .ek-collection .sim .sim__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+}
+@media(min-width:1180px){.ek-collection .sim .sim__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ek-collection .sim__tabs-wrap{position:relative;display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.ek-collection .sim__tabs{display:flex;gap:.75rem;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:.25rem .25rem .5rem;flex:1;min-width:0;scroll-snap-type:x proximity}
+.ek-collection .sim__tabs::-webkit-scrollbar{display:none}
+.ek-collection .sim__tabs a{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6rem;background:#333;color:#fff;font-weight:600;font-size:1rem;border-radius:0.1875rem;border:1px solid #333;white-space:nowrap;transition:background .15s}
+.ek-collection .sim__tabs a:hover{background:#111}
+.ek-collection .sim__tabs a.is-on{background:#E03C31;border-color:#E03C31;color:#fff}
+.ek-collection .sim__tabs-arrow{flex:none;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:#8d8d8d;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.ek-collection .sim__tabs-arrow:hover{background:var(--ink)}
+.ek-collection .sim__tabs-arrow svg{width:1.375rem;height:1.375rem}
+.ek-collection .sim__tabs-arrow[hidden]{display:none}
+.ek-collection .sim__bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0 .9rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem}
+.ek-collection .sim__count{margin:0;font-size:1rem;color:var(--ink-3)}
+.ek-collection .sim__sort{display:inline-flex;align-items:center;gap:.5rem;font-size:1rem}
+.ek-collection .sim__sort>span{font-weight:700;color:var(--ink)}
+.ek-collection .sim__sort select{font:inherit;font-size:1rem;color:var(--ink);border:0;background:transparent;padding:.5rem 1.6rem .5rem .2rem;min-height:2.75rem;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right .1rem center;background-size:1.125rem}
+.ek-collection .sim__sort select:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:0.25rem}
+@media(max-width:599px){.ek-collection .sim__tabs a{min-height:2.875rem;padding:0 1.1rem;font-size:.9375rem}.ek-collection .sim__bar{flex-wrap:wrap}}
+.ek-collection .newsletter.nl-live{position:relative;isolation:isolate;background:#2b2f33 var(--ek-newsletter-image) center/cover no-repeat;color:#fff;padding:clamp(3rem,7vw,5rem) 0;text-align:center}
+.ek-collection .nl-live::before{content:"";position:absolute;inset:0;background:rgba(20,22,26,.42);z-index:-1}
+.ek-collection .nl-live__inner{display:flex;flex-direction:column;align-items:center;gap:1rem;max-width:47.5rem}
+.ek-collection .nl-live .nl-live__title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.15;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 1px 0.375rem rgba(0,0,0,.35)}
+.ek-collection .nl-live__offer{display:inline-block;background:#E03C31;color:#fff;font-family:var(--font-display);font-weight:800;font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.1;text-transform:uppercase;padding:.55em .9em;margin:0}
+.ek-collection .nl-live__sub{font-weight:600;font-size:clamp(1rem,1.6vw,1.125rem);color:#fff;margin:0;max-width:45rem;text-shadow:0 1px 0.25rem rgba(0,0,0,.35)}
+.ek-collection .nl-live .newsletter__form{display:flex;flex-wrap:wrap;justify-content:center;gap:0;width:min(35rem,100%);margin-top:.25rem}
+.ek-collection .nl-live .newsletter__form input{flex:1 1 13.75rem;min-height:3.25rem;border:1px solid #fff;border-radius:0;background:#fff;color:var(--ink);font-size:1.0625rem;padding:.8rem 1rem}
+.ek-collection .nl-live .newsletter__form input:focus{outline:2px solid var(--red);outline-offset:1px}
+.ek-collection .nl-live__btn{min-height:3.25rem;padding:0 1.4rem;border:0;border-radius:0;background:#111;color:#fff;font:inherit;font-weight:700;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+.ek-collection .nl-live__btn:hover{background:var(--red)}
+.ek-collection .promos{background:#EEEEEF;padding:1.1rem 0}
+.ek-collection .promos__grid{display:grid;grid-template-columns:1fr;gap:.9rem 1.5rem}
+.ek-collection .promo{display:flex;align-items:center;gap:.8rem;min-width:0}
+.ek-collection .promo img{width:2.5rem;height:2.5rem;flex:none}
+.ek-collection .promo h3{font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.25;color:var(--ink)}
+.ek-collection .promo p{font-size:.875rem;color:var(--ink-2);margin-top:.15rem}
+.ek-collection .promo p a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media(min-width:600px){.ek-collection .promos__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.ek-collection .promos{padding:1.35rem 0}.ek-collection .promos__grid{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center}.ek-collection .promo{justify-self:start}}
+.ek-collection .cintro{display:grid;gap:1.25rem;padding:.75rem 0 1.75rem}
+.ek-collection .cintro__title{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.05;letter-spacing:-.02em;margin:.25rem 0 .75rem}
+.ek-collection .cintro .lead{max-width:62ch;margin:0}
+.ek-collection .cintro__proof{display:grid;gap:.6rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--paper-2);font-size:1rem;color:var(--ink-2)}
+.ek-collection .cintro__proof li{display:flex;align-items:center;gap:.5rem;line-height:1.3}
+.ek-collection .cintro__proof li::before{content:"";flex:none;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.ek-collection .cintro__proof li .stars{color:var(--red);font-size:.8rem;letter-spacing:.05em}
+.ek-collection .cintro__proof b{color:var(--ink);font-weight:800}
+.ek-collection .cintro__proof a{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:0.1875rem}
+@media(min-width:900px){
+  .ek-collection .cintro{grid-template-columns:minmax(0,1.5fr) minmax(18.75rem,.9fr);align-items:end;gap:2.5rem;padding:1rem 0 2.25rem}
+  .ek-collection .cintro__proof{grid-template-columns:1fr 1fr;padding:1.25rem 1.4rem}
+}
+.ek-collection .lines{padding:0 0 var(--s-7)}
+.ek-collection .lines__title{font-size:1.25rem;font-weight:800;margin-bottom:1rem}
+.ek-collection .lines__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.ek-collection .ltile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ek-collection .ltile__media{display:block;aspect-ratio:3/2;background:var(--paper-2);overflow:hidden}
+.ek-collection .ltile__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ek-collection .ltile__body{display:flex;flex-direction:column;gap:.3rem;padding:.9rem .95rem 1rem;flex:1}
+.ek-collection .ltile__body b{font-size:1.0625rem;font-weight:800;line-height:1.25}
+.ek-collection .ltile__body>span{font-size:.9rem;color:var(--ink-2);line-height:1.45;flex:1}
+.ek-collection .ltile__body em{font-style:normal;font-weight:700;font-size:.9375rem;color:var(--red);margin-top:.5rem;display:flex;justify-content:space-between;gap:.5rem}
+.ek-collection .ltile__body em i{font-style:normal;transition:transform .2s}
+@media(hover:hover){
+  .ek-collection .ltile:hover{border-color:var(--ink);box-shadow:0 1.125rem 2.5rem -1.75rem rgba(22,24,29,.45);transform:translateY(-2px)}
+  .ek-collection .ltile:hover img{transform:scale(1.04)}
+  .ek-collection .ltile:hover em i{transform:translateX(0.25rem)}
+}
+.ek-collection .ltile:focus-visible{outline:0.1875rem solid var(--ink);outline-offset:0.1875rem}
+@media(max-width:699px){
+  .ek-collection .lines__grid{grid-template-columns:1fr;gap:.6rem}
+  .ek-collection .ltile{flex-direction:row;align-items:stretch}
+  .ek-collection .ltile__media{width:7rem;flex:none;aspect-ratio:auto}
+  .ek-collection .ltile__body{padding:.8rem .9rem;gap:.2rem}
+  .ek-collection .ltile__body b{font-size:1rem}
+  .ek-collection .ltile__body>span{font-size:.875rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ek-collection .ltile__body em{margin-top:.35rem;font-size:.9rem}
+}
+@media(min-width:700px){.ek-collection .lines__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
+@media(min-width:1100px){
+  .ek-collection .lines__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+  .ek-collection .ltile__body{padding:1.1rem 1.15rem 1.2rem}
+  .ek-collection .ltile__body b{font-size:1.125rem}
+}
+.ek-collection .sim--col{padding-top:var(--s-6);border-top:1px solid var(--line)}
+.ek-collection .sim--col .sim__tabs-wrap{margin-bottom:1.5rem}
+.ek-collection .sim__more{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:2rem}
+.ek-collection .sim__more .btn{min-width:16.25rem;min-height:3.25rem}
+.ek-collection .sim__showing{margin:0;font-size:.9375rem;color:var(--ink-3)}
+.ek-collection .sim__more[hidden]{display:none}
+.ek-collection .pcard__rating--none{color:var(--ink-3)}
+.ek-collection .pcard__stock{font-size:.875rem;font-weight:600;color:var(--green-dark);margin:0}
+.ek-collection .pcard__stock::before{content:"";display:inline-block;width:0.5rem;height:0.5rem;border-radius:50%;background:var(--green);margin-right:.4rem;vertical-align:middle}
+.ek-collection .sim__empty{padding:3rem 1rem;text-align:center;color:var(--ink-2);font-size:1.0625rem;border:1px dashed var(--line);border-radius:var(--radius-lg)}
+.ek-collection .sim__empty[hidden]{display:none}
+.ek-collection .vals{background:var(--paper-2);padding:var(--s-6) 0}
+.ek-collection .vals__grid{display:grid;gap:.75rem}
+.ek-collection .val{display:flex;flex-direction:column;gap:.35rem;padding:1.25rem 1.3rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--ink)}
+.ek-collection .val__big{font-family:var(--font-display);font-weight:800;font-size:1.25rem;line-height:1.2;letter-spacing:-.01em}
+.ek-collection .val__big strong{color:var(--red);font-size:1.6rem}
+.ek-collection .val>span:not(.val__big){font-size:.9375rem;color:var(--ink-2);line-height:1.45}
+.ek-collection .val em{font-style:normal;font-weight:700;color:var(--red);margin-top:.35rem}
+.ek-collection a.val{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+@media(hover:hover){.ek-collection a.val:hover{background:var(--red-tint,#FBE9EA)}}
+@media(min-width:800px){.ek-collection .vals__grid{grid-template-columns:repeat(3,1fr);gap:1.25rem}}
+.ek-collection .col .ugc{background:#fff;padding:var(--s-8) 0}
+.ek-collection .col .ugc__rating .stars{color:var(--red);font-size:.9rem;letter-spacing:.06em}
+.ek-collection .col .ugc__grid{grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:900px){.ek-collection .col .ugc__grid{grid-template-columns:repeat(4,1fr);gap:1.25rem}}
+.ek-collection .col .ugc__item{aspect-ratio:9/15}
+.ek-collection .col .cmp{background:var(--paper-2)}
+@media(min-width:900px){.ek-collection .cmp__grid--4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1180px){.ek-collection .cmp__grid--4{grid-template-columns:repeat(4,1fr);gap:1.25rem}}
+.ek-collection .cmp__grid--4 .kcard__price{font-size:1.6rem}
+.ek-collection .cprice{padding:var(--s-9) 0;background:#fff;scroll-margin-top:8.75rem}
+.ek-collection .cprice__inner{display:grid;gap:var(--s-7)}
+@media(min-width:1000px){.ek-collection .cprice__inner{grid-template-columns:.9fr 1.1fr;gap:var(--s-8);align-items:start}}
+.ek-collection .cprice__intro .lead{margin-bottom:var(--s-5)}
+.ek-collection .cprice__media{border-radius:var(--radius-lg);overflow:hidden;margin-bottom:var(--s-5)}
+.ek-collection .cprice__media img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.ek-collection .cprice__points{display:grid;gap:.6rem;color:var(--ink-2);font-size:1rem}
+.ek-collection .cprice__points li{display:flex;align-items:center;gap:.6rem}
+.ek-collection .cprice__points li::before{content:"";flex:none;width:1.375rem;height:1.375rem;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.ek-collection .cprice__points a{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:0.1875rem}
+.ek-collection .cprice__form{display:grid;grid-template-columns:1fr;gap:1.1rem 1.25rem;padding:var(--s-6);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius-lg)}
+@media(min-width:640px){.ek-collection .cprice__form{grid-template-columns:1fr 1fr}.ek-collection .field--full{grid-column:1/-1}}
+.ek-collection .field{display:flex;flex-direction:column;gap:.4rem}
+.ek-collection .field label{font-weight:700;font-size:.9375rem;color:var(--ink)}
+.ek-collection .field label i{font-style:normal;color:var(--red);margin-left:.15rem}
+.ek-collection .field input,.ek-collection .field select,.ek-collection .field textarea{width:100%;height:3.25rem;padding:0 1rem;border:2px solid var(--line);border-radius:var(--radius);background:#fff;font:inherit;font-size:1rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.ek-collection .field select{appearance:none;padding-right:2.6rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right .9rem center/16px no-repeat}
+.ek-collection .field textarea{height:auto;padding:.85rem 1rem;resize:vertical;line-height:1.5}
+.ek-collection .field input:focus,.ek-collection .field select:focus,.ek-collection .field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 0.25rem rgba(22,24,29,.08)}
+.ek-collection .cprice__actions{flex-direction:row;align-items:center;gap:1rem;flex-wrap:wrap}
+.ek-collection .cprice__actions .btn{min-width:11.25rem}
+.ek-collection .cprice__note{font-size:.9375rem;color:var(--ink-3)}
+.ek-collection .cprice__err{grid-column:1/-1;color:var(--red);font-weight:600;font-size:.9375rem}
+.ek-collection .cabout{padding:var(--s-9) 0;background:var(--paper-2)}
+.ek-collection .cabout__inner{display:grid;gap:var(--s-5)}
+@media(min-width:960px){.ek-collection .cabout__inner{grid-template-columns:1fr 1.6fr;gap:var(--s-8)}.ek-collection .cabout__more{grid-column:2}}
+.ek-collection .cabout__text{position:relative}
+.ek-collection .cabout__text:not(.is-open){max-height:19rem;overflow:hidden}
+.ek-collection .cabout__text:not(.is-open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6rem;background:linear-gradient(rgba(247,246,243,0),var(--paper-2))}
+.ek-collection .cabout__text p{color:var(--ink-2);font-size:1.0625rem;line-height:1.65;margin-bottom:1rem;max-width:45rem}
+.ek-collection .cabout__more{justify-self:start;min-height:3rem}
+.ek-collection .guides{padding:var(--s-8) 0;background:#fff}
+.ek-collection .guides__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:var(--s-5)}
+.ek-collection .guide{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1.1rem 1.1rem 1rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.ek-collection .guide svg{width:2.125rem;height:2.125rem;color:var(--red);margin-bottom:.35rem}
+.ek-collection .guide b{font-size:1.0625rem;font-weight:800}
+.ek-collection .guide span{font-size:.875rem;color:var(--ink-3)}
+@media(hover:hover){.ek-collection .guide:hover{border-color:var(--ink);box-shadow:0 0.875rem 1.875rem -1.5rem rgba(22,24,29,.5)}.ek-collection .guide:hover span{color:var(--red);text-decoration:underline;text-underline-offset:0.1875rem}}
+@media(min-width:700px){.ek-collection .guides__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
+@media(min-width:1100px){.ek-collection .guides__grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ek-collection .col .faq{background:var(--paper-2)}
+
+.ek-collection{display:block;font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.ek-collection [hidden]{display:none!important}
+.ek-collection .ek-skip{position:absolute;left:1rem;top:-6rem;z-index:1000;background:#fff;padding:1rem;color:var(--ink)}.ek-collection .ek-skip:focus{top:1rem}
+.ek-collection .header{position:relative;top:auto}
+.ek-collection .sim__results,.ek-collection .cprice__inner>*,.ek-collection .cabout__inner>*,.ek-collection .faq__inner>*{min-width:0}
+.ek-collection .pcard{min-width:0}.ek-collection .pcard form{margin-top:auto}.ek-collection .pcard form .btn{width:100%}.ek-collection .pcard__placeholder{width:100%;height:100%;background:var(--paper-2)}
+.ek-collection .pcard__error{font-size:.875rem;color:var(--red);margin-top:.5rem;line-height:1.4}
+.ek-collection .pcard__stock--sold{color:var(--ink-3)}.ek-collection .pcard__stock--sold::before{background:var(--ink-3)}.ek-collection button:disabled{cursor:default;opacity:.55;transform:none}
+.ek-collection .active-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.ek-collection .active-filters a{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:.4rem .75rem;font-size:.875rem}
+.ek-collection .fswatch--red{background:#d2232a}.ek-collection .fswatch--black{background:#1f2126}.ek-collection .fcheck:has(input:disabled),.ek-collection .fpill:has(input:disabled){opacity:.5;cursor:default}
+.ek-collection .is-enhanced .sim__apply{display:none}.ek-collection .is-enhanced .native-people{display:none}.ek-collection .people-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.ek-collection .people-group{min-height:2.875rem;padding:.25rem;border:1.5px solid var(--line);border-radius:var(--radius);font-weight:600;font-size:1rem;background:#fff}.ek-collection .people-group:nth-child(n+5){grid-column:span 2;font-size:.9375rem}.ek-collection .people-group[aria-pressed=true]{background:var(--red-tint);border-color:var(--red);color:var(--red)}.ek-collection .people-group.is-partial{border-style:dashed}
+.ek-collection .sim__filters{max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain}.ek-collection .sim__filters form{margin:0}.ek-collection .sim__filters .sim__apply{width:100%;margin-top:1rem}
+.ek-collection .fprice__field input{min-width:0}.ek-collection .sim__sort select{max-width:12rem}.ek-collection .sim__sort{min-width:0}.ek-collection .sim__bar{flex-wrap:wrap}.ek-collection .sim__more .btn{white-space:normal;text-align:center}
+.ek-collection .is-enhanced .ek-pagination{display:none}.ek-collection .ek-pagination{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}.ek-collection .ek-pagination a,.ek-collection .ek-pagination span{min-width:2.75rem;min-height:2.75rem;display:grid;place-items:center}.ek-collection .ek-pagination [aria-current=page]{font-weight:700;color:var(--red)}
+.ek-collection .collection-error{padding:1rem;background:var(--red-tint);border-radius:var(--radius);color:var(--red)}.ek-collection .collection-error button{text-decoration:underline;font-weight:700;min-height:2.75rem}
+.ek-collection .is-loading .sim__results{opacity:.5;pointer-events:none}.ek-collection .sim__results{transition:opacity .15s}
+.ek-collection .cprice__success{grid-column:1/-1;padding:1rem;background:var(--green-tint);color:var(--green-dark);border-radius:var(--radius)}.ek-collection .cprice__err{grid-column:1/-1}.ek-collection .cprice__err ul{list-style:disc;padding-left:1rem}.ek-collection .cprice__form p{margin:0}
+.ek-collection .guide img{width:2.125rem;height:2.125rem;margin-bottom:.35rem}
+.ek-collection .cabout__text ul{padding-left:1.25rem;list-style:disc;color:var(--ink-2)}.ek-collection .cabout__text li{margin-bottom:.4rem}.ek-collection .cabout__text span{font-family:inherit!important;font-size:inherit!important}.ek-collection .cabout__text h2,.ek-collection .cabout__text h3{font-size:1.125rem;margin-bottom:1rem}
+.ek-collection .newsletter__form input{min-width:0}.ek-collection .newsletter__form .newsletter__ok,.ek-collection .newsletter__form .newsletter__error{flex-basis:100%;color:#fff}.ek-collection .newsletter__form input[name=email]{min-width:0}
+.ek-collection .nl-live__inner{max-width:47.5rem}.ek-collection .nl-live__sub{max-width:45rem}.ek-collection .newsletter.nl-live .newsletter__form{width:min(35rem,100%)}
+.ek-collection .footer__grid>*{min-width:0}.ek-collection .footer__contact a{overflow-wrap:anywhere}
+.ek-collection .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(min-width:900px){.ek-collection .sim__filters{top:1rem}.ek-collection .faq__inner{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(max-width:899px){.ek-collection .sim__filters{max-height:none;overflow:visible}.ek-collection .announce__track{animation:none;width:auto;justify-content:center;gap:.6rem}.ek-collection .announce__track span:nth-child(n+2){display:none}.ek-collection .announce__track span:first-child{white-space:normal;text-align:center}.ek-collection .header__search.ek-search-open{display:flex;position:absolute;left:1.25rem;right:1.25rem;top:100%;z-index:60;box-shadow:0 .75rem 1.5rem #0002}.ek-collection .cmp__grid{gap:1.25rem}.ek-collection .kcard--on{order:-1;margin-top:.6rem}}
+@media(max-width:599px){.ek-collection .sim__sort{font-size:.875rem;gap:.25rem}.ek-collection .sim__sort select{font-size:.875rem;max-width:10.5rem}.ek-collection .pcard__rating{flex-wrap:wrap;gap:.2rem}.ek-collection .pcard__price strong{overflow-wrap:anywhere}.ek-collection .btn{white-space:normal}.ek-collection .cprice__form{padding:1.25rem}.ek-collection .cprice__form .field{min-width:0}.ek-collection .cprice__actions .btn{width:100%}.ek-collection .sim__more .btn{min-width:min(16.25rem,100%)}.ek-collection .newsletter.nl-live .newsletter__form input{flex:1 1 0;width:0}.ek-collection .nl-live__btn{padding-inline:.9rem}}
+@media(prefers-reduced-motion:reduce){.ek-collection *,.ek-collection *::before,.ek-collection *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.ek-collection .cintro__title{font-weight:700;line-height:1.08}
+.ek-collection .cprice__media img{height:auto}
+.ek-collection .nl-live .newsletter__form{display:flex;flex-wrap:wrap;justify-content:center;gap:0;width:min(35rem,100%);margin-top:.25rem;position:relative}
+.ek-collection .nl-live .newsletter__form input[type=email]{flex:1 1 13.75rem;min-width:0;min-height:3.25rem;width:auto;border:1px solid #fff;border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:1.0625rem;line-height:1.6;padding:.8rem 1rem}
+.ek-collection .nl-live .newsletter__form [role=status],.ek-collection .nl-live .newsletter__form .errors{flex-basis:100%;color:#fff;margin-top:.75rem}
+@media(max-width:899px){.ek-collection .cintro .eyebrow{display:none}.ek-collection .cintro{min-height:25.875rem}.ek-collection .lines{padding-bottom:2rem;margin-top:.3125rem}}
+@media(max-width:599px){
+ .ek-collection .newsletter.nl-live{padding:3rem 0 1.8125rem}
+ .ek-collection .nl-live .nl-live__title{font-size:clamp(1.125rem,5.9vw,1.4375rem);line-height:1.28;min-height:3.68rem;white-space:normal;width:100%;max-width:100%}
+ .ek-collection .nl-live__offer{display:flex;align-items:center;justify-content:center;width:100%;min-height:4.453125rem;padding:.5rem;font-size:clamp(1rem,5.128205vw,1.25rem);line-height:1.188}
+ .ek-collection .nl-live .newsletter__form{row-gap:1.1796875rem}
+ .ek-collection .nl-live .newsletter__form input[type=email]{flex-basis:100%;width:100%}
+ .ek-collection .nl-live .newsletter__form .nl-live__btn{flex:none;padding-inline:1.4rem}
+}
+
+.ek-collection .sim__layout--no-filters{grid-template-columns:minmax(0,1fr)}
+
+.ek-collection .sim__grid>.sim__empty{grid-column:1/-1}
+
+{% endstylesheet %}
+{% javascript %}
+if (!customElements.get('emergency-kits-collection')) {
+  customElements.define('emergency-kits-collection', class extends HTMLElement {
+    connectedCallback() {
+      if (this.events) return;
+      this.events = new AbortController();
+      this.pendingCarts = new Set();
+      this.requestNumber = 0;
+      const on = (el, type, fn, options = {}) => el?.addEventListener(type, fn, { ...options, signal: this.events.signal });
+      this.querySelector('#burger')?.setAttribute('aria-expanded', 'false');
+      const menu = open => {
+        const button = this.querySelector('#burger');
+        button?.setAttribute('aria-expanded', String(open));
+        button?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        this.querySelector('#mobileNav')?.classList.toggle('is-open', open);
+      };
+      on(this, 'click', e => {
+        const button = e.target.closest('button');
+        const link = e.target.closest('a');
+        if (button?.id === 'burger') menu(button.getAttribute('aria-expanded') !== 'true');
+        if (button?.matches('.header__search-btn')) {
+          const search = this.querySelector('.header__search');
+          search?.classList.toggle('ek-search-open');
+          if (search?.classList.contains('ek-search-open')) search.querySelector('input')?.focus();
+        }
+        if (button?.id === 'simTabsNext') this.querySelector('#simTabs')?.scrollBy({ left: this.querySelector('#simTabs').clientWidth * .7, behavior: 'smooth' });
+        if (button?.id === 'simFToggle') this.setFilters(button.getAttribute('aria-expanded') !== 'true');
+        if (button?.id === 'simFDone') { this.setFilters(false, true); this.flushFilters(); }
+        if (button?.matches('[data-people-values]')) {
+          const values = JSON.parse(button.dataset.peopleValues);
+          const inputs = [...this.querySelectorAll('[data-people-filter] input')].filter(input => values.includes(input.value));
+          const checked = button.getAttribute('aria-pressed') !== 'true';
+          inputs.forEach(input => { if (!input.disabled || input.checked) input.checked = checked; });
+          this.syncPeople(); this.scheduleFilters(0);
+        }
+        if (button?.id === 'aboutMore') {
+          const open = this.querySelector('#aboutText')?.classList.toggle('is-open');
+          button.setAttribute('aria-expanded', String(open)); button.textContent = open ? 'Show less' : 'Show more';
+        }
+        if (button?.matches('[data-retry]') && this.lastRequest) this.updateResults(...this.lastRequest);
+        if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+          if (link.matches('[data-filter-link],[data-page-link],[data-load-more]')) {
+            e.preventDefault(); clearTimeout(this.filterTimer);
+            const url = new URL(link.href);
+            // Keep the template preview and local embedding while using Shopify-generated links.
+            for (const key of ['view', 'preview_theme_id', 'embed', '_fd', '_ab', '_sc']) if (new URL(location.href).searchParams.has(key)) url.searchParams.set(key, new URL(location.href).searchParams.get(key));
+            this.updateResults(url.href, link.hasAttribute('data-load-more') ? 'append' : 'replace', true);
+          }
+        }
+      });
+      on(this, 'submit', e => {
+        if (e.target.matches('[data-filter-form]')) { e.preventDefault(); this.flushFilters(); }
+        if (e.target.matches('[data-product-form]')) { e.preventDefault(); this.addToCart(e.target); }
+      });
+      on(this, 'change', e => {
+        if (e.target.matches('[data-sort], [data-filter-form] input')) {
+          if (e.target.matches('[data-price-max]')) {
+            const slider = this.querySelector('[data-price-slider]'); if (slider) slider.value = e.target.value || slider.max;
+          }
+          this.scheduleFilters(e.target.type === 'number' ? 350 : 0);
+        }
+      });
+      on(this, 'input', e => {
+        if (e.target.matches('[data-price-slider]')) { this.querySelector('[data-price-max]').value = e.target.value; this.scheduleFilters(300); }
+        if (e.target.matches('[data-price-min], [data-price-max]')) this.scheduleFilters(550);
+      });
+      on(this, 'keydown', e => {
+        if (e.key === 'Escape') {
+          if (this.querySelector('#simFilters.is-open')) this.setFilters(false, true);
+          if (this.querySelector('#mobileNav.is-open')) { menu(false); this.querySelector('#burger')?.focus(); }
+          this.querySelector('.header__search')?.classList.remove('ek-search-open');
+        }
+      });
+      on(window, 'popstate', () => { clearTimeout(this.filterTimer); this.updateResults(location.href, 'replace', false); });
+      on(window, 'resize', () => { this.syncTabs(); if (innerWidth >= 900) this.setFilters(false); }, { passive: true });
+      // Capturing scroll handles horizontal tabs after a section replacement.
+      on(this, 'scroll', e => { if (e.target.id === 'simTabs') this.syncTabs(); }, { capture: true, passive: true });
+      this.enhanceRegion();
+    }
+    disconnectedCallback() {
+      this.events?.abort(); this.events = null; this.request?.abort();
+      clearTimeout(this.filterTimer); this.pendingCarts?.forEach(controller => controller.abort());
+      this.cartTimers?.forEach(timer => clearTimeout(timer));
+    }
+    enhanceRegion() {
+      const region = this.querySelector('[data-collection-region]');
+      region?.classList.add('is-enhanced');
+      const fieldset = region?.querySelector('[data-people-filter]');
+      if (fieldset) {
+        const inputs = [...fieldset.querySelectorAll('input[type=checkbox]')];
+        const parsed = inputs.map(input => ({ input, n: /^\d+\s*(?:Person|People)?$/i.test(input.value) ? parseInt(input.value, 10) : NaN }));
+        if (parsed.length && parsed.every(x => Number.isFinite(x.n))) {
+          const container = document.createElement('div'); container.className = 'people-groups';
+          const groups = [[1,1,'1'],[2,2,'2'],[3,3,'3'],[4,4,'4'],[5,10,'5–10'],[20,50,'20–50'],[60,100,'60–100'],[250,Infinity,'250+']];
+          const covered = new Set();
+          for (const [min,max,label] of groups) {
+            const members = parsed.filter(x => x.n >= min && x.n <= max); if (!members.length) continue;
+            members.forEach(x => covered.add(x.input));
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'people-group'; button.textContent = label; button.dataset.peopleValues = JSON.stringify(members.map(x => x.input.value));
+            button.setAttribute('aria-label', `${label} people`); container.append(button);
+          }
+          for (const {input} of parsed.filter(x => !covered.has(x.input))) {
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'people-group'; button.textContent = input.value; button.dataset.peopleValues = JSON.stringify([input.value]); container.append(button);
+          }
+          fieldset.querySelector('.people-groups')?.remove(); fieldset.append(container); this.syncPeople();
+        } else fieldset.querySelector('.native-people')?.classList.remove('native-people');
+      }
+      const badge = region?.querySelector('.sim__fcount');
+      if (badge) {
+        const checked = [...region.querySelectorAll('[data-filter-form] input[type=checkbox]:checked')].filter(input => !input.closest('[data-people-filter]')).length;
+        const groups = region.querySelectorAll('[data-people-values][aria-pressed=true]').length;
+        const plainPeople = region.querySelector('.people-groups') ? 0 : region.querySelectorAll('[data-people-filter] input:checked').length;
+        const price = [...region.querySelectorAll('[data-price-min],[data-price-max]')].some(input => input.value !== '');
+        const count = checked + groups + plainPeople + Number(price); badge.textContent = count; badge.hidden = count === 0;
+      }
+      this.syncTabs();
+    }
+    syncPeople() {
+      for (const button of this.querySelectorAll('[data-people-values]')) {
+        const values = JSON.parse(button.dataset.peopleValues);
+        const inputs = [...this.querySelectorAll('[data-people-filter] input')].filter(input => values.includes(input.value));
+        const n = inputs.filter(input => input.checked).length;
+        button.setAttribute('aria-pressed', String(n > 0)); button.classList.toggle('is-partial', n > 0 && n < inputs.length);
+        button.disabled = inputs.every(input => input.disabled && !input.checked);
+      }
+    }
+    syncTabs() {
+      const tabs = this.querySelector('#simTabs'), next = this.querySelector('#simTabsNext');
+      if (tabs && next) next.hidden = tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft < 8;
+    }
+    setFilters(open, focus = false) {
+      const panel = this.querySelector('#simFilters'), toggle = this.querySelector('#simFToggle');
+      panel?.classList.toggle('is-open', open); toggle?.setAttribute('aria-expanded', String(open));
+      if (open) panel?.querySelector('input:not([disabled]),button')?.focus({ preventScroll: true });
+      else if (focus) toggle?.focus({ preventScroll: true });
+    }
+    scheduleFilters(delay) { clearTimeout(this.filterTimer); this.request?.abort(); this.filterTimer = setTimeout(() => this.flushFilters(), delay); }
+    flushFilters() {
+      clearTimeout(this.filterTimer);
+      const form = this.querySelector('[data-filter-form]'); if (!form) return;
+      const min = form.querySelector('[data-price-min]'), max = form.querySelector('[data-price-max]');
+      max?.setCustomValidity('');
+      if (min?.value && max?.value && Number(min.value) > Number(max.value)) max.setCustomValidity('Maximum price must be at least the minimum price.');
+      if (!form.reportValidity()) return;
+      const url = new URL(form.action, location.href), current = new URL(location.href);
+      for (const key of ['view','preview_theme_id','embed','_fd','_ab','_sc']) if (current.searchParams.has(key)) url.searchParams.set(key,current.searchParams.get(key));
+      for (const [key,value] of new FormData(form)) if (String(value).trim() !== '') url.searchParams.append(key,value);
+      // An external sort control belongs to this native GET form.
+      if (!url.searchParams.has('sort_by')) { const sort = this.querySelector('[data-sort]'); if (sort) url.searchParams.set('sort_by',sort.value); }
+      this.updateResults(url.href,'replace',true);
+    }
+    async updateResults(href, mode = 'replace', push = true) {
+      this.request?.abort(); const controller = new AbortController(); this.request = controller;
+      const n = ++this.requestNumber; this.lastRequest = [href,mode,push];
+      let region = this.querySelector('[data-collection-region]'); if (!region) return;
+      const wasOpen = Boolean(region.querySelector('#simFilters.is-open'));
+      const active = document.activeElement;
+      const focus = region.contains(active) ? { id:active.id, name:active.name, value:active.value, group:active.dataset?.peopleValues } : null;
+      const scroll = region.querySelector('#simTabs')?.scrollLeft || 0;
+      region.classList.add('is-loading'); region.setAttribute('aria-busy','true');
+      region.querySelector('.collection-error').hidden = true;
+      try {
+        const url = new URL(href,location.href); url.searchParams.set('section_id',this.dataset.sectionId);
+        const response = await fetch(url.href,{signal:controller.signal,headers:{'X-Requested-With':'XMLHttpRequest'}});
+        if (!response.ok) throw new Error('Unable to load products');
+        const document = new DOMParser().parseFromString(await response.text(),'text/html');
+        const next = document.querySelector('[data-collection-region]');
+        if (!next || n !== this.requestNumber || controller.signal.aborted) { if (!next) throw new Error('Missing product results'); return; }
+        if (mode === 'append') {
+          const grid = region.querySelector('#simGrid'); const nextCards = [...next.querySelectorAll('#simGrid .pcard')];
+          const ids = new Set([...grid.querySelectorAll('[data-product-id]')].map(card=>card.dataset.productId));
+          const first = nextCards.find(card => !ids.has(card.dataset.productId));
+          for (const card of nextCards) if (!ids.has(card.dataset.productId)) grid.append(card);
+          region.querySelector('[data-pagination]').replaceWith(next.querySelector('[data-pagination]'));
+          region.querySelector('[data-showing]').textContent = grid.querySelectorAll('.pcard').length;
+          first?.querySelector('h3 a')?.focus({preventScroll:true});
+          // Keep the first page URL when appending so a refresh/popstate cannot lose earlier products.
+        } else {
+          region.replaceWith(next); region = next; this.enhanceRegion(); this.setFilters(wasOpen);
+          const tabs = region.querySelector('#simTabs'); if (tabs) tabs.scrollLeft = scroll;
+          if (push && href !== location.href) history.pushState({},'',href);
+          if (focus) {
+            let target;
+            if (focus.group) target = [...region.querySelectorAll('[data-people-values]')].find(el=>el.dataset.peopleValues === focus.group);
+            else if (focus.id) target = [...region.querySelectorAll('[id]')].find(el=>el.id === focus.id);
+            else if (focus.name) target = [...region.querySelectorAll('[name]')].find(el=>el.name === focus.name && (el.type!=='checkbox'||el.value===focus.value));
+            target?.focus({preventScroll:true});
+          }
+        }
+        this.lastRequest = null; this.syncTabs();
+      } catch (error) {
+        if (error.name !== 'AbortError' && n === this.requestNumber) region.querySelector('.collection-error').hidden = false;
+      } finally {
+        if (n === this.requestNumber) { region.classList.remove('is-loading'); region.removeAttribute('aria-busy'); }
+      }
+    }
+    async addToCart(form) {
+      const button = form.querySelector('button[type=submit]'); if (!button || button.disabled) return;
+      const label = button.textContent; const error = form.querySelector('[role=alert]');
+      const controller = new AbortController(); this.pendingCarts.add(controller);
+      button.disabled = true; button.textContent = this.dataset.adding; error.hidden = true;
+      try {
+        const response = await fetch(this.dataset.cartAdd,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form),signal:controller.signal});
+        const result = await response.json(); if (!response.ok) throw new Error(result.description || result.message || this.dataset.error);
+        button.textContent = this.dataset.added;
+        // Retrieve the authoritative cart count, including quantities already in the cart.
+        try {
+          const cartResponse = await fetch(this.dataset.cartJson,{headers:{Accept:'application/json'},signal:controller.signal});
+          if (cartResponse.ok) { const cart = await cartResponse.json(); const badge=this.querySelector('#cartN'); if (badge) { badge.textContent=cart.item_count; badge.closest('a')?.setAttribute('aria-label',`Cart, ${cart.item_count} items`); } }
+        } catch (countError) { if (countError.name==='AbortError') throw countError; }
+        this.dispatchEvent(new CustomEvent('cart:refresh',{bubbles:true,detail:{product:result}}));
+        this.cartTimers ||= new Set();
+        const timer=setTimeout(()=>{button.textContent=label;button.disabled=false;this.cartTimers.delete(timer);},1600);this.cartTimers.add(timer);
+      } catch (err) {
+        button.textContent=label;button.disabled=false;
+        if (err.name!=='AbortError') { error.textContent=err.message || this.dataset.error;error.hidden=false; }
+      } finally { this.pendingCarts.delete(controller); }
+    }
+  });
+}
+
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Emergency kits collection",
+  "tag": "section",
+  "class": "ek-collection-section",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Shipping Note"
+    },
+    {
+      "type": "text",
+      "id": "proof_shipping",
+      "label": "Proof Shipping"
+    },
+    {
+      "type": "text",
+      "id": "proof_reviews",
+      "label": "Proof Reviews"
+    },
+    {
+      "type": "text",
+      "id": "proof_shelf",
+      "label": "Proof Shelf"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_intro",
+      "label": "Quote Intro"
+    },
+    {
+      "type": "text",
+      "id": "quote_image_asset",
+      "label": "Quote Image Asset"
+    },
+    {
+      "type": "text",
+      "id": "about_heading",
+      "label": "About Heading"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "product",
+      "id": "review_product",
+      "label": "Review Product"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb",
+      "label": "Breadcrumb label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "kit_line",
+      "name": "Kit Line",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Image Asset"
+        },
+        {
+          "type": "product",
+          "id": "price_product",
+          "label": "Price Product"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price Label"
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Offer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label"
+        },
+        {
+          "type": "text",
+          "id": "accent",
+          "label": "Highlighted number"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Image Asset"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    },
+    {
+      "type": "comparison",
+      "name": "Comparison",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features"
+        },
+        {
+          "type": "product",
+          "id": "price_product",
+          "label": "Price Product"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        }
+      ]
+    },
+    {
+      "type": "guide",
+      "name": "Guide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Image Asset"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Faq",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

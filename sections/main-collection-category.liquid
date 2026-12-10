@@ -1,0 +1,89 @@
+
+{{ 'component-collection-category.css' | asset_url | stylesheet_tag }}
+
+<div class="collection--category">
+  {%- if section.settings.enable_category == true -%}
+    <div class="page-width small--hide">
+      <div class="grid">
+        <div class="grid__item">
+          <div class="collection-menu">
+            {% render 'collection-menu-dekstop',
+              collection_menu_title: section.settings.collection_menu_title,
+              collection_menu: section.settings.collection_menu
+            %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="page-width">
+    <div class="collection-category--table">
+      {% render 'category-table' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection category",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_category",
+      "label": "Show collection category",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_table",
+      "label": "Category table",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "category_note",
+      "label": "Category note"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "table_column",
+      "name": "Table column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Cable Type"
+        },
+        {
+          "type": "textarea",
+          "id": "text_1",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_2",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_3",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_4",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

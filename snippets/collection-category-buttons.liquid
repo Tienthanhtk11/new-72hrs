@@ -1,0 +1,1590 @@
+{%- liquid
+  assign is_collection_hub = false
+  assign collection_hub_modifier = ''
+  assign is_gloves_collection = false
+  assign has_gloves_category_cards = false
+  assign force_emergency_kit_group = false
+  assign current_collection_title_handle = collection.title | handleize
+
+  if template.suffix == 'survival-kit-customize' or template.suffix == 'survival-kit-customize-without-banner'
+    assign force_emergency_kit_group = true
+  endif
+
+  if collection and collection.handle contains 'gloves'
+    assign is_gloves_collection = true
+  elsif template.suffix == 'gloves' or template.suffix == 'gloves-generic' or template.suffix == 'gloves-nitrile' or template.suffix == 'gloves-vinyl'
+    assign is_gloves_collection = true
+  endif
+
+  if collection.handle == 'sale' or collection.handle == 'first-aid-kit-clearance' or collection.handle == 'slightly-defective-products' or collection.handle == 'blowout-sale' or collection.handle == 'black-friday-deals'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'sale'
+  elsif template.suffix == 'first-aid-kits-sub' or collection.handle == 'home-first-aid-kit' or collection.handle == 'travel-first-aid-kits' or collection.handle == 'molle-first-aid-kit' or collection.handle == 'csa-type-1' or collection.handle == 'csa-type-2' or collection.handle == 'csa-type-3' or collection.handle == 'csa-refill-kits' or collection.handle == 'csa-first-aid-kit' or collection.handle == 'federal-type-a-b-c-d-first-aid-kits-and-supplies' or collection.handle == 'provincial-first-aid-kits-1' or collection.handle == 'pet-emergency-kit'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-kits'
+  elsif collection.handle == 'british-columbia-regulation-first-aid-kit' or collection.handle == 'alberta-regulation-first-aid-kits' or collection.handle == 'saskatchewan-regulation-first-aid-kits' or collection.handle == 'manitoba-first-aid-kit-contents-requirements' or collection.handle == 'ontario-regulation-first-aid-kit-requirements-1' or collection.handle == 'quebec-first-aid-kit-contents-requirements' or collection.handle == 'new-brunswick-regulation-first-aid-kits' or collection.handle == 'prince-edward-island-first-aid-kit-contents-requirements' or collection.handle == 'nova-scotia-regulation-first-aid-kits-1' or collection.handle == 'yukon-and-nunavut-regulation-first-aid-kits' or collection.handle == 'northwest-territories-first-aid-kit-contents-requirements' or collection.handle == 'newfoundland-and-labrador-regulation-first-aid-kits'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'provincial-first-aid-kits'
+  elsif template.suffix == 'first-aid-supplies' or collection.handle == 'first-aid-supplies' or collection.handle == 'compact-first-aid-kits' or collection.handle == 'adhesive-bandages' or collection.handle == 'antiseptics-ointments-medicated-wipes-sanitizing-products' or collection.handle == 'elastic-support-compression-bandage' or collection.handle == 'empty-first-aid-storage-options' or collection.handle == 'eye-care' or collection.handle == 'first-aid-sundries' or collection.handle == 'gauze-and-absorbent-dressings' or collection.handle == 'triangular-bandages' or collection.handle == 'ice-packs' or collection.handle == 'sanitation-and-hygiene' or collection.handle == 'adhesive-medical-tapes' or collection.handle == 'hot-and-cold-therapy' or collection.handle == 'sports-tape-and-athletic-tape'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-supplies'
+  elsif template.suffix == 'first-aid-equipment' or collection.handle == 'cpr-masks-and-cpr-barrier-devices' or collection.handle == 'blankets' or collection.handle == 'instrument' or collection.handle == 'immobilization-devices' or collection.handle == 'splints' or collection.handle == 'tourniquet-1'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'first-aid-equipment'
+  elsif collection.handle == 'camping' or collection.handle == 'camping-cot' or collection.handle == 'camping-toilet-from-72hours-ca' or collection.handle == 'utensils' or collection.handle == 'camping-shovel' or collection.handle == 'hiking-trekking' or collection.handle == 'backpack-1' or collection.handle == 'molle-bag'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'outdoor'
+  elsif template.suffix == 'by-brand'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'by-brand'
+  elsif collection.handle == 'pepper-spray' or collection.handle == 'safety-and-security-gear' or collection.handle == 'macks-ear-plugs'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'safety'
+  elsif collection.handle == 'mylar-bag-pouches' or collection.handle == 'packaging-1' or collection.handle == 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or collection.handle == 'open-end-mylar-bag' or collection.handle == 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or collection.handle == 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or collection.handle == 'oxygen-absorbers' or collection.handle == 'food-grade-bucket' or collection.handle == 'gamma-seal-lids'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'packaging'
+  elsif collection.handle == 'bird-feed' or collection.handle == 'fertilizers'
+    assign is_collection_hub = true
+    assign collection_hub_modifier = 'garden'
+  endif
+
+  if is_gloves_collection and section != blank
+    for blk in section.blocks
+      if blk.type == 'gloves_category_card'
+        assign has_gloves_category_cards = true
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if is_gloves_collection and has_gloves_category_cards -%}
+  <div class="collection-gloves-category-rows">
+    <ul class="collection_category-cards collection_category-cards--gloves no-bullets">
+      {%- for blk in section.blocks -%}
+        {%- if blk.type == 'gloves_category_card' -%}
+          {%- liquid
+            assign card_link = blk.settings.link
+            assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+            if card_link == blank and blk.settings.title != blank
+              assign card_handle = blk.settings.title | handleize
+              assign card_link = card_handle | prepend: '/collections/'
+            endif
+            assign card_coll = collections[card_handle]
+            assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+            assign card_title = blk.settings.title | default: card_coll.title
+            assign is_active = false
+            if card_handle != blank and card_handle == collection.handle
+              assign is_active = true
+            endif
+          -%}
+          <li class="collection_category-card{% if is_active %} is-active{% endif %}" {{ blk.shopify_attributes }}>
+            <a href="{{ card_link | default: '#' }}"
+               title="{{ card_title | escape }}"
+               class="collection_category-card__link">
+              <span class="collection_category-card__image">
+                {%- if card_img -%}
+                  <span class="collection_category-card__image-wrap">
+                    {{ card_img | image_url: width: 480
+                                | image_tag: loading: 'lazy', widths: '232,464,480',
+                                             class: 'collection_category-card__img',
+                                             alt: card_title | escape }}
+                  </span>
+                {%- else -%}
+                  <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </span>
+                {%- endif -%}
+              </span>
+              <span class="collection_category-card__title">{{ card_title }}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif is_gloves_collection and style == 'list' -%}
+  {%- assign selected_menu_handle = collection_menu | default: default_collection_menu -%}
+  {%- assign selected_menu = linklists[selected_menu_handle] -%}
+  {%- assign module_id = 'gloves-category-module-' | append: collection.handle -%}
+  {%- assign active_group_key = '' -%}
+
+  {%- for link in selected_menu.links -%}
+    {%- if link.links != blank and link.links.size > 0 -%}
+      {%- assign current_group_key = 'group-' | append: forloop.index -%}
+      {%- if active_group_key == blank -%}
+        {%- assign active_group_key = current_group_key -%}
+      {%- endif -%}
+      {%- if link.active or link.child_active -%}
+        {%- assign active_group_key = current_group_key -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div id="{{ module_id }}" class="gloves-category-module" data-gloves-category-module>
+    <div class="gloves-category-module__tabs" role="tablist" aria-label="Gloves category groups">
+      {%- for link in selected_menu.links -%}
+        {%- if link.links != blank and link.links.size > 0 -%}
+          {%- assign group_key = 'group-' | append: forloop.index -%}
+          {%- assign group_label = link.title -%}
+          {%- if link.title == 'By MIL' -%}
+            {%- assign group_label = 'By Thickness' -%}
+          {%- endif -%}
+          <button
+            type="button"
+            class="gloves-category-module__tab{% if active_group_key == group_key %} is-active{% endif %}"
+            data-category-tab="{{ group_key }}"
+            aria-selected="{% if active_group_key == group_key %}true{% else %}false{% endif %}"
+            aria-controls="{{ module_id }}-{{ group_key }}"
+            role="tab">
+            {{ group_label }}
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="gloves-category-module__panels">
+      {%- for link in selected_menu.links -%}
+        {%- if link.links != blank and link.links.size > 0 -%}
+          {%- assign group_key = 'group-' | append: forloop.index -%}
+          <div
+            id="{{ module_id }}-{{ group_key }}"
+            class="gloves-category-module__panel{% if active_group_key == group_key %} is-active{% endif %}"
+            data-category-panel="{{ group_key }}"
+            role="tabpanel">
+            <div class="gloves-category-module__cards">
+              {%- for childlink in link.links -%}
+                {%- assign collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last -%}
+                {%- assign child_collection = collections[collection_handle] -%}
+                {%- assign card_icon = child_collection.metafields.collection.icon -%}
+                {%- assign card_title = childlink.title | replace: ' Nitrile Gloves', '' | replace: ' Gloves', '' -%}
+                {%- assign card_alt = childlink.title | escape -%}
+                <a href="{{ childlink.url }}" class="gloves-category-module__card{% if childlink.active %} is-active{% endif %}">
+                  <span class="gloves-category-module__card-media">
+                    {%- if card_icon != blank -%}
+                      <img
+                        src="{{ card_icon | file_url }}"
+                        alt="{{ card_icon.alt | default: card_alt }}"
+                        class="gloves-category-module__card-image"
+                        loading="lazy">
+                    {%- else -%}
+                      <span class="gloves-category-module__card-placeholder">{{ card_title | slice: 0 }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="gloves-category-module__card-title">{{ card_title }}</span>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var module = document.getElementById({{ module_id | json }});
+      if (!module || module.dataset.categoryReady === 'true') return;
+      module.dataset.categoryReady = 'true';
+
+      var tabs = module.querySelectorAll('[data-category-tab]');
+      var panels = module.querySelectorAll('[data-category-panel]');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-category-tab');
+
+          tabs.forEach(function (item) {
+            var isActive = item === tab;
+            item.classList.toggle('is-active', isActive);
+            item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+
+          panels.forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.getAttribute('data-category-panel') === target);
+          });
+        });
+      });
+    })();
+  </script>
+{%- elsif is_gloves_collection -%}
+  <div class="collection-gloves-category-rows">
+    <ul class="collection_category-cards collection_category-cards--gloves no-bullets">
+      {%- if collection_menu != blank -%}
+        {%- for link in linklists[collection_menu].links -%}
+          {%- liquid
+            assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+            assign card_coll = collections[card_handle]
+            assign card_title = link.title | replace: ' Gloves', ''
+            assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+            assign is_active = false
+            if link.active or link.child_active or card_handle == collection.handle
+              assign is_active = true
+            endif
+          -%}
+          <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+            <a href="{{ link.url }}"
+               title="{{ link.title | escape }}"
+               class="collection_category-card__link">
+              <span class="collection_category-card__image">
+                {%- if card_img -%}
+                  <span class="collection_category-card__image-wrap">
+                    {{ card_img | image_url: width: 480
+                                | image_tag: loading: 'lazy', widths: '232,464,480',
+                                             class: 'collection_category-card__img',
+                                             alt: link.title | escape }}
+                  </span>
+                {%- else -%}
+                  <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </span>
+                {%- endif -%}
+              </span>
+              <span class="collection_category-card__title">{{ card_title }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- elsif default_collection_menu != blank -%}
+        {%- for link in linklists[default_collection_menu].links -%}
+          {%- if link.active or link.child_active -%}
+            {%- for childlink in link.links -%}
+              {%- liquid
+                assign card_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+                assign card_coll = collections[card_handle]
+                assign card_title = childlink.title | replace: ' Gloves', ''
+                assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+                assign is_active = false
+                if childlink.active or card_handle == collection.handle
+                  assign is_active = true
+                endif
+              -%}
+              <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+                <a href="{{ childlink.url }}"
+                   title="{{ childlink.title | escape }}"
+                   class="collection_category-card__link">
+                  <span class="collection_category-card__image">
+                    {%- if card_img -%}
+                      <span class="collection_category-card__image-wrap">
+                        {{ card_img | image_url: width: 480
+                                    | image_tag: loading: 'lazy', widths: '232,464,480',
+                                                 class: 'collection_category-card__img',
+                                                 alt: childlink.title | escape }}
+                      </span>
+                    {%- else -%}
+                      <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                  <span class="collection_category-card__title">{{ card_title }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif template.suffix == 'food' -%}
+  {%- comment -%}
+    Editable food category cards. Each card = one "Food category card" block in
+    the section (Theme customizer -> Main collection). The currently-viewed
+    collection is auto-highlighted.
+  {%- endcomment -%}
+  {%- assign has_food_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'food_category_card' -%}
+      {%- assign has_food_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if has_food_card -%}
+    <div class="collection-food-category-rows">
+      <ul class="collection_category-cards collection_category-cards--row1 no-bullets">
+        {%- assign food_card_index = 0 -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'food_category_card' -%}
+            {%- assign food_card_index = food_card_index | plus: 1 -%}
+            {%- if food_card_index <= 6 -%}
+              {%- liquid
+                assign card_link = blk.settings.link
+                assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                if card_link == blank and blk.settings.title != blank
+                  assign card_handle = blk.settings.title | handleize
+                  assign card_link = card_handle | prepend: '/collections/'
+                endif
+                assign card_coll = collections[card_handle]
+                assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+                assign is_active = false
+                if card_handle != blank and card_handle == collection.handle
+                  assign is_active = true
+                endif
+              -%}
+              <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                  {{ blk.shopify_attributes }}>
+                <a href="{{ card_link | default: '#' }}"
+                   title="{{ blk.settings.title | escape }}"
+                   class="collection_category-card__link">
+                  <span class="collection_category-card__image">
+                    {%- if card_img -%}
+                      <span class="collection_category-card__image-wrap">
+                        {{ card_img | image_url: width: 440
+                                    | image_tag: loading: 'lazy', widths: '220,440',
+                                                 class: 'collection_category-card__img',
+                                                 alt: blk.settings.title | escape }}
+                      </span>
+                    {%- else -%}
+                      <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                  <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <ul class="collection_category-cards collection_category-cards--row2 no-bullets">
+        {%- assign food_card_index = 0 -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'food_category_card' -%}
+            {%- assign food_card_index = food_card_index | plus: 1 -%}
+            {%- if food_card_index > 6 -%}
+              {%- liquid
+                assign card_link = blk.settings.link
+                assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                if card_link == blank and blk.settings.title != blank
+                  assign card_handle = blk.settings.title | handleize
+                  assign card_link = card_handle | prepend: '/collections/'
+                endif
+                assign card_coll = collections[card_handle]
+                assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+                assign is_active = false
+                if card_handle != blank and card_handle == collection.handle
+                  assign is_active = true
+                endif
+              -%}
+              <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                  {{ blk.shopify_attributes }}>
+                <a href="{{ card_link | default: '#' }}"
+                   title="{{ blk.settings.title | escape }}"
+                   class="collection_category-card__link">
+                  <span class="collection_category-card__image">
+                    {%- if card_img -%}
+                      <span class="collection_category-card__image-wrap">
+                        {{ card_img | image_url: width: 440
+                                    | image_tag: loading: 'lazy', widths: '220,440',
+                                                 class: 'collection_category-card__img',
+                                                 alt: blk.settings.title | escape }}
+                      </span>
+                    {%- else -%}
+                      <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                  <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- elsif is_collection_hub and collection_hub_modifier == 'sale' -%}
+  {%- comment -%}
+    Editable sale category cards. Each card = one "Sale category card" block in
+    the section (Theme customizer → Main collection). Per card you can set:
+      - Image (leave blank to auto-use the linked collection's image)
+      - Title
+      - Link (the card navigates here on click)
+    Fallback: linklist "Sale" if no blocks configured.
+  {%- endcomment -%}
+  {%- assign has_sale_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'sale_category_card' -%}
+      {%- assign has_sale_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="collection-sale-category-rows">
+    <ul class="collection_category-cards collection_category-cards--sale no-bullets">
+      {%- if has_sale_card -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'sale_category_card' -%}
+            {%- liquid
+              assign card_link = blk.settings.link
+              assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+              if card_link == blank and blk.settings.title != blank
+                assign card_handle = blk.settings.title | handleize
+                assign card_link = card_handle | prepend: '/collections/'
+              endif
+              assign card_coll = collections[card_handle]
+              assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if card_handle != blank and card_handle == collection.handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                {{ blk.shopify_attributes }}>
+              <a href="{{ card_link | default: '#' }}"
+                 title="{{ blk.settings.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 480
+                                  | image_tag: loading: 'lazy', widths: '232,464,480',
+                                               class: 'collection_category-card__img',
+                                               alt: blk.settings.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign hub_menu = linklists['Sale'] | default: linklists['sale'] -%}
+        {%- if hub_menu.links.size > 0 -%}
+          {%- for link in hub_menu.links -%}
+            {%- liquid
+              assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign card_coll = collections[card_handle]
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if link.active or link.child_active
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ link.url | default: '#' }}"
+                 title="{{ link.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 480
+                                  | image_tag: loading: 'lazy', widths: '232,464,480',
+                                               class: 'collection_category-card__img',
+                                               alt: link.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ link.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'first-aid-kits' -%}
+  {%- comment -%}
+    Editable first aid kits category cards. Each card = one "FAK category card"
+    block in the section (Theme customizer → Main collection). Use "Show with"
+    to place a card in the Home/Travel/Molle row or the CSA/Federal/Provincial row.
+  {%- endcomment -%}
+  {%- liquid
+    assign fak_workplace_handles = 'csa-type-1,csa-type-2,csa-type-3,csa-refill-kits,federal-type-a-b-c-d-first-aid-kits-and-supplies,provincial-first-aid-kits-1'
+    assign fak_workplace_lookup = fak_workplace_handles | prepend: ',' | append: ','
+    assign fak_personal_handles = 'home-first-aid-kit,travel-first-aid-kits,molle-first-aid-kit,tick-kit'
+    assign fak_personal_lookup = ',home-first-aid-kit,travel-first-aid-kits,molle-first-aid-kit,tick-kit,tick-kit-2,'
+    assign current_fak_lookup = collection.handle | prepend: ',' | append: ','
+    assign has_fak_card = false
+    assign current_fak_group = ''
+
+    for blk in section.blocks
+      if blk.type == 'fak_category_card'
+        assign has_fak_card = true
+        assign block_handle = blk.settings.link | split: '?' | first | split: '#' | first | split: '/' | last
+        if block_handle == blank and blk.settings.title != blank
+          assign block_handle = blk.settings.title | handleize
+        endif
+        assign block_group = blk.settings.group
+        if block_group == blank or block_group == 'auto'
+          assign block_handle_lookup = block_handle | prepend: ',' | append: ','
+          if fak_workplace_lookup contains block_handle_lookup
+            assign block_group = 'workplace'
+          else
+            assign block_group = 'personal'
+          endif
+        endif
+        if block_handle == collection.handle
+          assign current_fak_group = block_group
+        endif
+        if collection.handle == 'tick-kit' or collection.handle == 'tick-kit-2'
+          if block_handle == 'tick-kit' or block_handle == 'tick-kit-2'
+            assign current_fak_group = block_group
+          endif
+        endif
+      endif
+    endfor
+
+    if current_fak_group == blank
+      if fak_personal_lookup contains current_fak_lookup
+        assign current_fak_group = 'personal'
+      else
+        assign current_fak_group = 'workplace'
+      endif
+    endif
+  -%}
+
+  <div class="collection-first-aid-kits-category-rows">
+    <ul class="collection_category-cards collection_category-cards--first-aid-kits no-bullets">
+      {%- if has_fak_card -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'fak_category_card' -%}
+            {%- liquid
+              assign card_link = blk.settings.link
+              assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+              if card_link == blank and blk.settings.title != blank
+                assign card_handle = blk.settings.title | handleize
+                assign card_link = card_handle | prepend: '/collections/'
+              endif
+              assign card_group = blk.settings.group
+              if card_group == blank or card_group == 'auto'
+                assign card_handle_lookup = card_handle | prepend: ',' | append: ','
+                if fak_workplace_lookup contains card_handle_lookup
+                  assign card_group = 'workplace'
+                else
+                  assign card_group = 'personal'
+                endif
+              endif
+            -%}
+            {%- if card_group == current_fak_group -%}
+              {%- liquid
+                assign card_coll = collections[card_handle]
+                assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+                assign card_title = blk.settings.title | default: card_coll.title
+                assign is_active = false
+                if card_handle != blank and card_handle == collection.handle
+                  assign is_active = true
+                endif
+                if card_handle == 'tick-kit' or card_handle == 'tick-kit-2'
+                  if collection.handle == 'tick-kit' or collection.handle == 'tick-kit-2'
+                    assign is_active = true
+                  endif
+                endif
+              -%}
+              <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                  {{ blk.shopify_attributes }}>
+                <a href="{{ card_link | default: '#' }}"
+                   title="{{ card_title | escape }}"
+                   class="collection_category-card__link">
+                  <span class="collection_category-card__image">
+                    {%- if card_img -%}
+                      <span class="collection_category-card__image-wrap">
+                        {{ card_img | image_url: width: 440
+                                    | image_tag: loading: 'lazy', widths: '220,440',
+                                                 class: 'collection_category-card__img',
+                                                 alt: card_title | escape }}
+                      </span>
+                    {%- else -%}
+                      <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                  <span class="collection_category-card__title">{{ card_title }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- liquid
+          if current_fak_group == 'personal'
+            assign fak_handles = fak_personal_handles | split: ','
+            assign fak_labels = 'Home First Aid Kits,Travel First Aid Kits,Molle Trauma Kits,Tick Kit' | split: ','
+          else
+            assign fak_handles = fak_workplace_handles | split: ','
+            assign fak_labels = 'CSA Type 1,CSA Type 2,CSA Type 3,CSA Refill Kits,Federal First Aid Kits,Provincial First Aid Kits' | split: ','
+          endif
+        -%}
+        {%- for card_handle in fak_handles -%}
+          {%- liquid
+            assign card_title = fak_labels[forloop.index0]
+            assign card_link = card_handle | prepend: '/collections/'
+            assign card_coll = collections[card_handle]
+            assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+            assign is_active = false
+            if card_handle != blank and card_handle == collection.handle
+              assign is_active = true
+            endif
+          -%}
+          {%- if card_coll != blank or card_handle == 'tick-kit' or card_handle == 'tick-kit-2' -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ card_link | default: '#' }}"
+                 title="{{ card_title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: card_title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ card_title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'provincial-first-aid-kits' -%}
+  {%- comment -%}
+    Editable provincial first aid kits category cards. Each card = one "PFAK category card"
+    block in the section (Theme customizer → Main collection).
+    Fallback: linklist "Provincial First Aid Kits" / "provincial-first-aid-kits" if no blocks configured.
+  {%- endcomment -%}
+  {%- assign has_pfak_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'pfak_category_card' -%}
+      {%- assign has_pfak_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <brand-category-slider class="collection-by-brand-category-slider">
+    <div class="collection-by-brand-category-slider__inner">
+      <div class="swiper collection-by-brand-category-slider__swiper">
+        <ul class="swiper-wrapper collection_category-cards collection_category-cards--provincial-first-aid-kits no-bullets">
+          {%- if has_pfak_card -%}
+            {%- for blk in section.blocks -%}
+              {%- if blk.type == 'pfak_category_card' -%}
+                {%- liquid
+                  assign card_link = blk.settings.link
+                  assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                  if card_link == blank and blk.settings.title != blank
+                    assign card_handle = blk.settings.title | handleize
+                    assign card_link = card_handle | prepend: '/collections/'
+                  endif
+                  assign card_coll = collections[card_handle]
+                  assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+                  assign is_active = false
+                  if card_handle != blank and card_handle == collection.handle
+                    assign is_active = true
+                  endif
+                -%}
+                <li class="swiper-slide collection_category-card{% if is_active %} is-active{% endif %}"
+                    {{ blk.shopify_attributes }}>
+                  <a href="{{ card_link | default: '#' }}"
+                     title="{{ blk.settings.title | escape }}"
+                     class="collection_category-card__link">
+                    <span class="collection_category-card__image">
+                      {%- if card_img -%}
+                        <span class="collection_category-card__image-wrap">
+                          {{ card_img | image_url: width: 384
+                                      | image_tag: loading: 'lazy', widths: '192,384',
+                                                   class: 'collection_category-card__img',
+                                                   alt: blk.settings.title | escape }}
+                        </span>
+                      {%- else -%}
+                        <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        </span>
+                      {%- endif -%}
+                    </span>
+                    <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign hub_menu = linklists['Provincial First Aid Kits'] | default: linklists['provincial-first-aid-kits'] -%}
+            {%- if hub_menu.links.size > 0 -%}
+              {%- for link in hub_menu.links -%}
+                {%- liquid
+                  assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+                  assign card_coll = collections[card_handle]
+                  assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+                  assign is_active = false
+                  if link.active or link.child_active
+                    assign is_active = true
+                  endif
+                -%}
+                <li class="swiper-slide collection_category-card{% if is_active %} is-active{% endif %}">
+                  <a href="{{ link.url | default: '#' }}"
+                     title="{{ link.title | escape }}"
+                     class="collection_category-card__link">
+                    <span class="collection_category-card__image">
+                      {%- if card_img -%}
+                        <span class="collection_category-card__image-wrap">
+                          {{ card_img | image_url: width: 384
+                                      | image_tag: loading: 'lazy', widths: '192,384',
+                                                   class: 'collection_category-card__img',
+                                                   alt: link.title | escape }}
+                        </span>
+                      {%- else -%}
+                        <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        </span>
+                      {%- endif -%}
+                    </span>
+                    <span class="collection_category-card__title">{{ link.title }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+        </ul>
+      </div>
+      <button type="button"
+              class="collection-by-brand-category-slider__nav collection-by-brand-category-slider__nav--prev"
+              data-brand-slider-prev
+              aria-label="Previous categories">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.5 2.5L4 6l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button"
+              class="collection-by-brand-category-slider__nav collection-by-brand-category-slider__nav--next"
+              data-brand-slider-next
+              aria-label="Next categories">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </brand-category-slider>
+{%- elsif is_collection_hub and collection_hub_modifier == 'first-aid-supplies' -%}
+  {%- comment -%}
+    Editable first aid supplies category cards. Each card = one "FAS category card"
+    block in the section (Theme customizer → Main collection).
+    Fallback: linklist "First Aid Supplies" / "first-aid-supplies" if no blocks configured.
+  {%- endcomment -%}
+  {%- assign has_fas_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'fas_category_card' -%}
+      {%- assign has_fas_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="collection-first-aid-supplies-category-rows collection-provincial-first-aid-kits-category-rows">
+    <ul class="collection_category-cards collection_category-cards--first-aid-supplies collection_category-cards--provincial-first-aid-kits no-bullets">
+      {%- if has_fas_card -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'fas_category_card' -%}
+            {%- liquid
+              assign card_link = blk.settings.link
+              assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+              if card_link == blank and blk.settings.title != blank
+                assign card_handle = blk.settings.title | handleize
+                assign card_link = card_handle | prepend: '/collections/'
+              endif
+              assign card_coll = collections[card_handle]
+              assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if card_handle != blank and card_handle == collection.handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                {{ blk.shopify_attributes }}>
+              <a href="{{ card_link | default: '#' }}"
+                 title="{{ blk.settings.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: blk.settings.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign allowed_fas_handles = '|alcohol-prep-pads|ice-packs|antiseptics-ointments-medicated-wipes-sanitizing-products|gauze-and-absorbent-dressings|elastic-support-compression-bandage|triangular-bandages|adhesive-medical-tapes|sports-tape-and-athletic-tape|empty-first-aid-storage-options|' -%}
+        {%- assign hub_menu = linklists['First Aid Supplies'] | default: linklists['first-aid-supplies'] -%}
+        {%- if hub_menu.links.size > 0 -%}
+          {%- for link in hub_menu.links -%}
+            {%- liquid
+              assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign card_handle_key = card_handle | prepend: '|' | append: '|'
+              unless allowed_fas_handles contains card_handle_key
+                continue
+              endunless
+              assign card_coll = collections[card_handle]
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if link.active or link.child_active
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ link.url | default: '#' }}"
+                 title="{{ link.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: link.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ link.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'first-aid-equipment' -%}
+  {%- comment -%}
+    Editable first aid equipment category cards. Each card = one "FAE category card"
+    block in the section (Theme customizer → Main collection).
+    Fallback: linklist "First Aid Equipment" / "first-aid-equipment" if no blocks configured.
+  {%- endcomment -%}
+  {%- assign has_fae_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'fae_category_card' -%}
+      {%- assign has_fae_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="collection-first-aid-equipment-category-rows collection-provincial-first-aid-kits-category-rows">
+    <ul class="collection_category-cards collection_category-cards--first-aid-equipment collection_category-cards--provincial-first-aid-kits no-bullets">
+      {%- if has_fae_card -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'fae_category_card' -%}
+            {%- liquid
+              assign card_link = blk.settings.link
+              assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+              if card_link == blank and blk.settings.title != blank
+                assign card_handle = blk.settings.title | handleize
+                assign card_link = card_handle | prepend: '/collections/'
+              endif
+              assign card_coll = collections[card_handle]
+              assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if card_handle != blank and card_handle == collection.handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                {{ blk.shopify_attributes }}>
+              <a href="{{ card_link | default: '#' }}"
+                 title="{{ blk.settings.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: blk.settings.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign allowed_fae_handles = '|instrument|immobilization-devices|splints|tourniquet-1|' -%}
+        {%- assign hub_menu = linklists['First Aid Equipment'] | default: linklists['first-aid-equipment'] -%}
+        {%- if hub_menu.links.size > 0 -%}
+          {%- for link in hub_menu.links -%}
+            {%- liquid
+              assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign card_handle_key = card_handle | prepend: '|' | append: '|'
+              unless allowed_fae_handles contains card_handle_key
+                continue
+              endunless
+              assign card_coll = collections[card_handle]
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if link.active or link.child_active
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ link.url | default: '#' }}"
+                 title="{{ link.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: link.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ link.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'outdoor' -%}
+  {%- comment -%}
+    Editable outdoor category cards. Each card = one "Outdoor category card" block in
+    the section (Theme customizer → Main collection). Per card you can set:
+      - Image (leave blank to auto-use the linked collection's image)
+      - Title
+      - Link (the card navigates here on click)
+    Fallback: linklist "Outdoor" if no blocks configured.
+  {%- endcomment -%}
+  {%- assign has_outdoor_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'outdoor_category_card' -%}
+      {%- assign has_outdoor_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="collection-outdoor-category-rows">
+    <ul class="collection_category-cards collection_category-cards--outdoor no-bullets">
+      {%- if has_outdoor_card -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'outdoor_category_card' -%}
+            {%- liquid
+              assign card_link = blk.settings.link
+              assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+              if card_link == blank and blk.settings.title != blank
+                assign card_handle = blk.settings.title | handleize
+                assign card_link = card_handle | prepend: '/collections/'
+              endif
+              assign card_coll = collections[card_handle]
+              assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if card_handle != blank and card_handle == collection.handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                {{ blk.shopify_attributes }}>
+              <a href="{{ card_link | default: '#' }}"
+                 title="{{ blk.settings.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: blk.settings.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign hub_menu = linklists['Outdoor'] | default: linklists['outdoor'] -%}
+        {%- if hub_menu.links.size > 0 -%}
+          {%- for link in hub_menu.links -%}
+            {%- liquid
+              assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign card_coll = collections[card_handle]
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if link.active or link.child_active
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ link.url | default: '#' }}"
+                 title="{{ link.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: link.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ link.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'garden' -%}
+  {%- assign has_garden_card = false -%}
+  {%- for blk in section.blocks -%}
+    {%- if blk.type == 'garden_category_card' -%}
+      {%- assign has_garden_card = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="collection-garden-category-rows">
+    <ul class="collection_category-cards collection_category-cards--garden no-bullets">
+      {%- if has_garden_card -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'garden_category_card' -%}
+            {%- liquid
+              assign card_link = blk.settings.link
+              assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+              if card_link == blank and blk.settings.title != blank
+                assign card_handle = blk.settings.title | handleize
+                assign card_link = card_handle | prepend: '/collections/'
+              endif
+              assign card_coll = collections[card_handle]
+              assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if card_handle != blank and card_handle == collection.handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}"
+                {{ blk.shopify_attributes }}>
+              <a href="{{ card_link | default: '#' }}"
+                 title="{{ blk.settings.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: blk.settings.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ blk.settings.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign garden_hub_handles = 'fertilizers|bird-feed' | split: '|' -%}
+        {%- for handle in garden_hub_handles -%}
+          {%- assign card_coll = collections[handle] -%}
+          {%- if card_coll != blank -%}
+            {%- liquid
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if collection.handle == handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ card_coll.url }}"
+                 title="{{ card_coll.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 440
+                                  | image_tag: loading: 'lazy', widths: '220,440',
+                                               class: 'collection_category-card__img',
+                                               alt: card_coll.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ card_coll.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- elsif is_collection_hub and collection_hub_modifier == 'by-brand' -%}
+  {%- liquid
+    assign has_brand_category_card = false
+    assign slider_block_type = ''
+
+    for blk in section.blocks
+      if blk.type == 'brand_category_card'
+        assign has_brand_category_card = true
+      endif
+    endfor
+
+    if has_brand_category_card
+      assign slider_block_type = 'brand_category_card'
+    endif
+
+    assign current_handle_token = collection.handle | prepend: '|' | append: '|'
+    assign wise_family_handles = '|wise-food-storage|wise-grab-and-go-kits|wise-long-term-food-kits|wise-freeze-dried-fruits|wise-freeze-dried-vegetables|wise-freeze-dried-meat|readywise-10-can|'
+    assign mountain_house_family_handles = '|mountain-house|mountain-house-pouches-1|mountain-house-long-term-food-pouches|mountain-house-10-cans|mountain-house-10-cans-lunch-dinner-entrees|'
+
+    assign fallback_handles = '72hours-1|mre-star|wise-food-storage|mountain-house|datrex|s-o-s|lifestraw|berkey-water-filter-system' | split: '|'
+  -%}
+
+  <brand-category-slider class="collection-by-brand-category-slider">
+    <div class="collection-by-brand-category-slider__inner">
+      <div class="swiper collection-by-brand-category-slider__swiper">
+        <ul class="swiper-wrapper collection_category-cards collection_category-cards--{{ collection_hub_modifier }} no-bullets">
+          {%- if slider_block_type != blank -%}
+            {%- for blk in section.blocks -%}
+              {%- if blk.type == slider_block_type -%}
+                {%- liquid
+                  assign card_coll = blk.settings.collection
+                  assign card_handle = ''
+                  assign card_link = ''
+                  if card_coll != blank
+                    assign card_handle = card_coll.handle
+                    assign card_link = card_coll.url
+                  endif
+                  if card_link == blank
+                    assign card_link = blk.settings.link
+                  endif
+                  if card_handle == blank and card_link != blank
+                    assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                    if card_coll == blank
+                      assign card_coll = collections[card_handle]
+                    endif
+                  endif
+                  if card_link == blank and card_coll != blank
+                    assign card_link = card_coll.url
+                  endif
+                  assign card_title = blk.settings.title
+                  if card_title == blank and card_coll != blank
+                    assign card_title = card_coll.title
+                  endif
+                  assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+                  assign is_active = false
+                  if card_handle != blank and card_handle == collection.handle
+                    assign is_active = true
+                  endif
+                  if card_handle == 'wise-food-storage' and wise_family_handles contains current_handle_token
+                    assign is_active = true
+                  endif
+                  if card_handle == 'mountain-house' and mountain_house_family_handles contains current_handle_token
+                    assign is_active = true
+                  endif
+                -%}
+                {%- if card_link != blank and card_title != blank -%}
+                  <li class="swiper-slide collection_category-card{% if is_active %} is-active{% endif %}" {{ blk.shopify_attributes }}>
+                    <a href="{{ card_link }}"
+                       title="{{ card_title | escape }}"
+                       class="collection_category-card__link">
+                      <span class="collection_category-card__image">
+                        {%- if card_img -%}
+                          <span class="collection_category-card__image-wrap">
+                            {{ card_img | image_url: width: 384
+                                        | image_tag: loading: 'lazy', widths: '192,384',
+                                                     class: 'collection_category-card__img',
+                                                     alt: card_title | escape }}
+                          </span>
+                        {%- else -%}
+                          <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                          </span>
+                        {%- endif -%}
+                      </span>
+                      <span class="collection_category-card__title">{{ card_title }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for handle in fallback_handles -%}
+              {%- assign card_coll = collections[handle] -%}
+              {%- if card_coll != blank -%}
+                {%- liquid
+                  assign card_title = card_coll.title
+                  assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+                  assign is_active = false
+                  if collection.handle == handle
+                    assign is_active = true
+                  endif
+                  if handle == 'wise-food-storage' and wise_family_handles contains current_handle_token
+                    assign is_active = true
+                  endif
+                  if handle == 'mountain-house' and mountain_house_family_handles contains current_handle_token
+                    assign is_active = true
+                  endif
+                -%}
+                <li class="swiper-slide collection_category-card{% if is_active %} is-active{% endif %}">
+                  <a href="{{ card_coll.url }}"
+                     title="{{ card_title | escape }}"
+                     class="collection_category-card__link">
+                    <span class="collection_category-card__image">
+                      {%- if card_img -%}
+                        <span class="collection_category-card__image-wrap">
+                          {{ card_img | image_url: width: 384
+                                      | image_tag: loading: 'lazy', widths: '192,384',
+                                                   class: 'collection_category-card__img',
+                                                   alt: card_title | escape }}
+                        </span>
+                      {%- else -%}
+                        <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        </span>
+                      {%- endif -%}
+                    </span>
+                    <span class="collection_category-card__title">{{ card_title }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+      <button type="button"
+              class="collection-by-brand-category-slider__nav collection-by-brand-category-slider__nav--prev"
+              data-brand-slider-prev
+              aria-label="Previous categories">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.5 2.5L4 6l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button"
+              class="collection-by-brand-category-slider__nav collection-by-brand-category-slider__nav--next"
+              data-brand-slider-next
+              aria-label="Next categories">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+  </div>
+</brand-category-slider>
+{%- elsif is_collection_hub and collection_hub_modifier == 'safety' or is_collection_hub and collection_hub_modifier == 'packaging' -%}
+  {%- liquid
+    assign has_hub_cards = false
+    for blk in section.blocks
+      if blk.type == 'hub_category_card' and blk.settings.hub == collection_hub_modifier
+        assign has_hub_cards = true
+        break
+      endif
+    endfor
+  -%}
+  <div class="collection-{{ collection_hub_modifier }}-category-rows">
+    <ul class="collection_category-cards collection_category-cards--{{ collection_hub_modifier }} no-bullets">
+      {%- if has_hub_cards -%}
+        {%- for blk in section.blocks -%}
+          {%- if blk.type == 'hub_category_card' and blk.settings.hub == collection_hub_modifier -%}
+            {%- liquid
+              assign card_coll = blk.settings.collection
+              assign card_handle = ''
+              assign card_link = blk.settings.link
+              if card_coll != blank
+                assign card_handle = card_coll.handle
+                if card_link == blank
+                  assign card_link = card_coll.url
+                endif
+              endif
+              if card_handle == blank and card_link != blank
+                assign card_handle = card_link | split: '?' | first | split: '#' | first | split: '/' | last
+                if card_coll == blank
+                  assign card_coll = collections[card_handle]
+                endif
+              endif
+              if card_link == blank and card_coll != blank
+                assign card_link = card_coll.url
+              endif
+              assign card_title = blk.settings.title
+              if card_title == blank and card_coll != blank
+                assign card_title = card_coll.title
+              endif
+              assign card_img = blk.settings.image | default: card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if card_handle != blank and card_handle == collection.handle
+                assign is_active = true
+              endif
+              if blk.settings.additional_active_handles != blank
+                assign extra_handles = blk.settings.additional_active_handles | split: ','
+                for extra_handle in extra_handles
+                  assign extra_handle_trim = extra_handle | strip
+                  if extra_handle_trim != blank and collection.handle == extra_handle_trim
+                    assign is_active = true
+                  endif
+                endfor
+              endif
+            -%}
+            {%- if card_link != blank and card_title != blank -%}
+              <li class="collection_category-card{% if is_active %} is-active{% endif %}" {{ blk.shopify_attributes }}>
+                <a href="{{ card_link }}"
+                   title="{{ card_title | escape }}"
+                   class="collection_category-card__link">
+                  <span class="collection_category-card__image">
+                    {%- if card_img -%}
+                      <span class="collection_category-card__image-wrap">
+                        {{ card_img | image_url: width: 384
+                                    | image_tag: loading: 'lazy', widths: '192,384',
+                                                 class: 'collection_category-card__img',
+                                                 alt: card_title | escape }}
+                      </span>
+                    {%- else -%}
+                      <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                  <span class="collection_category-card__title">{{ card_title }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif collection_hub_modifier == 'safety' -%}
+        {%- assign hub_menu = linklists['safety-supplies'] -%}
+        {%- if hub_menu.links.size > 0 -%}
+          {%- for link in hub_menu.links -%}
+            {%- liquid
+              assign card_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign card_coll = collections[card_handle]
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if link.active or link.child_active
+                assign is_active = true
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ link.url | default: '#' }}"
+                 title="{{ link.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 384
+                                  | image_tag: loading: 'lazy', widths: '192,384',
+                                               class: 'collection_category-card__img',
+                                               alt: link.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ link.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- elsif collection_hub_modifier == 'packaging' -%}
+        {%- assign hub_handles = 'mylar-bag-pouches|food-grade-bucket|gamma-seal-lids' | split: '|' -%}
+        {%- for handle in hub_handles -%}
+          {%- assign card_coll = collections[handle] -%}
+          {%- if card_coll != blank -%}
+            {%- liquid
+              assign card_img = card_coll.image | default: card_coll.products.first.featured_image
+              assign is_active = false
+              if collection.handle == handle
+                assign is_active = true
+              elsif handle == 'mylar-bag-pouches'
+                if collection.handle == 'packaging-1' or collection.handle == 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or collection.handle == 'open-end-mylar-bag' or collection.handle == 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or collection.handle == 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or collection.handle == 'oxygen-absorbers'
+                  assign is_active = true
+                endif
+              endif
+            -%}
+            <li class="collection_category-card{% if is_active %} is-active{% endif %}">
+              <a href="{{ card_coll.url }}"
+                 title="{{ card_coll.title | escape }}"
+                 class="collection_category-card__link">
+                <span class="collection_category-card__image">
+                  {%- if card_img -%}
+                    <span class="collection_category-card__image-wrap">
+                      {{ card_img | image_url: width: 384
+                                  | image_tag: loading: 'lazy', widths: '192,384',
+                                               class: 'collection_category-card__img',
+                                               alt: card_coll.title | escape }}
+                    </span>
+                  {%- else -%}
+                    <span class="collection_category-card__image-wrap collection_category-card__image-wrap--placeholder">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="collection_category-card__title">{{ card_coll.title }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- else -%}
+<div class="collection_category-buttons">
+  {% if style == 'list' %}
+    <div class="category-links-list">
+    {% assign selected_menu_handle = collection_menu | default: default_collection_menu %}
+    {% assign selected_menu = linklists[selected_menu_handle] %}
+    
+    {% if selected_menu.levels == 3 %}
+    {% elsif selected_menu.levels == 2 %}
+    {% elsif selected_menu.levels == 1 %}
+    {% elsif selected_menu.levels == 0 %}
+    {% endif %}
+
+  {%- for link in selected_menu.links -%}
+    <div class="category-links-list-col">
+    {% if link.url == '#' %}
+      <h3 class="category_button category-links-list__title {% if link.active or link.child_active %} category-links-list__active{% endif %}">
+        {{ link.title }}
+      </h3>
+    {% else %}
+      <a href="{{ link.url }}" class="category-links-list__link {% if link.active %} category-links-list__active{% endif %}">
+        {{- link.title -}}
+      </a>
+    {% endif %}
+    {% for childlink in link.links %}
+      {% liquid
+        assign child_title_handle = childlink.title | handleize
+        assign child_collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+        if child_title_handle == 'tick-kit' or child_collection_handle == 'tick-kit' or child_collection_handle == 'tick-kit-2'
+          continue
+        endif
+      %}
+      <a href="{{ childlink.url }}" class="category-links-list__link {% if childlink.active %} category-links-list__active{% endif %}">
+        {{- childlink.title -}}
+      </a>
+    {% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+  
+  {% else %}
+  {% if collection_menu != blank %}
+  <ul class="category_button-childs no-bullets">
+      {% for link in linklists[collection_menu].links %}
+          {% liquid
+              assign collection_handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign link_title_handle = link.title | handleize
+              if link_title_handle == 'tick-kit' or collection_handle == 'tick-kit' or collection_handle == 'tick-kit-2'
+                  continue
+              endif
+          %}
+          <li>
+              <a title="{{ link.title }}" href="{{ link.url }}" class="category_button{% if collections[collection_handle].metafields.collection.icon != blank %} category_icon-wrap{% endif %}{% if link.active %} category_button-active{% endif %}">
+                  {% if collections[collection_handle].metafields.collection.icon != blank %}
+                      <span class="category_icon"><img src="{{ collections[collection_handle].metafields.collection.icon | file_url }}" alt="{{ collections[collection_handle].metafields.collection.icon.alt }}"></span>
+                  {% endif %}
+                  {{ link.title }}
+              </a>
+          </li>              
+      {% endfor %}
+    </ul>
+    {% elsif default_collection_menu != blank  %}
+      {% for link in linklists[default_collection_menu].links %}
+          {% liquid
+              assign grandChild_active = false
+              assign is_emergency_kit_group = false
+              assign show_default_menu_group = false
+
+              for childlink in link.links
+                  assign child_collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+                  if childlink.child_active
+                      assign grandChild_active = true
+                  endif
+                  if child_collection_handle == 'emergency-kit'
+                      assign is_emergency_kit_group = true
+                  endif
+              endfor
+
+              if link.active or link.child_active
+                  assign show_default_menu_group = true
+              elsif force_emergency_kit_group and is_emergency_kit_group
+                  assign show_default_menu_group = true
+              endif
+          %}
+          {% if show_default_menu_group %}
+              <ul class="category_button-childs no-bullets">
+                  {% for childlink in link.links %}
+                      {% liquid
+                          assign collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+                          assign child_title_handle = childlink.title | handleize
+                          assign child_is_active = childlink.active
+                          assign child_url = childlink.url
+
+                          if child_title_handle == 'tick-kit' or collection_handle == 'tick-kit' or collection_handle == 'tick-kit-2'
+                              continue
+                          endif
+
+                          if force_emergency_kit_group and child_title_handle == current_collection_title_handle
+                              assign child_is_active = true
+                              assign child_url = collection.url
+                          endif
+                      %}
+                      <li>
+                          <a title="{{ childlink.title }}" href="{{ child_url }}" class="category_button{% if collections[collection_handle].metafields.collection.icon != blank %} category_icon-wrap{% endif %}{% if child_is_active %} category_button-active{% endif %}">
+                              {% if collections[collection_handle].metafields.collection.icon != blank %}
+                                  <span class="category_icon"><img src="{{ collections[collection_handle].metafields.collection.icon | file_url }}" alt="{{ collections[collection_handle].metafields.collection.icon.alt }}"></span>
+                              {% endif %}
+                              {{ childlink.title }}
+                          </a>
+                      </li>
+                  {% endfor %}
+              </ul>
+          {% endif %}
+      {% endfor %}
+    {%- endif -%}
+  {% endif %}
+</div>
+{%- endif -%}

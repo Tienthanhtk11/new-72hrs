@@ -1,0 +1,96 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "hiking_card_backpack": {
+          "type": "outdoor_category_card",
+          "settings": {
+            "image": "shopify://shop_images/backpack.jpg",
+            "title": "Backpack",
+            "link": "shopify://collections/backpack-1"
+          }
+        },
+        "hiking_card_molle": {
+          "type": "outdoor_category_card",
+          "settings": {
+            "image": "shopify://shop_images/molle_pouch.jpg",
+            "title": "Molle Pouch",
+            "link": "shopify://collections/molle-bag"
+          }
+        },
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "hiking_card_backpack",
+        "hiking_card_molle",
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "collection-header",
+    "main-collection",
+    "recently-viewed"
+  ]
+}

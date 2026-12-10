@@ -1,0 +1,32 @@
+{% schema %}
+{
+  "name": "Points Earned",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Points Earned",
+      "category": "product"
+    }
+  ]
+}
+{% endschema %}
+
+{% assign dollars = product.price | divided_by: 100 %}
+{% assign points_earned = dollars | ceil | times: 2 %}
+
+<div class="points-earned">
+  <p>Earn {{ points_earned }} points  for purchasing this item.</p>
+</div>
+
+{% stylesheet %}
+  .points-earned {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: #f7f7f7;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  // No JavaScript needed for this example
+{% endjavascript %}

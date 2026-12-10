@@ -1,0 +1,424 @@
+<section
+  {% if section.settings.scroll_id != blank %}
+    id="{{ section.settings.scroll_id | handleize }}"
+  {% endif %}
+  class="deluxe-emergency-overview"
+>
+  <div class="deluxe-emergency-overview__panel deluxe-emergency-overview__panel--top">
+    <div class="deluxe-emergency-overview__inner deluxe-emergency-overview__top-grid">
+      <div class="deluxe-emergency-overview__content deluxe-emergency-overview__content--top">
+        <div class="deluxe-emergency-overview__description">
+          {% if section.settings.top_heading != blank %}
+            <h2 class="deluxe-emergency-overview__heading">{{ section.settings.top_heading }}</h2>
+          {% endif %}
+
+          {% if section.settings.top_content != blank %}
+            <div class="deluxe-emergency-overview__text rte">
+              {{ section.settings.top_content }}
+            </div>
+          {% endif %}
+        </div>
+
+        {% if section.blocks.size > 0 %}
+          <div class="deluxe-emergency-overview__features">
+            {% for block in section.blocks %}
+              <div class="deluxe-emergency-overview__feature" {{ block.shopify_attributes }}>
+                {% if block.settings.icon != blank %}
+                  <div class="deluxe-emergency-overview__feature-icon">
+                    {{ block.settings.icon | image_url: width: 96 | image_tag: loading: 'lazy' }}
+                  </div>
+                {% endif %}
+
+                <div class="deluxe-emergency-overview__feature-copy">
+                  {% if block.settings.heading != blank %}
+                    <h3>{{ block.settings.heading }}</h3>
+                  {% endif %}
+
+                  {% if block.settings.content != blank %}
+                    <div class="rte">
+                      {{ block.settings.content }}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="deluxe-emergency-overview__media deluxe-emergency-overview__media--top">
+        {% if section.settings.top_image != blank %}
+          {{ section.settings.top_image | image_url: width: 1260 | image_tag: loading: 'lazy', class: 'deluxe-emergency-overview__image' }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="deluxe-emergency-overview__panel deluxe-emergency-overview__panel--bottom">
+    <div class="deluxe-emergency-overview__inner deluxe-emergency-overview__bottom-grid">
+      <div class="deluxe-emergency-overview__media deluxe-emergency-overview__media--bottom">
+        {% if section.settings.bottom_image != blank %}
+          {{ section.settings.bottom_image | image_url: width: 1260 | image_tag: loading: 'lazy', class: 'deluxe-emergency-overview__image' }}
+        {% endif %}
+      </div>
+
+      <div class="deluxe-emergency-overview__content deluxe-emergency-overview__content--bottom">
+        {% if section.settings.bottom_heading != blank %}
+          <h2 class="deluxe-emergency-overview__heading">{{ section.settings.bottom_heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.bottom_content != blank %}
+          <div class="deluxe-emergency-overview__text rte">
+            {{ section.settings.bottom_content }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    background: #ffffff;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__panel {
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__panel--top {
+    background: #ffffff;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__panel--bottom {
+    background: #f4f4f4;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 64px 80px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__top-grid,
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__bottom-grid {
+    display: flex;
+    gap: 48px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__top-grid {
+    align-items: stretch;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__bottom-grid {
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__content--top {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__content--bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 0 0 602px;
+    width: 602px;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__description {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__heading {
+    margin: 0;
+    color: #000000;
+    font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__text,
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__text p {
+    margin: 0;
+    color: #333333;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 32px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-copy h3 {
+    margin: 0 0 4px;
+    color: #000000;
+    font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: capitalize;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-copy,
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-copy p {
+    margin: 0;
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__media {
+    flex: 0 0 630px;
+    width: 630px;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__media--top {
+    height: 548px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__media--bottom {
+    height: 465px;
+  }
+
+  #shopify-section-{{ section.id }} .deluxe-emergency-overview__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 1024px) {
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__inner {
+      padding: 48px 20px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__top-grid,
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__bottom-grid {
+      flex-direction: column;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__media,
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__content--bottom {
+      flex: 1 1 auto;
+      width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__media--top,
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__media--bottom {
+      height: auto;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__image {
+      height: auto;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__inner {
+      padding: 64px 16px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__top-grid,
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__bottom-grid {
+      gap: 24px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__media--top {
+      order: 1;
+      height: 231px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__content--top {
+      order: 2;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__content--top {
+      gap: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__description {
+      gap: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__features {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature {
+      gap: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__heading {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__text,
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__text p {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-copy h3 {
+      margin-bottom: 4px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-copy,
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__feature-copy p {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__media--bottom {
+      height: 196px;
+    }
+
+    #shopify-section-{{ section.id }} .deluxe-emergency-overview__image {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Deluxe emergency overview",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "default": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Top content"
+    },
+    {
+      "type": "text",
+      "id": "top_heading",
+      "label": "Heading",
+      "default": "Deluxe Emergency Backpack Kit"
+    },
+    {
+      "type": "richtext",
+      "id": "top_content",
+      "label": "Content",
+      "default": "<p>Natural disasters, evacuations, or emergencies can happen anywhere and anytime. Get prepared now with the 72HRS Deluxe Backpack Emergency Kit. This comprehensive earthquake and survival kit exceeds the fundamentals of emergency preparedness and is well-equipped with food and water with a 5 year shelf life to fulfill your dietary needs, a flashlight per person, weather band radio, blanket, vital survival tools, and many other earthquake preparedness items. Grab and go at any time.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Bottom content"
+    },
+    {
+      "type": "text",
+      "id": "bottom_heading",
+      "label": "Heading",
+      "default": "Ready for Any Emergency, Anytime, Anywhere"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_content",
+      "label": "Content",
+      "default": "<p>Prepare yourself for any emergency with Search and Rescue supplies such as a safety whistle to call for help, dust masks to protect your face from dust, and a handy multi-function army containing seven stainless steel tools, and more.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_image",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Feature"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Feature description.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Deluxe emergency overview",
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

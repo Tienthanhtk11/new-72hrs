@@ -1,0 +1,61 @@
+{% schema %}
+{
+  "name": "Christmas Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop Banner Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Banner Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Holiday Savings Are Here!"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "All Orders Will Be Dispatched To Their Respective Councils At The End Of The Month For Scheduled Pickup."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas Hero Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="christmas-hero-banner" style="position: relative; width: 100%; overflow: hidden;">
+  {% if section.settings.image %}
+    <img class="small--hide" src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.title }}" style="width: 100%; max-width: 1920px; height: 500px; object-fit: cover; display: block; margin: 0 auto;">
+  {% endif %}
+  
+  {% if section.settings.image_mobile %}
+    <img class="medium-up--hide" src="{{ section.settings.image_mobile | img_url: 'master' }}" alt="{{ section.settings.title }}" style="width: 100%; height: auto; display: block;">
+  {% elsif section.settings.image %}
+     <img class="medium-up--hide" src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.title }}" style="width: 100%; height: auto; display: block;">
+  {% else %}
+    <div style="background-color: #f4f4f4; width: 100%; height: 500px; display: flex; align-items: center; justify-content: center; color: #333;">
+      <p>Please upload a banner image (1920x500)</p>
+    </div>
+  {% endif %}
+  
+  <div class="christmas-hero-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #fff; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 90%; max-width: 800px;">
+    {% if section.settings.title != blank %}
+      <h1 style="font-size: clamp(1.5em, 4vw, 3em); margin-bottom: 10px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+        🎄 {{ section.settings.title }}
+      </h1>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p style="font-size: clamp(0.9em, 2vw, 1.2em); text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+</div>

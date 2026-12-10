@@ -1,0 +1,73 @@
+<div class="page-width page-content">
+  <header class="section-header">
+    <h1 class="section-header__title">
+      {{ page.title | escape }}
+    </h1>
+  </header>
+
+  <div class="rte rte--nomargin">
+    {{ page.content }}
+  </div>
+  {%- comment -%} Start of HTML SiteMap code {%- endcomment -%}
+        <div class="row flex-grid">
+            <div class="medium-up--one-half">
+                <h2>Collections</h2>
+                <ul>
+                    {% for c in collections %}
+                    <li>
+                        <a href="{{ c.url }}">{{ c.title }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="medium-up--one-half">
+                <h2>Products</h2>
+                <ul>
+                    {% paginate collections.all.products by 1000 %} {% for product in collections.all.products %}
+                    <li>
+                        <a href="{{ product.url }}">{{ product.title }}</a>
+                    </li>
+                    {% endfor %} {% endpaginate %}
+                </ul>
+            </div>
+          	<div class="medium-up--one-half">
+                <h2>Blogs</h2>
+                <ul>
+                    {% for link in linklists.blogs.links %} {% assign blog_handle = link.object.handle %} {% for article in link.object.articles %}
+                    <li>
+                        <a href="{{ article.url }}">{{ article.title }}</a>
+                    </li>
+                    {% endfor %} {% endfor %}
+                </ul>
+            </div>
+
+            <div class="medium-up--one-half">
+                <h2>Pages</h2>
+                <ul>
+                    {% for link in linklists.sitemap-page.links %}
+                    <li>
+                        <a href="{{ link.url }}">{{ link.title }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>            
+        </div>
+        {%- comment -%} End of HTML SiteMap code {%- endcomment -%}
+</div>
+
+{% schema %}
+{
+  "name": "Site Map",
+  "settings": [
+
+],
+  "presets": [
+    {
+      "name": "Site Map",
+      "blocks": [
+        
+      ]
+    }
+  ]
+}
+{% endschema %}

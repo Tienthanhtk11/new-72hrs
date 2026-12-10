@@ -1,0 +1,34 @@
+{% liquid
+    assign list = block.settings.list
+    if product != blank and product.metafields.my_fields[block.settings.tlistname] != blank
+        assign  list = product.metafields['my_fields'][block.settings.tlistname].value
+    endif
+    assign current_variant2 = product.selected_or_first_available_variant
+%}
+{% if list != blank %}
+    <div class="desctabsheader ">
+        <div class="page-width tlisthldr small--hide" data-tdata="{{ list }}">
+
+            {%assign lt = list | split: ','%}
+            {%for tab in lt%}
+                {% comment %}
+
+                oke-is-clickable
+                <div class="tab" id="{{tab | downcase | replace: ' ','-'| replace: '&','n' | replace: "'", ''}}"
+                     data-target="{{tab | downcase | replace: ' ','-'| replace: '&','n' | replace: "'", ''}}">{{tab}}</div>
+                {% endcomment %}
+
+                {% assign review = tab | downcase | replace: ' ','-'| replace: '&','n' | replace: "'", '' %}
+
+                {% assign oke = false %}
+                {%- if review contains 'reviews-n-questions' -%}
+                    {% assign oke = true %}
+                {%- endif -%}
+
+
+                <div class="tab {% if oke %}oke-is-clickable{% endif %}" {% if oke == false %}data-target="{{tab | downcase | replace: ' ','-'| replace: '&','n' | replace: "'", ''}}"{% endif %}>{{tab}}</div>
+            {%endfor%}
+
+        </div>
+    </div>
+{% endif %}

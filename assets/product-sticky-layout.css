@@ -1,0 +1,89 @@
+/* =========================================================================
+ * product-sticky-layout.css
+ * Makes the product image column stay fixed (sticky) while the right-hand
+ * product info/detail column scrolls naturally with the page.
+ *
+ * Reference behaviour:
+ *   https://mresworld.com/products/genuine-u-s-military-mres-certified-inspection-long-shelf-life-ready-to-eat-meals
+ *
+ * Applies to every product page on 72hours.ca (all product templates share
+ * the same .product-grid__container / .product-single__sticky markup).
+ *
+ * The existing theme already declares `.product-single__sticky { position: sticky }`
+ * on BOTH columns, which (combined with the float-based `.grid__item` layout)
+ * causes the sticky behaviour to break on live. This file:
+ *   1. Converts the product grid container to flex on desktop so sticky has
+ *      a proper containing block (floats + sticky are unreliable).
+ *   2. Keeps only the image column sticky.
+ *   3. Releases the right (details) column so it scrolls with the page.
+ * ======================================================================= */
+
+@media only screen and (min-width: 769px) {
+  /* 1. Make the product grid container a flexbox so position:sticky works
+        reliably. Default theme uses floats which break sticky on some
+        browsers/ancestor contexts. */
+  .product-section .product-grid__container.grid {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  /* Hide the float-clearing pseudo element the theme adds to .grid - it would
+     otherwise appear as a 3rd flex item. */
+  .product-section .product-grid__container.grid::before,
+  .product-section .product-grid__container.grid::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Remove floats from direct children so flexbox controls layout */
+  .product-section .product-grid__container.grid > .grid__item {
+    float: none !important;
+  }
+
+  /* 2. Image column stays sticky while user scrolls. Using :not(.product-grid__content)
+        to target only the media column regardless of image_position (left/right). */
+  .product-section
+    .product-grid__container
+    > .grid__item.product-single__sticky:not(.product-grid__content) {
+    position: sticky !important;
+    top: 20px !important;
+    align-self: flex-start !important;
+  }
+
+  /* 3. Right/details column: release sticky so it flows and scrolls with the
+        page. This removes the big empty gap when the right column is shorter
+        than the media column (and the opposite problem when it is longer). */
+  .product-section
+    .product-grid__container
+    > .product-grid__content.product-single__sticky {
+    position: static !important;
+    top: auto !important;
+    align-self: flex-start !important;
+  }
+
+  /* When image is positioned to the right, theme applies .grid--product-images-right
+     and visually re-orders columns. Preserve that visual order under flex. */
+  .product-section
+    .product-grid__container.grid--product-images-right
+    > .grid__item:first-child {
+    order: 2;
+  }
+  .product-section
+    .product-grid__container.grid--product-images-right
+    > .grid__item:last-child {
+    order: 1;
+  }
+}
+
+/* Do NOT apply the new sticky layout inside the Quick-Shop / Quick-Add modal:
+   the modal already has its own scroll container and layout. */
+.modal--quick-shop .product-grid__container.grid,
+.quick-add-modal .product-grid__container.grid {
+  display: block !important;
+}
+.modal--quick-shop .product-grid__container.grid > .grid__item,
+.quick-add-modal .product-grid__container.grid > .grid__item {
+  float: left !important;
+  position: static !important;
+}

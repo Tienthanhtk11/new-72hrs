@@ -1,0 +1,498 @@
+{% liquid
+ assign campaign_product = section.settings.product
+ assign campaign_variant = campaign_product.selected_or_first_available_variant
+ assign bulk_minimum = section.settings.bulk_minimum | default: 10 | at_least: 2
+ assign bulk_discount = section.settings.bulk_discount_percent | plus: 0
+ assign bulk_multiplier = 100.0 | minus: bulk_discount
+ assign bulk_price = campaign_variant.price | times: bulk_multiplier | divided_by: 100.0 | round
+ for price_break in campaign_variant.quantity_price_breaks
+  if price_break.minimum_quantity == bulk_minimum
+   assign bulk_price = price_break.price
+  endif
+ endfor
+ assign bulk_maximum = bulk_minimum | minus: 1
+ assign bulk_wipes = bulk_minimum | times: 100
+ assign bulk_saving = campaign_variant.price | minus: bulk_price
+ assign product_url = campaign_product.url | append: '?variant=' | append: campaign_variant.id
+ assign first_allocation = campaign_variant.selling_plan_allocations.first
+ assign subscription_url = product_url | append: '&selling_plan=' | append: first_allocation.selling_plan.id
+%}
+{% style %}
+{% for weight in (4..8) %}{% assign font_asset = weight | times: 100 | prepend: 'mbzk-poppins-' | append: '.woff2' %}
+@font-face{font-family:MedivexPoppins;font-style:normal;font-weight:{{ weight | times: 100 }};font-display:swap;src:url({{ font_asset | asset_url }}) format('woff2')}
+{% endfor %}
+{% endstyle %}
+<medivex-bzk-landing class="mbzk-landing bzk-page theme-light" data-section-id="{{ section.id }}" data-product-title="{{ campaign_product.title | escape }}">
+{% if campaign_product != blank %}
+<div class="pdp medivex bzk-landing mbzk-content">
+<section aria-labelledby="mbzk-landing-title-{{ section.id }}" class="lp-hero">
+<div class="container lp-hero-grid">
+<div class="lp-hero-copy">
+<p class="eyebrow">Medivex BZK wipes · Business &amp; bulk orders</p>
+<h1 id="mbzk-landing-title-{{ section.id }}">First aid restocking.<br/><span>One less thing<br class="lp-desktop-break"/> to manage.</span></h1>
+<p class="lp-hero-lead">Keep your clinic, school or workplace supplied with Medivex BZK Antiseptic Wipes. Buy in bulk or set up recurring deliveries, so your team can focus on what comes next.</p>
+<p class="lp-product-line">100 Count <span>·</span> Alcohol-Free <span>·</span> Individually Wrapped</p>
+<div class="lp-cta-row"><a class="btn btn--primary" href="#mbzk-bulk-pricing-{{ section.id }}">Shop Bulk Pricing <span aria-hidden="true">→</span></a>{% if first_allocation %}<a class="btn btn--outline" href="#mbzk-subscribe-{{ section.id }}">Subscribe &amp; Save {{ section.settings.subscription_savings }}%</a>{% endif %}</div>
+<p class="lp-hero-foot">One-time orders or ongoing supply. Your restock, your choice.</p>
+</div>
+<div class="lp-hero-visual">
+<div class="lp-product-label"><span>EVERYDAY FIRST AID</span><strong>Ready when your team needs it.</strong></div>
+<img alt="Medivex BZK antiseptic wipes, 100-count box with individually wrapped packets" decoding="async" fetchpriority="high" height="1200" loading="eager" sizes="(min-width: 1920px) 33vw, (min-width: 701px) 45vw, 90vw" src="{{ 'mbzk-box-1200.webp' | asset_url }}" srcset="{{ 'mbzk-box-480.webp' | asset_url }} 480w,{{ 'mbzk-box-960.webp' | asset_url }} 960w,{{ 'mbzk-box-1200.webp' | asset_url }} 1200w" width="1200"/>
+<div class="lp-image-footer"><div><strong>100</strong><span>sealed wipes<br/>in every box</span></div><div><strong>0.13%</strong><span>benzalkonium<br/>chloride</span></div></div>
+</div>
+</div>
+</section>
+<section aria-label="Ordering benefits" class="lp-value-strip"><div class="container"><div><span aria-hidden="true">✓</span><strong>Bulk pricing from {{ bulk_minimum }} boxes</strong></div><div><span aria-hidden="true">↻</span><strong>Subscribe &amp; Save {{ section.settings.subscription_savings }}%</strong></div><div><span aria-hidden="true">✓</span><strong>100% Canadian company</strong></div><div><span aria-hidden="true">✓</span><strong>Individual packets. Easy restocking.</strong></div></div></section>
+<section class="lp-audience-strip"><div class="container"><p>FIRST AID SUPPLIES FOR</p><div><span>Medical clinics</span><span>Dental offices</span><span>Healthcare facilities</span><span>Schools</span><span>Workplaces</span></div></div></section>
+<section aria-labelledby="mbzk-intro-title-{{ section.id }}" class="lp-intro"><div class="container">
+<div class="s-head"><p class="eyebrow">Make room for a better supply routine</p><h2 class="section-title" id="mbzk-intro-title-{{ section.id }}">Stock up once.<br/>Stay a step ahead.</h2><p class="lead">A practical essential for the places your team counts on. Make supply planning simpler, from a single first aid cabinet to multiple locations.</p></div>
+<div class="lp-benefits">
+<article><span class="lp-benefit-number">01</span><h3>Spend less when you stock up</h3><p>Access volume pricing from {{ bulk_minimum }} boxes. Keep your supply budget clear with straightforward per-box pricing.</p></article>
+<article><span class="lp-benefit-number">02</span><h3>Take repeat orders off your list</h3><p>Choose Subscribe &amp; Save {{ section.settings.subscription_savings }}% and a delivery interval that suits your team's regular restocking needs.</p></article>
+<article><span class="lp-benefit-number">03</span><h3>Put supplies where they're needed</h3><p>Individually wrapped wipes are easy to distribute across first aid kits, workstations and supply cupboards.</p></article>
+</div>
+</div></section>
+<section aria-labelledby="mbzk-bulk-title-{{ section.id }}" class="lp-offers" id="mbzk-bulk-pricing-{{ section.id }}"><div class="container">
+<div class="s-head s-head--center"><p class="eyebrow">Buy more, save more</p><h2 class="section-title" id="mbzk-bulk-title-{{ section.id }}">A better way to buy<br/>your everyday essentials.</h2><p class="lead">Choose a small restock, a larger supply order, or talk to us about your organization's requirements.</p></div>
+<div class="lp-offer-grid">
+<article class="lp-offer"><p class="lp-offer-kicker">SMALL RESTOCK</p><h3>1–{{ bulk_maximum }} boxes</h3><p class="lp-offer-description">For individual first aid kits and smaller teams.</p><p class="lp-offer-price">{{ campaign_variant.price | money }} <span>{{ cart.currency.iso_code }} / box</span></p><ul><li>100 individually wrapped wipes per box</li><li>Order as your team needs them</li><li>Alcohol-, fragrance- and latex-free</li></ul><a class="btn btn--outline" href="{{ product_url }}">Shop Wipes <span aria-hidden="true">→</span></a></article>
+<article class="lp-offer lp-offer-featured"><span class="lp-offer-badge">VOLUME PRICING</span><p class="lp-offer-kicker">BULK RESTOCK</p><h3>{{ bulk_minimum }}+ boxes</h3><p class="lp-offer-description">For busy teams and multiple first aid stations.</p><p class="lp-offer-price">{{ bulk_price | money }} <span>{{ cart.currency.iso_code }} / box</span></p><ul><li>{{ bulk_wipes }}+ wipes in a {{ bulk_minimum }}-box order</li><li>Save {{ bulk_saving | money }} per box vs. 1–{{ bulk_maximum }} boxes</li><li>One-time or recurring order options</li></ul><a class="btn btn--primary" href="{{ product_url }}">Shop Bulk Pricing <span aria-hidden="true">→</span></a></article>
+<article class="lp-offer"><p class="lp-offer-kicker">ORGANIZATIONAL SUPPLY</p><h3>A larger order?</h3><p class="lp-offer-description">For higher-volume and multi-location purchasing.</p><p class="lp-offer-custom">Let's talk.</p><ul><li>Share your required quantities</li><li>Discuss delivery locations</li><li>Plan your recurring supply needs</li></ul><a aria-controls="mbzk-quoteDialog-{{ section.id }}" aria-haspopup="dialog" class="btn btn--outline" data-quote="" href="{{ routes.root_url }}pages/contact-us-form">Request Bulk Pricing <span aria-hidden="true">→</span></a></article>
+</div>
+<p class="lp-price-note">One-time prices shown in {{ cart.currency.iso_code }}, before tax and shipping. Choose your quantity on the product page and confirm current pricing before checkout.</p>
+</div></section>
+{% if first_allocation %}<section aria-labelledby="mbzk-subscribe-title-{{ section.id }}" class="lp-subscribe" id="mbzk-subscribe-{{ section.id }}"><div class="container why__inner">
+<div class="lp-subscribe-art"><img alt="An individually wrapped Medivex wipe being placed in a first aid supply bag" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1920px) 33vw, (min-width: 701px) 45vw, 90vw" src="{{ 'mbzk-portable-1200.webp' | asset_url }}" srcset="{{ 'mbzk-portable-480.webp' | asset_url }} 480w,{{ 'mbzk-portable-960.webp' | asset_url }} 960w,{{ 'mbzk-portable-1200.webp' | asset_url }} 1200w" width="1200"/><div class="lp-savings-card"><strong>{{ section.settings.subscription_savings }}%<span>OFF</span></strong><div><b>Subscribe &amp; Save</b><p>A regular supply.<br/>One less reorder to remember.</p></div></div></div>
+<div class="why__copy"><p class="eyebrow">Set your schedule. Simplify your restock.</p><h2 class="section-title" id="mbzk-subscribe-title-{{ section.id }}">Your essentials,<br/>on repeat.</h2><p class="lead">Turn a recurring task into a regular delivery. Choose your supply quantity and a delivery interval that works for your organization.</p>
+<ul class="lp-subscribe-benefits"><li><strong>Save {{ section.settings.subscription_savings }}% with subscription</strong><span>Make recurring purchases work harder for your budget.</span></li><li><strong>Choose a schedule that fits</strong><span>Every 2 weeks, 1 month, 2 months or 3 months.</span></li><li><strong>Keep your supply routine organized</strong><span>Review your usage and manage your plan through your subscription account.</span></li></ul>
+<div class="lp-subscribe-action"><label for="mbzk-frequency-{{ section.id }}">Choose your delivery interval</label><select data-frequency="" id="mbzk-frequency-{{ section.id }}">{% for allocation in campaign_variant.selling_plan_allocations %}<option value="{{ allocation.selling_plan.id }}" data-product-url="{{ product_url }}&amp;selling_plan={{ allocation.selling_plan.id }}">{{ allocation.selling_plan.options.first.value | default: allocation.selling_plan.name | escape }}</option>{% endfor %}</select><a class="btn btn--primary" data-subscription-link="" href="{{ subscription_url }}" id="mbzk-subscriptionLink-{{ section.id }}">Subscribe &amp; Save {{ section.settings.subscription_savings }}% <span aria-hidden="true">→</span></a></div>
+<p class="bzk-small">Continue on 72HOURS to choose your quantity and confirm the subscription discount, renewal amount and terms. Choose your quantity and review the subscription terms before checkout.</p>
+</div>
+</div></section>{% endif %}
+<!-- PRODUCT BENEFITS, CONTACT, FAQ AND SHARED FOOTER FOLLOW -->
+<section aria-labelledby="mbzk-feat-title-{{ section.id }}" class="feat"><div class="container">
+<div class="s-head"><p class="eyebrow">Purposeful, practical first aid</p><h2 class="section-title" id="mbzk-feat-title-{{ section.id }}">The details that make restocking easier.</h2></div>
+<div class="feat__grid">
+<article class="fcard"><img alt="Medivex alcohol-free and fragrance-free wipe for skin cleansing" class="fcard__contain" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1920px) 17vw, (min-width: 960px) 24vw, (min-width: 701px) 45vw, 90vw" src="{{ 'mbzk-formula-1200.webp' | asset_url }}" srcset="{{ 'mbzk-formula-480.webp' | asset_url }} 480w,{{ 'mbzk-formula-960.webp' | asset_url }} 960w,{{ 'mbzk-formula-1200.webp' | asset_url }} 1200w" width="1200"/><div><h3>Alcohol-free formula</h3><p>Pre-moistened with 0.13% benzalkonium chloride for skin cleansing and minor cuts, scrapes and abrasions. Made without alcohol, fragrance or latex.</p></div></article>
+<article class="fcard"><img alt="Medivex individually sealed packet for easy portability" class="fcard__contain" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1920px) 17vw, (min-width: 960px) 24vw, (min-width: 701px) 45vw, 90vw" src="{{ 'mbzk-portable-1200.webp' | asset_url }}" srcset="{{ 'mbzk-portable-480.webp' | asset_url }} 480w,{{ 'mbzk-portable-960.webp' | asset_url }} 960w,{{ 'mbzk-portable-1200.webp' | asset_url }} 1200w" width="1200"/><div><h3>One wipe. One sealed packet.</h3><p>Individual wrapping keeps each wipe enclosed until use and makes it simple to distribute supplies across kits, stations and locations.</p></div></article>
+<article class="fcard"><img alt="Medivex unfolded wipe measuring 19.5 by 12.5 centimetres" class="fcard__contain" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1920px) 17vw, (min-width: 960px) 24vw, (min-width: 701px) 45vw, 90vw" src="{{ 'mbzk-dimensions-1200.webp' | asset_url }}" srcset="{{ 'mbzk-dimensions-480.webp' | asset_url }} 480w,{{ 'mbzk-dimensions-960.webp' | asset_url }} 960w,{{ 'mbzk-dimensions-1200.webp' | asset_url }} 1200w" width="1200"/><div><h3>A generously sized towelette</h3><p>Each wipe unfolds to 19.5 × 12.5 cm (7.7 × 4.9 in). Ready to use straight from its packet for convenient first aid cleansing.</p></div></article>
+<article class="fcard"><img alt="100-count Medivex box" class="fcard__contain" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1920px) 17vw, (min-width: 960px) 24vw, (min-width: 701px) 45vw, 90vw" src="{{ 'mbzk-box-1200.webp' | asset_url }}" srcset="{{ 'mbzk-box-480.webp' | asset_url }} 480w,{{ 'mbzk-box-960.webp' | asset_url }} 960w,{{ 'mbzk-box-1200.webp' | asset_url }} 1200w" width="1200"/><div><h3>Counted for easy replenishment</h3><p>100 wipes in every box. Order by the box, plan by the wipe and use volume pricing when you're supplying a larger team.</p></div></article>
+</div>
+<p class="bzk-safety">For external use only. Follow the product label and your organization's first aid protocols. These are skin-cleansing wipes, not a substitute for surface or instrument disinfectants.</p>
+</div></section>
+<section aria-labelledby="mbzk-contact-title-{{ section.id }}" class="rq bzk-contact"><div class="container why__inner">
+<div><p class="eyebrow">Purchasing for a larger team?</p><h2 class="section-title" id="mbzk-contact-title-{{ section.id }}">Let's plan your bulk restock.</h2><p class="lead">Have a larger order, several delivery locations or a recurring supply requirement? Send the team your purchasing details.</p></div><div class="bzk-contact-card"><h3>Talk to the 72HOURS team</h3><a href="tel:18009648699">1-800-964-8699</a><p>Monday–Friday, 9am–5pm Pacific</p><a aria-controls="mbzk-quoteDialog-{{ section.id }}" aria-haspopup="dialog" class="btn btn--primary" data-quote="" href="{{ routes.root_url }}pages/contact-us-form">Request Bulk Pricing</a><a class="bzk-email" href="mailto:orders@72hours.ca">orders@72hours.ca</a></div>
+</div></section>
+<section aria-labelledby="mbzk-faq-title-{{ section.id }}" class="faq"><div class="container faq__inner">
+<div class="s-head"><p class="eyebrow">Good to know before you order</p><h2 class="section-title" id="mbzk-faq-title-{{ section.id }}">Frequently Asked Questions</h2></div>
+<div class="faq__list">
+<details><summary><span aria-hidden="true" class="faq__q">Q</span><span>How many wipes are included in a box?</span></summary><div class="faq__a"><span aria-hidden="true" class="faq__q faq__q--a">A</span><div><p>Each box contains 100 individually wrapped, single-use Medivex BZK wipes. Ten boxes contain 1,000 wipes.</p></div></div></details>
+<details><summary><span aria-hidden="true" class="faq__q">Q</span><span>When does bulk pricing apply?</span></summary><div class="faq__a"><span aria-hidden="true" class="faq__q faq__q--a">A</span><div><p>The displayed one-time price is {{ campaign_variant.price | money }} per box for 1–{{ bulk_maximum }} boxes and {{ bulk_price | money }} per box for 10 or more boxes. Prices are in {{ cart.currency.iso_code }}, before taxes and shipping. Confirm the final price on 72HOURS before placing your order.</p></div></div></details>
+<details><summary><span aria-hidden="true" class="faq__q">Q</span><span>How does Subscribe &amp; Save {{ section.settings.subscription_savings }}% work?</span></summary><div class="faq__a"><span aria-hidden="true" class="faq__q faq__q--a">A</span><div><p>Select subscription, choose your quantity and pick every 2 weeks, 1 month, 2 months or 3 months. Continue to the 72HOURS product page to select your quantity and confirm the discount, renewal amount and subscription terms at checkout.</p></div></div></details>
+<details><summary><span aria-hidden="true" class="faq__q">Q</span><span>Can we change or cancel a recurring order?</span></summary><div class="faq__a"><span aria-hidden="true" class="faq__q faq__q--a">A</span><div><p>Review the subscription terms before checkout and use your subscription account to manage your plan. For help with quantities, timing or cancellation, contact <a href="mailto:orders@72hours.ca">orders@72hours.ca</a>. Your subscription account is where you manage an existing plan.</p></div></div></details>
+<details><summary><span aria-hidden="true" class="faq__q">Q</span><span>Are these alcohol-free, and what are they used for?</span></summary><div class="faq__a"><span aria-hidden="true" class="faq__q faq__q--a">A</span><div><p>Yes. They are alcohol-free, fragrance-free and latex-free, with 0.13% benzalkonium chloride. They are intended for skin cleansing and first aid use on minor cuts, scrapes and abrasions. Follow label directions; do not use as surface or instrument disinfectant wipes.</p></div></div></details>
+<details><summary><span aria-hidden="true" class="faq__q">Q</span><span>How do we request pricing for a large or multi-location order?</span></summary><div class="faq__a"><span aria-hidden="true" class="faq__q faq__q--a">A</span><div><p>Use <a aria-controls="mbzk-quoteDialog-{{ section.id }}" aria-haspopup="dialog" class="bzk-text-button" data-quote="" href="{{ routes.root_url }}pages/contact-us-form">Request Bulk Pricing</a> to prepare an email with your organization, box quantity, delivery locations and preferred schedule. You review and send the request through your email app.</p></div></div></details>
+</div>
+<div class="bzk-final-cta"><div><h3>Make your next restock a simple one.</h3><p>Choose your quantity. Find your schedule. Keep first aid essentials ready.</p></div><a class="btn btn--primary" href="#mbzk-bulk-pricing-{{ section.id }}">Shop Bulk Pricing</a></div>
+</div></section>
+<div class="sticky-buy" data-sticky-buy="" id="mbzk-stickyBuy-{{ section.id }}"><div><strong>First aid, restocked.</strong><span>Medivex BZK Wipes · Bulk &amp; recurring</span></div><a class="btn btn--primary" href="#mbzk-bulk-pricing-{{ section.id }}">Shop Bulk Pricing</a></div><!-- NEWSLETTER (live structure) -->
+<!-- FOOTER PROMOTIONS STRIP (live structure) -->
+</div><dialog aria-labelledby="mbzk-quote-title-{{ section.id }}" class="bzk-quote-dialog" data-quote-dialog="" id="mbzk-quoteDialog-{{ section.id }}">
+<button aria-label="Close enquiry" class="bzk-dialog-close" data-close="" type="button">×</button>
+<p class="eyebrow">Medivex · Bulk purchasing</p><h2 id="mbzk-quote-title-{{ section.id }}">Plan your supply order.</h2><p>Prepare an enquiry for the 72HOURS team. You'll review and send it in your email app.</p>
+<form action="mailto:orders@72hours.ca" data-quote-form="" enctype="text/plain" id="mbzk-quoteForm-{{ section.id }}" method="get">
+<div class="bzk-form-grid"><label>Organization<input autocomplete="organization" name="organization" placeholder="Clinic, school or business" required=""/></label><label>Your name<input autocomplete="name" name="name" required=""/></label><label>Email address<input autocomplete="email" name="email" required="" type="email"/></label><label>Quantity in boxes<input max="99999" min="1" name="boxes" required="" type="number" value="50"/></label></div>
+<label>Delivery location(s)<input name="locations" placeholder="City, province and postal code" required=""/></label>
+<label>Restocking needs<textarea name="notes" placeholder="One-time or recurring? Include your preferred frequency and any questions." rows="3"></textarea></label>
+<button class="btn btn--primary" type="submit">Prepare email enquiry</button>
+<p class="bzk-small">Nothing is sent automatically. For assistance, call 1-800-964-8699.</p>
+</form>
+<div data-quote-result="" hidden="" id="mbzk-quoteResult-{{ section.id }}"><h3>Your enquiry is ready to review.</h3><p>No message has been sent. Open your email app to review and send, or copy this request into the store contact form.</p><textarea aria-label="Prepared bulk enquiry" data-quote-text="" id="mbzk-quoteText-{{ section.id }}" readonly="" rows="9"></textarea><a class="btn btn--primary" data-quote-email="" href="mailto:orders@72hours.ca" id="mbzk-quoteEmail-{{ section.id }}">Open email draft</a><a class="bzk-contact-link" href="https://72hours.ca/pages/contact-us-form">Open store contact form →</a><button class="bzk-text-button" data-edit-quote="" id="mbzk-editQuote-{{ section.id }}" type="button">Edit enquiry</button></div>
+</dialog>{% else %}<div class="container bzk-unavailable"><h1>Medivex BZK wipes</h1><p>Contact our team for current product availability and bulk pricing.</p><a class="btn btn--primary" href="{{ routes.root_url }}pages/contact-us-form">Contact 72HOURS</a></div>{% endif %}
+<noscript><style>.mbzk-landing [data-sticky-buy]{display:none}.mbzk-landing [data-quote-dialog]{display:none}</style></noscript>
+</medivex-bzk-landing>
+{% stylesheet %}
+
+.mbzk-landing {
+  --red: #D2232A;
+  --red-dark: #A8161C;
+  --red-tint: #FBECEC;
+  --ink: #141414;
+  --ink-2: #3A3A3A;
+  --ink-3: #6B6B6B;
+  --line: #E6E3DE;
+  --paper: #FFFFFF;
+  --paper-2: #F6F5F2;
+  --paper-3: #EDEBE6;
+  --charcoal: #1A1A1A;
+  --green: #83C43D;
+  --green-dark: #5E9A24;
+  --green-tint: #EEF6E3;
+
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-body: 'Outfit', 'Inter', system-ui, sans-serif;
+
+  --text-xs: calc(12 * var(--mbzk-unit));
+  --text-sm: calc(14 * var(--mbzk-unit));
+  --text-base: calc(16 * var(--mbzk-unit));
+  --text-lg: calc(18 * var(--mbzk-unit));
+  --text-xl: calc(24 * var(--mbzk-unit));
+  --text-2xl: calc(36 * var(--mbzk-unit));
+  --text-3xl: calc(48 * var(--mbzk-unit));
+  --text-hero: clamp(calc(38.4 * var(--mbzk-unit)), 5.2vw, calc(68 * var(--mbzk-unit)));
+
+  --s-1: calc(4 * var(--mbzk-unit)); --s-2: calc(8 * var(--mbzk-unit)); --s-3: calc(12 * var(--mbzk-unit)); --s-4: calc(16 * var(--mbzk-unit)); --s-5: calc(24 * var(--mbzk-unit));
+  --s-6: calc(32 * var(--mbzk-unit)); --s-7: calc(48 * var(--mbzk-unit)); --s-8: calc(64 * var(--mbzk-unit)); --s-9: calc(96 * var(--mbzk-unit));
+
+  --radius: calc(6 * var(--mbzk-unit));
+  --radius-lg: calc(12 * var(--mbzk-unit));
+  --container: calc(1280 * var(--mbzk-unit));
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+.mbzk-landing *,.mbzk-landing *::before,.mbzk-landing *::after{box-sizing:border-box}
+.mbzk-landing{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+.mbzk-landing{margin:0;font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.mbzk-landing img{display:block;max-width:100%}
+.mbzk-landing a{color:inherit;text-decoration:none}
+.mbzk-landing button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mbzk-landing h1,.mbzk-landing h2,.mbzk-landing h3,.mbzk-landing h4{margin:0;font-family:var(--font-display);font-weight:800;line-height:1.04;letter-spacing:-0.01em;text-transform:uppercase}
+.mbzk-landing p{margin:0}
+.mbzk-landing ul{margin:0;padding:0;list-style:none}
+.mbzk-landing .container{width:min(100% - calc(40 * var(--mbzk-unit)), var(--container));margin-inline:auto}
+.mbzk-landing .eyebrow{font-family:var(--font-body);font-weight:700;font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:var(--s-3)}
+.mbzk-landing .section-title{font-size:clamp(calc(30.4 * var(--mbzk-unit)), 3.4vw, calc(44 * var(--mbzk-unit)))}
+.mbzk-landing .btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(8 * var(--mbzk-unit));padding:calc(15.2 * var(--mbzk-unit)) calc(25.6 * var(--mbzk-unit));font-weight:700;font-size:var(--text-sm);letter-spacing:.06em;text-transform:uppercase;border-radius:var(--radius);border:2px solid transparent;transition:transform .2s var(--ease), background .2s, color .2s, border-color .2s;white-space:nowrap}
+.mbzk-landing .btn:hover{transform:translateY(-1px)}
+.mbzk-landing .btn--primary{background:var(--red);color:#fff}
+.mbzk-landing .btn--primary:hover{background:var(--red-dark)}
+.mbzk-landing .btn--outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.mbzk-landing .btn--outline:hover{background:var(--ink);color:#fff}
+@media(max-width:760px){
+}
+@media(prefers-reduced-motion:reduce){.mbzk-landing *{animation:none!important;transition:none!important}}
+.mbzk-landing{
+  --ink:#16181D; --ink-2:#3C3F45; --ink-3:#6A6E75;
+  --line:#E4E2DC; --paper:#FFFFFF; --paper-2:#F7F6F3; --paper-3:#EEECE7;
+  --text-base:calc(17 * var(--mbzk-unit)); --text-sm:calc(15 * var(--mbzk-unit)); --text-xs:calc(13 * var(--mbzk-unit)); --text-lg:calc(19 * var(--mbzk-unit));
+  --radius:calc(8 * var(--mbzk-unit)); --radius-lg:calc(16 * var(--mbzk-unit));
+  font-size:var(--text-base); line-height:1.6; color:var(--ink);
+}
+.mbzk-landing h1,.mbzk-landing h2,.mbzk-landing h3,.mbzk-landing h4{text-transform:none;letter-spacing:-.02em;font-weight:700;line-height:1.08}
+.mbzk-landing .section-title{font-size:clamp(calc(32 * var(--mbzk-unit)),3.6vw,calc(48 * var(--mbzk-unit)))}
+.mbzk-landing .eyebrow{font-size:calc(13 * var(--mbzk-unit));letter-spacing:.12em}
+.mbzk-landing .btn{min-height:calc(54 * var(--mbzk-unit));padding:calc(15.2 * var(--mbzk-unit)) calc(28 * var(--mbzk-unit));font-size:calc(15 * var(--mbzk-unit));letter-spacing:.04em;text-transform:none;font-weight:600;border-radius:var(--radius)}
+.mbzk-landing :focus-visible{outline:calc(3 * var(--mbzk-unit)) solid var(--red);outline-offset:calc(3 * var(--mbzk-unit))}
+.mbzk-landing .pdp .lead{font-size:var(--text-lg);color:var(--ink-2);margin-top:var(--s-4);max-width:calc(620 * var(--mbzk-unit));line-height:1.6}
+.mbzk-landing .pdp .lead a{color:var(--red);font-weight:600}
+.mbzk-landing .pdp .s-head{max-width:calc(760 * var(--mbzk-unit));margin-bottom:var(--s-6)}
+.mbzk-landing .why__inner{display:grid;gap:var(--s-6);align-items:center}
+@media(min-width:900px){.mbzk-landing .why__inner{grid-template-columns:1fr 1fr;gap:var(--s-9)}}
+.mbzk-landing .feat{padding:var(--s-8) 0;background:#fff}
+.mbzk-landing .feat__grid{display:grid;gap:calc(20 * var(--mbzk-unit))}
+.mbzk-landing .fcard{display:grid;grid-template-columns:1fr;background:var(--paper-2);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line)}
+.mbzk-landing .fcard img{width:100%;height:100%;min-height:calc(220 * var(--mbzk-unit));object-fit:cover}
+.mbzk-landing .fcard img.fcard__contain{object-fit:contain;mix-blend-mode:multiply;padding:calc(20 * var(--mbzk-unit));background:var(--paper-2)}
+.mbzk-landing .fcard div{padding:calc(24 * var(--mbzk-unit))}
+.mbzk-landing .fcard h3{font-size:calc(20.8 * var(--mbzk-unit));font-weight:700;margin-bottom:calc(8 * var(--mbzk-unit))}
+.mbzk-landing .fcard p{color:var(--ink-2);font-size:calc(15 * var(--mbzk-unit));line-height:1.55}
+@media(min-width:700px){.mbzk-landing .feat__grid{grid-template-columns:1fr 1fr;gap:calc(24 * var(--mbzk-unit))}.mbzk-landing .fcard{grid-template-columns:5fr 6fr}.mbzk-landing .fcard img{aspect-ratio:auto}}
+.mbzk-landing .faq{padding:var(--s-8) 0 var(--s-9);background:var(--paper-2)}
+.mbzk-landing .faq__inner{display:grid;gap:var(--s-6)}
+.mbzk-landing .faq__list details{border-top:1px solid var(--line);background:transparent}
+.mbzk-landing .faq__list details:last-child{border-bottom:1px solid var(--line)}
+.mbzk-landing .faq__list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:calc(16 * var(--mbzk-unit));padding:calc(17.6 * var(--mbzk-unit)) 0;font-weight:700;font-size:calc(17 * var(--mbzk-unit))}
+.mbzk-landing .faq__list summary::-webkit-details-marker{display:none}
+.mbzk-landing .faq__list summary::after{content:"+";font-size:calc(24 * var(--mbzk-unit));font-weight:400;color:var(--red);line-height:1;flex:none}
+.mbzk-landing .faq__list details[open] summary::after{content:"–"}
+.mbzk-landing .faq__list p{padding:0 0 calc(20 * var(--mbzk-unit));color:var(--ink-2);font-size:calc(16 * var(--mbzk-unit));line-height:1.6;max-width:calc(700 * var(--mbzk-unit))}
+@media(min-width:900px){.mbzk-landing .faq__inner{grid-template-columns:5fr 7fr;gap:var(--s-9);align-items:start}.mbzk-landing .faq .s-head{position:sticky;top:calc(96 * var(--mbzk-unit));margin:0}}
+.mbzk-landing .sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:calc(16 * var(--mbzk-unit));padding:calc(11.2 * var(--mbzk-unit)) calc(20 * var(--mbzk-unit)) calc(calc(11.2 * var(--mbzk-unit)) + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 calc(-10 * var(--mbzk-unit)) calc(30 * var(--mbzk-unit)) calc(-16 * var(--mbzk-unit)) rgba(0,0,0,.25)}
+.mbzk-landing .sticky-buy strong{display:block;font-family:var(--font-display);font-size:calc(20.8 * var(--mbzk-unit));font-weight:700;letter-spacing:-.02em;line-height:1}
+.mbzk-landing .sticky-buy span{font-size:calc(13 * var(--mbzk-unit));color:var(--ink-3)}
+.mbzk-landing .sticky-buy .btn{min-height:calc(48 * var(--mbzk-unit));padding:calc(11.2 * var(--mbzk-unit)) calc(22.4 * var(--mbzk-unit))}
+.mbzk-landing .sticky-buy.is-visible{display:flex}
+@media(min-width:960px){.mbzk-landing .sticky-buy{display:none!important}}
+
+@media(max-width:959px){
+  .mbzk-landing .fcard p{font-size:calc(16 * var(--mbzk-unit))}
+  .mbzk-landing .faq__list summary{font-size:calc(17 * var(--mbzk-unit))}
+  .mbzk-landing .sticky-buy .btn{min-height:calc(52 * var(--mbzk-unit));font-size:calc(16 * var(--mbzk-unit))}
+}
+.mbzk-landing .why__inner,.mbzk-landing .faq__inner{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.mbzk-landing .why__inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbzk-landing .faq__inner{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.mbzk-landing,.mbzk-landing{overflow-x:clip}
+.mbzk-landing .s-head--center{text-align:center;margin-left:auto;margin-right:auto}
+.mbzk-landing .s-head--center .lead{margin-left:auto;margin-right:auto}
+.mbzk-landing .section-title em{font-style:normal;color:var(--red)}
+.mbzk-landing .rq{padding:var(--s-8) 0;background:var(--paper-2)}
+.mbzk-landing [hidden]{display:none!important}
+.mbzk-landing .pdp .s-head--center{max-width:calc(720 * var(--mbzk-unit))}
+.mbzk-landing .feat,.mbzk-landing .rq{padding:var(--s-9) 0}
+.mbzk-landing .faq{padding:var(--s-9) 0 calc(var(--s-9) + var(--s-6))}
+.mbzk-landing .s-head{margin-bottom:var(--s-7)}
+@media(max-width:720px){.mbzk-landing .feat,.mbzk-landing .rq{padding:var(--s-8) 0}.mbzk-landing .faq{padding:var(--s-8) 0 var(--s-9)}.mbzk-landing .s-head{margin-bottom:var(--s-6)}}
+.mbzk-landing .faq__inner{max-width:calc(960 * var(--mbzk-unit))}
+.mbzk-landing .faq .s-head{text-align:left}
+.mbzk-landing .faq__list details{border-top:0;border-bottom:1px solid var(--line);background:transparent}
+.mbzk-landing .faq__list details:first-child{border-top:1px solid var(--line)}
+.mbzk-landing .faq__list summary{display:grid;grid-template-columns:calc(44 * var(--mbzk-unit)) 1fr auto;align-items:center;gap:calc(16 * var(--mbzk-unit));padding:calc(16.8 * var(--mbzk-unit)) 0;font-weight:700;font-size:calc(17 * var(--mbzk-unit));line-height:1.35}
+.mbzk-landing .faq__q{display:grid;place-items:center;width:calc(44 * var(--mbzk-unit));height:calc(44 * var(--mbzk-unit));border-radius:calc(12 * var(--mbzk-unit));background:var(--red);color:#fff;font-weight:800;font-size:calc(17 * var(--mbzk-unit));flex:none}
+.mbzk-landing .faq__q--a{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
+.mbzk-landing .faq__a{display:grid;grid-template-columns:calc(44 * var(--mbzk-unit)) 1fr;gap:calc(16 * var(--mbzk-unit));padding:calc(4 * var(--mbzk-unit)) 0 calc(24 * var(--mbzk-unit))}
+.mbzk-landing .faq__a div{color:var(--ink-2);font-size:calc(17 * var(--mbzk-unit));line-height:1.65;max-width:calc(760 * var(--mbzk-unit))}
+.mbzk-landing .faq__a p{margin:0 0 calc(12 * var(--mbzk-unit));padding:0;max-width:none}
+.mbzk-landing .faq__a p:last-child{margin-bottom:0}
+.mbzk-landing .faq__a a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:calc(3 * var(--mbzk-unit))}
+.mbzk-landing .faq__list details[open] summary{color:var(--red-dark)}
+@media(max-width:600px){.mbzk-landing .faq__list summary{grid-template-columns:calc(38 * var(--mbzk-unit)) 1fr auto;font-size:calc(16 * var(--mbzk-unit))}.mbzk-landing .faq__q{width:calc(38 * var(--mbzk-unit));height:calc(38 * var(--mbzk-unit));font-size:calc(15.2 * var(--mbzk-unit));border-radius:calc(10 * var(--mbzk-unit))}.mbzk-landing .faq__a{grid-template-columns:calc(38 * var(--mbzk-unit)) 1fr}}
+.mbzk-landing{--font-display:'Poppins',sans-serif;--font-body:'Poppins',sans-serif}
+.mbzk-landing{--font-display:'Poppins',sans-serif;--font-body:'Poppins',sans-serif}
+.mbzk-landing .medivex .btn{font-size:calc(13.12 * var(--mbzk-unit));letter-spacing:0;padding:calc(12.8 * var(--mbzk-unit)) calc(16 * var(--mbzk-unit));min-height:calc(50 * var(--mbzk-unit));white-space:normal;text-align:center}
+.mbzk-landing .medivex .section-title{font-size:clamp(calc(28.8 * var(--mbzk-unit)),3.2vw,calc(43.2 * var(--mbzk-unit)));line-height:1.16}
+.mbzk-landing .medivex .lead{font-size:calc(16.32 * var(--mbzk-unit));line-height:1.8}
+.mbzk-landing .medivex .eyebrow{font-size:calc(11.52 * var(--mbzk-unit))}
+.mbzk-landing [hidden]{display:none!important}
+.mbzk-landing input,.mbzk-landing select,.mbzk-landing textarea{font-family:inherit}
+.mbzk-landing .bzk-quote-dialog input,.mbzk-landing .bzk-quote-dialog textarea{width:100%;min-height:calc(44 * var(--mbzk-unit));border:1px solid #c6c6c6;background:#fff;padding:calc(11.2 * var(--mbzk-unit)) calc(12.8 * var(--mbzk-unit));border-radius:calc(6 * var(--mbzk-unit));font:inherit;color:var(--ink)}
+.mbzk-landing .bzk-small{font-size:calc(10.88 * var(--mbzk-unit))!important;line-height:1.65!important;color:#61656b!important;margin-top:calc(10.4 * var(--mbzk-unit))!important}
+.mbzk-landing .bzk-text-button{padding:0;text-decoration:underline;text-underline-offset:calc(3 * var(--mbzk-unit));font-size:inherit;color:var(--red);text-align:left;font-weight:600}
+.mbzk-landing .medivex .fcard h3{font-size:calc(18.4 * var(--mbzk-unit));line-height:1.3}
+.mbzk-landing .medivex .fcard p{font-size:calc(13.12 * var(--mbzk-unit));line-height:1.8}
+.mbzk-landing .medivex .fcard img.fcard__contain{padding:calc(9.6 * var(--mbzk-unit));min-height:calc(210 * var(--mbzk-unit));background:#fff;mix-blend-mode:normal}
+.mbzk-landing .bzk-safety{border-top:1px solid var(--line);padding-top:calc(19.2 * var(--mbzk-unit));margin-top:calc(32 * var(--mbzk-unit));font-size:calc(12 * var(--mbzk-unit));line-height:1.75;color:var(--ink-3)}
+.mbzk-landing .bzk-contact-card{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--paper-2);padding:calc(38.4 * var(--mbzk-unit));text-align:center}
+.mbzk-landing .bzk-contact-card h3{font-size:calc(19.2 * var(--mbzk-unit));line-height:1.3;margin-bottom:calc(24 * var(--mbzk-unit))}
+.mbzk-landing .bzk-contact-card>a{display:block;font-size:calc(25.6 * var(--mbzk-unit));font-weight:600}
+.mbzk-landing .bzk-contact-card p{font-size:calc(12.8 * var(--mbzk-unit));color:var(--ink-2);margin:calc(9.6 * var(--mbzk-unit)) 0 calc(24 * var(--mbzk-unit))}
+.mbzk-landing .bzk-contact-card .bzk-email{font-size:calc(12.8 * var(--mbzk-unit));font-weight:400;margin-top:calc(16 * var(--mbzk-unit));color:var(--ink-2)}
+.mbzk-landing .medivex .faq__list summary{font-size:calc(14.88 * var(--mbzk-unit));line-height:1.5}
+.mbzk-landing .medivex .faq__a p{font-size:calc(13.92 * var(--mbzk-unit));line-height:1.85}
+.mbzk-landing .bzk-final-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:calc(32 * var(--mbzk-unit));padding-top:calc(48 * var(--mbzk-unit));margin-top:calc(16 * var(--mbzk-unit));border-top:1px solid var(--line)}
+.mbzk-landing .medivex .faq .s-head{position:static}
+.mbzk-landing .bzk-final-cta h3{font-size:calc(20 * var(--mbzk-unit));line-height:1.4}.mbzk-landing .bzk-final-cta p{font-size:calc(13.12 * var(--mbzk-unit));margin-top:calc(8 * var(--mbzk-unit));color:var(--ink-2)}.mbzk-landing .bzk-final-cta .btn{flex:none}
+.mbzk-landing .sticky-buy{z-index:60}.mbzk-landing .sticky-buy strong{font-size:calc(14.08 * var(--mbzk-unit))}.mbzk-landing .sticky-buy span{font-size:calc(10.56 * var(--mbzk-unit))}
+.mbzk-landing dialog{border:0;border-radius:calc(16 * var(--mbzk-unit));color:var(--ink);padding:calc(32 * var(--mbzk-unit));max-height:90dvh;overflow:auto}
+.mbzk-landing dialog::backdrop{background:rgba(15,20,28,.7)}
+.mbzk-landing .bzk-dialog-close{position:absolute;right:calc(12 * var(--mbzk-unit));top:calc(8 * var(--mbzk-unit));width:calc(40 * var(--mbzk-unit));height:calc(40 * var(--mbzk-unit));display:grid;place-items:center;font-size:calc(28.8 * var(--mbzk-unit));border-radius:50%;background:#fff;z-index:2}
+.mbzk-landing .bzk-quote-dialog{width:min(calc(650 * var(--mbzk-unit)),94vw)}
+.mbzk-landing .bzk-quote-dialog h2{font-size:calc(30.4 * var(--mbzk-unit));margin:calc(4.8 * var(--mbzk-unit)) 0 calc(16 * var(--mbzk-unit));line-height:1.2}
+.mbzk-landing .bzk-quote-dialog>p:not(.eyebrow),.mbzk-landing [data-quote-result] p{font-size:calc(13.6 * var(--mbzk-unit));color:var(--ink-2);line-height:1.8}
+.mbzk-landing .bzk-quote-dialog form{margin-top:calc(24 * var(--mbzk-unit))}
+.mbzk-landing .bzk-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(16 * var(--mbzk-unit))}
+.mbzk-landing .bzk-quote-dialog label{display:block;font-size:calc(12.48 * var(--mbzk-unit));font-weight:500;margin-bottom:calc(16 * var(--mbzk-unit))}
+.mbzk-landing .bzk-quote-dialog input,.mbzk-landing .bzk-quote-dialog textarea{display:block;margin-top:calc(6.4 * var(--mbzk-unit));font-size:calc(13.6 * var(--mbzk-unit));font-weight:400;resize:vertical}
+.mbzk-landing [data-quote-result] h3{margin:calc(24 * var(--mbzk-unit)) 0 calc(16 * var(--mbzk-unit));font-size:calc(17.6 * var(--mbzk-unit))}
+.mbzk-landing [data-quote-result] textarea{margin:calc(16 * var(--mbzk-unit)) 0;background:var(--paper-2);font-size:calc(12 * var(--mbzk-unit))}
+.mbzk-landing .bzk-contact-link{display:block;font-size:calc(13.6 * var(--mbzk-unit));color:var(--red);margin:calc(16 * var(--mbzk-unit)) 0;text-decoration:underline}
+.mbzk-landing sup{font-size:.6em}
+.mbzk-landing{scroll-padding-top:calc(160 * var(--mbzk-unit))}
+@media(max-width:700px){.mbzk-landing .bzk-final-cta{flex-direction:column;align-items:flex-start}.mbzk-landing .bzk-final-cta .btn{width:100%}.mbzk-landing .bzk-form-grid{grid-template-columns:1fr}.mbzk-landing dialog{padding:calc(24 * var(--mbzk-unit))}}
+@media(max-width:420px){.mbzk-landing .bzk-contact-card{padding:calc(25.6 * var(--mbzk-unit))}}
+@media(prefers-reduced-motion:reduce){.mbzk-landing{scroll-behavior:auto}.mbzk-landing *,.mbzk-landing *::before,.mbzk-landing *::after{animation:none!important;transition:none!important}}
+@media(max-width:899px){.mbzk-landing{scroll-padding-top:calc(105 * var(--mbzk-unit))}}
+.mbzk-landing .lp-hero{background:var(--paper-2);padding:calc(64 * var(--mbzk-unit)) 0 calc(60 * var(--mbzk-unit))}
+.mbzk-landing .lp-hero-grid{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:calc(64 * var(--mbzk-unit))}
+.mbzk-landing .lp-hero .eyebrow{font-size:calc(11.68 * var(--mbzk-unit));letter-spacing:.12em;margin-bottom:calc(22 * var(--mbzk-unit))}
+.mbzk-landing .lp-hero h1{font-size:clamp(calc(38.4 * var(--mbzk-unit)),4.05vw,calc(60 * var(--mbzk-unit)));line-height:1.12;letter-spacing:-.045em;font-weight:700}
+.mbzk-landing .lp-hero h1>span{color:var(--ink)}
+.mbzk-landing .lp-hero-lead{font-size:calc(16 * var(--mbzk-unit));line-height:1.85;color:var(--ink-2);max-width:calc(555 * var(--mbzk-unit));margin:calc(24 * var(--mbzk-unit)) 0 calc(18 * var(--mbzk-unit))}
+.mbzk-landing .lp-product-line{font-size:calc(12.32 * var(--mbzk-unit));font-weight:600;line-height:1.9}
+.mbzk-landing .lp-product-line span{color:var(--green-dark);margin:0 calc(4.8 * var(--mbzk-unit))}
+.mbzk-landing .lp-cta-row{display:flex;gap:calc(12 * var(--mbzk-unit));margin-top:calc(28 * var(--mbzk-unit))}
+.mbzk-landing .lp-cta-row .btn{font-size:calc(13.92 * var(--mbzk-unit));padding:calc(14 * var(--mbzk-unit)) calc(22 * var(--mbzk-unit));min-height:calc(54 * var(--mbzk-unit))}
+.mbzk-landing .lp-hero-foot{font-size:calc(11.36 * var(--mbzk-unit));line-height:1.7;color:var(--ink-3);margin-top:calc(16 * var(--mbzk-unit))}
+.mbzk-landing .lp-hero-visual{background:white;border:1px solid var(--line);border-radius:calc(16 * var(--mbzk-unit));padding:calc(22 * var(--mbzk-unit)) calc(28 * var(--mbzk-unit)) calc(18 * var(--mbzk-unit));min-width:0}
+.mbzk-landing .lp-product-label{text-align:center;padding-bottom:calc(8 * var(--mbzk-unit))}
+.mbzk-landing .lp-product-label span{display:block;font-size:calc(9.76 * var(--mbzk-unit));letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+.mbzk-landing .lp-product-label strong{display:block;font-size:calc(14.08 * var(--mbzk-unit));margin-top:calc(6 * var(--mbzk-unit));font-weight:500}
+.mbzk-landing .lp-hero-visual>img{width:100%;aspect-ratio:1.1;object-fit:contain}
+.mbzk-landing .lp-image-footer{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding-top:calc(17 * var(--mbzk-unit))}
+.mbzk-landing .lp-image-footer>div{display:flex;gap:calc(11 * var(--mbzk-unit));align-items:center;justify-content:center}
+.mbzk-landing .lp-image-footer>div+div{border-left:1px solid var(--line)}
+.mbzk-landing .lp-image-footer strong{font-size:calc(25.6 * var(--mbzk-unit));color:#487b20;font-weight:600}
+.mbzk-landing .lp-image-footer span{font-size:calc(10.72 * var(--mbzk-unit));line-height:1.55;color:var(--ink-2)}
+.mbzk-landing .lp-value-strip{border-bottom:1px solid var(--line);background:#fff}
+.mbzk-landing .lp-value-strip>.container{display:grid;grid-template-columns:repeat(4,1fr);padding:calc(23 * var(--mbzk-unit)) 0;gap:calc(18 * var(--mbzk-unit))}
+.mbzk-landing .lp-value-strip .container>div{display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--mbzk-unit));font-size:calc(12 * var(--mbzk-unit))}
+.mbzk-landing .lp-value-strip strong{font-weight:500}
+.mbzk-landing .lp-value-strip .container>div>span{font-size:calc(17.6 * var(--mbzk-unit));color:#4b7f23}
+.mbzk-landing .lp-audience-strip{padding:calc(34 * var(--mbzk-unit)) 0;background:#fff}
+.mbzk-landing .lp-audience-strip .container{display:flex;align-items:center;gap:calc(35 * var(--mbzk-unit))}
+.mbzk-landing .lp-audience-strip p{font-size:calc(9.92 * var(--mbzk-unit));letter-spacing:.12em;color:var(--ink-3);flex:none}
+.mbzk-landing .lp-audience-strip .container>div{display:flex;flex:1;justify-content:space-between;gap:calc(20 * var(--mbzk-unit));flex-wrap:wrap}
+.mbzk-landing .lp-audience-strip span{font-size:calc(14.08 * var(--mbzk-unit));font-weight:600;color:var(--ink-2)}
+.mbzk-landing .lp-intro{padding:calc(80 * var(--mbzk-unit)) 0 calc(90 * var(--mbzk-unit))}
+.mbzk-landing .lp-intro>.container{display:grid;grid-template-columns:1fr 1.2fr;gap:calc(90 * var(--mbzk-unit));align-items:start}
+.mbzk-landing .lp-intro .s-head{margin:0}.mbzk-landing .lp-intro .lead{font-size:calc(14.88 * var(--mbzk-unit))}
+.mbzk-landing .lp-benefits{display:grid;gap:calc(27 * var(--mbzk-unit))}
+.mbzk-landing .lp-benefits article{position:relative;padding-left:calc(58 * var(--mbzk-unit))}
+.mbzk-landing .lp-benefit-number{position:absolute;left:0;top:0;color:var(--red);font-size:calc(12.16 * var(--mbzk-unit));border:1px solid var(--line);width:calc(37 * var(--mbzk-unit));height:calc(37 * var(--mbzk-unit));border-radius:calc(8 * var(--mbzk-unit));display:grid;place-items:center;font-weight:600}
+.mbzk-landing .lp-benefits h3{font-size:calc(17.28 * var(--mbzk-unit));line-height:1.4;margin-bottom:calc(9 * var(--mbzk-unit))}
+.mbzk-landing .lp-benefits p{font-size:calc(13.76 * var(--mbzk-unit));color:var(--ink-2);line-height:1.8}
+.mbzk-landing .lp-offers{background:var(--paper-2);padding:calc(85 * var(--mbzk-unit)) 0}
+.mbzk-landing .bzk-landing .s-head--center{margin:0 auto calc(44 * var(--mbzk-unit));text-align:center}
+.mbzk-landing .lp-offers .lead{margin-left:auto;margin-right:auto;font-size:calc(15.2 * var(--mbzk-unit))}
+.mbzk-landing .lp-offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(22 * var(--mbzk-unit));align-items:stretch}
+.mbzk-landing .lp-offer{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:calc(34 * var(--mbzk-unit)) calc(28 * var(--mbzk-unit)) calc(28 * var(--mbzk-unit));display:flex;flex-direction:column}
+.mbzk-landing .lp-offer-featured{border:2px solid var(--red);padding:calc(33 * var(--mbzk-unit)) calc(27 * var(--mbzk-unit)) calc(27 * var(--mbzk-unit))}
+.mbzk-landing .lp-offer-badge{position:absolute;top:calc(-14 * var(--mbzk-unit));left:calc(26 * var(--mbzk-unit));background:var(--red);color:#fff;font-size:calc(10.24 * var(--mbzk-unit));letter-spacing:.06em;border-radius:calc(5 * var(--mbzk-unit));padding:calc(6 * var(--mbzk-unit)) calc(12 * var(--mbzk-unit));font-weight:600}
+.mbzk-landing .lp-offer-kicker{font-size:calc(10.88 * var(--mbzk-unit));letter-spacing:.09em;font-weight:600;color:var(--ink-3);margin-bottom:calc(15 * var(--mbzk-unit))}
+.mbzk-landing .lp-offer h3{font-size:calc(26.4 * var(--mbzk-unit));line-height:1.2}
+.mbzk-landing .lp-offer-description{font-size:calc(13.28 * var(--mbzk-unit));line-height:1.75;color:var(--ink-2);min-height:calc(48 * var(--mbzk-unit));margin-top:calc(14 * var(--mbzk-unit))}
+.mbzk-landing .lp-offer-price{font-size:calc(40 * var(--mbzk-unit));font-weight:600;letter-spacing:-.04em;margin:calc(25 * var(--mbzk-unit)) 0 calc(20 * var(--mbzk-unit));line-height:1.2}
+.mbzk-landing .lp-offer-price span{font-size:calc(12 * var(--mbzk-unit));letter-spacing:0;color:var(--ink-3);font-weight:400}
+.mbzk-landing .lp-offer-custom{font-size:calc(37.6 * var(--mbzk-unit));font-weight:600;margin:calc(25 * var(--mbzk-unit)) 0 calc(20 * var(--mbzk-unit));line-height:1.3;letter-spacing:-.04em}
+.mbzk-landing .lp-offer ul{border-top:1px solid var(--line);padding-top:calc(20 * var(--mbzk-unit));margin-bottom:calc(30 * var(--mbzk-unit));display:grid;gap:calc(12 * var(--mbzk-unit))}
+.mbzk-landing .lp-offer li{font-size:calc(12.32 * var(--mbzk-unit));line-height:1.65;display:flex;gap:calc(9 * var(--mbzk-unit))}
+.mbzk-landing .lp-offer li:before{content:'✓';color:#487b20;font-weight:700}
+.mbzk-landing .lp-offer>.btn{width:100%;margin-top:auto}
+.mbzk-landing .lp-price-note{font-size:calc(10.88 * var(--mbzk-unit));line-height:1.8;color:var(--ink-3);max-width:calc(800 * var(--mbzk-unit));margin:calc(24 * var(--mbzk-unit)) auto 0;text-align:center}
+.mbzk-landing .lp-subscribe{padding:calc(96 * var(--mbzk-unit)) 0;background:#fff}
+.mbzk-landing .lp-subscribe .why__inner{grid-template-columns:1fr 1fr;gap:calc(80 * var(--mbzk-unit))}
+.mbzk-landing .lp-subscribe-art{position:relative;padding:0 calc(25 * var(--mbzk-unit)) calc(50 * var(--mbzk-unit)) 0}
+.mbzk-landing .lp-subscribe-art>img{width:100%;border-radius:calc(16 * var(--mbzk-unit));aspect-ratio:1;object-fit:contain}
+.mbzk-landing .lp-savings-card{position:absolute;bottom:0;right:0;left:calc(45 * var(--mbzk-unit));display:flex;gap:calc(25 * var(--mbzk-unit));align-items:center;padding:calc(25 * var(--mbzk-unit)) calc(30 * var(--mbzk-unit));background:var(--green-tint);border:1px solid #c7dcae;border-radius:calc(12 * var(--mbzk-unit))}
+.mbzk-landing .lp-savings-card>strong{font-size:calc(51.2 * var(--mbzk-unit));color:#47751f;line-height:1;font-weight:700;letter-spacing:-.04em}
+.mbzk-landing .lp-savings-card>strong>span{display:block;font-size:calc(10.4 * var(--mbzk-unit));letter-spacing:.16em;text-align:center;margin-top:calc(8 * var(--mbzk-unit))}
+.mbzk-landing .lp-savings-card b{font-size:calc(15.52 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card p{font-size:calc(12.32 * var(--mbzk-unit));line-height:1.7;margin-top:calc(5 * var(--mbzk-unit));color:var(--ink-2)}
+.mbzk-landing .lp-subscribe .lead{font-size:calc(14.88 * var(--mbzk-unit))}
+.mbzk-landing .lp-subscribe-benefits{display:grid;gap:calc(18 * var(--mbzk-unit));margin:calc(24 * var(--mbzk-unit)) 0 calc(28 * var(--mbzk-unit))}
+.mbzk-landing .lp-subscribe-benefits li{padding-left:calc(26 * var(--mbzk-unit));position:relative}
+.mbzk-landing .lp-subscribe-benefits li:before{content:'✓';position:absolute;left:0;color:#487b20}
+.mbzk-landing .lp-subscribe-benefits strong{display:block;font-size:calc(13.76 * var(--mbzk-unit));font-weight:600}
+.mbzk-landing .lp-subscribe-benefits span{display:block;font-size:calc(12.48 * var(--mbzk-unit));color:var(--ink-2);line-height:1.7;margin-top:calc(4 * var(--mbzk-unit))}
+.mbzk-landing .lp-subscribe-action{display:grid;grid-template-columns:1fr 1.35fr;gap:calc(10 * var(--mbzk-unit))}
+.mbzk-landing .lp-subscribe-action label{grid-column:1/-1;font-size:calc(11.68 * var(--mbzk-unit));font-weight:500}
+.mbzk-landing .lp-subscribe-action select{width:100%;min-width:0;border:1px solid #b9b9b9;background:#fff;padding:calc(12 * var(--mbzk-unit));border-radius:calc(8 * var(--mbzk-unit));font:inherit;font-size:calc(12.48 * var(--mbzk-unit));color:var(--ink)}
+.mbzk-landing .bzk-landing .feat{background:var(--paper-2)}
+.mbzk-landing .bzk-landing .fcard{background:#fff}
+.mbzk-landing .bzk-landing .bzk-contact{padding:calc(80 * var(--mbzk-unit)) 0}
+.mbzk-landing .bzk-landing .faq{padding-top:calc(80 * var(--mbzk-unit))}
+.mbzk-landing .bzk-landing .bzk-contact .section-title{max-width:calc(520 * var(--mbzk-unit))}
+@media(min-width:1500px){.mbzk-landing .lp-hero{padding:calc(75 * var(--mbzk-unit)) 0}.mbzk-landing .lp-hero-grid{gap:calc(80 * var(--mbzk-unit))}.mbzk-landing .lp-hero h1{font-size:calc(61.6 * var(--mbzk-unit))}}
+@media(max-width:1120px){.mbzk-landing .lp-hero-grid{gap:calc(30 * var(--mbzk-unit));grid-template-columns:1.05fr 1fr}.mbzk-landing .lp-hero{padding:calc(45 * var(--mbzk-unit)) 0}.mbzk-landing .lp-cta-row{flex-direction:column;align-items:flex-start}.mbzk-landing .lp-cta-row .btn{min-width:calc(240 * var(--mbzk-unit))}.mbzk-landing .lp-intro>.container{gap:calc(45 * var(--mbzk-unit))}.mbzk-landing .lp-offer{padding:calc(28 * var(--mbzk-unit)) calc(20 * var(--mbzk-unit))}.mbzk-landing .lp-offer-price{font-size:calc(33.6 * var(--mbzk-unit))}.mbzk-landing .lp-offer-price span{font-size:calc(10.56 * var(--mbzk-unit))}.mbzk-landing .lp-offer-custom{font-size:calc(32 * var(--mbzk-unit))}.mbzk-landing .lp-subscribe .why__inner{gap:calc(35 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card{left:0;padding:calc(20 * var(--mbzk-unit));gap:calc(18 * var(--mbzk-unit))}.mbzk-landing .lp-value-strip .container>div{font-size:calc(10.88 * var(--mbzk-unit))}.mbzk-landing .lp-audience-strip .container{gap:calc(25 * var(--mbzk-unit))}.mbzk-landing .lp-audience-strip span{font-size:calc(12.16 * var(--mbzk-unit))}.mbzk-landing .lp-subscribe-action{grid-template-columns:1fr}.mbzk-landing .lp-offer-description{min-height:calc(70 * var(--mbzk-unit))}}
+@media(max-width:899px){.mbzk-landing .lp-hero-grid{grid-template-columns:1fr 1fr;gap:calc(25 * var(--mbzk-unit))}.mbzk-landing .lp-hero h1{font-size:calc(39.2 * var(--mbzk-unit))}.mbzk-landing .lp-hero-lead{font-size:calc(14.08 * var(--mbzk-unit))}.mbzk-landing .lp-hero-visual{padding:calc(18 * var(--mbzk-unit))}.mbzk-landing .lp-product-label strong{font-size:calc(12 * var(--mbzk-unit))}.mbzk-landing .lp-image-footer>div{gap:calc(6 * var(--mbzk-unit))}.mbzk-landing .lp-image-footer strong{font-size:calc(19.2 * var(--mbzk-unit))}.mbzk-landing .lp-image-footer span{font-size:calc(9.28 * var(--mbzk-unit))}.mbzk-landing .lp-audience-strip .container{display:block}.mbzk-landing .lp-audience-strip .container>div{margin-top:calc(16 * var(--mbzk-unit))}.mbzk-landing .lp-intro>.container{gap:calc(40 * var(--mbzk-unit))}.mbzk-landing .lp-offer-grid{gap:calc(12 * var(--mbzk-unit))}.mbzk-landing .lp-offer h3{font-size:calc(22.4 * var(--mbzk-unit))}.mbzk-landing .lp-offer{padding:calc(28 * var(--mbzk-unit)) calc(17 * var(--mbzk-unit)) calc(20 * var(--mbzk-unit))}.mbzk-landing .lp-offer li{font-size:calc(11.2 * var(--mbzk-unit))}.mbzk-landing .lp-offer-price span{display:block;margin-top:calc(6 * var(--mbzk-unit))}.mbzk-landing .lp-offer-custom{margin-bottom:calc(33 * var(--mbzk-unit))}.mbzk-landing .lp-subscribe .why__inner{grid-template-columns:1fr 1fr}.mbzk-landing .lp-savings-card>strong{font-size:calc(38.4 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card b{font-size:calc(12.8 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card p{font-size:calc(10.88 * var(--mbzk-unit))}}
+@media(max-width:700px){.mbzk-landing .lp-hero{padding:calc(36 * var(--mbzk-unit)) 0}.mbzk-landing .lp-hero-grid{grid-template-columns:1fr;gap:calc(30 * var(--mbzk-unit))}.mbzk-landing .lp-hero h1{font-size:calc(42.4 * var(--mbzk-unit));line-height:1.1}.mbzk-landing .lp-desktop-break{display:none}.mbzk-landing .lp-hero .eyebrow{font-size:calc(10.08 * var(--mbzk-unit));margin-bottom:calc(20 * var(--mbzk-unit))}.mbzk-landing .lp-hero-lead{font-size:calc(14.4 * var(--mbzk-unit));margin:calc(20 * var(--mbzk-unit)) 0 calc(16 * var(--mbzk-unit));line-height:1.8}.mbzk-landing .lp-product-line{font-size:calc(11.2 * var(--mbzk-unit))}.mbzk-landing .lp-cta-row{flex-direction:row;gap:calc(8 * var(--mbzk-unit));margin-top:calc(22 * var(--mbzk-unit))}.mbzk-landing .lp-cta-row .btn{min-width:0;flex:1;font-size:calc(11.84 * var(--mbzk-unit));padding:calc(12 * var(--mbzk-unit)) calc(10 * var(--mbzk-unit))}.mbzk-landing .lp-hero-foot{font-size:calc(10.4 * var(--mbzk-unit))}.mbzk-landing .lp-hero-visual{max-width:calc(500 * var(--mbzk-unit));margin:auto;width:100%;padding:calc(16 * var(--mbzk-unit)) calc(24 * var(--mbzk-unit))}.mbzk-landing .lp-hero-visual>img{aspect-ratio:1.2}.mbzk-landing .lp-product-label strong{font-size:calc(13.6 * var(--mbzk-unit))}.mbzk-landing .lp-image-footer strong{font-size:calc(24 * var(--mbzk-unit))}.mbzk-landing .lp-image-footer span{font-size:calc(10.56 * var(--mbzk-unit))}.mbzk-landing .lp-value-strip>.container{grid-template-columns:1fr 1fr;padding:calc(20 * var(--mbzk-unit)) 0;gap:calc(15 * var(--mbzk-unit))}.mbzk-landing .lp-value-strip .container>div{justify-content:flex-start;font-size:calc(10.4 * var(--mbzk-unit));line-height:1.6;gap:calc(7 * var(--mbzk-unit))}.mbzk-landing .lp-audience-strip{padding:calc(28 * var(--mbzk-unit)) 0;border-bottom:1px solid var(--line)}.mbzk-landing .lp-audience-strip .container>div{gap:calc(15 * var(--mbzk-unit)) calc(20 * var(--mbzk-unit));justify-content:flex-start}.mbzk-landing .lp-audience-strip span{font-size:calc(12.16 * var(--mbzk-unit))}.mbzk-landing .lp-intro{padding:calc(55 * var(--mbzk-unit)) 0}.mbzk-landing .lp-intro>.container{grid-template-columns:1fr;gap:calc(32 * var(--mbzk-unit))}.mbzk-landing .lp-offers{padding:calc(55 * var(--mbzk-unit)) 0}.mbzk-landing .lp-offer-grid{grid-template-columns:1fr;gap:calc(26 * var(--mbzk-unit))}.mbzk-landing .lp-offer{padding:calc(28 * var(--mbzk-unit)) calc(24 * var(--mbzk-unit))}.mbzk-landing .lp-offer h3{font-size:calc(25.6 * var(--mbzk-unit))}.mbzk-landing .lp-offer-description{min-height:0;font-size:calc(13.6 * var(--mbzk-unit))}.mbzk-landing .lp-offer-price{font-size:calc(40 * var(--mbzk-unit));margin:calc(22 * var(--mbzk-unit)) 0}.mbzk-landing .lp-offer-price span{display:inline;font-size:calc(12.48 * var(--mbzk-unit))}.mbzk-landing .lp-offer-custom{font-size:calc(38.4 * var(--mbzk-unit));margin:calc(22 * var(--mbzk-unit)) 0}.mbzk-landing .lp-offer li{font-size:calc(12.96 * var(--mbzk-unit))}.mbzk-landing .lp-offer ul{margin-bottom:calc(24 * var(--mbzk-unit))}.mbzk-landing .lp-subscribe{padding:calc(55 * var(--mbzk-unit)) 0}.mbzk-landing .lp-subscribe .why__inner{grid-template-columns:1fr;gap:calc(40 * var(--mbzk-unit))}.mbzk-landing .lp-subscribe-art{max-width:calc(500 * var(--mbzk-unit));margin:auto;padding-right:calc(20 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card{left:calc(25 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card>strong{font-size:calc(48 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card b{font-size:calc(16 * var(--mbzk-unit))}.mbzk-landing .lp-savings-card p{font-size:calc(12.8 * var(--mbzk-unit))}.mbzk-landing .lp-subscribe-action{grid-template-columns:1fr}.mbzk-landing .bzk-landing .bzk-contact{padding:calc(55 * var(--mbzk-unit)) 0}.mbzk-landing .bzk-landing .faq{padding-top:calc(55 * var(--mbzk-unit))}.mbzk-landing .bzk-landing .sticky-buy{gap:calc(10 * var(--mbzk-unit))}.mbzk-landing .bzk-landing .sticky-buy .btn{font-size:calc(11.68 * var(--mbzk-unit));padding:calc(12 * var(--mbzk-unit))}.mbzk-landing .bzk-landing .sticky-buy span{font-size:calc(9.28 * var(--mbzk-unit))}}
+@media(prefers-reduced-motion:reduce){.mbzk-landing .lp-hero *{animation:none!important}}
+
+
+.mbzk-landing{--mbzk-unit:1px;--font-display:MedivexPoppins,Poppins,system-ui,sans-serif;--font-body:MedivexPoppins,Poppins,system-ui,sans-serif;display:block;isolation:isolate;font-family:var(--font-body);font-size:calc(16 * var(--mbzk-unit));font-weight:400;line-height:1.55;color:var(--ink);background:var(--paper);overflow-wrap:break-word}
+.mbzk-landing [hidden]{display:none!important}.mbzk-landing h1,.mbzk-landing h2,.mbzk-landing h3,.mbzk-landing h4{font-family:var(--font-display)}
+.mbzk-landing .container{max-width:none}.mbzk-landing :is(.lp-hero-grid,.why__inner,.lp-intro>.container)>*{min-width:0}
+.mbzk-landing .btn{font-family:inherit;box-shadow:none;text-decoration:none;border-bottom-width:2px;white-space:normal;text-align:center;cursor:pointer}
+.mbzk-landing .btn::before,.mbzk-landing .btn::after{content:none}.mbzk-landing input,.mbzk-landing select,.mbzk-landing textarea{font:inherit;max-width:100%;box-shadow:none;min-width:0}
+.mbzk-landing :focus-visible{outline:3px solid var(--red);outline-offset:3px}.mbzk-landing :is(section,[data-quote-dialog]){scroll-margin-top:150px}
+.mbzk-landing [data-quote-dialog]{margin:auto;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 2rem);overscroll-behavior:contain;font-family:var(--font-body);font-size:calc(16 * var(--mbzk-unit));box-shadow:0 1rem 5rem #0003}
+.mbzk-landing [data-quote-dialog]::backdrop{background:#0f141cb3}.mbzk-landing [data-quote-dialog] h2{padding-right:2rem}
+.mbzk-landing [data-quote-text]{width:100%}.mbzk-landing .bzk-unavailable{padding:5rem 0}.mbzk-landing .bzk-unavailable p{margin:1rem 0 2rem}
+.mbzk-landing [data-sticky-buy]{z-index:40;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(min-width:1920px){.mbzk-landing{--mbzk-unit:clamp(1px,.052083333vw,2px)}}
+@media(max-width:700px){.mbzk-landing .lp-hero .eyebrow{font-size:11px}.mbzk-landing .lp-hero-lead,.mbzk-landing .lead{font-size:15px}.mbzk-landing .lp-hero .btn{font-size:13px;min-height:52px}.mbzk-landing .lp-product-line{font-size:12px}.mbzk-landing .lp-hero-foot,.mbzk-landing .lp-price-note,.mbzk-landing .bzk-small{font-size:12px!important}.mbzk-landing .lp-benefits p,.mbzk-landing .fcard p,.mbzk-landing .faq__a p{font-size:14px}.mbzk-landing .lp-subscribe-benefits strong{font-size:14px}.mbzk-landing .lp-subscribe-benefits span{font-size:13px}.mbzk-landing .lp-subscribe-action select{font-size:16px;min-height:48px}.mbzk-landing [data-quote-dialog] input,.mbzk-landing [data-quote-dialog] textarea{font-size:16px}.mbzk-landing .lp-offer-grid{gap:28px}.mbzk-landing .bzk-dialog-close{min-width:44px;min-height:44px}.mbzk-landing [data-sticky-buy] .btn{flex-shrink:0;font-size:12px;min-height:44px}}
+@media(max-width:359px){.mbzk-landing .lp-hero h1{font-size:36px}.mbzk-landing .lp-cta-row{flex-direction:column}.mbzk-landing .lp-cta-row .btn{width:100%}.mbzk-landing .lp-image-footer strong{font-size:20px}.mbzk-landing .lp-image-footer span{font-size:10px}.mbzk-landing [data-sticky-buy]>div{max-width:45%}}
+@media(prefers-reduced-motion:reduce){.mbzk-landing *,.mbzk-landing *::before,.mbzk-landing *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.mbzk-landing img{height:auto}
+.mbzk-landing h1,.mbzk-landing h2,.mbzk-landing h3,.mbzk-landing h4{text-transform:none!important}
+
+{% endstylesheet %}
+{% javascript %}
+if (!customElements.get('medivex-bzk-landing')) {
+  customElements.define('medivex-bzk-landing', class extends HTMLElement {
+    connectedCallback() {
+      if (this.events) return;
+      this.events = new AbortController();
+      const on = (target, type, listener, options = {}) => target?.addEventListener(type, listener, { ...options, signal: this.events.signal });
+      const dialog = this.querySelector('[data-quote-dialog]');
+      on(this, 'click', event => {
+        const quote = event.target.closest('[data-quote]');
+        if (quote && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && typeof dialog?.showModal === 'function') {
+          event.preventDefault(); this.opener = quote; dialog.showModal();
+        }
+        if (event.target.closest('[data-close]')) dialog?.close();
+        if (event.target.closest('[data-edit-quote]')) {
+          this.querySelector('[data-quote-form]').hidden = false;
+          this.querySelector('[data-quote-result]').hidden = true;
+          this.querySelector('[data-quote-form] input')?.focus();
+        }
+      });
+      on(dialog, 'close', () => this.opener?.focus({ preventScroll: true }));
+      on(dialog, 'click', event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+      on(this.querySelector('[data-frequency]'), 'change', event => {
+        const selected = event.target.selectedOptions[0];
+        const link = this.querySelector('[data-subscription-link]');
+        if (selected?.dataset.productUrl && link) link.href = selected.dataset.productUrl;
+      });
+      on(this.querySelector('[data-quote-form]'), 'submit', event => {
+        event.preventDefault();
+        const form = event.target;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const product = this.dataset.productTitle || 'Medivex BZK Antiseptic Wipes, 100 count';
+        const body = `Hello 72HOURS team,\n\nPlease provide pricing and availability for ${product}.\n\nOrganization: ${data.get('organization')}\nContact: ${data.get('name')}\nEmail: ${data.get('email')}\nQuantity: ${data.get('boxes')} boxes (${(Number(data.get('boxes')) * 100).toLocaleString('en-CA')} wipes)\nDelivery locations: ${data.get('locations')}\nRestocking needs: ${data.get('notes') || 'Please contact me to discuss.'}\n\nThank you.`;
+        this.querySelector('[data-quote-text]').value = body;
+        this.querySelector('[data-quote-email]').href = 'mailto:orders@72hours.ca?subject=' + encodeURIComponent('Medivex BZK bulk enquiry | ' + data.get('organization')) + '&body=' + encodeURIComponent(body);
+        form.hidden = true; this.querySelector('[data-quote-result]').hidden = false;
+        this.querySelector('[data-quote-email]').focus();
+      });
+      const hero = this.querySelector('.lp-hero'), content = this.querySelector('.mbzk-content'), sticky = this.querySelector('[data-sticky-buy]');
+      this.updateSticky = () => {
+        cancelAnimationFrame(this.stickyFrame);
+        this.stickyFrame = requestAnimationFrame(() => {
+          if (hero && content && sticky) sticky.classList.toggle('is-visible', hero.getBoundingClientRect().bottom < 100 && content.getBoundingClientRect().bottom > 120);
+        });
+      };
+      on(window, 'scroll', this.updateSticky, { passive: true });
+      on(window, 'resize', this.updateSticky, { passive: true });
+      this.updateSticky();
+    }
+    disconnectedCallback() { this.events?.abort(); this.events = null; cancelAnimationFrame(this.stickyFrame); }
+  });
+}
+
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Medivex BZK landing",
+  "tag": "section",
+  "class": "medivex-bzk-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Campaign product"
+    },
+    {
+      "type": "number",
+      "id": "bulk_minimum",
+      "label": "Bulk minimum boxes",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "bulk_discount_percent",
+      "label": "Bulk discount percentage",
+      "default": "3.643",
+      "info": "Matches the product pricing app; native quantity price breaks take precedence."
+    },
+    {
+      "type": "range",
+      "id": "subscription_savings",
+      "label": "Subscription savings shown",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5,
+      "unit": "%"
+    }
+  ]
+}
+{% endschema %}

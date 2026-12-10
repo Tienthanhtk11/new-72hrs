@@ -1,0 +1,38 @@
+{% schema %}
+{
+  "name": "Christmas Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop Banner Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Banner Image"
+    },
+  ],
+  "presets": [
+    {
+      "name": "Christmas Hero Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="christmas-hero-banner" style="position: relative; width: 100%; overflow: hidden;">
+  {% if section.settings.image %}
+    <img class="small--hide" src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.title }}" style="width: 100%; max-width: 1920px; height: 500px; object-fit: cover; display: block; margin: 0 auto;">
+  {% endif %}
+  
+  {% if section.settings.image_mobile %}
+    <img class="medium-up--hide" src="{{ section.settings.image_mobile | img_url: 'master' }}" alt="{{ section.settings.title }}" style="width: 100%; height: auto; display: block;">
+  {% elsif section.settings.image %}
+     <img class="medium-up--hide" src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.title }}" style="width: 100%; height: auto; display: block;">
+  {% else %}
+    <div style="background-color: #f4f4f4; width: 100%; height: 500px; display: flex; align-items: center; justify-content: center; color: #333;">
+      <p>Please upload a banner image (1920x500)</p>
+    </div>
+  {% endif %}
+</div>

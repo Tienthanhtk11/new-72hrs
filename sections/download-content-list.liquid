@@ -1,0 +1,116 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<style>
+      .download-button {
+      display: flex;
+      background-color: {{ section.settings.button_color }};
+      color: {{ section.settings.text_color }};
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: box-shadow 0.3s ease-in-out;
+      border-radius: 12px;
+      justify-content: center;
+      align-items: center;
+      height: 50px;
+    }
+    .download-button:hover {
+      background-color: {{ section.settings.button_color_hover }};
+      color: {{ section.settings.text_color }};
+    }
+    .download-content-list-wapper{
+      max-width: 945px;
+      margin: 0 auto;
+    }
+
+  @media screen and (min-width: 750px) {
+      .download-button {
+      font-size: 36px;
+      min-height: 74px;
+    }
+   
+  }
+</style>
+{% if product.metafields.custom.download_content_list != blank %}
+  <div class="page-width section-{{ section.id }}-padding">
+      <div class="download-content-list-wapper">
+        <a target="_blank" href="{{ product.metafields.custom.download_content_list }}" download class="download-button">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+  </div>
+  
+{% endif %}
+
+{% schema %}
+{
+  "name": "Download content list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "DOWNLOAD FREE CONTENT LIST HERE"
+    },    
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_color_hover",
+      "label": "Button Background Color hover",
+      "default": " #1DB71D"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    }
+
+  ],
+  "blocks": [
+  ],
+  "presets": [
+    {
+      "name": "Download content list",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

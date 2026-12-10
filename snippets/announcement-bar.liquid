@@ -1,0 +1,130 @@
+
+{% liquid
+  assign show_announcement = false
+  assign announcement_block_count = 0
+
+  if section.settings.content != blank
+    assign announcement_block_count = announcement_block_count | plus: 1
+  endif
+
+  if announcement_block_count == 1 and section.blocks.size == 0
+    assign show_announcement = true
+  endif
+
+  for block in section.blocks
+    if block.type == 'announcement'
+      assign show_announcement = true
+      assign announcement_block_count = announcement_block_count | plus: 1
+    endif
+  endfor
+%}
+
+{% comment %}
+{% if show_announcement %}
+<div class="toolbar__item toolbar__item--announcements">
+	<div class="announcement-bar text-center">
+		{%- for block in section.blocks  -%}
+      <div class="announcement-slider__content">
+        {{ block.settings.richtext }}
+      </div>
+		{%- endfor -%}
+	</div>
+</div>
+{% endif %}
+{% endcomment %}
+
+{% if show_announcement %}
+  <div class="toolbar__item toolbar__item--announcements">
+    <div class="announcement-bar{% if section.settings.announcement_center %} text-center{% endif %}">
+      <div class="slideshow-wrapper">
+        <button type="button" class="visually-hidden slideshow__pause" data-id="{{ section.id }}" aria-live="polite">
+          <span class="slideshow__pause-stop">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-pause" viewBox="0 0 10 13"><g fill="#000" fill-rule="evenodd"><path d="M0 0h3v13H0zM7 0h3v13H7z"/></g></svg>
+            <span class="icon__fallback-text">{{ 'sections.slideshow.pause_slideshow' | t }}</span>
+          </span>
+          <span class="slideshow__pause-play">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-play" viewBox="18.24 17.35 24.52 28.3"><path fill="#323232" d="M22.1 19.151v25.5l20.4-13.489-20.4-12.011z"/></svg>
+            <span class="icon__fallback-text">{{ 'sections.slideshow.play_slideshow' | t }}</span>
+          </span>
+        </button>
+
+        <div
+          id="AnnouncementSlider-{{ section.id }}"
+          class="announcement-slider"
+          data-block-count="{{ announcement_block_count }}"
+        >
+          {% if section.settings.content != blank or section.settings.enable_timer %}
+            <div
+              id="AnnouncementSlide-{{ section.id }}-cupon-0"
+              class="slideshow__slide announcement-slider__slide"
+              data-index="0"
+            >
+              <div class="announcement-slider__content announcement-bar__content">
+                {% if section.settings.content != blank %}
+                  {% comment %}{% assign anc_contents = section.settings.content | split: ' | ' %}{% endcomment %}
+                  <div class="announcement__content--inner js-copy__message" data-tooltip="true">
+                    {% comment %}<span class="announcement__content-desktop">{{ anc_contents.first | append: ' | ' }}</span>{% endcomment %}
+                    {% comment %}<span class="announcement__content-mobile">{{ anc_contents.first }}</span>{% endcomment %}
+                    {{ section.settings.content }}
+                  </div>
+                {% endif %}
+
+                {% if section.settings.enable_timer %}
+                  <countdown-timer aria-hidden="false" class="countdown-timer" onload="visibility()" time-start="{{ section.settings.start_date }}T{{ section.settings.start_time }}" time-limit="{{ section.settings.end_date }}T{{ section.settings.end_time }}">
+                    <div class="timer-countdown">
+                      <span class="time-part timepart--day" data-timePart="day">
+                        <span data-part="day" data-upper-digit data-flip="false">0</span>
+                        <span data-part="day" data-lower-digit data-flip="false">0</span>
+                      </span>
+                      <span class="time-part time-part--devider">:</span>
+                      <span class="time-part timepart--hour" data-timePart="hour">
+                        <span data-part="hour" data-upper-digit data-flip="false">0</span>
+                        <span data-part="hour" data-lower-digit data-flip="false">0</span>
+                      </span>
+                      <span class="time-part time-part--devider">:</span>
+                      <span class="time-part timepart--minute" data-timePart="minute">
+                        <span data-part="minute" data-upper-digit data-flip="false">0</span>
+                        <span data-part="minute" data-lower-digit data-flip="false">0</span>
+                      </span>
+                      <span class="time-part time-part--devider">:</span>
+                      <span class="time-part timepart--second" data-timePart="second">
+                        <span data-part="second" data-upper-digit data-flip="false">0</span>
+                        <span data-part="second" data-lower-digit data-flip="false">0</span>
+                      </span>
+                    </div>
+                  </countdown-timer>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+
+          {%- assign slide_index = 1 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'announcement' -%}
+              <div
+                id="AnnouncementSlide-{{ block.id }}"
+                class="slideshow__slide announcement-slider__slide"
+                data-index="{{ slide_index }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="announcement-slider__content">
+                  {%- if block.settings.richtext_mobile != blank -%}
+                    <div class="medium-up--hide">
+                      {{ block.settings.richtext_mobile }}
+                    </div>
+                    <div class="small--hide">
+                      {{ block.settings.richtext }}
+                    </div>
+                  {%- else -%}
+                    {{ block.settings.richtext }}
+                  {%- endif -%}
+                </div>
+              </div>
+              {%- assign slide_index = slide_index | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

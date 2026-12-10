@@ -1,0 +1,110 @@
+{{ 'component-video-text-columns-tabs.css' | asset_url | stylesheet_tag }}
+
+
+<style>
+      #section-{{ section.id }} {
+      background: {{ section.settings.color_bg }};
+    }
+</style>
+
+<div class="video-text-columns tab-container">
+    <div class="tab-container">
+        <div class="tab-buttons-wrap" id="section-{{ section.id }}">
+            <div class="tab-buttons page-width">
+ <button class="right-arrow hide">←</button> <!-- Right Arrow -->
+
+                {% for block in section.blocks %}
+                    <button class="tab-button{% if forloop.first %} active{% endif %}" data-tab-target="{{ block.settings.tab_target }}">{{ block.settings.tab_btn |  upcase }}</button>
+                {% endfor %}
+
+                <button class="left-arrow hide">→</button> <!-- Left Arrow -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Video text columns tabs",
+  "class": "video-text--columns",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "info": "Scroll target ID"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Sub Heading"
+    },
+    {
+        "type": "checkbox",
+        "id": "secondery_font",
+        "label": "Secondery font",
+        "default": false
+      },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show poster",
+      "info": "Placeholder will be poster when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_index",
+      "label": "Show index count",
+      "default": false
+    },
+ 
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_background",
+      "id": "color_bg",
+      "label": "Background"
+    }
+  ],
+  "blocks": [
+    { 
+      "type": "text",
+      "name": "Tab",
+      "settings": [
+        {
+         "type": "text",
+         "id": "tab_target",
+         "label": "Class target to section",
+         "default": "section1"
+        },
+        {
+         "type": "inline_richtext",
+         "id": "tab_btn",
+         "label": "Tab Button",
+         "default": "Tab Button"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video text columns tabs"
+    }
+  ]
+}
+{% endschema %}

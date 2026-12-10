@@ -1,0 +1,177 @@
+
+
+<div>
+  <div class="page-width">
+
+      <div class="tab-buttons collection_category-buttons">
+          {%- for block in section.blocks -%}
+              {%- if block.settings.title != blank -%}
+                  <button class="tab-button category_button
+                  {% if forloop.index == 1 %}
+                  category_button-active
+                  {% endif %}
+                  " data-tab="{{ block.settings.title | handleize }}">
+                      {{ block.settings.title }}
+                  </button>
+              {%- endif -%}
+
+          {%- endfor -%}
+      </div>
+
+      <div class="tab-contents">
+          {%- for block in section.blocks -%}
+              <div class="tab-content {% if forloop.index == 1 %} active   {% endif %}" id="{{ block.settings.title | handleize }}">
+
+
+                  {%- liquid
+                      assign collection = collections[block.settings.collection]
+
+                  -%}
+
+                  <div
+                          class="mh-featured-collection"
+                          id="CollectionSection-{{ block.id }}"
+                          data-section-id="{{ block.id }}"
+                          data-section-type="collection-template">
+                      <div
+                                  class="new-grid product-grid"
+                                  data-view="small">
+                              {%- if block.settings.collection == blank or collections[block.settings.collection].empty?  -%}
+
+                                  {%- liquid
+                                      for i in (1..product_limit)
+                                          unless section.settings.mobile_scrollable
+                                              assign item_classes = ''
+                                              if forloop.index > section.settings.count
+                                                  assign item_classes = 'hide'
+                                                  assign mod = forloop.index | modulo: 2
+                                                  if mod == 0
+                                                      assign item_classes = 'medium-up--hide'
+                                                  endif
+                                              endif
+                                          endunless
+                                          render 'onboarding-product-grid-item', i: i, classes: item_classes
+                                      endfor
+                                  -%}
+
+                              {%- else -%}
+
+                                  {%- liquid
+                                      for product in collections[block.settings.collection].products
+                                          assign item_classes = ''
+                                          unless section.settings.mobile_scrollable
+                                              if forloop.index > section.settings.count
+                                                  assign item_classes = 'hide'
+                                                  assign mod = forloop.index | modulo: 2
+                                                  if mod == 0
+                                                      assign item_classes = 'medium-up--hide'
+                                                  endif
+                                              endif
+                                          endunless
+
+                                          render 'product-grid-item', product: product, collection: collection, classes: item_classes
+
+                                          if settings.quick_shop_enable
+                                              render 'quick-shop-modal', product: product
+                                          endif
+                                      endfor
+                                  -%}
+
+                              {%- endif -%}
+                          </div>
+                  </div>
+
+              </div>
+          {%- endfor -%}
+      </div>
+
+  </div>
+</div>
+
+
+<style>
+    .tabs {
+        width: 80%;
+        margin: 0 auto;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .tab-buttons {
+        display: flex;
+        margin-bottom: 40px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .tab-button {
+
+        padding: 10px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+</style>
+
+<script>
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.addEventListener('click', () => {
+            const tabId = button.getAttribute('data-tab');
+
+            // Remove active class from all buttons and contents
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('category_button-active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to the clicked button and corresponding content
+            button.classList.add('category_button-active');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+</script>
+
+{% schema %}
+{
+  "name": "Collection tabs",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+       		"label": "Title"
+        },
+        {
+          "id": "collection",
+          "type": "collection",
+          "label": "collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection tabs"
+    }
+  ]
+}
+{% endschema %}

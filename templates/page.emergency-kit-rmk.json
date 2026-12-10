@@ -1,0 +1,521 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "slideshow_p6fHkp": {
+      "type": "slideshow",
+      "blocks": {
+        "hero_xrePdj": {
+          "type": "hero",
+          "settings": {
+            "top_subheading": "",
+            "title": "<p><strong>Real Meal Emergency Survival Kit</strong></p>",
+            "secondery_font": false,
+            "title_size": 40,
+            "subheading": "Disaster preparedness no longer means roughing it out— now, you can maintain comfort, class, and convenience, no matter the circumstances.",
+            "subheading_1": "",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "shopify://products/1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+            "link_text": "SHOP NOW",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#ffffff",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-center horizontal-right",
+            "image": "shopify://shop_images/real_meal_kit_banner_2-ezgif.com-webp-to-png-converter.png",
+            "image_mobile": "shopify://shop_images/real_meal_landing_page_mobile_2.png",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "20% 50%"
+          }
+        }
+      },
+      "block_order": [
+        "hero_xrePdj"
+      ],
+      "settings": {
+        "full_width": true,
+        "emergency_kit": false,
+        "desktop_size": -10,
+        "desktop_padding": 0,
+        "mobile_size": 100,
+        "min_size": 600,
+        "min_size_mobile": 275,
+        "style": "arrows",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "content_container_full": true
+      }
+    },
+    "our_kits_FxkNrX": {
+      "type": "our-kits",
+      "blocks": {
+        "collection_Wefkyz": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/deluxe_2_093194c7-0249-43be-9be7-0db7130fe5c5.svg",
+            "icon_width": 20,
+            "heading": "DELUXE EMERGENCY SURVIVAL KIT",
+            "link": "shopify://collections/deluxe-emergency-survival-kit"
+          }
+        },
+        "collection_Qbd7hd": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/essential_2.svg",
+            "icon_width": 20,
+            "heading": "ESSENTIAL EMERGENCY SURVIVAL KIT",
+            "link": "shopify://collections/essential-emergency-survival-kit"
+          }
+        },
+        "collection_em8cXq": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/real_meal_2.svg",
+            "icon_width": 20,
+            "heading": "REAL MEAL EMERGENCY SURVIVAL KIT",
+            "link": "shopify://collections/real-meal-emergency-survival-kit"
+          }
+        },
+        "collection_WafDx9": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/group_2.svg",
+            "icon_width": 20,
+            "heading": "GROUP EMERGENCY KITS (5+)",
+            "link": "shopify://collections/group-emergency-kits-5"
+          }
+        },
+        "collection_TBFNAr": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/school_2.svg",
+            "icon_width": 20,
+            "heading": "SCHOOL EMERGENCY KITS",
+            "link": "shopify://collections/school-survival-kits"
+          }
+        },
+        "collection_Macig6": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/vehicle_2.svg",
+            "icon_width": 20,
+            "heading": "VEHICLE KITS",
+            "link": "shopify://collections/car-emergency-kit"
+          }
+        },
+        "collection_7hVwGa": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/pet_2.svg",
+            "icon_width": 20,
+            "heading": "PET EMERGENCY PREPAREDNESS",
+            "link": "shopify://collections/pet-emergency-preparedness"
+          }
+        },
+        "collection_c7dbLi": {
+          "type": "collection",
+          "settings": {
+            "icon": "shopify://shop_images/food_and_water_2.svg",
+            "icon_width": 20,
+            "heading": "FOOD AND WATER REFILL KIT",
+            "link": "shopify://collections/food-and-water-refill-kit"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Wefkyz",
+        "collection_Qbd7hd",
+        "collection_em8cXq",
+        "collection_WafDx9",
+        "collection_TBFNAr",
+        "collection_Macig6",
+        "collection_7hVwGa",
+        "collection_c7dbLi"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "large",
+        "title_center": false,
+        "header_divider": false,
+        "home_featured_products": "",
+        "count": 4,
+        "mobile_scrollable": false,
+        "view_all": false,
+        "view_button_icon": false,
+        "view_all_label": "",
+        "content_align": "center",
+        "enable_price": false,
+        "quick_shop_enable": false,
+        "columns_per_row": 4
+      }
+    },
+    "custom_grid_columns_bq3B47": {
+      "type": "custom-grid-columns",
+      "blocks": {
+        "product_YQ4fQf": {
+          "type": "product",
+          "settings": {
+            "product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+            "earn_point": "Earn 2% Points Back",
+            "free_text": "FAST DELIVERY",
+            "text": "shop Now",
+            "highlight": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_YQ4fQf"
+      ],
+      "settings": {
+        "contaianr_pg": false,
+        "subheading": "Ultimate Calm in Overwhelming Situations",
+        "below_heading": false,
+        "heading": "Be Ready Like No Other.",
+        "secondery_font": false,
+        "enable_review": true,
+        "review_product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "",
+        "bg_color": "transparent",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "icon_with_richtext_NH9UGg": {
+      "type": "icon-with-richtext",
+      "blocks": {
+        "item_6thGk6": {
+          "type": "item",
+          "settings": {
+            "html": "",
+            "icon": "cart",
+            "content": "<p><strong>TOP-SELLING</strong><br/>EMERGENCY SURVIVAL<br/>KIT IN The USA</p>",
+            "text": ""
+          }
+        },
+        "item_6gxcgB": {
+          "type": "item",
+          "settings": {
+            "html": "",
+            "icon": "foodBar",
+            "content": "<p>GOURMET FREEZE-DRIED FOOD FROM <a href=\"/collections/mountain-house\" title=\"Mountain House\">MOUNTAIN HOUSE</a> with<br/><strong>30-YEAR SHELF LIFE </strong></p>",
+            "text": ""
+          }
+        },
+        "item_XbKCWx": {
+          "type": "item",
+          "settings": {
+            "html": "",
+            "icon": "water",
+            "content": "<p>Water RATIONS UP TO A <br/><strong>5-year shelf life</strong></p>",
+            "text": "(DELIVERED 1-6 MONTHS AFTER THEMANUFACTURING DATE)"
+          }
+        },
+        "item_ntE8Bb": {
+          "type": "item",
+          "settings": {
+            "html": "",
+            "icon": "fondue",
+            "content": "<p>PREPARE HEARTY MEALS IN A FLASH using 72hrs Piezo ignition<br/><strong>COOKING STOVE</strong></p>",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_6thGk6",
+        "item_6gxcgB",
+        "item_XbKCWx",
+        "item_ntE8Bb"
+      ],
+      "settings": {
+        "title": "Simply The Best Kit Available",
+        "secondery_font": false,
+        "bg_color": "rgba(147, 191, 205, 0.3)",
+        "title_color": "#000000",
+        "card_color_bg": "#fff",
+        "card_text_color": "#000000"
+      }
+    },
+    "video_with_text_xbwkiT": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_khzkAm": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p><strong>When Only<br/>the Best Will Do</strong></p>",
+            "secondery_font": false
+          }
+        },
+        "content_jzrWWp": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": true,
+            "enlarge_bold_content": false,
+            "content": "<p>Not everyone’s survival plan includes comfort. The Real Meal Emergency Survival Kit changes that with gourmet Mountain House meals that satisfy in any situation. Kids will enjoy the tastes they love, and seniors will appreciate the simplicity and warmth. While others may struggle with flavorless food, you’ll experience the comfort and quality you deserve.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_khzkAm",
+        "content_jzrWWp"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "video": "shopify://files/videos/72HrsRealMealSurvivalKit10804.mp4",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "video_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "video_with_text_wnUFFY": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_7hAjUP": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p><strong>Packed to Perfection,<br/>Carry with Style</strong></p>",
+            "secondery_font": false
+          }
+        },
+        "content_QBjpin": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": true,
+            "enlarge_bold_content": false,
+            "content": "<p>Being prepared means having everything you need at your fingertips, and the MOLLE tactical bag delivers. We’ve all been there—digging through a cluttered bag, searching for that one small item. The MOLLE bag changes the game with smart organization that keeps your essentials easy to find. Tough, adaptable, and stylish, this bag isn’t just about more storage; it’s about smart storage.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7hAjUP",
+        "content_QBjpin"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "poster": "shopify://shop_images/164A0230_1.png",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_grid_columns_pgfxKR": {
+      "type": "custom-grid-columns",
+      "settings": {
+        "contaianr_pg": false,
+        "subheading": "Our Real Meal Kit is for those who demand more—more flavor, more functionality, and more finesse. Prepare for any emergency with items curated to offer comfort, efficiency, and a touch of elegance.",
+        "below_heading": true,
+        "heading": "Crafted for the Discerning",
+        "secondery_font": false,
+        "enable_review": false,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "table_with_text_EfmFRg": {
+      "type": "table-with--text",
+      "blocks": {
+        "image_UnTXEE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/black_1_2e2e4662-d2ea-48a9-8bf3-69edf3f8e7bd.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_UnTXEE"
+      ],
+      "settings": {
+        "section_id": "",
+        "html": "<table style=\"width: 100%; border-collapse: collapse; border: 1px solid #000;\">\n    <thead style=\"font-family: var(--typeBasePrimary),var(--typeBaseFallback); background: #D73630;\">\n        <tr>\n            <th colspan=\"2\" style=\"color: white; background: #D73630; border: 1px solid #000;\">What do you get in the Real Meal kit?</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td style=\"border: 1px solid #000; text-align: left; text-indent: 30px; font-weight: var(--typeHeaderNavWeight);\">Taste of Home</td>\n            <td class=\"text-center\" style=\"border: 1px solid #000;\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Verified_Badge.png?v=1724236044\" alt=\"Verified Badge\">\n            </td>\n        </tr>\n        <tr>\n            <td style=\"border: 1px solid #000; text-align: left; text-indent: 30px; font-weight: var(--typeHeaderNavWeight);\">Warm Meals Anytime</td>\n            <td class=\"text-center\" style=\"border: 1px solid #000;\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Verified_Badge.png?v=1724236044\" alt=\"Verified Badge\">\n            </td>\n        </tr>\n        <tr>\n            <td style=\"border: 1px solid #000; text-align: left; text-indent: 30px; font-weight: var(--typeHeaderNavWeight);\">Hot Water in Any Season</td>\n            <td class=\"text-center\" style=\"border: 1px solid #000;\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Verified_Badge.png?v=1724236044\" alt=\"Verified Badge\">\n            </td>\n        </tr>\n        <tr>\n            <td style=\"border: 1px solid #000; text-align: left; text-indent: 30px; font-weight: var(--typeHeaderNavWeight);\">Multifunctional Utensils</td>\n            <td class=\"text-center\" style=\"border: 1px solid #000;\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Verified_Badge.png?v=1724236044\" alt=\"Verified Badge\">\n            </td>\n        </tr>\n        <tr>\n            <td style=\"border: 1px solid #000; text-align: left; text-indent: 30px; font-weight: var(--typeHeaderNavWeight);\">Extra Storage</td>\n            <td class=\"text-center\" style=\"border: 1px solid #000;\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Verified_Badge.png?v=1724236044\" alt=\"Verified Badge\">\n            </td>\n        </tr>\n    </tbody>\n</table>",
+        "table_container": true,
+        "items_align_center": true,
+        "large_table": true,
+        "table_container_size": 850,
+        "layout_desktop": "video_first"
+      }
+    },
+    "testimonial_swiper_ynBxbk": {
+      "type": "testimonial-swiper",
+      "blocks": {
+        "testimonial_fi9wNz": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Impressed with everything",
+            "content": "<p>I was impressed with everything in the bag. I know my next camping trip I will be set with food and shelter</p>",
+            "ratings": 5,
+            "author": "Trevor B.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_TWajeP": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Excellent and peace of mind",
+            "content": "<p>We all know we should have an emergency kit but if you’re anything like me you procrastinate or aren’t sure where to start or what you need. This kit is perfect and has everything you need for an amazing price. Definitely have a better peace of mind knowing I have it.</p>",
+            "ratings": 5,
+            "author": "Alyson G.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_iNtMr4": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Will be ordering one each for my daughters",
+            "content": "<p>Love my bag everything fits perfectly in the backpack and I have it in my car will be ordering one each for my daughters real soon</p>",
+            "ratings": 5,
+            "author": "Josie C.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_HTMU4K": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Excellent product",
+            "content": "<p>This has everything you need, and the size is perfect. I tried building my own kit, but had trouble finding decent items for it, or was unsure what to get. Not to mention buying all the items individually form different stores was starting to add to the cost. This kit has everything you need and at a decent price. I totally recommend it.</p>",
+            "ratings": 5,
+            "author": "Matt F.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_ybrCj9": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Lightweight even for individuals with osteoarthritis",
+            "content": "<p>I'm happy with the light weight of my pac. With myself having osteoarthritis I found it to be easy to carry and put on. Happy with the food items included.  Thanks for your prompt service.</p>",
+            "ratings": 5,
+            "author": "Donna T",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_VNj6EU": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Impressed with everything",
+            "content": "<p>I was impressed with everything in the bag. I know my next camping trip I will be set with food and shelter</p>",
+            "ratings": 5,
+            "author": "Trevor B.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_3XwzxP": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Excellent and peace of mind",
+            "content": "<p>We all know we should have an emergency kit but if you’re anything like me you procrastinate or aren’t sure where to start or what you need. This kit is perfect and has everything you need for an amazing price. Definitely have a better peace of mind knowing I have it.</p>",
+            "ratings": 5,
+            "author": "Alyson G.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_qjRR7k": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Will be ordering one each for my daughters",
+            "content": "<p>Love my bag everything fits perfectly in the backpack and I have it in my car will be ordering one each for my daughters real soon</p>",
+            "ratings": 5,
+            "author": "Josie C.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_gBR97F": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Excellent product",
+            "content": "<p>This has everything you need, and the size is perfect. I tried building my own kit, but had trouble finding decent items for it, or was unsure what to get. Not to mention buying all the items individually form different stores was starting to add to the cost. This kit has everything you need and at a decent price. I totally recommend it.</p>",
+            "ratings": 5,
+            "author": "Matt F.",
+            "verified_buyer": true
+          }
+        },
+        "testimonial_yHgRJt": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Lightweight even for individuals with osteoarthritis",
+            "content": "<p>I'm happy with the light weight of my pac. With myself having osteoarthritis I found it to be easy to carry and put on. Happy with the food items included.  Thanks for your prompt service.</p>",
+            "ratings": 5,
+            "author": "Donna T",
+            "verified_buyer": true
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_fi9wNz",
+        "testimonial_TWajeP",
+        "testimonial_iNtMr4",
+        "testimonial_HTMU4K",
+        "testimonial_ybrCj9",
+        "testimonial_VNj6EU",
+        "testimonial_3XwzxP",
+        "testimonial_qjRR7k",
+        "testimonial_gBR97F",
+        "testimonial_yHgRJt"
+      ],
+      "settings": {
+        "heading": "<strong>Trusted by Those Who Settle for Nothing Less</strong>",
+        "secondery_font": false,
+        "content": "<p>See how our <strong>72HRS REAL MEAL EMERGENCY KITS</strong> have helped real families stay safe in emergencies.</p>",
+        "enable_review": true,
+        "review_product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+        "bg_color": "#93BFCD4D",
+        "title_color": "#000000",
+        "card_color_bg": "#fff",
+        "card_text_color": "#000000",
+        "card_ratings_color": "#d3232a"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_p6fHkp",
+    "our_kits_FxkNrX",
+    "custom_grid_columns_bq3B47",
+    "icon_with_richtext_NH9UGg",
+    "video_with_text_xbwkiT",
+    "video_with_text_wnUFFY",
+    "custom_grid_columns_pgfxKR",
+    "table_with_text_EfmFRg",
+    "testimonial_swiper_ynBxbk"
+  ]
+}

@@ -1,0 +1,137 @@
+{% liquid
+    assign getmenu = ""
+
+    if collection_menu != blank
+        assign getmenu = collection_menu
+    else
+        case collection.handle
+
+            when 'emergency-kit' or  'pet-emergency-preparedness' or 'deluxe-emergency-survival-kit' or 'essential-emergency-survival-kit' or 'real-meal-emergency-survival-kit' or 'group-emergency-kits-5' or 'school-survival-kits' or 'vehicle-kit' or 'pet-emergency-kit' or 'food-and-water-refill-kit' or 'survival-kits'
+                assign getmenu = "emergency-kit"
+
+            when 'radio-and-communication' or 'fire-blanket' or 'shop-all-emergency-supplies' or 'flashlights-and-lighting' or 'shelter' or 'cooking' or 'sanitation-and-hygiene' or 'pet-emergency-supplies' or 'storage' or 'emergency-blanket' or 'fire-starting-kit' or 'rain-poncho'
+                assign getmenu = "emergency-supplies"
+  
+            when 'surgical-mask', 'n95-mask', 'gas-masks', 'face-mask', 'face-shield', 'disinfectant', 'hand-sanitizer', 'gloves', 'eye-care', 'thermometer', 'covid-test-kit'
+                assign getmenu = "ppe"
+
+            when 'first-aid'
+                assign getmenu = "first-aid"
+
+            when 'regulation-first-aid-kits'
+                assign getmenu = "regulation-first-aid-kits"
+
+            when 'emergency-food-rations' or 'food-group' or 'freeze-dried-vegetables' or 'freeze-dried-meals-and-dehydrated-meals' or 'mres' or 'freeze-dried-meats' or 'freeze-dried-fruits' or 'gluten-free' or 'camping-food' or 'emergency-food-packages' or 'freeze-dried-food' or 'food' or 'camping-food'
+                assign getmenu = "food-group"
+
+            when 'shop-all-food'
+                assign getmenu = "shop-all-food"
+
+            when 'mountain-house-pouches-1' or 'mountain-house-long-term-food-pouches' or 'mountain-house-10-cans' or 'mountain-house-10-cans-lunch-dinner-entrees'
+                assign getmenu = "mountain-house"
+
+            when 'berkey-water-filter-system' or 'emergency-water' or 'water-storage' or 'emergency-water-2' or 'emergency-water-filtration'
+                assign getmenu = "water"
+
+            when 'by-brand', 'mountain-house', 'wise-food-storage', 'mre-star', 'dailybread', '72hours-1', 'datrex', 's-o-s', 'survival-tabs', 'survival-tabs', 'lifestraw', 'o-meals'
+                assign getmenu = "by-brand"
+
+            when 'mylar-bag-pouches' or 'packaging-1' or 'reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch' or 'open-end-mylar-bag' or 'one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch' or 'double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1' or 'oxygen-absorbers'
+                assign getmenu = "packaging"
+
+            when 'food-grade-bucket' or 'gamma-seal-lids'
+                assign getmenu = "diy-food-storage"
+
+            when 'first-aid-sundries' or 'adhesive-bandages' or 'antiseptics-ointments-medicated-wipes-sanitizing-products' or 'elastic-support-compression-bandage' or 'empty-first-aid-storage-options' or 'eye-care' or 'first-aid-sundries' or 'gauze-and-absorbent-dressings' or 'triangular-bandages' or 'hot-and-cold-therapy' or 'ice-packs' or 'adhesive-medical-tapes' or 'sports-tape-and-athletic-tape'
+                assign getmenu = "first-aid-supplies"
+
+            when 'cpr-masks-and-cpr-barrier-devices' or 'blankets' or 'instrument' or 'immobilization-devices' or 'splints' or 'tourniquet-1'
+                assign getmenu = "first-aid-equipment"
+
+            when 'british-columbia-regulation-first-aid-kit' or 'alberta-regulation-first-aid-kits' or 'saskatchewan-regulation-first-aid-kits' or 'manitoba-first-aid-kit-contents-requirements' or 'ontario-regulation-first-aid-kit-requirements-1' or 'quebec-first-aid-kit-contents-requirements' or 'new-brunswick-regulation-first-aid-kits' or 'prince-edward-island-first-aid-kit-contents-requirements' or 'nova-scotia-regulation-first-aid-kits-1' or 'yukon-and-nunavut-regulation-first-aid-kits' or 'northwest-territories-first-aid-kit-contents-requirements' or 'newfoundland-and-labrador-regulation-first-aid-kits'
+                assign getmenu = "provincial-first-aid-kits"
+
+            when 'wise-grab-and-go-kits' or 'wise-long-term-food-kits' or 'wise-freeze-dried-fruits' or 'wise-freeze-dried-vegetables'
+                assign getmenu = "wise-food-storage-1"
+
+            when 'camping-cot' or 'camping-toilet-from-72hours-ca' or 'utensils' or 'camping-shovel'
+                assign getmenu = "Outdoor"
+  
+            when 'backpack-1' or 'molle-bag'
+                assign getmenu = "hiking-trekking"
+
+            when 'csa-type-1' or 'csa-type-2' or 'csa-type-3' or "csa-refill-kits"
+                assign getmenu = "csa-first-aid-kits"
+
+            when 'first-aid-kit-clearance' or 'slightly-defective-products' or 'sale'
+                          assign getmenu = "sale"
+
+            when 'wise-grab-and-go-kits' or 'wise-long-term-food-kits' or 'wise-freeze-dried-fruits' or 'wise-freeze-dried-vegetables' or 'readywise-10-can' or 'wise-freeze-dried-meat'
+                assign getmenu = "wise-food-storage"
+
+            when 'british-columbia-regulation-first-aid-kit' or 'alberta-regulation-first-aid-kits' or 'saskatchewan-regulation-first-aid-kits' or 'manitoba-first-aid-kit-contents-requirements' or 'ontario-regulation-first-aid-kit-requirements-1' or 'quebec-first-aid-kit-contents-requirements' or 'new-brunswick-regulation-first-aid-kits' or 'prince-edward-island-first-aid-kit-contents-requirements' or 'nova-scotia-regulation-first-aid-kits-1' or 'yukon-and-nunavut-regulation-first-aid-kits' or 'northwest-territories-first-aid-kit-contents-requirements' or 'newfoundland-and-labrador-regulation-first-aid-kits'
+                assign getmenu = "provincial-first-aid-kits"
+  
+            when 'car-emergency-kit' or 'auto-tools' or 'booster-cable' or 'automotive'
+                assign getmenu = "automobile-emergency-kit"
+  
+            when 'nitrile-glove' or 'vinyl-glove' or 'food-safe-gloves' or 'disposable-mechanics-gloves' or 'industrial-gloves' or 'medical-gloves' or 'spa-gloves' or 'tattoo-gloves' or 'dental-gloves'
+                assign getmenu = "gloves"
+
+            when 'shelter-supplies' 
+                assign getmenu = "shelter-supplies"
+
+            when 'pepper-spray' or 'safety-and-security-gear' or 'macks-ear-plugs'
+                assign getmenu = "safety-supplies"
+
+
+
+
+        endcase
+    endif
+%}
+
+{%- if getmenu != blank -%}
+    <div class="subcat-menu">
+        <h3>
+            {%- if collection_menu_title != blank -%}
+                {{ collection_menu_title }}
+            {% else %}
+                {{ getmenu | replace: "-", " " | upcase }}
+            {%- endif -%}
+        </h3>
+        <ul class="no-bullets collection-side-nav">
+            {%- for link in linklists[getmenu].links -%}
+                <li>
+                    <a title="{{ link.title }}" {% if link.active %}style="font-weight: bold" {% endif %} href="{{ link.url }}">
+                        <span>
+                            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6" width="20" heigh="20">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+</path></svg>
+                        </span>
+                        {{ link.title | capitalize }}
+                    </a>
+                </li>
+            {%- endfor -%}
+        </ul>
+    </div>
+{%- endif -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "            when 'surgical-mask' or 'n95-mask' or 'gas-masks' or 'face-mask'
+    or 'face-shield' or 'disinfectant' or 'hand-sanitizer' or 'gloves' or 'eye-care'
+    or 'thermometer' or 'covid-test-kit' or "
+  to: "            when 'surgical-mask', 'n95-mask', 'gas-masks', 'face-mask', 'face-shield',
+    'disinfectant', 'hand-sanitizer', 'gloves', 'eye-care', 'thermometer', 'covid-test-kit'"
+  position: 859..1033
+- from: "            when 'by-brand' or 'mountain-house' or 'wise-food-storage' or
+    'mre-star' or 'dailybread' or '72hours-1' or 'datrex' or 's-o-s' or 'survival-tabs'
+    or 'survival-tabs' or 'lifestraw' or 'o-meals' or'mre-star'"
+  to: "            when 'by-brand', 'mountain-house', 'wise-food-storage', 'mre-star',
+    'dailybread', '72hours-1', 'datrex', 's-o-s', 'survival-tabs', 'survival-tabs',
+    'lifestraw', 'o-meals'"
+  position: 2090..2272
+{%- endcomment -%}

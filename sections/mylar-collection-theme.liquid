@@ -1,0 +1,25 @@
+{{ 'collection-mylar-theme.css' | asset_url | stylesheet_tag }}
+
+<script type="application/json" data-mylar-collection-products>
+  [
+    {%- for product in collection.products -%}
+      {
+        "handle": {{ product.handle | json }},
+        "title": {{ product.title | json }},
+        "type": {{ product.type | json }},
+        "tags": {{ product.tags | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+</script>
+
+<script src="{{ 'collection-mylar-theme.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "Mylar collection theme",
+  "class": "mylar-collection-theme-loader",
+  "settings": [],
+  "presets": [{ "name": "Mylar collection theme" }]
+}
+{% endschema %}

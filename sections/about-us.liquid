@@ -1,0 +1,81 @@
+
+<div class="about-us page-width">
+  {%- for block in section.blocks -%}
+    <div class="about__us-block about__us-block-position-{{ block.settings.img_position }} grid">
+      <div class="grid__item medium-up--one-half about__us-block-img">
+        <div class="about__us-block-img-inner">
+          {% if block.settings.image != blank %}
+            <img alt="" src="{{ block.settings.image | img_url: 'master' }}"/>
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+          {% endif %}
+        </div>
+      </div>
+      <div class="grid__item medium-up--one-half about__us-block-content">
+        <div class="about__us-block-content-inner">
+          {%- if block.settings.heading != blank -%}
+            <h2>{{ block.settings.heading }}</h2>
+          {%- endif -%}
+  
+          {%- if block.settings.text != blank -%}
+            <div class="about__us-block-content-text rte">
+              {{ block.settings.text }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+  {
+    "name": "About us",
+    "class": "index-section",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "img_text",
+        "name": "Image with text",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "select",
+            "id": "img_position",
+            "label": "Image position",
+            "default": "first",
+            "options": [
+              {
+                "value": "first",
+                "label": "First"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "last",
+                "label": "Last"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "About us"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

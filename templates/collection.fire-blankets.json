@@ -1,0 +1,852 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "fire-blankets-banner",
+      "blocks": {
+        "heading_9KcbDG": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Stop Fires, Protect Lives.<\/p>"
+          }
+        },
+        "content_Xt7Ey8": {
+          "type": "content",
+          "settings": {
+            "content": "<p>Stop fires in seconds and shield loved ones from <strong>danger. Two blankets—one life-saving goal<\/strong><\/p>"
+          }
+        },
+        "button_jHnhJr": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "#custom-protection-to-fit-section-js"
+          }
+        }
+      },
+      "block_order": [
+        "heading_9KcbDG",
+        "content_Xt7Ey8",
+        "button_jHnhJr"
+      ],
+      "settings": {
+        "enable_breadcrumbs": true,
+        "enable_title": false,
+        "align_content": "center",
+        "collection_image_enable": true,
+        "image": "shopify:\/\/shop_images\/new_fire_blanket_banner.jpg",
+        "mobile_image": "shopify:\/\/shop_images\/new_fire_blanket_banner_mobile.jpg"
+      }
+    },
+    "custom_grid_columns_fB4hb4": {
+      "type": "custom-grid-columns",
+      "blocks": {
+        "column_4ndnf6": {
+          "type": "column",
+          "settings": {
+            "product": "72hrs-fire-blanket-meets-astm-f1989-2005-standards",
+            "border_red": false,
+            "highlight": "available in 4 sizes",
+            "heading": "72HRS Fire Blanket",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/1.2x1.2_1pack_1_L_logo_enlarged_ASTM.jpg_1.png",
+            "link_img": "",
+            "content": "<p>+ Comes in <strong>M, L, XL, and XXL<\/strong> sizes<br\/>+ 3M Fire Blanket Hook<br\/>+ 1x Year Inspection Card<\/p>",
+            "price": "From $12.24 - $53.99",
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SELECT OPTIONS"
+          }
+        },
+        "column_fKR8gr": {
+          "type": "column",
+          "settings": {
+            "product": "72hrs-wool-fire-blanket",
+            "border_red": true,
+            "highlight": "NEW PRODUCT",
+            "heading": "72HRS Wool Fire Blanket",
+            "variant": "",
+            "image": "shopify:\/\/shop_images\/1_720x_jpg_b3ca3409-f5ae-4eb3-bd67-3bd4d5196840.png",
+            "link_img": "",
+            "content": "<p>+ 90% Wool<br\/>+ Passed flame test<br\/>+ Includes a durable bag<\/p>",
+            "price": "From $92.07 - $99.99",
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_HpjLx7": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "fire-blanket-1-2-m-x-1-2-m-72hrs",
+            "border_red": false,
+            "highlight": "",
+            "heading": "72HRS Fire Blanket Large",
+            "variant": "L",
+            "image": "shopify:\/\/shop_images\/1.2x1.2_1pack_1_L_logo_enlarged_ASTM.jpg",
+            "link_img": "",
+            "content": "<p>+ 1.2m x 1.2m <br\/>+ 3M Fire Blanket Hook <br\/>+ 1x Year Inspection Card<\/p>",
+            "price": "From $20.29 - $21.99",
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_JaiF9m": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "fire-blanket-1-2-m-x-1-8-m-72hrs",
+            "border_red": true,
+            "highlight": "SPECIAL PROMOTION  |  50% OFF",
+            "heading": "72HRS Fire Blanket XL",
+            "variant": "XL",
+            "image": "shopify:\/\/shop_images\/1.2x1.8_1pack_1_XL_logoenlarged_ASTM.jpg",
+            "link_img": "",
+            "content": "<p>+ 1.2m x 1.8m <br\/>+ 3M Fire Blanket Hook <br\/>+ 1x Year Inspection Card<\/p>",
+            "price": "From $33.19 - $35.99",
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_4D8CTG": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "fire-blanket-1-8-m-x-1-8-m-72hrs",
+            "border_red": false,
+            "highlight": "",
+            "heading": "72HRS Fire Blanket XXL",
+            "variant": "XXL",
+            "image": "shopify:\/\/shop_images\/1.8x1.8_1pack_1_XXL_logoenlarged_ASTM.jpg",
+            "link_img": "",
+            "content": "<p>+ 1.8m x 1.8m <br\/>+ 3M Fire Blanket Hook <br\/>+ 1x Year Inspection Card<\/p>",
+            "price": "From $49.79 - $53.99",
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        }
+      },
+      "block_order": [
+        "column_4ndnf6",
+        "column_fKR8gr",
+        "column_HpjLx7",
+        "column_JaiF9m",
+        "column_4D8CTG"
+      ],
+      "settings": {
+        "contaianr_pg": true,
+        "subheading": "Explore Our Full Range of Fire Blankets",
+        "below_heading": false,
+        "heading": "Protection to Fit Every Space and Need",
+        "secondery_font": false,
+        "enable_review": true,
+        "review_product": "fire-blanket-1-2-m-x-1-2-m-72hrs",
+        "align_header_content": "center",
+        "columns_desktop": 2,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "protection-to-fit-section",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "floating_add_to_cart_pqLaDx": {
+      "type": "floating-add-to-cart",
+      "blocks": {
+        "scroll_to_button_DCK6Xi": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Compare Blankets",
+            "scroll_target": "difference-section",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_dQw7it": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Why 72HRS?",
+            "scroll_target": "video-text-columns",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_peK4zN": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Reviews",
+            "scroll_target": "",
+            "scroll_review_target": true
+          }
+        },
+        "scroll_to_button_krgnpW": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "FAQs",
+            "scroll_target": "faq",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_BLix4V": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Shop Now",
+            "scroll_target": "custom-protection-to-fit-section-js",
+            "scroll_review_target": false
+          }
+        }
+      },
+      "block_order": [
+        "scroll_to_button_DCK6Xi",
+        "scroll_to_button_dQw7it",
+        "scroll_to_button_peK4zN",
+        "scroll_to_button_krgnpW",
+        "scroll_to_button_BLix4V"
+      ],
+      "settings": {}
+    },
+    "difference_section_HkfPt3": {
+      "type": "difference-section",
+      "blocks": {
+        "new_product_badge_jdhyiX": {
+          "type": "new_product_badge",
+          "settings": {
+            "bg_img": "shopify:\/\/shop_images\/standard_fire_blanket.jpg",
+            "image": "shopify:\/\/shop_images\/fire_blanket_cf578088-8e9e-4d5d-b6f7-3bc47f9e37d3_2.png",
+            "title": "Standard Fire Blanket",
+            "sub_title": "Ideal For:",
+            "description": "<p>Smothering small kitchen <br\/>or office fires.<\/p>"
+          }
+        },
+        "new_product_badge_bR6XXW": {
+          "type": "new_product_badge",
+          "settings": {
+            "bg_img": "shopify:\/\/shop_images\/wool_blanket_f19859da-737a-4f76-a11a-22031cf00449.jpg",
+            "image": "shopify:\/\/shop_images\/wool_blanket_1.png",
+            "title": "Wool Fire Blanket",
+            "sub_title": "Ideal For:",
+            "description": "<p>Wrapping around individuals to <strong>protect them from flames; ideal<\/strong> <strong>for labs, welding, and industrial<\/strong> use.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "new_product_badge_jdhyiX",
+        "new_product_badge_bR6XXW"
+      ],
+      "settings": {
+        "section_id": "Difference Section",
+        "main_heading": "How to Pick Your Blanket?",
+        "sub_heading": "Choose Between 72HRS Fire Blanket and 72HRS Wool Fire Blanket",
+        "background_color": "#e22b19",
+        "text_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "comparison_table_k3d9CJ": {
+      "type": "comparison-table",
+      "blocks": {
+        "row_Jj7by9": {
+          "type": "row",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Gas.png",
+            "row_title": "Heat Tolerance",
+            "left_column_content": "<p>Heat Tolerance up to <strong>550°C (1022°F)<\/strong><\/p>",
+            "right_column_content": "<p>Naturally flame resistant <strong>PASS FLAME TEST<\/strong><\/p>"
+          }
+        },
+        "row_YAxBgQ": {
+          "type": "row",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Recieve.png",
+            "row_title": "Skin Contact",
+            "left_column_content": "<p><strong>NOT RECOMMENDED<\/strong><br\/>For prolonged skin contact<\/p>",
+            "right_column_content": "<p>Safe;<br\/><strong>NO IRRITATION<\/strong><\/p>"
+          }
+        },
+        "row_jYVpbQ": {
+          "type": "row",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Broom.png",
+            "row_title": "Cleaning",
+            "left_column_content": "<p><strong>RESIDUE-FREE<\/strong><br\/>easy to fold minimal mess, gentle wash if need<\/p>",
+            "right_column_content": "<p><strong>MINIMAL MESS,<\/strong><br\/>gentle wash if needed<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_Jj7by9",
+        "row_YAxBgQ",
+        "row_jYVpbQ"
+      ],
+      "settings": {
+        "comparison_title": "What is the Difference?",
+        "middle_img": "shopify:\/\/shop_images\/1.2x1.2_1pack_1_L_logo_enlarged_ASTM.jpg_1.png",
+        "middle_label": "Buy Now >",
+        "middle_btn": "shopify:\/\/products\/fire-blanket-1-2-m-x-1-2-m-72hrs",
+        "last_img": "shopify:\/\/shop_images\/1_d575639e-22c7-4d9a-a0ee-8ff7d2213368_720x_jpg.png",
+        "last_label": "Buy Now >",
+        "last_btn": "shopify:\/\/products\/72hrs-wool-fire-blanket",
+        "left_column_heading": "",
+        "center_column_heading": "72HRS Blanket",
+        "right_column_heading": "72HRS Wool Blanket"
+      }
+    },
+    "video_text_columns_NCpkmr": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_gjFbDd": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/Unyielding Against Heat.mp4",
+            "heading": "<strong>Unyielding Against Heat<\/strong>",
+            "content": "<p>Our fire blankets are a fortress against flames, enduring extreme temperatures up to 550°C (1022°F). Composed of a robust, non-flammable fibreglass fabric, they offer unrivaled resistance in the face of fire.<\/p>"
+          }
+        },
+        "column_qQnVD9": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/Instantaneous Deployment.mp4",
+            "heading": "<strong>Instantaneous Deployment<\/strong>",
+            "content": "<p>In urgent moments, every second counts. React in seconds with our fire blanket's quick-release system, designed for an immediate response when every moment matters.*<\/p>"
+          }
+        },
+        "column_Qi6NiB": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/Remarkable Thickness.mp4",
+            "heading": "<strong>Robust & Reliable<\/strong>",
+            "content": "<p>At a substantial 16.9 Mils (0.43mm) thick, our fire blankets don't just quell flames—they choke off the fire's oxygen supply with unmatched effectiveness, all while ensuring longevity and repeated usability<\/p>"
+          }
+        },
+        "column_ydJ3f6": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "video": "shopify:\/\/files\/videos\/Certified for Assurance.mp4",
+            "heading": "<strong>Certified for Assurance<\/strong>",
+            "content": "<p>Adhering to ASTM-F1989-2005 standards, our fire blankets meet stringent requirements for fire suppression capability and user safety, assuring you of a product that's tested, trusted, and ready for action.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_gjFbDd",
+        "column_qQnVD9",
+        "column_Qi6NiB",
+        "column_ydJ3f6"
+      ],
+      "settings": {
+        "scroll_id": "Video text columns",
+        "enable_slide": false,
+        "tab_class": "",
+        "tab_arrow": false,
+        "heading": "Engineered for Ultimate <strong>Fire Safety<\/strong>",
+        "subheading": "",
+        "secondery_font": false,
+        "note": "* Typically, response to a fire takes up to a minute. Our design cuts this to mere seconds, enhancing safety and efficiency.",
+        "columns_desktop": 4,
+        "enable_poster": false,
+        "enable_index": false,
+        "columns_mobile": "1",
+        "color_bg": "#EFEFEF"
+      }
+    },
+    "table_with_text_3bemaz": {
+      "type": "table-with--text",
+      "blocks": {
+        "heading_Yen9R8": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p><strong>Stop Overspending<br\/>On Fire Safety<\/strong><\/p>"
+          }
+        },
+        "content_HbwRF4": {
+          "type": "content",
+          "settings": {
+            "content": "<p>Other fire safety options can be costly and inefficient. Our range of fire safety products provides top-tier protection without burning through your budget.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Yen9R8",
+        "content_HbwRF4"
+      ],
+      "settings": {
+        "section_id": "",
+        "html": "<table>\n  <thead>\n    <tr>\n      <th class=\"bg-dark\" colspan=\"2\">PRICE COMPARISON<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <td>Fire Extinguisher<\/td>\n      <td>$300<\/td>\n    <\/tr>\n    <tr>\n      <td>Escape Ladders<\/td>\n      <td>$250<\/td>\n    <\/tr>\n    <tr>\n      <td>Smoke Alarms<\/td>\n      <td>$100<\/td>\n    <\/tr>\n    <tr>\n      <td>72HRS Fire Blankets<\/td>\n      <td class=\"bg-red\"><span>Starting at $14.99<\/span><\/td>\n    <\/tr>\n    <tr>\n      <td colspan=\"2\">\n        <small>*Cost evaluated over 5 years<\/small>\n        <small>**Costs include purchase, maintenance, and potential refill\/replacement as needed.<\/small>\n      <\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>",
+        "table_container": false,
+        "items_align_center": false,
+        "large_table": false,
+        "table_container_size": 580,
+        "layout_desktop": "video_first"
+      }
+    },
+    "video_with_text_CbC76D": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_JjcwzR": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Advanced Fiberglass <strong>Weave<\/strong><\/p>",
+            "secondery_font": false
+          }
+        },
+        "content_wUYWgP": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": false,
+            "content": "<p><strong>ENDORSED AND TESTED<\/strong> by Canadian firefighters for its versatility and effectiveness. Our fire blanket has been innovatively crafted utilizing a high-tensile fiberglass weave. This advanced material is engineered to provide superior fire suppression by smothering flames quickly and effectively. The blanket’s design allows it to withstand intense heat up to 550°C (1022°F), making it an ideal response to a variety of fire types.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_JjcwzR",
+        "content_wUYWgP"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "video": "shopify:\/\/files\/videos\/72 Hrs Two Types of Fire Blankets Video Blured_compressed.mp4",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "video_with_text_tXLAWz": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_7PG4cb": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Chemical-Free <strong>Fire Safety<\/strong><\/p>",
+            "secondery_font": false
+          }
+        },
+        "content_R9LizW": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": false,
+            "content": "<p>Unlike traditional fire extinguishers that can release irritating chemicals, our blanket provides a non-toxic, residue-free way to extinguish fires. Ideal for homes, especially with kids or sensitive individuals, it ensures effective fire suppression without the risks of chemical exposure. Protect your family with simplicity and safety.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7PG4cb",
+        "content_R9LizW"
+      ],
+      "settings": {
+        "layout_mobile_custom": false,
+        "scroll_id": "",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "poster": "shopify:\/\/shop_images\/MicrosoftTeams-image_24_2.jpg",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "video_first",
+        "center_align_row": true,
+        "layout_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "new_request_pricing_QXLei6": {
+      "type": "new-request-pricing",
+      "settings": {
+        "section_id": "",
+        "title": "<strong>REQUEST<\/strong> PRICING",
+        "form_heading": "<p>Bulk Discounts, Personalized Branding,<strong>& Customized Kits<\/strong><\/p>",
+        "image": "shopify:\/\/shop_images\/consultation_2_1_1.png",
+        "color_bg": "linear-gradient(90deg, rgba(170, 29, 24, 1), rgba(215, 54, 48, 1) 48.5%, rgba(170, 29, 24, 1) 100%)",
+        "color_text": "#ffffff",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_grid_columns_CCa4Yg": {
+      "type": "custom-grid-columns",
+      "blocks": {
+        "column_aaH8MD": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "border_red": false,
+            "highlight": "",
+            "heading": "Column title",
+            "variant": "",
+            "link_img": "",
+            "content": "",
+            "price": "",
+            "product_badge": "",
+            "button_label": ""
+          }
+        },
+        "column_gDETmB": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "border_red": false,
+            "highlight": "",
+            "heading": "Column title",
+            "variant": "",
+            "link_img": "",
+            "content": "",
+            "price": "",
+            "product_badge": "",
+            "button_label": ""
+          }
+        },
+        "column_YMUrRE": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "border_red": false,
+            "highlight": "",
+            "heading": "Column title",
+            "variant": "",
+            "link_img": "",
+            "content": "",
+            "price": "",
+            "product_badge": "",
+            "button_label": ""
+          }
+        },
+        "column_fcCfKg": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "border_red": false,
+            "highlight": "",
+            "heading": "Column title",
+            "variant": "",
+            "link_img": "",
+            "content": "",
+            "price": "",
+            "product_badge": "",
+            "button_label": ""
+          }
+        },
+        "column_AMzY33": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "product": "",
+            "border_red": false,
+            "highlight": "",
+            "heading": "Column title",
+            "variant": "",
+            "link_img": "",
+            "content": "",
+            "price": "",
+            "product_badge": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_aaH8MD",
+        "column_gDETmB",
+        "column_YMUrRE",
+        "column_fcCfKg",
+        "column_AMzY33"
+      ],
+      "settings": {
+        "contaianr_pg": false,
+        "subheading": "Join the ranks of prepared households with the <a href=\"\/collections\/fire-blanket\" title=\"Fire Blankets\"><strong>72HRS FIRE BLANKET<\/strong><\/a>",
+        "below_heading": true,
+        "heading": "Real Safety in Real Scenarios",
+        "secondery_font": false,
+        "enable_review": false,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "17060350486a4d59ab": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_GNCghH": {
+          "type": "shopify:\/\/apps\/okendo\/blocks\/reviews-widget\/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "fire-blanket-1-m-x-1-m-72hrs",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_GNCghH"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": false,
+        "disable_redeem_rewards": false
+      }
+    },
+    "faq_ECmBL6": {
+      "type": "faq",
+      "blocks": {
+        "faq_cfPeBm": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Will a fire blanket be as effective as a fire extinguisher?<\/h4><p>Absolutely. Fire blankets are particularly effective for smaller fires and can be easier to handle, making them a great choice for quick responses. They're best used for situations like kitchen fires, where you can safely smother the flames without the mess of a fire extinguisher.<\/p>"
+          }
+        },
+        "faq_kxzUqU": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How do I know I’ll actually need a fire blanket?<\/h4><p>It's like insurance – you have it hoping you'll never need it, but its value is immeasurable if a fire breaks out. A fire blanket is an essential part of any home safety plan, providing a simple, immediate tool to combat fires.<\/p>"
+          }
+        },
+        "faq_4iJBMx": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Can't I just use water to douse a fire?<\/h4><p>Water can actually spread certain types of fires or conduct electricity in the case of an electrical fire. A fire blanket is designed to safely smother these fires, making it a safer choice for you and your family.<\/p>"
+          }
+        },
+        "faq_ywiQXW": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Is it worth investing in a fire blanket? How often will it be used?<\/h4><p>Investing in a fire blanket is investing in your family’s safety. While we hope it remains unused, its presence is a reassurance that you're prepared. Our fire blankets are made to last, with no expiry date, and are always ready in an emergency.<\/p>"
+          }
+        },
+        "faq_BXJbxb": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Are fire blankets user-friendly in stressful situations? <\/h4><p>Our fire blankets are designed for ease of use. They come with clear instructions, and we provide online tutorials to practice deployment. In an emergency, they can be quickly released and placed over a fire by anyone, regardless of their strength or experience with fire safety equipment.<\/p>"
+          }
+        },
+        "faq_dmKVrn": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How do I store the fire blanket for quick access?<\/h4><p>We've designed our fire blanket to be conveniently stored in any room. It comes in a sleek, compact package with a 3M wall-mounting hook, making it accessible in seconds without detracting from your home decor.<\/p>"
+          }
+        },
+        "faq_URxHMQ": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>What if the fire blanket doesn't work as expected?<\/h4><p>We stand by the quality of our fire blankets with a satisfaction guarantee. If the product doesn't perform to your expectations, contact us for support and, if necessary, a replacement or refund. Your family's safety and your peace of mind are our top priorities.<\/p>"
+          }
+        },
+        "faq_HpjBnH": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How do I know if the fire blanket is the right size?<\/h4><p>Our range includes various sizes to fit different scenarios. From small kitchen flare-ups to larger incidents, we'll guide you in selecting the size that best suits your home's specific needs.<\/p>"
+          }
+        },
+        "faq_yggKBU": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Is the fire blanket safe for my children to use?<\/h4><p>Yes, in an emergency, even children can use the fire blanket under adult supervision. It's a straightforward process: pull down the tabs to release the blanket and gently place it over the fire source. We provide clear, step-by-step instructions that you can review with your family.<\/p>"
+          }
+        },
+        "faq_fxX48e": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How do I maintain the fire blanket? Does it require special care?<\/h4><p>Our fire blankets are low maintenance. There's no need for regular service checks as you would with fire extinguishers. Simply ensure it remains in its designated place, ready for use, and free from obstruction.<\/p>"
+          }
+        },
+        "faq_PdUpVM": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Can the fire blanket be reused after a fire incident?<\/h4><p>Our fire blankets are designed with high-quality materials that can withstand the rigors of extinguishing a fire, making them reusable in many circumstances. However, for the utmost safety, we recommend inspecting your blanket after any use. If it shows signs of damage or wear, we advise replacing it to ensure that you always have the most reliable protection ready at hand. Remember, while the blanket can serve you more than once, your safety is invaluable – it's always best to have equipment in pristine condition.<\/p>"
+          }
+        },
+        "faq_AnMGwJ": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>How does the performance of a wool fire blanket compare to synthetic options?<\/h4><p>Wool fire blankets offer natural fire resistance and a lower risk of skin irritation compared to synthetic alternatives. While synthetic blankets might provide higher temperature resistance, wool blankets are safer for wrapping around individuals due to their natural properties and absence of irritant fibers.<\/p>"
+          }
+        },
+        "faq_i3zgTN": {
+          "type": "FAQ",
+          "settings": {
+            "padding_top": 0,
+            "text": "<h4>Where does it ship from, and how long does delivery take?<\/h4><p>As a proud 100% Canadian-based company, all domestic orders are shipped from our Canadian warehouses. Upon dispatch, a tracking number will be sent to your email. Most customers can expect their delivery within 2 business days, with many receiving their orders the very next day!<\/p><p>72HOURS also offers first aid and medical equipment solutions for your home or your company so that you can have the necessary supplies in the event of an emergency\/disaster or everyday accidents. We also offer specialized first aid kits that meet or exceed government regulations by province\/territory. What you will find on our site is a wide selection of emergency kits and preparedness supplies tailored towards individuals, families, automobiles, or large groups.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_cfPeBm",
+        "faq_kxzUqU",
+        "faq_4iJBMx",
+        "faq_ywiQXW",
+        "faq_BXJbxb",
+        "faq_dmKVrn",
+        "faq_URxHMQ",
+        "faq_HpjBnH",
+        "faq_yggKBU",
+        "faq_fxX48e",
+        "faq_PdUpVM",
+        "faq_AnMGwJ",
+        "faq_i3zgTN"
+      ],
+      "settings": {
+        "section_id": "faq",
+        "title": "Have a Question? Let us help!",
+        "secondery_title": false,
+        "color_scheme": "none"
+      }
+    },
+    "text_content_8hVaKx": {
+      "type": "text-content",
+      "blocks": {
+        "icon_tYyjiH": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Group_17.png"
+          }
+        },
+        "heading_qkiVQQ": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Assurance Seal of Safety"
+          }
+        },
+        "content_nPm9BX": {
+          "type": "content",
+          "settings": {
+            "content": "<p>Experience the confidence of certified protection with the 72 HRS Fire Blanket, proudly meeting and exceeding ASTM North American quality and safety standards.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "icon_tYyjiH",
+        "heading_qkiVQQ",
+        "content_nPm9BX"
+      ],
+      "settings": {
+        "custom_container": false,
+        "container_size": 1250,
+        "narrow_container": true,
+        "align_content": "center",
+        "color_text": "#ffffff",
+        "color_bg": "linear-gradient(91deg, rgba(186, 36, 21, 1) 7.67%, rgba(229, 44, 26, 1) 43.01%, rgba(186, 36, 21, 1) 92.15%)",
+        "color_input_text": "#000000",
+        "color_input_bg": "#FFF",
+        "color_btn_text": "#000000",
+        "color_btn_bg": "#FFF"
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "disabled": true,
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "disabled": true,
+          "settings": {
+            "menu": "",
+            "grid_style": "medium",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": false,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": false,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "sticky_video_iTVERT": {
+      "type": "sticky-video",
+      "settings": {
+        "video": "shopify:\/\/files\/videos\/72hrs Fire Blanket Ad3_mitty.mp4",
+        "enable_poster": true,
+        "enable_badge": "",
+        "add_to_cart": true,
+        "product": "fire-blanket-1-m-x-1-m-72hrs"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "custom_grid_columns_fB4hb4",
+    "floating_add_to_cart_pqLaDx",
+    "difference_section_HkfPt3",
+    "comparison_table_k3d9CJ",
+    "video_text_columns_NCpkmr",
+    "table_with_text_3bemaz",
+    "video_with_text_CbC76D",
+    "video_with_text_tXLAWz",
+    "new_request_pricing_QXLei6",
+    "custom_grid_columns_CCa4Yg",
+    "17060350486a4d59ab",
+    "faq_ECmBL6",
+    "text_content_8hVaKx",
+    "main-collection",
+    "recently-viewed",
+    "sticky_video_iTVERT"
+  ]
+}

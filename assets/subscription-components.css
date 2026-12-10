@@ -1,0 +1,1629 @@
+/* Subscription PDP components. This stylesheet is loaded only on subscription templates. */
+.modal__centered .subscription-product-section .subscription-pdp .flxwrap__qty .ttlholder {
+  display: block !important;
+}
+
+.subscription-product-section
+  bulk-pricing-form.subscription-form--active
+  .bulk-pricing-selling-plan-single {
+  display: block !important;
+}
+
+.subscription-product-section
+  bulk-pricing-form.subscription-form--onetime
+  .bulk-pricing-selling-plan-single {
+  display: none !important;
+}
+
+/* Trio gloves bulk table: place and size the app table like the PDP controls */
+.subscription-pdp .shopify-block:has(bulk-pricing-form),
+.subscription-pdp .shopify-block:has(bulk-pricing-form),
+.subscription-pdp bulk-pricing-form,
+.subscription-pdp bulk-pricing-form {
+  display: block !important;
+  width: var(--subscription-content-width, 620px) !important;
+  max-width: min(var(--subscription-content-width, 620px), 100%) !important;
+  margin: 18px 0 20px !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp bulk-pricing-form .bulk-pricing-controls,
+.subscription-pdp bulk-pricing-form .bulk-pricing-controls,
+.subscription-pdp bulk-pricing-form [class*="bulk-pricing-controls"],
+.subscription-pdp bulk-pricing-form [class*="bulk-pricing-controls"] {
+  display: none !important;
+}
+
+.subscription-pdp bulk-pricing-form table,
+.subscription-pdp bulk-pricing-form table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp bulk-pricing-form *,
+.subscription-pdp bulk-pricing-form * {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* PDP loyalty: halve the vertical gap after More payment options */
+.subscription-pdp .product-single__form ~ .login-to-earn-points,
+.subscription-pdp .product-single__form ~ .points-earned,
+.subscription-pdp qty-table-form ~ .login-to-earn-points,
+.subscription-pdp qty-table-form ~ .points-earned,
+.subscription-pdp .product-single__form + .login-to-earn-points,
+.subscription-pdp .product-single__form + .points-earned.login-to-earn-points,
+.subscription-pdp .product-block:has(.payment-buttons) + .login-to-earn-points,
+.subscription-pdp .product-block:has(.payment-buttons) + .points-earned.login-to-earn-points,
+.subscription-pdp [data-product-blocks] > .login-to-earn-points,
+.subscription-pdp [data-product-blocks] > .points-earned.login-to-earn-points,
+.subscription-pdp .payment-buttons ~ .login-to-earn-points,
+.subscription-pdp .payment-buttons ~ .points-earned,
+.subscription-pdp .product-block--buy_buttons ~ .product-block .login-to-earn-points,
+.subscription-pdp .product-block--buy_buttons ~ .product-block .points-earned {
+  margin-top: 16px !important;
+}
+
+/* Trio gloves subscription PDP: hide legacy qty table for ANY product on this template
+   (Choose Size is moved above the app bulk table via product-template.liquid JS) */
+body.subscription-template .subscription-pdp {
+  --subscription-content-width: 620px;
+  --subscription-payment-width: 439px;
+  --subscription-control-gap: 20px;
+  --pdp-control-width: var(--subscription-content-width);
+  --pdp-control-gap: var(--subscription-control-gap);
+  --pdp-control-height: 56px;
+}
+
+.subscription-pdp .variant-wrapper .variant__label,
+.subscription-pdp .variant-wrapper .variant__label,
+.subscription-pdp .varqbtemplate .secnttl,
+.subscription-pdp .varqbtemplate .secnttl {
+  font-weight: 700 !important;
+}
+
+.subscription-pdp .varqbtemplate .secnttl,
+.subscription-pdp .varqbtemplate .secnttl {
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.subscription-pdp .varqbtemplate .secnttl + hr,
+.subscription-pdp .varqbtemplate .secnttl + hr {
+  display: none !important;
+}
+
+.subscription-pdp .variant-input-wrap input[type="radio"]:checked + label,
+.subscription-pdp .variant-input-wrap input[type="radio"]:checked + label {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 2px #16a34a !important;
+}
+
+.subscription-pdp .kitcol .available.selected label.newvarswatch,
+.subscription-pdp .kitcol .available.selected label.newvarswatch,
+.subscription-pdp .kitcol label.newvarswatch.selected,
+.subscription-pdp .kitcol label.newvarswatch.selected,
+.subscription-pdp .multiple-choice-size-grid .available.selected label.newvarswatch,
+.subscription-pdp .multiple-choice-size-grid .available.selected label.newvarswatch,
+.subscription-pdp .multiple-choice-size-grid label.newvarswatch.selected,
+.subscription-pdp .multiple-choice-size-grid label.newvarswatch.selected {
+  border-color: #16a34a !important;
+}
+
+body.subscription-template .subscription-pdp .flxwrap__qty {
+  width: 100% !important;
+  max-width: var(--subscription-content-width, 620px) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: var(--subscription-control-gap, 20px) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Product subscription: keep Quantity and Total Cost together with a fixed gap.
+   The legacy flex layout uses space-between, which stretches the middle space. */
+body.subscription-template.product-subscription
+  .subscription-pdp
+  .subscription-order-controls
+  .flxwrap__qty,
+body.subscription-template.trio-gloves-subscription
+  .subscription-pdp
+  .subscription-order-controls
+  .flxwrap__qty {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: var(--subscription-control-gap, 20px) !important;
+  justify-content: initial !important;
+}
+
+body.subscription-template.product-subscription
+  .subscription-pdp
+  .subscription-order-controls
+  .flxwrap__qty
+  > .product__quantity,
+body.subscription-template.trio-gloves-subscription
+  .subscription-pdp
+  .subscription-order-controls
+  .flxwrap__qty
+  > .product__quantity {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  flex: none !important;
+}
+
+/* Match the standard PDP Quantity / Total Cost controls on desktop:
+   201px + 17px gap + 221px = 439px total. */
+@media screen and (min-width: 769px) {
+  body.subscription-template.product-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty,
+  body.subscription-template.trio-gloves-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty {
+    --pdp-control-width: 439px;
+    --pdp-quantity-width: 201px;
+    --pdp-total-width: 221px;
+    --pdp-control-gap: 17px;
+    --pdp-control-height: 56px;
+  }
+
+  body.subscription-template.product-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty,
+  body.subscription-template.trio-gloves-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty {
+    grid-template-columns: var(--pdp-quantity-width) var(--pdp-total-width) !important;
+    gap: var(--pdp-control-gap) !important;
+    width: var(--pdp-control-width) !important;
+    max-width: var(--pdp-control-width) !important;
+  }
+
+  body.subscription-template.product-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    .qty__wrapper,
+  body.subscription-template.product-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    .ttlholder
+    #sliderttl,
+  body.subscription-template.trio-gloves-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    .qty__wrapper,
+  body.subscription-template.trio-gloves-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    .ttlholder
+    #sliderttl {
+    height: var(--pdp-control-height) !important;
+    min-height: var(--pdp-control-height) !important;
+  }
+}
+
+body.subscription-template .subscription-pdp .payment-buttons,
+body.subscription-template .subscription-pdp .payment-buttons:has(.shopify-payment-button),
+body.subscription-template .subscription-pdp .payment-buttons__row,
+body.subscription-template .subscription-pdp .more-payment-options {
+  width: min(var(--subscription-payment-width, 439px), 100%) !important;
+  max-width: min(var(--subscription-payment-width, 439px), 100%) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Subscription CTA text/icon from Figma 1243:2707. Button dimensions stay unchanged. */
+body.subscription-template
+  .subscription-pdp
+  .add-to-cart.subscription-cta--subscribe
+  [data-add-to-cart-text] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  color: #fff !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 19px !important;
+  letter-spacing: 0.17px !important;
+}
+
+body.subscription-template
+  .subscription-pdp
+  .add-to-cart.subscription-cta--subscribe
+  [data-add-to-cart-text]::before {
+  content: "";
+  display: block;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  background: url('subscription-cta-icon-figma.svg') center / 19px 19px no-repeat;
+}
+
+.subscription-pdp .flxwrap__qty .product__quantity label,
+.subscription-pdp .flxwrap__qty .product__quantity label,
+.subscription-pdp .flxwrap__qty .ttlholder label,
+.subscription-pdp .flxwrap__qty .ttlholder label {
+  margin-bottom: 10px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+/* Subscription Choose Size cards follow the 620px Figma content column. */
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt),
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt),
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secnttl,
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secnttl,
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secncontent,
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secncontent,
+.subscription-pdp .kitcol.tttttttt,
+.subscription-pdp .kitcol.tttttttt,
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid),
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid),
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid) .secnttl,
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid) .secnttl,
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid) .secncontent,
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid) .secncontent,
+.subscription-pdp .multiple-choice-size-grid,
+.subscription-pdp .multiple-choice-size-grid {
+  width: var(--subscription-content-width, 620px) !important;
+  max-width: min(var(--subscription-content-width, 620px), 100%) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp .kitcol.tttttttt,
+.subscription-pdp .kitcol.tttttttt,
+.subscription-pdp .multiple-choice-size-grid,
+.subscription-pdp .multiple-choice-size-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  flex-wrap: unset !important;
+}
+
+/* Keep the next Quantity / Total Cost labels from sitting directly against
+   the final row of Choose Size option cards. */
+.subscription-pdp .varqbtemplate:has(.kitcol.tttttttt),
+.subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid),
+.subscription-pdp .varqbtemplate:has(.multiple-choice-size-grid) {
+  margin-bottom: 20px !important;
+}
+
+.subscription-pdp .kitcol.tttttttt > a,
+.subscription-pdp .kitcol.tttttttt > a,
+.subscription-pdp .kitcol.tttttttt > .swatch-element,
+.subscription-pdp .kitcol.tttttttt > .swatch-element,
+.subscription-pdp .kitcol.tttttttt label.newvarswatch,
+.subscription-pdp .kitcol.tttttttt label.newvarswatch,
+.subscription-pdp .multiple-choice-size-grid > .swatch-element,
+.subscription-pdp .multiple-choice-size-grid > .swatch-element,
+.subscription-pdp .multiple-choice-size-grid label.newvarswatch,
+.subscription-pdp .multiple-choice-size-grid label.newvarswatch {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 76px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+}
+
+/* Subscription terms: checkbox + text on one row, text wraps beside checkbox */
+.subscription-pdp .bulk-pricing-terms-wrap,
+.subscription-pdp .bulk-pricing-terms-wrap,
+.subscription-pdp .bulk-pricing-terms-field,
+.subscription-pdp .bulk-pricing-terms-field {
+  width: var(--subscription-content-width, 620px) !important;
+  max-width: min(var(--subscription-content-width, 620px), 100%) !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp .bulk-pricing-terms-label,
+.subscription-pdp .bulk-pricing-terms-label {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  line-height: 1.4 !important;
+}
+
+.subscription-pdp .bulk-pricing-terms-checkbox,
+.subscription-pdp .bulk-pricing-terms-checkbox {
+  -webkit-appearance: checkbox !important;
+  appearance: auto !important;
+  display: inline-block !important;
+  position: static !important;
+  float: none !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  margin: 3px 0 0 0 !important;
+  padding: 0 !important;
+  vertical-align: top !important;
+  align-self: flex-start !important;
+}
+
+.subscription-pdp .bulk-pricing-terms-label-text,
+.subscription-pdp .bulk-pricing-terms-label-text {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+
+/* Hide Shopify Shop Pay deferred/subscription buyer-consent text (duplicates theme terms checkbox; overlaps loyalty) */
+.subscription-pdp #shopify-buyer-consent,
+.subscription-pdp #shopify-buyer-consent,
+.subscription-pdp .shopify-payment-button #shopify-buyer-consent,
+.subscription-pdp .shopify-payment-button #shopify-buyer-consent,
+.subscription-pdp #shopify-subscription-policy-button,
+.subscription-pdp #shopify-subscription-policy-button {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+.subscription-pdp .nwblk.product__quantity-break-table,
+.subscription-pdp .nwblk.product__quantity-break-table,
+.subscription-pdp .nwblk.product__quantity-break-table:has(.bulksvmsg),
+.subscription-pdp .nwblk.product__quantity-break-table:has(.bulksvmsg),
+.subscription-pdp .bulksvmsg,
+.subscription-pdp .bulksvmsg,
+.subscription-pdp qty-table,
+.subscription-pdp qty-table,
+.subscription-pdp qty-table-form,
+.subscription-pdp qty-table-form,
+.subscription-pdp .product__quantity-break-table:has(qty-table),
+.subscription-pdp .product__quantity-break-table:has(qty-table),
+.subscription-pdp .dtldisplay:has(.gridiscstbl),
+.subscription-pdp .dtldisplay:has(.gridiscstbl),
+.subscription-pdp .gridiscstbl,
+.subscription-pdp .gridiscstbl {
+  display: none !important;
+}
+
+/* ============================================================
+   2026-07-14 - Port from custom-jasmine: bulk pricing row click
+   + Buy once/Subscribe native radio UI (trio-gloves-subscription)
+   ============================================================ */
+
+/* Clickable bulk pricing rows → sync theme Quantity / Total Cost */
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row {
+  cursor: pointer;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell {
+  font-weight: 600;
+}
+
+/* Purchase options + pricing table cards (reference design, July 2026) */
+.subscription-pdp .bulk-pricing-subscription-controls,
+.subscription-pdp .bulk-pricing-subscription-controls {
+  width: 100% !important;
+  margin: 15px 0 24px !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls fieldset,
+.subscription-pdp .bulk-pricing-subscription-controls fieldset {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 20px !important;
+  row-gap: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls legend,
+.subscription-pdp .bulk-pricing-subscription-controls legend {
+  display: none !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label,
+.subscription-pdp .bulk-pricing-subscription-controls label {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 14px !important;
+  row-gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 79px !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  color: #202020 !important;
+  background: #fff !important;
+  border: 1px solid #e4e4e4 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="onetime"]:checked),
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="onetime"]:checked) {
+  border-color: #1a1a1a !important;
+  border-width: 2px !important;
+  box-shadow: none !important;
+}
+
+body.product-subscription
+  .subscription-pdp
+  .bulk-pricing-subscription-controls
+  label:has(input[value="onetime"]:checked) {
+  border-color: #16a34a !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]:checked),
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]:checked) {
+  border-color: #16a34a !important;
+  border-width: 2px !important;
+  box-shadow: none !important;
+}
+
+/* Custom radios override the theme-wide radio hide in themetim.css. */
+.subscription-pdp .bulk-pricing-subscription-controls input[type="radio"],
+.subscription-pdp .bulk-pricing-subscription-controls input[type="radio"] {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  display: block !important;
+  position: static !important;
+  grid-column: 1 !important;
+  grid-row: 1 / 3 !important;
+  align-self: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  background: #fff !important;
+  border: 2px solid #cbd5e1 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls input[value="onetime"]:checked,
+.subscription-pdp .bulk-pricing-subscription-controls input[value="onetime"]:checked {
+  background: #1a1a1a !important;
+  border-color: #1a1a1a !important;
+  box-shadow: none !important;
+}
+
+body.product-subscription
+  .subscription-pdp
+  .bulk-pricing-subscription-controls
+  input[value="onetime"]:checked {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls input[value="subscription"]:checked,
+.subscription-pdp .bulk-pricing-subscription-controls input[value="subscription"]:checked {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  box-shadow: none !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label span,
+.subscription-pdp .bulk-pricing-subscription-controls label span {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 19px !important;
+  color: #1a1a1a !important;
+  white-space: nowrap !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]) span::after,
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]) span::after {
+  content: " & Save";
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]) span,
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]) span {
+  font-weight: 700 !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label::after,
+.subscription-pdp .bulk-pricing-subscription-controls label::after {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 15px !important;
+  color: #9ca3af !important;
+  white-space: nowrap !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="onetime"])::after,
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="onetime"])::after {
+  content: "One-time purchase";
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"])::after,
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"])::after {
+  content: "Best value · cancel anytime";
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]:checked)::after,
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"]:checked)::after {
+  color: #15803d !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"])::before,
+.subscription-pdp .bulk-pricing-subscription-controls label:has(input[value="subscription"])::before {
+  content: "Save 15%";
+  position: absolute !important;
+  z-index: 2 !important;
+  top: -11px !important;
+  right: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 80px !important;
+  min-width: 80px !important;
+  height: 23px !important;
+  padding: 0 !important;
+  color: #fff !important;
+  background: #16a34a !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 23px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+.subscription-pdp .bulk-pricing-table__title,
+.subscription-pdp .bulk-pricing-table__title {
+  display: block !important;
+  margin: 0 !important;
+  color: #cc0000 !important;
+  font-family: Inter, sans-serif !important;
+  font-size: calc(var(--typeBaseSize) + 1px) !important;
+  font-weight: 700 !important;
+  line-height: normal !important;
+  letter-spacing: normal !important;
+  text-transform: capitalize !important;
+}
+
+.subscription-pdp bulk-pricing-table,
+.subscription-pdp bulk-pricing-table {
+  --cell-padding: 12px;
+  --header-background: #f2f2f2;
+  --header-text-color: #1a1a1a;
+  --row-background: #fff;
+  --active-row-background: #eff6ff;
+  --border-color: #d1d5db;
+  --table-border-radius: 5px;
+  width: 100% !important;
+  margin: 0 0 20px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.subscription-pdp bulk-pricing-table table.bulk-pricing-table,
+.subscription-pdp bulk-pricing-table table.bulk-pricing-table {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__header-cell,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__header-cell {
+  height: 47px !important;
+  padding: 13px 18px !important;
+  color: #1a1a1a !important;
+  background: #f2f2f2 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e4e4e4 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__header-cell:last-child,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__header-cell:last-child,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:last-child,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:last-child {
+  text-align: right !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell {
+  height: 52px !important;
+  padding: 14px 18px !important;
+  color: #1a1a1a !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-top: 1px solid #e4e4e4 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+}
+
+.subscription-pdp bulk-pricing-table tbody tr:first-child .bulk-pricing-table__cell,
+.subscription-pdp bulk-pricing-table tbody tr:first-child .bulk-pricing-table__cell {
+  border-top: 0 !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell {
+  background: #eff6ff !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row:last-child .bulk-pricing-table__cell:last-child,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row:last-child .bulk-pricing-table__cell:last-child {
+  color: #cc0000 !important;
+  font-weight: 700 !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:last-child,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:last-child {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+/* Subscription delivery cadence: accessible pill controls replace the app's
+   native "Subscription frequency" select/single-plan text. */
+.subscription-pdp .bulk-pricing-selling-plan-single,
+.subscription-pdp .bulk-pricing-selling-plan-single,
+.subscription-pdp .bulk-pricing-subscription-frequency-wrap,
+.subscription-pdp .bulk-pricing-subscription-frequency-wrap {
+  display: none !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-subscription-controls,
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-subscription-controls {
+  margin-bottom: 20px !important;
+}
+
+/* Figma 1236:5185 / 1394:158: subscription welcome offer displayed
+   between the pricing widget and the theme quantity controls. */
+.subscription-pdp .subscription-subscriber-offer,
+.subscription-pdp .subscription-subscriber-offer {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 24px !important;
+  width: min(var(--subscription-content-width, 620px), 100%) !important;
+  max-width: min(var(--subscription-content-width, 620px), 100%) !important;
+  margin: 8px 0 24px !important;
+  box-sizing: border-box !important;
+  font-family: "Inter", sans-serif !important;
+}
+
+.subscription-pdp .subscription-subscriber-offer__banner,
+.subscription-pdp .subscription-subscriber-offer__banner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 60px !important;
+  padding: 12px 14px !important;
+  color: #111 !important;
+  background: #fff6f6 !important;
+  border: 1px solid #f3c6c6 !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+}
+
+.subscription-pdp .subscription-subscriber-offer__icon,
+.subscription-pdp .subscription-subscriber-offer__icon {
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  background: url('icon-new-subscriber-offer.svg') center / contain no-repeat !important;
+}
+
+.subscription-pdp .subscription-subscriber-offer__headline,
+.subscription-pdp .subscription-subscriber-offer__headline {
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #111 !important;
+  font: inherit !important;
+}
+
+.subscription-pdp .subscription-subscriber-offer__copy,
+.subscription-pdp .subscription-subscriber-offer__copy {
+  margin: 0 !important;
+  color: #111 !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: normal !important;
+}
+
+.subscription-pdp .subscription-delivery-options,
+.subscription-pdp .subscription-delivery-options {
+  display: none !important;
+  grid-template-columns: 97px minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  width: 100% !important;
+  margin: 18px 0 0 !important;
+  padding: 14px 0 !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active .subscription-delivery-options,
+.subscription-pdp bulk-pricing-form.subscription-form--active .subscription-delivery-options {
+  display: grid !important;
+}
+
+.subscription-pdp .subscription-delivery-options__title,
+.subscription-pdp .subscription-delivery-options__title {
+  color: #1a1a1a !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 19px !important;
+  white-space: nowrap !important;
+}
+
+.subscription-pdp .subscription-delivery-options__choices,
+.subscription-pdp .subscription-delivery-options__choices {
+  display: grid !important;
+  grid-template-columns: 103.55px 106.34px 112.69px 112.69px !important;
+  gap: 10px !important;
+  justify-content: start !important;
+  min-width: 0 !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice,
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice {
+  position: relative !important;
+  display: block !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice input[type="radio"],
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice input[type="radio"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: block !important;
+  position: absolute !important;
+  width: 1px !important;
+  min-width: 1px !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice span,
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice span {
+  display: flex !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 43px !important;
+  padding: 12px 5px !important;
+  color: #1a1a1a !important;
+  background: #fff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 17px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice input:checked + span,
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice input:checked + span {
+  color: #1a1a1a !important;
+  border-color: #16a34a !important;
+  box-shadow: inset 0 0 0 1px #16a34a !important;
+}
+
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice input:focus-visible + span,
+.subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice input:focus-visible + span {
+  outline: 2px solid #16a34a !important;
+  outline-offset: 2px !important;
+}
+
+/* Quick view keeps the trio PDP in a narrower right-hand column even on
+   desktop. Let the delivery pills share that available width instead of
+   retaining the fixed full-PDP measurements. */
+.modal--quick-shop .subscription-pdp .subscription-delivery-options__choices {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.modal--quick-shop
+  .subscription-pdp
+  .bulk-pricing-subscription-controls
+  .subscription-delivery-options__choice
+  span {
+  padding-right: 3px !important;
+  padding-left: 3px !important;
+  font-size: 13px !important;
+}
+
+/* theme.js suffixes form control IDs with `-modal` in quick view. The legacy
+   #sliderttl rule therefore no longer stretches the Total Cost field. */
+.modal--quick-shop
+  .subscription-pdp
+  .subscription-order-controls
+  .flxwrap__qty
+  .ttlholder
+  #sliderttl-modal {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--pdp-control-height, 56px) !important;
+  min-height: var(--pdp-control-height, 56px) !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table,
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table {
+  margin-top: 0 !important;
+  border-top: 1px solid #d1d5db !important;
+  border-radius: 5px !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell,
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell {
+  height: 38px !important;
+  padding: 10px 14px !important;
+  color: #1a1a1a !important;
+  background: #f2f2f2 !important;
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell:last-child,
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell:last-child {
+  font-size: 15px !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell:last-child::after,
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell:last-child::after {
+  content: none !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__header-cell:first-child::after,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__header-cell:first-child::after {
+  content: "";
+  display: inline-block !important;
+  margin-left: 8px !important;
+  width: 17px !important;
+  height: 16px !important;
+  background-image: url('icon-quantity-swap-figma.svg') !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  vertical-align: -3px !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__cell,
+.subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__cell {
+  height: 54px !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:first-child,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:first-child {
+  position: relative !important;
+  padding-left: 38px !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:first-child::before,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:first-child::before {
+  content: "";
+  position: absolute !important;
+  top: 50% !important;
+  left: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  border: 1px solid #d4d4d4 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  transform: translateY(-50%) !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell:first-child::before,
+.subscription-pdp bulk-pricing-table .bulk-pricing-table__row--active .bulk-pricing-table__cell:first-child::before {
+  left: 12px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: url('icon-bulk-row-selected.svg') !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-price-wrap,
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-price-wrap {
+  justify-content: flex-end !important;
+  column-gap: 7px !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-pct-off,
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-pct-off {
+  min-width: 51px !important;
+  height: 23px !important;
+  min-height: 23px !important;
+  padding: 3px 8px !important;
+  color: #6b7280 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  line-height: 15px !important;
+}
+
+.subscription-pdp
+  bulk-pricing-form.subscription-table--single
+  .bulk-pricing-table__cell:first-child {
+  padding-left: 14px !important;
+}
+
+.subscription-pdp
+  bulk-pricing-form.subscription-table--single
+  .bulk-pricing-table__cell:first-child::before,
+.subscription-pdp
+  bulk-pricing-form.subscription-table--single
+  .bulk-pricing-table__row--active
+  .bulk-pricing-table__cell:first-child::before {
+  content: none !important;
+  display: none !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  [data-product-price].product__price,
+.subscription-template.product-subscription
+  .subscription-pdp
+  [data-product-price].product__price * {
+  color: #d73630 !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  bulk-pricing-form
+  .bulk-pricing-table__cell:last-child,
+.subscription-template.product-subscription
+  .subscription-pdp
+  bulk-pricing-form
+  .bulk-pricing-table__cell:last-child * {
+  color: #111 !important;
+}
+
+/* Product subscription Choose Size: keep every tile the same size
+   (about 195 × 70px on desktop), including four-choice groups. */
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options,
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options
+  .secnttl,
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options
+  .secncontent,
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid {
+  width: var(--subscription-content-width, 620px) !important;
+  max-width: min(var(--subscription-content-width, 620px), 100%) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px 18px !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid:has(
+    > .swatch-element:nth-child(4):last-child
+  ) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px 14px !important;
+  /* (620px - 2 * 18px) / 3 = 194.67px, matching three-column tiles. */
+  max-width: min(403.33px, 100%) !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid
+  > .swatch-element,
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid
+  label.newvarswatch {
+  min-height: 70px !important;
+  height: 70px !important;
+  border-radius: 4px !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid
+  label.newvarswatch:has(p) {
+  padding: 8px !important;
+  background-position: left 5px center !important;
+  background-size: 48px !important;
+}
+
+.subscription-template.product-subscription
+  .subscription-pdp
+  .product-subscription-size-options__grid
+  label.newvarswatch:has(p)
+  p {
+  padding-left: 48px !important;
+  font-size: 19px !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  .subscription-template.product-subscription
+    .subscription-pdp
+    .product-subscription-size-options__grid,
+  .subscription-template.product-subscription
+    .subscription-pdp
+    .product-subscription-size-options__grid:has(
+      > .swatch-element:nth-child(4):last-child
+    ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    max-width: 100% !important;
+  }
+}
+
+.subscription-pdp .subscription-best-price,
+.subscription-pdp .subscription-best-price {
+  display: none !important;
+}
+
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__row:last-child .subscription-best-price,
+.subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__row:last-child .subscription-best-price {
+  display: inline-block !important;
+  margin-left: 8px !important;
+  padding: 2px 7px !important;
+  color: #cc0000 !important;
+  background: #fee2e2 !important;
+  border-radius: 999px !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 13px !important;
+  letter-spacing: 0 !important;
+  vertical-align: 2px !important;
+  white-space: nowrap !important;
+}
+
+/* Buy once: keep the purchase cards and regular order controls only. */
+body.product-subscription
+  .subscription-pdp
+  bulk-pricing-form.subscription-form--onetime
+  bulk-pricing-table,
+body.product-subscription
+  .subscription-pdp
+  bulk-pricing-form.subscription-form--onetime
+  .bulk-pricing-terms-wrap,
+body.product-subscription
+  .subscription-pdp
+  bulk-pricing-form.subscription-form--onetime
+  .bulk-pricing-terms-field {
+  display: none !important;
+}
+
+body.product-subscription .subscription-pdp .subscription-subscriber-offer--onetime {
+  display: block !important;
+  margin: 8px 0 24px !important;
+  padding-top: 15px !important;
+  border-top: 1px solid #e4e4e4 !important;
+}
+
+body.product-subscription
+  .subscription-pdp
+  .subscription-subscriber-offer--onetime
+  .subscription-subscriber-offer__banner {
+  display: none !important;
+}
+
+body.product-subscription
+  .subscription-pdp
+  .subscription-subscriber-offer--onetime
+  .subscription-subscriber-offer__copy {
+  color: #1a1a1a !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+
+body.product-subscription
+  .subscription-product-section.subscription-purchase--onetime
+  .subscription-order-controls
+  .qty-table-saved {
+  display: none !important;
+}
+
+body.product-subscription
+  .subscription-product-section.subscription-purchase--onetime
+  .subscription-pdp
+  .payment-buttons,
+body.product-subscription
+  .subscription-product-section.subscription-purchase--onetime
+  .subscription-pdp
+  .payment-buttons:has(.shopify-payment-button),
+body.product-subscription
+  .subscription-product-section.subscription-purchase--onetime
+  .subscription-pdp
+  .payment-buttons__row,
+body.product-subscription
+  .subscription-product-section.subscription-purchase--onetime
+  .subscription-pdp
+  .more-payment-options {
+  width: min(var(--subscription-payment-width, 439px), 100%) !important;
+  max-width: min(var(--subscription-payment-width, 439px), 100%) !important;
+}
+
+@media (max-width: 420px) {
+  .subscription-pdp .subscription-delivery-options,
+  .subscription-pdp .subscription-delivery-options {
+    grid-template-columns: 1fr !important;
+    row-gap: 10px !important;
+    padding: 16px 0 !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset,
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset {
+    column-gap: 8px !important;
+    row-gap: 0 !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls label,
+  .subscription-pdp .bulk-pricing-subscription-controls label {
+    grid-template-columns: 15px minmax(0, 1fr) !important;
+    column-gap: 7px !important;
+    min-height: 52px !important;
+    padding: 9px 8px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls label span,
+  .subscription-pdp .bulk-pricing-subscription-controls label span {
+    font-size: 12px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls label::after,
+  .subscription-pdp .bulk-pricing-subscription-controls label::after {
+    font-size: 9px !important;
+  }
+}
+
+/* Trio gloves subscription PDP: compact, balanced mobile controls. */
+@media screen and (max-width: 767px) {
+  body.subscription-template.product-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    > .ttlholder,
+  body.subscription-template.trio-gloves-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    > .ttlholder {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 0 !important;
+    flex: none !important;
+  }
+
+  body.subscription-template.product-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    > .ttlholder
+    #sliderttl,
+  body.subscription-template.trio-gloves-subscription
+    .subscription-pdp
+    .subscription-order-controls
+    .flxwrap__qty
+    > .ttlholder
+    #sliderttl {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: var(--pdp-control-height, 56px) !important;
+    min-height: var(--pdp-control-height, 56px) !important;
+    box-sizing: border-box !important;
+  }
+
+  .subscription-pdp .subscription-subscriber-offer,
+  .subscription-pdp .subscription-subscriber-offer {
+    gap: 16px !important;
+    margin: 4px 0 20px !important;
+  }
+
+  .subscription-pdp .subscription-subscriber-offer__banner,
+  .subscription-pdp .subscription-subscriber-offer__banner {
+    min-height: 56px !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    line-height: 17px !important;
+  }
+
+  .subscription-pdp .subscription-subscriber-offer__copy,
+  .subscription-pdp .subscription-subscriber-offer__copy {
+    font-size: 13px !important;
+    line-height: 18px !important;
+  }
+
+  .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secnttl,
+  .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secnttl,
+  .subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid) .secnttl,
+  .subscription-pdp .varqbtemplate.color-three-columns:has(.multiple-choice-size-grid) .secnttl {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+
+  .subscription-pdp .kitcol.tttttttt,
+  .subscription-pdp .kitcol.tttttttt,
+  .subscription-pdp .multiple-choice-size-grid,
+  .subscription-pdp .multiple-choice-size-grid {
+    gap: 10px !important;
+  }
+
+  .subscription-pdp .kitcol.tttttttt label.newvarswatch:has(p),
+  .subscription-pdp .kitcol.tttttttt label.newvarswatch:has(p),
+  .subscription-pdp .multiple-choice-size-grid label.newvarswatch:has(p),
+  .subscription-pdp .multiple-choice-size-grid label.newvarswatch:has(p) {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 6px !important;
+    background-position: left 4px center !important;
+    background-size: 48px !important;
+  }
+
+  .subscription-pdp .kitcol.tttttttt label.newvarswatch:has(p) p,
+  .subscription-pdp .kitcol.tttttttt label.newvarswatch:has(p) p,
+  .subscription-pdp .multiple-choice-size-grid label.newvarswatch:has(p) p,
+  .subscription-pdp .multiple-choice-size-grid label.newvarswatch:has(p) p {
+    padding-left: 52px !important;
+    font-size: 14px !important;
+    line-height: 18px !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+  }
+
+  .subscription-pdp .bulk-pricing-table__title,
+  .subscription-pdp .bulk-pricing-table__title {
+    font-size: 15px !important;
+    line-height: 20px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset,
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset {
+    column-gap: 8px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label,
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label {
+    grid-template-columns: 20px minmax(0, 1fr) !important;
+    column-gap: 10px !important;
+    row-gap: 1px !important;
+    min-height: 62px !important;
+    padding: 10px 12px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label > input[type="radio"],
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label > input[type="radio"],
+  body.subscription-template .subscription-pdp .bulk-pricing-subscription-controls fieldset > label > input[value="subscription"]:checked {
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label > span,
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label > span {
+    font-size: 13px !important;
+    line-height: 17px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label::after,
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label::after {
+    font-size: 10px !important;
+    line-height: 13px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label:has(input[value="subscription"])::before,
+  .subscription-pdp .bulk-pricing-subscription-controls fieldset > label:has(input[value="subscription"])::before {
+    top: -8px !important;
+    right: 8px !important;
+    width: 66px !important;
+    min-width: 66px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+    line-height: 18px !important;
+  }
+
+  .subscription-pdp .subscription-delivery-options,
+  .subscription-pdp .subscription-delivery-options {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 9px !important;
+    margin-top: 16px !important;
+    padding: 14px 0 !important;
+  }
+
+  .subscription-pdp .subscription-delivery-options__title,
+  .subscription-pdp .subscription-delivery-options__title {
+    font-size: 13px !important;
+    line-height: 17px !important;
+  }
+
+  .subscription-pdp .subscription-delivery-options__choices,
+  .subscription-pdp .subscription-delivery-options__choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice span,
+  .subscription-pdp .bulk-pricing-subscription-controls .subscription-delivery-options__choice span {
+    min-height: 34px !important;
+    padding: 6px 3px !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+  }
+
+  .subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell,
+  .subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell {
+    padding: 9px 12px !important;
+    font-size: 14px !important;
+  }
+
+  .subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell:last-child,
+  .subscription-pdp bulk-pricing-form.subscription-form--active bulk-pricing-table .bulk-pricing-table__header-cell:last-child {
+    font-size: 14px !important;
+  }
+
+  .subscription-pdp bulk-pricing-table .bulk-pricing-table__cell,
+  .subscription-pdp bulk-pricing-table .bulk-pricing-table__cell {
+    padding: 12px !important;
+    font-size: 14px !important;
+  }
+
+  .subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:first-child,
+  .subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:first-child {
+    padding-left: 36px !important;
+  }
+
+  .subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:last-child,
+  .subscription-pdp bulk-pricing-table .bulk-pricing-table__cell:last-child {
+    font-size: 16px !important;
+  }
+
+  .subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-pct-off,
+  .subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__subscribe-pct-off {
+    min-width: 45px !important;
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+  }
+
+  .subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__row:last-child .subscription-best-price,
+  .subscription-pdp bulk-pricing-form.subscription-form--active .bulk-pricing-table__row:last-child .subscription-best-price {
+    margin-left: 5px !important;
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* KN95 already shows the theme's savings message below Total Cost. Hide the
+   app's second copy so the benefit sentence follows the single existing line. */
+body.kn95-mask-subscription .subscription-pdp bulk-pricing-form > .qty-table-saved {
+  display: none !important;
+}
+
+/* KN95: align Quantity and Total Cost like the adjacent subscription controls. */
+body.kn95-mask-subscription .subscription-pdp .subscription-order-controls .flxwrap__qty {
+  display: grid !important;
+  grid-template-columns: minmax(0, 201fr) minmax(0, 221fr) !important;
+  gap: 17px !important;
+  justify-content: start !important;
+  width: min(439px, 100%) !important;
+  max-width: 439px !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .subscription-order-controls .flxwrap__qty > .product__quantity {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  flex: none !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .subscription-order-controls .flxwrap__qty .qty__wrapper,
+body.kn95-mask-subscription .subscription-pdp .subscription-order-controls .flxwrap__qty .ttlholder #sliderttl {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* KN95: colour cards use the same three-column tile dimensions as Package Quantity. */
+body.kn95-mask-subscription .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt),
+body.kn95-mask-subscription .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secnttl,
+body.kn95-mask-subscription .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secncontent,
+body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt {
+  width: var(--subscription-content-width, 620px) !important;
+  max-width: var(--subscription-content-width, 620px) !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px 18px !important;
+  align-items: stretch !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt > .swatch-element,
+body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt label.newvarswatch {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 70px !important;
+  min-height: 70px !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt label.newvarswatch {
+  padding: 8px 10px !important;
+  background-position: left 5px center !important;
+  background-size: 48px !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .subscription-kn95-offer-banner {
+  width: min(var(--subscription-content-width, 620px), 100%) !important;
+  margin: 8px 0 24px !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .subscription-kn95-offer-banner[hidden] {
+  display: none !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .subscription-kn95-benefit-copy {
+  width: min(var(--subscription-content-width, 620px), 100%) !important;
+  margin: 0 0 24px !important;
+  color: #1a1a1a !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+}
+
+body.kn95-mask-subscription .subscription-pdp .subscription-kn95-benefit-copy[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  body.kn95-mask-subscription .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt),
+  body.kn95-mask-subscription .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secnttl,
+  body.kn95-mask-subscription .subscription-pdp .varqbtemplate:has(.kitcol.tttttttt) .secncontent,
+  body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  body.kn95-mask-subscription .subscription-pdp .kitcol.tttttttt label.newvarswatch {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 6px !important;
+  }
+}

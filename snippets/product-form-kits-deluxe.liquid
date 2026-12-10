@@ -1,0 +1,73 @@
+{% liquid
+    assign bkpkred = "-person-72hrs-deluxe-backpack-emergency-survival-kit"
+    assign bkpkblk = "-person-72hrs-tactical-deluxe-backpack-kit-with-noaa-weatherband-radio"
+    assign people = "1,2,3,4,"
+    assign current = bkpkred
+    if product.handle contains 'tactical'
+        assign current = bkpkblk
+    endif
+    assign current_color_label = 'Deluxe Red'
+    if product.handle contains 'tactical'
+        assign current_color_label = 'Tactical Black'
+    endif
+    assign replacement = current | append: ','
+    assign prodlist = people | replace: ',', replacement
+    if product.handle contains 'tactical'
+        assign peer_hdl = product.handle | replace: bkpkblk, bkpkred
+        assign pred = all_products[peer_hdl]
+        assign pblack = product
+    else
+        assign peer_hdl = product.handle | replace: bkpkred, bkpkblk
+        assign pblack = all_products[peer_hdl]
+        assign pred = product
+    endif
+
+    assign people = prodlist | split: ','
+%}
+<div class="varqbtemplate" style="margin-top: 0">
+    <div class="secnttl secnttl--color">Choose Colour:<span class="secnttl-current">{{ current_color_label }}</span></div>
+    <div class="secncontent">
+        <div class="swatch_options swatch clearfix kitcol">
+
+            {% if pred != blank %}
+                <div class=" swatch-element {% if pred.available %}available{% else %}soldout{% endif %}">
+                    {% unless pred.handle == product.handle %}<a href="{{ pred.url }}" class="swatch-link" aria-label="Deluxe Red">{% endunless %}
+                    <label class="bkpkred bg-covered {%if pred.handle == product.handle %}selected{%endif%} newvarswatch " aria-label="Deluxe Red"><span class="visually-hidden">Deluxe Red</span>
+                    </label>
+                    {% unless pred.handle == product.handle %}</a>{% endunless %}
+                </div>
+            {% endif %}
+            {% if pblack != blank %}
+                <div class=" swatch-element {% if pblack.available %}available{% else %}soldout{% endif %}">
+                    {% unless pblack.handle == product.handle %}<a href="{{ pblack.url }}" class="swatch-link" aria-label="Tactical Black">{% endunless %}
+                    <label class="bkpkblack bg-covered {%if pblack.handle == product.handle %}selected{%endif%} newvarswatch " aria-label="Tactical Black"><span class="visually-hidden">Tactical Black</span>
+                    </label>
+                    {% unless pblack.handle == product.handle %}</a>{% endunless %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="secnttl secnttl--people">How Many People Are You Preparing For?</div>
+    <div class="secncontent peerselll">
+        <div class="swatch_options swatch kitppl">
+
+            {% for peer in  people%}
+                {% liquid
+                    assign produkt = all_products[peer]
+                    assign lbl = peer | remove: current | replace: '-',''
+                %}
+
+                {% if produkt != blank %}
+                    <div  class="pele swatch-element {% if produkt.available %}available{% else %}soldout{% endif %}" >
+                    {%unless produkt.handle == product.handle %}<a href="{{produkt.url}}">{%endunless%}
+                            <label class="bg-covered {%if peer == product.handle %}selected{%endif%} newvarswatch " data-sku="{{produkt.selected_or_first_available_variant.sku}}" data-ttl="{{produkt.title}}" data-ppl="{{peer}}" data-sale-price="{{ produkt.compare_at_price | money }}" data-price="{{produkt.selected_or_first_available_variant.price | money }}">
+                                <p class="text-center">{{lbl}}</p>
+                            </label>
+                            {%unless produkt.handle == product.handle %}</a>{%endunless%}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<div><hr></div>

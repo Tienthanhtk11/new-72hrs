@@ -1,0 +1,1108 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-emergency-kits-product",
+      "blocks": {
+        "okendo_star_rating_NMfReq": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "disabled": true,
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "liquid_MVBtqd": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% render 'okendo-reviews-product-custom-rating-summary', product: product %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b367351e-e5f8-44b7-a734-1e051c6cc1fb": {
+          "type": "separator",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "6a2e18f5-67ea-4b28-a343-b57460c7f430": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": false
+          }
+        },
+        "12230712-ae2e-4886-bc52-c51644de2ca5": {
+          "type": "earn_point",
+          "settings": {}
+        },
+        "icon_text_B7qikN": {
+          "type": "icon_text",
+          "settings": {
+            "icon_1": "package",
+            "richtext_1": "<h4>1-YEAR <br/>WARRANTY</h4><p>on defects<br/><a href=\"/pages/warranty\" title=\"Warranty\"><strong>Warranty Policy</strong></a></p>",
+            "icon_2": "gift",
+            "richtext_2": "<h4>FREE SHIPPING</h4><h4></h4><p>on orders <br/>over <strong>$99.99</strong></p>",
+            "icon_3": "shield",
+            "richtext_3": "<h4>14 DAY<br/>RETURNS<br/><a href=\"/pages/privacy-policy\" title=\"Privacy Policy\"><strong>view policy</strong></a></h4>"
+          }
+        },
+        "key_features_8iBNkk": {
+          "type": "keyFeatures",
+          "settings": {}
+        },
+        "social_icons_RbCWqW": {
+          "type": "social_icons",
+          "settings": {
+            "heading": "Follow Us On",
+            "heading_uppercase": true,
+            "icon_fallback": true
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_NMfReq",
+        "liquid_MVBtqd",
+        "price",
+        "b367351e-e5f8-44b7-a734-1e051c6cc1fb",
+        "variant_picker",
+        "6a2e18f5-67ea-4b28-a343-b57460c7f430",
+        "buy_buttons",
+        "12230712-ae2e-4886-bc52-c51644de2ca5",
+        "icon_text_B7qikN",
+        "key_features_8iBNkk",
+        "social_icons_RbCWqW"
+      ],
+      "settings": {
+        "sku_enable": true,
+        "image_position": "left",
+        "image_container_size": "large",
+        "product_image_size": "square",
+        "product_zoom_enable": true,
+        "thumbnail_position": "beside",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "partial",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "floating-cart": {
+      "type": "floating-add-to-cart",
+      "blocks": {
+        "scroll_to_button_UTNNHe": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Overview",
+            "scroll_target": "overview",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_Gkg4Yf": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Description",
+            "scroll_target": "Description",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_7NtR7W": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "What's Included",
+            "scroll_target": "Included",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_rcKm8t": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "FAQs",
+            "scroll_target": "faqs",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_fyeLHp": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Reviews & Questions",
+            "scroll_target": "reviews-widget",
+            "scroll_review_target": true
+          }
+        }
+      },
+      "block_order": [
+        "scroll_to_button_UTNNHe",
+        "scroll_to_button_Gkg4Yf",
+        "scroll_to_button_7NtR7W",
+        "scroll_to_button_rcKm8t",
+        "scroll_to_button_fyeLHp"
+      ],
+      "settings": {}
+    },
+    "poster_img_RKgXiN": {
+      "type": "poster-img",
+      "settings": {
+        "scroll_id": "",
+        "fullWidth": false,
+        "align_content": "center",
+        "heading": "",
+        "color_heading": "#d73630",
+        "color_bg": "#ffffff",
+        "image": "shopify://shop_images/32b2ff03-e2bf-47f5-9c4b-c8b394b571a0.jpg",
+        "image_mobile": "shopify://shop_images/Deluxe_Red_A__1_mobile.jpg"
+      }
+    },
+    "product_thought_everything_hWXHtQ": {
+      "type": "product-thought-everything",
+      "blocks": {
+        "feature_mFRyfG": {
+          "type": "feature",
+          "settings": {
+            "icon": "home",
+            "heading": "WARM AND PROTECTED",
+            "content": "<p>The kit includes high-quality thermal blankets, rain ponchos and a tube tent to keep you warm and dry in harsh weather conditions, ensuring your comfort and safety during emergencies.</p>"
+          }
+        },
+        "feature_aUh6tC": {
+          "type": "feature",
+          "settings": {
+            "icon": "bag",
+            "heading": "PORTABLE AND RELIABLE",
+            "content": "<p>The durable, water-resistant backpack has cushioned backing for comfort and built-in Molle straps for easy customization and expansion.</p>"
+          }
+        },
+        "feature_AqiyGt": {
+          "type": "feature",
+          "settings": {
+            "icon": "flashlight",
+            "heading": "STAY INFORMED",
+            "content": "<p>The NOAA AM/FM radio provides critical updates during emergencies. The LED flashlight offers bright light with an emergency siren.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_mFRyfG",
+        "feature_aUh6tC",
+        "feature_AqiyGt"
+      ],
+      "name": "Thought of everything",
+      "settings": {
+        "scroll_id": "overview",
+        "heading": "<strong>WE'VE THOUGHT OF EVERYTHING</strong>",
+        "hero_image": "shopify://shop_images/Deluxe_feature_banner_black.jpg",
+        "hero_image_mobile": "shopify://shop_images/Deluxe_feature_banner_black_mobile.jpg"
+      }
+    },
+    "customize_video_gallery_deFfnL": {
+      "type": "customize-video-gallery",
+      "blocks": {
+        "custom_influencer_video_Mih4Dx": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/14q6dm",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.05.44.png"
+          }
+        },
+        "custom_influencer_video_Y8RwWk": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/evu1f8",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.08.17.png"
+          }
+        },
+        "custom_influencer_video_nGE7YV": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/rdv28t",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.06.55.png"
+          }
+        },
+        "custom_influencer_video_kHhjQz": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/1r1ko1",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2026-02-14_at_03.05.59.png"
+          }
+        }
+      },
+      "block_order": [
+        "custom_influencer_video_Mih4Dx",
+        "custom_influencer_video_Y8RwWk",
+        "custom_influencer_video_nGE7YV",
+        "custom_influencer_video_kHhjQz"
+      ],
+      "name": "Custom Influencer Video",
+      "settings": {
+        "title": "LOVED BY FAMILIES",
+        "subtitle": "Across Canada",
+        "rating_number": "4.8",
+        "rating_text": "983 Reviews"
+      }
+    },
+    "product_kit_family_picker_7xT7cC": {
+      "type": "product-kit-family-picker",
+      "name": "Pick family kit",
+      "settings": {
+        "image_essential_backpack_red": "shopify://shop_images/red.png",
+        "image_deluxe_backpack_red": "shopify://shop_images/red.png",
+        "image_deluxe_backpack_black": "shopify://shop_images/black.png",
+        "image_food_ration": "shopify://shop_images/3600cal_food.png",
+        "image_mountain_house_meals": "shopify://shop_images/Mountain_House_Meals.png",
+        "image_water_pouches": "shopify://shop_images/125ml_walter.png",
+        "image_aquatabs": "shopify://shop_images/aquatab.png",
+        "image_emergency_blanket": "shopify://shop_images/Emergency_Blanket.png",
+        "image_sleeping_bag": "shopify://shop_images/Sleeping_Bag.png",
+        "image_rain_poncho": "shopify://shop_images/Rain_Poncho.png",
+        "image_tube_tent": "shopify://shop_images/Tube_Tent.png",
+        "image_duct_tape": "shopify://shop_images/Duct_Tape.png",
+        "image_hand_crank_flashlight": "shopify://shop_images/Hand-Crank_Flashlight.png",
+        "image_crusader_mini_noaa_radio": "shopify://shop_images/Crusader_Mini_NOAA_radio.png",
+        "image_noaa_weatherband_radio": "shopify://shop_images/NOAA_Weatherband_Radio.png",
+        "image_three_wick_candle": "shopify://shop_images/3-Wick_Candle.png",
+        "image_first_aid_kit": "shopify://shop_images/First_Aid_Kit_108_Pcs.png",
+        "image_emergency_whistle": "shopify://shop_images/Emergency_Whistle.png",
+        "image_dust_masks": "shopify://shop_images/Dust_Masks.png",
+        "image_multi_function_knife": "shopify://shop_images/Multi-Function_Army_Knife.png",
+        "image_leather_gloves": "shopify://shop_images/Leather_Palm_Gloves.png",
+        "image_utility_cord": "shopify://shop_images/Utility_Cord.png",
+        "image_piezo_ignition_stove": "shopify://shop_images/Piezo_Ignition_Stove.png",
+        "image_isobutane_fuel": "shopify://shop_images/Jetboil_100g_Isobutane_Fuel.png",
+        "image_six_in_one_tool_kit": "shopify://shop_images/6-in-1_Tool_Kit.png",
+        "heading": "Pick The Kit That Fits Your Family",
+        "compare_button_text": "Compare what’s inside each kit",
+        "essential_product": "1-person-72hrs-essential-backpack-emergency-survival-kit",
+        "essential_title": "Essential Kit",
+        "essential_subtitle": "Compact essentials for short-term emergencies",
+        "essential_features": "72-hour food & water\nFirst aid & emergency basics\nLightweight grab-and-go kit",
+        "deluxe_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+        "deluxe_title": "Deluxe Kit",
+        "deluxe_badge": "Most popular",
+        "deluxe_subtitle": "Best-selling emergency kit for families",
+        "deluxe_features": "Expanded shelter & survival gear\nRadio, tools & emergency supplies\nBuilt for up to 4 people",
+        "real_meal_product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+        "real_meal_title": "Real Meal Kit",
+        "real_meal_subtitle": "Higher-capacity kit for extended emergencies",
+        "real_meal_features": "More food & emergency supplies\nTactical-style backpack\nLonger-term emergency support"
+      }
+    },
+    "video_text_columns_HL4Ukm": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_cepQF9": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/Deluxe_Red_A__4a_mobile_1.jpg",
+            "heading": "<strong>Set Up Shelter and Connected</strong>",
+            "content": "<p>Quickly set up the tube tent and use the poncho/blanket to stay dry and warm. Turn on the <strong>NOAA radio for updates</strong>. Use the flashlight for visibility. </p>"
+          }
+        },
+        "column_AinAUC": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/3600_Emergency_Food_Rations.png",
+            "heading": "<strong>Stay Nourished</strong>",
+            "content": "<p>Packed with <strong>3600 Calories Food</strong> Rations and packs of <strong>burst proof water</strong>. Be able to withstand the harshest environments.</p>"
+          }
+        },
+        "column_zmtng4": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/treat_injuries_and_connect_2.png",
+            "heading": "<strong>Treat Injuries and Connect</strong>",
+            "content": "<p>Treat injuries with the <strong>108-piece first aid kit</strong>. Use the power bank to keep your <strong>devices charged</strong> and stay connected. Ensure quick medical attention and maintain vital communication.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_cepQF9",
+        "column_AinAUC",
+        "column_zmtng4"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": true,
+        "tab_class": "section1",
+        "tab_arrow": false,
+        "heading": "",
+        "subheading": "<h2>Feel Ready and Secure the Moment You Open Your Kit</h2><h4><strong>Confidently Face Any Emergency with Our Deluxe Emergency Solution</strong></h4>",
+        "secondery_font": false,
+        "note": "",
+        "columns_desktop": 3,
+        "enable_poster": true,
+        "enable_index": true,
+        "columns_mobile": "1",
+        "color_bg": "rgba(211, 35, 42, 0.1)"
+      }
+    },
+    "video_text_columns_TtzJCY": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_JTEUG3": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/91m2bUOGghL._AC_SL1500.jpg",
+            "heading": "<strong>Temperature Resistance</strong>",
+            "content": "<p><strong>Burst Proof:</strong> These water pouches are tried and true; able to withstand <em>-40°F to 210°F</em>. Have safe drinking water anywhere.</p>"
+          }
+        },
+        "column_TUyMmQ": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/81OcKM_OdtL._AC_SL1500__1.png",
+            "heading": "<strong>Easy to Use</strong>",
+            "content": "<p><strong>Simple and Convenient: </strong>Easy to open and consume, our emergency water pouches are perfect for all ages. With a <em>5-year shelf life</em>, they offer reliable hydration when you need it most.</p>"
+          }
+        },
+        "column_cEaH6f": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/61MtgCPmZ3L._AC_SL1500__1.jpg",
+            "heading": "<strong>Compact Design</strong>",
+            "content": "<p><strong>Space-Saving and Portable:</strong> The pouches are designed to be flat, making it easy to pack and store in your emergency kit, backpack, or vehicle.</p>"
+          }
+        },
+        "column_UN6JmF": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/71Mt5vm1CrL._AC_SL1500__1.jpg",
+            "heading": "<strong>Proudly Made in the USA</strong>",
+            "content": "<p><strong>Built to Last:</strong> Manufactured in the USA, this product meets the highest standards, ensuring reliability and durability. Designed to perform in tough conditions, backed by rigorous testing from the U.S. Coast Guard.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_JTEUG3",
+        "column_TUyMmQ",
+        "column_cEaH6f",
+        "column_UN6JmF"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": true,
+        "tab_class": "section2 hide",
+        "tab_arrow": true,
+        "heading": "72HRS Emergency Water - Made in USA",
+        "subheading": "<p><strong>Portable Packets for Safe and Burst Proof  Drinking Water</strong></p>",
+        "secondery_font": false,
+        "note": "",
+        "columns_desktop": 4,
+        "enable_poster": true,
+        "enable_index": false,
+        "columns_mobile": "1",
+        "color_bg": "rgba(35, 100, 211, 0.1)"
+      }
+    },
+    "deluxe_emergency_overview_AUh6qg": {
+      "type": "deluxe-emergency-overview",
+      "blocks": {
+        "feature_jwwCVp": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Comprehensive.png",
+            "heading": "COMPREHENSIVE",
+            "content": "<p>Packed with all essentials, ready for any emergency.</p>"
+          }
+        },
+        "feature_iQ8MJw": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Durable_Icon_525bbee5-b202-4682-84e6-8c2114754a0c.png",
+            "heading": "DURABLE",
+            "content": "<p>Crafted with high-quality materials for lasting use.</p>"
+          }
+        },
+        "feature_EX4QCV": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Compact_Icon_f804f67a-4e64-4d6b-9596-3b4816cb46a2.png",
+            "heading": "COMPACT",
+            "content": "<p>Designed for easy storage and portability.</p>"
+          }
+        },
+        "feature_4UqthU": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Variety_Icon_45dffa54-78e1-4a51-9eda-64798a27fa6c.png",
+            "heading": "VARIETY",
+            "content": "<p>diverse range of survival items for all situations.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_jwwCVp",
+        "feature_iQ8MJw",
+        "feature_EX4QCV",
+        "feature_4UqthU"
+      ],
+      "name": "Deluxe emergency overview",
+      "settings": {
+        "scroll_id": "Description",
+        "top_heading": "Deluxe Emergency Backpack Kit",
+        "top_content": "<p>Natural disasters, evacuations, or emergencies can happen anywhere and anytime. Get prepared now with the 72HRS Deluxe Backpack Emergency Kit. This comprehensive earthquake and survival kit exceeds the fundamentals of emergency preparedness and is well-equipped with food and water with a 5 year shelf life to fulfill your dietary needs, a flashlight per person, weather band radio, blanket, vital survival tools, and many other earthquake preparedness items. Grab and go at any time.</p>",
+        "top_image": "shopify://shop_images/Deluxe_393c264a-1821-44e8-92e7-25536f6cbf14.jpg",
+        "bottom_heading": "Ready for Any Emergency, Anytime, Anywhere",
+        "bottom_content": "<p>Prepare yourself for any emergency with Search and Rescue supplies such as a safety whistle to call for help, dust masks to protect your face from dust, and a handy multi-function army containing seven stainless steel tools, and more.</p>",
+        "bottom_image": "shopify://shop_images/DSC04049_1.jpg"
+      }
+    },
+    "video_text_columns_Nn6iTQ": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_gEAHqg": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/DSC01033_1.png",
+            "heading": "<strong>Always Informed</strong>",
+            "content": "<p>Tune into the latest weather alerts and emergency broadcasts with the built-in NOAA Weather Band. Stay ahead of storms and disasters with up-to-the-minute updates.</p>"
+          }
+        },
+        "column_LiNVcL": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/DSC02103_1.png",
+            "heading": "<strong>Never Run Out of Power</strong>",
+            "content": "<p>Equipped with a <strong>hand crank, solar panel</strong>, and <strong>rechargeable battery</strong>, this radio ensures you’re never left in the dark. It’s ready to go no matter the situation.</p>"
+          }
+        },
+        "column_DVhRH8": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/DSC01010_1.png",
+            "heading": "<strong>Signal for Help</strong>",
+            "content": "<p>The loud SOS alarm grabs attention when you need it most. Plus, the built-in USB port allows you to charge your phone, keeping you connected to the outside world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_gEAHqg",
+        "column_LiNVcL",
+        "column_DVhRH8"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": true,
+        "tab_class": "section3  hide",
+        "tab_arrow": true,
+        "heading": "Crusader One NOAA Weather Radio",
+        "subheading": "",
+        "secondery_font": false,
+        "note": "",
+        "columns_desktop": 3,
+        "enable_poster": true,
+        "enable_index": false,
+        "columns_mobile": "1",
+        "color_bg": "#FBE9EA"
+      }
+    },
+    "product_meta_description_y7bMVn": {
+      "type": "product-meta-description",
+      "settings": {
+        "scroll_id": "Included",
+        "download_button_text": "Download Free Content List"
+      }
+    },
+    "product_meta_faq_cpKGfQ": {
+      "type": "product-meta-faq",
+      "settings": {}
+    },
+    "17280245965d480066": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_YJkt9B": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_YJkt9B"
+      ],
+      "settings": {
+        "title": "<strong>Reviews & Questions</strong>",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "171925684474aa1232": {
+      "type": "apps",
+      "blocks": {
+        "trio_commerce_72_hours_gullfoss_col_7BJM9f": {
+          "type": "shopify://apps/tc-72-hours-ca/blocks/gullfoss-col/b421c2a3-e777-4ac1-9214-52c5fd2d7e55",
+          "settings": {
+            "gullfoss_title": "Similar Products",
+            "collection_list": [
+              "shop-all-emergency-survival-kits",
+              "deluxe-emergency-survival-kit",
+              "essential-emergency-survival-kit",
+              "real-meal-emergency-survival-kit",
+              "group-emergency-kits-5",
+              "school-survival-kits",
+              "pet-emergency-preparedness"
+            ],
+            "recently_viewed": true,
+            "recommended": false,
+            "custom_product_category_handle": "Custom Product Category",
+            "custom_product_list": [],
+            "custom_collection_category_handle": "Custom Collection Category!",
+            "custom_collection_list": [],
+            "category_position": "top",
+            "products_per_page": 30,
+            "load_strategy": "load_button",
+            "out_of_stock": false,
+            "default_sort_algo": "a-z",
+            "filter_position": "left",
+            "app_font": "inter_n4",
+            "capatilize_category_headings": false,
+            "button_color": "#d73630",
+            "tag_filtering": "",
+            "custom_scroll_code": "this.ajaxinate = new Ajaxinate({  // For 72 Hours\n      container: '#gullfoss_col_page_container_{{block.id}}',\n    });",
+            "custom_styling": "<style>\n.trio-commerce-app .page-width {\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-filter-sort-container {\n  width: 100%;\n}\n\n.trio-commerce-app img {\n  vertical-align: middle;\n}\n\n.trio-commerce-app .gullfoss-main-grid-container {\n  column-gap: 20px;\n}\n\n.trio-commerce-app .gullfoss-main-grid-left {\n  width: 20%;\n}\n\n.trio-commerce-app .gullfoss-main-grid-right {\n  flex: 1 1 auto;\n}\n\n.trio-commerce-app .filter-position-left {\n  width: 100%;\n  max-width: 100%;\n}\n\n.trio-commerce-app .gullfoss-filter-outer-block {\n  width: 100%;\n}\n\n.trio-commerce-app .sidebar-hr {\n  width: 100%;\n  transform: translate(0);\n}\n\n.trio-commerce-app .gullfoss-category-item label {\n  margin-bottom: 0.25em;\n}\n\n.trio-commerce-app .gullfoss-category-title-container {\n  margin-top: 20px;\n}\n\n.trio-commerce-app .gullfoss-filter-item label {\n  font-size: var(--typeBaseSize);\n}\n\n.trio-commerce-app .gullfoss-filter-item input[type='checkbox']:not(:checked) + label {\n  font-weight: 500;\n}\n\n.trio-commerce-app .gullfoss-filter-item label::before {\n  min-width: 17px;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:focus, \n.trio-commerce-app .gullfoss-category-side-button:focus-visible {\n  border: none;\n  outline: none;\n}\n\n.trio-commerce-app .gullfoss-category-side-button {\n  color: rgba(var(--color-foreground), 1);\n  /* font-size: var(--typeBaseSize); */\n  text-transform: capitalize;\n  white-space: normal;\n  text-align: left;\n  padding: 0;\n}\n\n.trio-commerce-app .gullfoss-category-side-button:not(.gullfoss-gray-out) {\n  font-weight: 500;\n}\n\n.trio-commerce-app .active-filter-hr {\n  width: 100%;\n  transform: translate(0);\n  -webkit-transform: translate(0);\n  -moz-transform: translate(0);\n  -ms-transform: translate(0);\n  -o-transform: translate(0);\n}\n\n.trio-commerce-app .active-filter-item {\n  border: none;\n  max-width: 100%;\n  color: var(--colorBody);\n}\n\n.trio-commerce-app .active-filter-item h4 {\n  margin: 0;\n  padding: 7px 15px;\n}\n\n.trio-commerce-app .slide-container .slider-track {\n  height: 5px;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"] {\n  border: 0;\n  padding: 1px 0;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track,\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  height: 5px;\n  appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-track {\n  -moz-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-runnable-track {\n  -webkit-appearance: none;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-ms-thumb {\n  appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .slide-container .slider-track input[type=\"range\"]::-moz-range-thumb {\n  -webkit-appearance: none;\n  width: 15px;\n  height: 15px;\n  margin-top: -4px;\n  background-color: var(--button-color);\n  pointer-events: auto;\n  border-radius: 50%;\n  cursor: pointer;\n}\n\n.trio-commerce-app .gullfoss-grid-container {\n  padding: 10px 0;\n}\n\n@media screen and (max-width: 768px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(2, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 769px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(3, 1fr) !important;\n  }\n}\n\n@media screen and (min-width: 1025px) {\n  .trio-commerce-app .gullfoss-grid-container {\n    grid-template-columns: repeat(4, 1fr) !important;\n  }\n}\n\n.trio-commerce-app .flex-carousel-container-outer {\n  width: 100%;\n  margin: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button {\n  height: 3rem;\n  border-radius: 0;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out) {\n  color: white;\n  background-color: #333333;\n}\n\n.trio-commerce-app .gullfoss-col-collection-button:not(.gullfoss-gray-out):hover {\n  border-color: transparent;\n  background-color: #d73630;\n}\n\n/* Similar Products typography - sync with PDP product font, remove app italics */\n\n/* Similar Products PDP layout override */\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .section-app--wrapper > .index-section {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 1600px;\n  margin-left: auto !important;\n  margin-right: auto !important;\n  padding-left: 80px !important;\n  padding-right: 80px !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .section-app--wrapper > .index-section > .page-width,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .page-width {\n  width: 100% !important;\n  max-width: none !important;\n  padding-left: 0 !important;\n  padding-right: 0 !important;\n}\n\n@media screen and (max-width: 989px) {\n  body[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .section-app--wrapper > .index-section {\n    padding-left: 20px !important;\n    padding-right: 20px !important;\n  }\n}\n\n@media screen and (max-width: 749px) {\n  body[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .section-app--wrapper > .index-section {\n    padding-left: 16px !important;\n    padding-right: 16px !important;\n  }\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app {\n  font-family: var(--typeBasePrimary), var(--typeBaseFallback), sans-serif;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .body-font,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .heading-font,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .subheading-font,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__title,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__meta,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--savings,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--original,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--current,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .product-count-heading,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-sorting-label,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-reset-filter-button,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-filter-item label,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-slider-range-1,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-slider-range-2,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .sorting-class,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-col-collection-button,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .okeReviews,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .okeReviews *,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .product-availability,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app select,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app select option,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn span {\n  font-family: var(--typeBasePrimary), var(--typeBaseFallback), sans-serif !important;\n  font-style: normal !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app #gullfoss_col_title {\n  font-family: var(--typeBasePrimary), var(--typeBaseFallback), sans-serif !important;\n  font-size: 32px !important;\n  line-height: 1.3 !important;\n  font-weight: 800 !important;\n  font-style: normal !important;\n  letter-spacing: 0 !important;\n  text-transform: none !important;\n}\n\n/* Similar Products — compact product cards */\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-grid-container {\n  gap: 16px !important;\n  row-gap: 20px !important;\n  padding: 8px 0;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__content {\n  padding: 0;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__link {\n  row-gap: 8px;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__image-wrap {\n  margin-bottom: 0;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__meta {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 0;\n  margin: 0;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__meta-main {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__title {\n  font-size: 16px !important;\n  line-height: 1.35 !important;\n  font-weight: 600 !important;\n  margin: 0 !important;\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price {\n  margin: 0;\n  line-height: 1.25;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--current {\n  font-size: 22px !important;\n  font-weight: 700 !important;\n  margin-right: 6px !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--original {\n  font-size: 16px !important;\n  font-weight: 500 !important;\n  color: #666 !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--savings {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  display: block;\n  margin-top: 2px;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .product-availability {\n  font-size: 14px !important;\n  line-height: 1.35 !important;\n  margin: 2px 0 0 !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__meta-secondary {\n  margin: 0 !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__meta-secondary .okeReviews,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-item__meta-secondary .stamped-product-reviews-badge {\n  margin: 0 0 4px !important;\n  font-size: 13px !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__actions-fix {\n  margin-top: 6px !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn {\n  width: 100% !important;\n  margin: 0 !important;\n  padding: 10px 12px !important;\n  border: 1.5px solid #000 !important;\n  background: #fff !important;\n  color: #000 !important;\n  border-radius: 0 !important;\n  min-height: 0 !important;\n  transform: none !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn span,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn .btn {\n  background: transparent !important;\n  color: #000 !important;\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  line-height: 1.2 !important;\n  letter-spacing: 0.5px !important;\n  text-transform: uppercase !important;\n  padding: 0 !important;\n}\n\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn:hover,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn:not(.soldout):hover span,\nbody[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .quick-add-btn:not(.soldout):hover .btn {\n  background: #000 !important;\n  color: #fff !important;\n  transform: none !important;\n}\n\n@media screen and (max-width: 768px) {\n  body[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__title {\n    font-size: 15px !important;\n  }\n\n  body[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .grid-product__price--current {\n    font-size: 20px !important;\n  }\n\n  body[class*=\"template-product\"] section[id$=\"__171925684474aa1232\"].section--app .trio-commerce-app .gullfoss-grid-container {\n    gap: 12px !important;\n    row-gap: 16px !important;\n  }\n}\n\n</style>",
+            "default_style": false,
+            "debug_mode": true
+          }
+        }
+      },
+      "block_order": [
+        "trio_commerce_72_hours_gullfoss_col_7BJM9f"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "productTabs": {
+      "type": "product-sections-template",
+      "blocks": {
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523": {
+          "type": "tabslist",
+          "settings": {
+            "list": "description,reviews & questions",
+            "tlistname": "description_tabs"
+          }
+        },
+        "f96efadd-49fd-4bf2-bb6e-1996df794264": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "overview",
+            "hide_seperator": true
+          }
+        },
+        "bb580d4c-5f90-47f2-b0f7-86b28ef0cd43": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "Overview title and brief description",
+            "mftitle": "brief_title",
+            "title": "",
+            "mftext": "overview_text",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": false,
+            "enlarge_text": false
+          }
+        },
+        "7129c520-fb28-4b22-9d05-4bbeb771eca8": {
+          "type": "hero-video",
+          "settings": {
+            "full_width": false,
+            "nousetitle": "Overview Video",
+            "title": "",
+            "title_size": 70,
+            "subheading": "",
+            "link_text": "",
+            "link": "",
+            "text_align": "vertical-center horizontal-center",
+            "mfvideo": "overview_video",
+            "video_url": "",
+            "overlay_opacity": 0,
+            "height": 650,
+            "height_mobile": 300
+          }
+        },
+        "e6a72d08-c409-451e-9699-32de8c1f4f6e": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "overview image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "overview_image",
+            "mfname_mobile": "overview_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "82c4f256-e2b5-4edf-8639-5355a0202731": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "947a13bf-3277-4994-b16c-fd6fe027ccb5": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "What's Included",
+            "hide_seperator": true
+          }
+        },
+        "ab6ab9e0-4bf1-4bce-9568-af2f4c2b836d": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": true,
+            "full_width_color": "#eeeeee",
+            "nousetitle": "Features Image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "features_image",
+            "mfname_mobile": "features_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "e1b6cd7f-e1cc-4fda-9a06-5524abbb7998": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "whats included image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "included_image",
+            "mfname_mobile": "included_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "dfb264d7-38e3-4b3f-8af5-e1183ea62bcc": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image",
+            "mfname_html": "features_imgtxt_text",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "a10e0f94-bec2-45b2-9182-c03601e6b2c8": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image1",
+            "mfname_html": "features_imgtxt_text1",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "05db53aa-97f3-4ddc-ac66-3d23a55f04c1": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image2",
+            "mfname_html": "features_imgtxt_text2",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "0515033e-286f-42af-bde5-a55e97179209": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "58d8394a-5a7e-4fbe-873c-2b1a6b003e33": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "Features",
+            "hide_seperator": true
+          }
+        },
+        "1d86a99b-e370-43ac-ae3a-e024f3c72f8c": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": true,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "included_image_2",
+            "mfname_mobile": "included_image_2_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "271ef23e-28dc-426a-858d-257faa40f193": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "specifications text",
+            "mftitle": "",
+            "title": "",
+            "mftext": "",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": true,
+            "enlarge_text": false
+          }
+        },
+        "00d259c9-b124-4fc8-87af-e79087583dbc": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "specs image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "specs_image",
+            "mfname_mobile": "specs_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "7446f518-6857-4e76-bffe-351a36888d51": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "c665b220-306c-4808-9309-e54d05a8a0f5": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "specifications",
+            "hide_seperator": true
+          }
+        },
+        "487c42d9-87da-4662-9827-bbe83b9df802": {
+          "type": "json-table",
+          "settings": {
+            "nousetitle": "spec json",
+            "mfjson": "spec_table"
+          }
+        },
+        "23484266-1a92-4618-8ec8-4678253b33e3": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "962a2304-f092-4a53-8638-d7bb75189f37": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "further details",
+            "hide_seperator": true
+          }
+        },
+        "94ff8eef-8a26-42b2-ba34-3874129cac9a": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "Additional Specifications",
+            "mftitle": "",
+            "title": "",
+            "mftext": "further_details",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": false,
+            "enlarge_text": false
+          }
+        },
+        "5fd242c0-6c90-466d-95e9-6dccb0c8786b": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "specs_image_2",
+            "mfname_mobile": "specs_image_2_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "67da29f5-c42c-460e-a938-070a612df9f8": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "23a41089-2a09-48d6-aac0-eabd43ec844f": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "description",
+            "hide_seperator": true
+          }
+        },
+        "b0220935-64cc-4a44-8784-88513c115600": {
+          "type": "prod-description",
+          "settings": {
+            "full_width": false,
+            "space_around": false,
+            "show_description_condition": "{%unless product.tags contains 'hidedescription'%}{{product.description  | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!'}}\n{%else%}\n{%endunless%}"
+          }
+        },
+        "f215441b-9ae4-4457-a946-e4c6091df9eb": {
+          "type": "seo-prod-description",
+          "settings": {
+            "seo_desc": false
+          }
+        },
+        "2d94ce82-953b-4cb7-b6ee-48af7661dbdc": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "38c4afcd-09d4-4cdc-8964-7cc4bc1762ea": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "FAQ",
+            "hide_seperator": true
+          }
+        },
+        "52c90326-8269-49f9-b6f0-e96d47ffc144": {
+          "type": "productFaq",
+          "settings": {}
+        },
+        "5b58f068-6ef8-4c31-b13d-1c2cba91920e": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "reviews & questions",
+            "hide_seperator": true
+          }
+        },
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a": {
+          "type": "product-reviews",
+          "settings": {}
+        },
+        "eb4b79a5-525a-4ed7-abd2-81976467d73f": {
+          "type": "tabend",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523",
+        "f96efadd-49fd-4bf2-bb6e-1996df794264",
+        "bb580d4c-5f90-47f2-b0f7-86b28ef0cd43",
+        "7129c520-fb28-4b22-9d05-4bbeb771eca8",
+        "e6a72d08-c409-451e-9699-32de8c1f4f6e",
+        "82c4f256-e2b5-4edf-8639-5355a0202731",
+        "947a13bf-3277-4994-b16c-fd6fe027ccb5",
+        "ab6ab9e0-4bf1-4bce-9568-af2f4c2b836d",
+        "e1b6cd7f-e1cc-4fda-9a06-5524abbb7998",
+        "dfb264d7-38e3-4b3f-8af5-e1183ea62bcc",
+        "a10e0f94-bec2-45b2-9182-c03601e6b2c8",
+        "05db53aa-97f3-4ddc-ac66-3d23a55f04c1",
+        "0515033e-286f-42af-bde5-a55e97179209",
+        "58d8394a-5a7e-4fbe-873c-2b1a6b003e33",
+        "1d86a99b-e370-43ac-ae3a-e024f3c72f8c",
+        "271ef23e-28dc-426a-858d-257faa40f193",
+        "00d259c9-b124-4fc8-87af-e79087583dbc",
+        "7446f518-6857-4e76-bffe-351a36888d51",
+        "c665b220-306c-4808-9309-e54d05a8a0f5",
+        "487c42d9-87da-4662-9827-bbe83b9df802",
+        "23484266-1a92-4618-8ec8-4678253b33e3",
+        "962a2304-f092-4a53-8638-d7bb75189f37",
+        "94ff8eef-8a26-42b2-ba34-3874129cac9a",
+        "5fd242c0-6c90-466d-95e9-6dccb0c8786b",
+        "67da29f5-c42c-460e-a938-070a612df9f8",
+        "23a41089-2a09-48d6-aac0-eabd43ec844f",
+        "b0220935-64cc-4a44-8784-88513c115600",
+        "f215441b-9ae4-4457-a946-e4c6091df9eb",
+        "2d94ce82-953b-4cb7-b6ee-48af7661dbdc",
+        "38c4afcd-09d4-4cdc-8964-7cc4bc1762ea",
+        "52c90326-8269-49f9-b6f0-e96d47ffc144",
+        "5b58f068-6ef8-4c31-b13d-1c2cba91920e",
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd",
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a",
+        "eb4b79a5-525a-4ed7-abd2-81976467d73f"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "sub": {
+      "type": "product-full-width",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "is_tab": true
+          }
+        },
+        "tab": {
+          "type": "tab",
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.</p><p>Ex: Shipping and return policies, size guides, and other common questions.</p>",
+            "page": ""
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Ask a question",
+            "phone": false
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "tab",
+        "contact"
+      ],
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "more-products-vendor": {
+      "type": "more-products-vendor",
+      "disabled": true,
+      "settings": {}
+    },
+    "more-products-collection": {
+      "type": "more-products-collection",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "floating-cart",
+    "poster_img_RKgXiN",
+    "product_thought_everything_hWXHtQ",
+    "customize_video_gallery_deFfnL",
+    "product_kit_family_picker_7xT7cC",
+    "video_text_columns_HL4Ukm",
+    "video_text_columns_TtzJCY",
+    "deluxe_emergency_overview_AUh6qg",
+    "video_text_columns_Nn6iTQ",
+    "product_meta_description_y7bMVn",
+    "product_meta_faq_cpKGfQ",
+    "17280245965d480066",
+    "171925684474aa1232",
+    "productTabs",
+    "sub",
+    "recommendations",
+    "recently-viewed",
+    "more-products-vendor",
+    "more-products-collection"
+  ]
+}

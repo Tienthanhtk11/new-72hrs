@@ -1,0 +1,408 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "tt_image_hero_NGAjTg": {
+      "type": "tt-image-hero",
+      "settings": {
+        "full_width": true,
+        "title": "FIRST AID KITS BY READY FIRST AID",
+        "title_size": 50,
+        "subheading": "Our kits meet Canadian standards, providing reliable solutions for work, home, and travel—keeping you ready and covered wherever you are. Enjoy high-quality, customizable solutions at unbeatable prices.",
+        "enable_popup": false,
+        "link": "#",
+        "link_text": "See All Products",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#d3232a",
+        "btn_text": "#ffffff",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/First_Aid_Kits_88b0f765-98cc-4640-a862-8208db4046f2.jpg",
+        "image_mobile": "shopify://shop_images/first_aid_kit_landing_page_banner_mobile_1.png",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 10,
+        "mobile_size": 55
+      }
+    },
+    "93741e19-f022-4603-86c7-1b95d6284286": {
+      "type": "slideshow",
+      "blocks": {
+        "a890c9fb-a7d1-469f-ab97-cc266354099a": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "secondery_font": false,
+            "title_size": 70,
+            "subheading": "",
+            "slide_badge": "",
+            "rounded_button": false,
+            "link": "https://72hours.ca/collections/emergency-kit",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "image": "shopify://shop_images/Upgrade_Collection_Add_Banner.jpg",
+            "image_mobile": "shopify://shop_images/Upgrade_Collection_Add_Banner_mobile.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "template--14367114330208__93741e19-f022-4603-86c7-1b95d6284286-hero-1": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "secondery_font": false,
+            "title_size": 70,
+            "subheading": "",
+            "slide_badge": "",
+            "rounded_button": false,
+            "link": "shopify://products/ready-first-aid-107-piece-small-first-aid-kit",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "image": "shopify://shop_images/First_Aid_Kits_Hero_Banner.jpg",
+            "image_mobile": "shopify://shop_images/first_aid_kits_-_mobile.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "a890c9fb-a7d1-469f-ab97-cc266354099a",
+        "template--14367114330208__93741e19-f022-4603-86c7-1b95d6284286-hero-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "emergency_kit": false,
+        "desktop_size": 0,
+        "mobile_size": 0,
+        "min_size": 350,
+        "min_size_mobile": 350,
+        "style": "arrows",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "content_container_full": false
+      }
+    },
+    "85df12dd-97d1-4ac5-82d6-d780ee7163de": {
+      "type": "text-columns",
+      "blocks": {
+        "751e167c-c327-40d8-b1d4-64cefeeb8b89": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/first_aid_kit_d9ef2d14-64e4-4835-a670-29363f76245a.png",
+            "image_width": 650,
+            "title": "Home First Aid Kits",
+            "title_top": true,
+            "text": "<p>Essential items for immediate medical emergency response.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/home-first-aid-kit"
+          }
+        },
+        "template--14367114330208__85df12dd-97d1-4ac5-82d6-d780ee7163de-text_block-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/travel_first_aid_kit.png",
+            "image_width": 650,
+            "title": "Travel First Aid Kits",
+            "title_top": true,
+            "text": "<p>Stay safe on the go with our compact Travel First Aid Kits.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/travel-first-aid-kits"
+          }
+        },
+        "template--14367114330208__85df12dd-97d1-4ac5-82d6-d780ee7163de-text_block-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/csa_first_aid_kit.png",
+            "image_width": 650,
+            "title": "CSA First Aid Kits",
+            "title_top": true,
+            "text": "<p>Trusted workplace kits meeting CSA Z1220-17 standards for reliable care.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/csa-first-aid-kit"
+          }
+        },
+        "c678ff57-6074-4463-ae69-940535a1d144": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/DSC01304_26be310b-8791-4072-9f94-bede7985ebcc.png",
+            "image_width": 650,
+            "title": "Federal First Aid Kits",
+            "title_top": true,
+            "text": "<p>Meet CSA or provincial standards to keep workplaces safe and compliant.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/federal-type-a-b-c-d-first-aid-kits-and-supplies"
+          }
+        },
+        "template--14367114330208__85df12dd-97d1-4ac5-82d6-d780ee7163de-text_block-3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/provincial_first_aid_kit.png",
+            "image_width": 650,
+            "title": "Provincial First Aid Kits",
+            "title_top": true,
+            "text": "<p>Meet local regulations with our tailored Provincial First Aid Kits.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/provincial-first-aid-kits-1"
+          }
+        },
+        "fcd412c7-8fc6-4f05-b4b1-27d9a3b34457": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/lolla_pet_first_aid_kits.png",
+            "image_width": 650,
+            "title": "Pet First Aid Kits",
+            "title_top": true,
+            "text": "<p>Ensure your pet's safety during emergencies with our specialized kits.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/pet-emergency-kit"
+          }
+        },
+        "text_block_TGUJNH": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Molle_Trauma_Kit.jpg",
+            "image_width": 650,
+            "title": "Molle Trauma Kit",
+            "title_top": true,
+            "text": "<p>Be prepared with our Molle Trauma Kit for effective emergency response.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/molle-first-aid-kit"
+          }
+        },
+        "block_slide_qMqTKe": {
+          "type": "block_slide",
+          "disabled": true,
+          "settings": {
+            "enable_autoplay": true,
+            "autoplay_delay": 5,
+            "image_1": "shopify://shop_images/slide_2.jpg",
+            "badge_1": "<p><strong>REQUEST</strong> PRICING</p>",
+            "html_1": "Bulk Discounts, Personalized Branding,<br> &amp; Customized Kits",
+            "button_label_1": "GET QUOTE",
+            "button_url_1": "shopify://pages/request-pricing",
+            "image_2": "shopify://shop_images/slide_1.jpg",
+            "badge_2": "<p>BUY MORE, <strong>SAVE MORE</strong></p>",
+            "html_2": "<div class=\"count count-icon--wrap\">\n  <div class=\"count-icon\"><img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Money_Box.png?v=1720684422\" alt=\"Money_Box.png\"></div>\n  <h2> <strong>10%</strong>\n</h2>\n  <div class=\"line\">\n    <span class=\"heading-text\">PRICE BEAT GUARANTEE</span>\n    <span class=\"text-cus\">Terms and conditions apply, view footer for more details*</span>\n  </div>\n</div> \n<h2 class=\"count count-icon--wrap cont-gap\">\n  <div class=\"count-icon\"><img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Wallet.png?v=1720684422\" alt=\"Wallet.png\"></div>\n  <strong>2%</strong>\n  <span>BACK IN POINTS ON ALL ORDERS</span>\n</h2>",
+            "button_label_2": "",
+            "button_url_2": "shopify://pages/loyalty-points",
+            "badge_3": "",
+            "html_3": "",
+            "button_label_3": "",
+            "button_url_3": ""
+          }
+        },
+        "html_LPQfT3": {
+          "type": "html",
+          "settings": {
+            "html": "<div class=\"grid__item--inner grid__item-buy-more\">\n              <h3 class=\"grid__item--heading\">BUY MORE, <strong>SAVE MORE</strong>\n</h3>\n              <div class=\"grid__item--body\">\n                <div class=\"grid__item-body-col\">\n                  <div class=\"body__col-inner\">\n                    <img class=\"body__col-inner-icon\" src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Vector.png?v=1723628857\" alt=\"\">\n                    <h4>10%</h4>\n                    <div class=\"rte\">\n                      <p>Price Beat <br>Guarantee</p>\n                    </div>\n                  </div>\n                </div>\n                <div class=\"grid__item-body-col\">\n                  <div class=\"body__col-icon-content\">\n                    <div class=\"body__col-icon\">\n                      <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Wallet.png?v=1723628856\" alt=\"\">\n                    </div>\n                    <div class=\"rte\">\n                      <p>2% Back in points <br>on all orders</p>\n                    </div>\n                  </div>\n                </div>\n              </div>\n              <div class=\"grid__item--img\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/3898/2463/files/Deluxe_red_and_white_bag_3.png?v=1723628857\" alt=\"\">\n              </div>\n            </div>"
+          }
+        }
+      },
+      "block_order": [
+        "751e167c-c327-40d8-b1d4-64cefeeb8b89",
+        "template--14367114330208__85df12dd-97d1-4ac5-82d6-d780ee7163de-text_block-1",
+        "template--14367114330208__85df12dd-97d1-4ac5-82d6-d780ee7163de-text_block-2",
+        "c678ff57-6074-4463-ae69-940535a1d144",
+        "template--14367114330208__85df12dd-97d1-4ac5-82d6-d780ee7163de-text_block-3",
+        "fcd412c7-8fc6-4f05-b4b1-27d9a3b34457",
+        "text_block_TGUJNH",
+        "block_slide_qMqTKe",
+        "html_LPQfT3"
+      ],
+      "settings": {
+        "title": "FIND A KIT THAT SUITS <strong>YOUR NEEDS</strong>",
+        "align_text": "center",
+        "grid-width": "25%",
+        "grid-mobile-width": "50%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        },
+        "fak_card_01": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/first_aid_kit_d9ef2d14-64e4-4835-a670-29363f76245a.png",
+            "title": "Home First Aid Kits",
+            "link": "shopify://collections/home-first-aid-kit"
+          }
+        },
+        "fak_card_02": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/travel_first_aid_kit.png",
+            "title": "Travel First Aid Kits",
+            "link": "shopify://collections/travel-first-aid-kits"
+          }
+        },
+        "fak_card_03": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Molle_Trauma_Kit.jpg",
+            "title": "Molle Trauma Kits",
+            "link": "shopify://collections/molle-first-aid-kit"
+          }
+        },
+        "fak_card_04": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/CSA1.jpg",
+            "title": "CSA Type 1",
+            "link": "shopify://collections/csa-type-1"
+          }
+        },
+        "fak_card_05": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/csa2.jpg",
+            "title": "CSA Type 2",
+            "link": "shopify://collections/csa-type-2"
+          }
+        },
+        "fak_card_06": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/csa3.jpg",
+            "title": "CSA Type 3",
+            "link": "shopify://collections/csa-type-3"
+          }
+        },
+        "fak_card_07": {
+          "type": "fak_category_card",
+          "settings": {
+            "title": "CSA Refill Kits",
+            "link": "shopify://collections/csa-refill-kits"
+          }
+        },
+        "fak_card_08": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/DSC01304_26be310b-8791-4072-9f94-bede7985ebcc.png",
+            "title": "Federal First Aid Kits",
+            "link": "shopify://collections/federal-type-a-b-c-d-first-aid-kits-and-supplies"
+          }
+        },
+        "fak_card_09": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/provincial_first_aid_kit.png",
+            "title": "Provincial First Aid Kits",
+            "link": "shopify://collections/provincial-first-aid-kits-1"
+          }
+        }
+      },
+      "block_order": [
+        "fak_card_01",
+        "fak_card_02",
+        "fak_card_03",
+        "fak_card_04",
+        "fak_card_05",
+        "fak_card_06",
+        "fak_card_07",
+        "fak_card_08",
+        "fak_card_09",
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "sticky_video_J9zTG9": {
+      "type": "sticky-video",
+      "settings": {
+        "video": "shopify://files/videos/ReadyFirstFirstAidKitVideo2.mp4",
+        "enable_poster": false,
+        "enable_badge": "BEST SELLER",
+        "add_to_cart": false,
+        "product": "ready-first-aid-107-piece-small-first-aid-kit"
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "tt_image_hero_NGAjTg",
+    "93741e19-f022-4603-86c7-1b95d6284286",
+    "85df12dd-97d1-4ac5-82d6-d780ee7163de",
+    "main-collection",
+    "recently-viewed",
+    "sticky_video_J9zTG9"
+  ]
+}

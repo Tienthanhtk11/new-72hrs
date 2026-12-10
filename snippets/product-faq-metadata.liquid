@@ -1,0 +1,56 @@
+{%- if product.metafields.custom.product_faq != blank -%}
+    <div class="page-width">
+        <header class="section-header text-center">
+            <div class="h1 section-header__title small--hide{% if secondery_heading %} section-header__secondery{% endif %}">
+                {% if heading %}
+                    {{ heading }}
+                {% else %}
+                    HAVE A QUESTION? LET US HELP!
+                {% endif %}
+            </div>
+        </header>
+        <div class="product-faq faq-section">
+            {{ product.metafields.custom.product_faq | metafield_tag }}
+        </div>
+    </div>
+    <script>
+        var container = document.querySelector('.metafield-rich_text_field');
+        if(container) {
+            var h4Elements = container.querySelectorAll('h4');
+
+            // Loop through each <h4> element and insert a <div> after it with custom content
+            for (var i = 0; i < h4Elements.length; i++) {
+                var parentDiv = document.createElement('div');
+                parentDiv.className = 'product-faq-item collapsibles-wrapper faq-question'; // Add a class for the selector
+
+                var spanElement = document.createElement("span");
+                h4Elements[i].appendChild(spanElement);
+
+                if(i === 0){
+                    parentDiv.className += " has-active"
+                }
+
+                // Move the <h4> element and its siblings into the parent <div>
+                while (h4Elements[i].nextSibling && h4Elements[i].nextSibling.tagName !== 'H4') {
+                    parentDiv.appendChild(h4Elements[i].nextSibling);
+                }
+
+                h4Elements[i].parentNode.insertBefore(parentDiv, h4Elements[i].nextSibling);
+                parentDiv.insertBefore(h4Elements[i], parentDiv.firstChild);
+            }
+
+            var faqItems = document.querySelectorAll('.product-faq-item');
+            h4Elements.forEach(function (h4, index) {
+                h4.addEventListener('click', function () {
+                    // Remove the 'has-active' class from all .product-faq-item elements
+                    faqItems.forEach(function (item) {
+                        item.classList.remove('has-active');
+                    });
+
+                    // Add the 'has-active' class to the corresponding .product-faq-item
+                    faqItems[index].classList.add('has-active');
+                });
+            });
+        }
+    </script>
+{%- endif -%}

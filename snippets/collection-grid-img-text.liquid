@@ -1,0 +1,25 @@
+<div class="collection__grid-img-text grid">
+  {%- if section.settings.img_heading != blank -%}
+    <div class="grid__item collection__grid-img-title rte">{{ section.settings.img_heading }}</div>
+  {%- endif -%}
+    <div class="grid__item medium-up--one-half">     
+        {%- if section.settings.image != blank -%}
+        <div class="collection__grid-img">
+            <img alt="" src="{{ section.settings.image | img_url: 'master' }}"/>
+        </div>
+        {%- endif -%}
+    </div>
+    <div class="grid__item medium-up--one-half">
+        {%- if section.settings.text != blank -%}
+        <div class="collection__grid-text rte">
+            {{ section.settings.text }}
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.btn_label != blank and section.settings.btn_link != blank -%}
+        <a href="{{ section.settings.btn_link }}" class="btn">
+            {{ section.settings.btn_label }}
+        </a>
+        {%- endif -%}
+    </div>
+</div>

@@ -1,0 +1,756 @@
+{% liquid
+  assign is_real_meal_template = false
+  if template.suffix contains 'real-meal'
+    assign is_real_meal_template = true
+  endif
+%}
+
+{% if is_real_meal_template %}
+  {{ 'component-video-text.css' | asset_url | stylesheet_tag }}
+  {{ 'component-video-text-columns.css' | asset_url | stylesheet_tag }}
+  {{ 'component-icon-text-columns.css' | asset_url | stylesheet_tag }}
+
+  {% if product.metafields.custom.product_meta_description != blank %}
+    <div id="{{ section.settings.scroll_id }}" class="product__meta-description">
+      {{ product.metafields.custom.product_meta_description }}
+    </div>
+  {% endif %}
+
+  <script defer src="{{ 'swiper-component.js' | asset_url }}"></script>
+{% elsif product.metafields.custom.product_meta_description != blank %}
+  <section
+    id="{{ section.settings.scroll_id | default: 'Included' }}"
+    class="pmd-section"
+    data-product-meta-description
+  >
+    <div class="pmd-inner">
+      <div class="pmd-source" hidden>
+        {{ product.metafields.custom.product_meta_description }}
+      </div>
+
+      <div class="pmd-generated" data-pmd-generated></div>
+
+      <noscript>
+        <div class="pmd-noscript">
+          {{ product.metafields.custom.product_meta_description }}
+        </div>
+      </noscript>
+
+      {% if product.metafields.custom.download_content_list != blank %}
+        <a class="pmd-download" target="_blank" href="{{ product.metafields.custom.download_content_list }}" download>
+          <span>{{ section.settings.download_button_text }}</span>
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">
+            <path d="M10 3v9m0 0 4-4m-4 4L6 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 13v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .pmd-section {
+    background: #fbe9ea;
+    padding: 64px 80px 45px;
+  }
+
+  .pmd-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .pmd-generated {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .pmd-header {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .pmd-title {
+    margin: 0;
+    font-family: Inter, var(--typeHeaderPrimary), var(--typeBasePrimary), sans-serif;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 800;
+    text-align: center;
+    color: #000;
+  }
+
+  .pmd-tabs {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .pmd-tab {
+    appearance: none;
+    border: 1px solid #fff;
+    background: #e7261d;
+    color: #fff;
+    min-height: 50px;
+    padding: 12px 16px;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0.595px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .pmd-tab.is-active {
+    border-color: #ddd;
+    background: #fff;
+    color: #e7261d;
+    font-weight: 500;
+  }
+
+  .pmd-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+    align-items: start;
+  }
+
+  .pmd-carousel {
+    position: relative;
+    width: 100%;
+  }
+
+  .pmd-carousel-nav,
+  .pmd-carousel-dots {
+    display: none;
+  }
+
+  .pmd-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+    align-self: start;
+  }
+
+  .pmd-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 630 / 305;
+    overflow: hidden;
+    background: #eee;
+  }
+
+  .pmd-card-media > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .pmd-card-thumb {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d4d4d4;
+    background: #fff;
+  }
+
+  .pmd-card-thumb img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+  }
+
+  .pmd-card-body {
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 130%;
+    font-weight: 400;
+    color: #000;
+  }
+
+  .pmd-card-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 130%;
+    font-weight: 600;
+  }
+
+  .pmd-card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pmd-card ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .pmd-card li {
+    margin: 0;
+  }
+
+  .pmd-card-title .pmd-qty,
+  .pmd-card-body .pmd-qty {
+    color: #d73630;
+  }
+
+  .pmd-carousel[data-layout="single"] .pmd-grid {
+    display: block;
+  }
+
+  .pmd-carousel[data-layout="single"] .pmd-card {
+    display: grid;
+    grid-template-columns: minmax(0, 630px) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .pmd-carousel[data-layout="single"] .pmd-card-media {
+    height: 465px;
+    aspect-ratio: auto;
+  }
+
+  .pmd-carousel[data-layout="single"] .pmd-card-thumb--inline {
+    position: static;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+    border: 0;
+    background: transparent;
+  }
+
+  .pmd-carousel[data-layout="triple"] .pmd-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+
+  .pmd-carousel[data-layout="triple"] .pmd-card-media {
+    aspect-ratio: 413 / 305;
+  }
+
+  .pmd-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #d3232a;
+    color: #fff;
+    min-height: 48px;
+    padding: 12px 24px;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pmd-download svg {
+    flex: 0 0 20px;
+  }
+
+  .pmd-download:hover {
+    color: #fff;
+    background: #b91d23;
+  }
+
+  .pmd-noscript {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 989px) {
+    .pmd-section {
+      padding: 48px 24px 34px;
+    }
+
+    .pmd-tab {
+      font-size: 16px;
+      padding: 10px 12px;
+    }
+
+    .pmd-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .pmd-carousel[data-layout="single"] .pmd-grid {
+      display: grid;
+    }
+
+    .pmd-carousel[data-layout="single"] .pmd-card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .pmd-carousel[data-layout="single"] .pmd-card-media {
+      height: auto;
+      aspect-ratio: 630 / 465;
+    }
+
+    .pmd-carousel[data-layout="triple"] .pmd-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 589px) {
+    .pmd-section {
+      padding: 64px 16px;
+    }
+
+    .pmd-inner,
+    .pmd-generated,
+    .pmd-header {
+      gap: 40px;
+    }
+
+    .pmd-title {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    .pmd-tabs {
+      gap: 6px;
+    }
+
+    .pmd-tab {
+      min-height: 0;
+      padding: 8px 12px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .pmd-carousel {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .pmd-grid {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pmd-carousel[data-active-group="food"] .pmd-grid {
+      display: flex;
+    }
+
+    .pmd-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pmd-card {
+      width: 100%;
+      flex: 0 0 100%;
+      gap: 20px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .pmd-card-media {
+      height: 257px;
+      aspect-ratio: auto;
+    }
+
+    .pmd-card-thumb {
+      width: 80px;
+      height: 80px;
+      left: 16px;
+      bottom: 16px;
+    }
+
+    .pmd-card-thumb img {
+      width: 80px;
+      height: 80px;
+    }
+
+    .pmd-card-title {
+      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .pmd-card-body,
+    .pmd-card-body li {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .pmd-card ul {
+      gap: 8px;
+      padding-left: 21px;
+    }
+
+    .pmd-carousel-nav {
+      position: absolute;
+      top: 128px;
+      z-index: 2;
+      display: inline-flex;
+      width: 50px;
+      height: 50px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #d3232a;
+      box-shadow: 0 4px 5px rgba(0, 0, 0, .2);
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .pmd-carousel-nav--prev {
+      left: -8px;
+    }
+
+    .pmd-carousel-nav--next {
+      right: -8px;
+    }
+
+    .pmd-carousel-nav svg {
+      width: 10px;
+      height: 29px;
+    }
+
+    .pmd-carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pmd-carousel-dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      padding: 0;
+    }
+
+    .pmd-carousel-dot.is-active {
+      background: #d3232a;
+    }
+
+    .pmd-download {
+      width: 100%;
+      max-width: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const initProductMetaDescriptions = () => {
+      document.querySelectorAll('[data-product-meta-description]').forEach((section) => {
+        const source = section.querySelector('.pmd-source');
+        const target = section.querySelector('[data-pmd-generated]');
+
+        if (!source || !target || target.dataset.ready === 'true') return;
+
+        const highlightQty = (html) => (html || '').replace(/(\[X\d+\])/g, '<span class="pmd-qty">$1</span>');
+
+        const getExplicitItemImage = (item) => {
+          const itemImage = item.getAttribute('data-pmd-image');
+          if (itemImage) return itemImage;
+
+          const imageNode = item.querySelector('[data-pmd-image], img[data-pmd-hero]');
+          if (!imageNode) return '';
+
+          return imageNode.getAttribute('data-pmd-image')
+            || imageNode.getAttribute('src')
+            || imageNode.getAttribute('data-src')
+            || '';
+        };
+
+        const sourceSections = Array.from(source.querySelectorAll('.video-text--section'));
+        const groups = sourceSections.map((sourceSection) => {
+          const titleNode = sourceSection.querySelector('.icon_text--title');
+          const title = titleNode ? titleNode.textContent.trim() : '';
+          const heroImage = sourceSection.querySelector('.video-element--poster img, .video-text__video video');
+          const heroSrc = heroImage ? heroImage.getAttribute('src') || heroImage.getAttribute('poster') : '';
+          const items = Array.from(sourceSection.querySelectorAll('.icon_text--inner')).map((item) => {
+            const itemTitle = item.querySelector('.icon_text--content h4');
+            const details = item.querySelector('.icon_text--content');
+            const thumb = item.querySelector('.icon_text--icon img');
+
+            const detailsHtml = details
+              ? Array.from(details.children)
+                .filter((node) => node.tagName !== 'H4')
+                .map((node) => node.outerHTML)
+                .join('')
+              : '';
+
+            return {
+              titleHtml: itemTitle ? highlightQty(itemTitle.innerHTML) : '',
+              detailsHtml: highlightQty(detailsHtml),
+              thumbSrc: thumb ? thumb.getAttribute('src') : '',
+              heroSrc: getExplicitItemImage(item) || heroSrc
+            };
+          }).filter((item) => item.titleHtml && item.detailsHtml);
+
+          return { title, items };
+        }).filter((group) => group.title && group.items.length);
+
+        if (!groups.length) {
+          source.hidden = false;
+          target.remove();
+          return;
+        }
+
+        const heading = document.createElement('h2');
+        heading.className = 'pmd-title';
+        heading.textContent = "What’s Included?";
+
+        const header = document.createElement('div');
+        header.className = 'pmd-header';
+
+        const tabs = document.createElement('div');
+        tabs.className = 'pmd-tabs';
+        tabs.setAttribute('role', 'tablist');
+        tabs.setAttribute('aria-label', "What’s included categories");
+
+        const grid = document.createElement('div');
+        grid.className = 'pmd-grid';
+
+        const carousel = document.createElement('div');
+        carousel.className = 'pmd-carousel';
+
+        const prevButton = document.createElement('button');
+        prevButton.type = 'button';
+        prevButton.className = 'pmd-carousel-nav pmd-carousel-nav--prev';
+        prevButton.setAttribute('aria-label', 'Previous product');
+        prevButton.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 10 29"><path d="M8 26 2 14.5 8 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        const nextButton = document.createElement('button');
+        nextButton.type = 'button';
+        nextButton.className = 'pmd-carousel-nav pmd-carousel-nav--next';
+        nextButton.setAttribute('aria-label', 'Next product');
+        nextButton.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 10 29"><path d="M2 3l6 11.5L2 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        const dots = document.createElement('div');
+        dots.className = 'pmd-carousel-dots';
+        dots.setAttribute('aria-hidden', 'true');
+
+        const mobileQuery = window.matchMedia('(max-width: 589px)');
+
+        const getActiveIndex = () => {
+          const slideWidth = grid.clientWidth;
+          return slideWidth > 0 ? Math.round(grid.scrollLeft / slideWidth) : 0;
+        };
+
+        const updateDots = () => {
+          if (!mobileQuery.matches) return;
+
+          const dotItems = Array.from(dots.children);
+          const activeIndex = Math.min(Math.max(getActiveIndex(), 0), dotItems.length - 1);
+          dotItems.forEach((dot, index) => {
+            dot.classList.toggle('is-active', index === activeIndex);
+          });
+        };
+
+        const goToSlide = (index) => {
+          if (!mobileQuery.matches) return;
+
+          const dotItems = Array.from(dots.children);
+          const cappedIndex = Math.min(Math.max(index, 0), dotItems.length - 1);
+          grid.scrollTo({
+            left: cappedIndex * grid.clientWidth,
+            behavior: 'smooth'
+          });
+        };
+
+        const getGroupKey = (title) => title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+        const renderCards = (groupIndex) => {
+          const activeGroup = groups[groupIndex];
+          const activeGroupKey = getGroupKey(activeGroup.title);
+          const itemCount = activeGroup.items.length;
+          let layout = 'grid';
+
+          if (itemCount === 1) {
+            layout = 'single';
+          } else if (itemCount === 3) {
+            layout = 'triple';
+          }
+
+          carousel.dataset.activeGroup = activeGroupKey;
+          carousel.dataset.layout = layout;
+          carousel.dataset.itemCount = String(itemCount);
+          grid.innerHTML = '';
+          dots.innerHTML = '';
+
+          activeGroup.items.forEach((item, itemIndex) => {
+            const card = document.createElement('article');
+            card.className = 'pmd-card';
+
+            const media = document.createElement('div');
+            media.className = 'pmd-card-media';
+
+            if (item.heroSrc) {
+              const hero = document.createElement('img');
+              hero.src = item.heroSrc;
+              hero.alt = '';
+              hero.loading = 'lazy';
+              media.appendChild(hero);
+            }
+
+            let thumbWrap = null;
+            if (item.thumbSrc) {
+              thumbWrap = document.createElement('div');
+              thumbWrap.className = 'pmd-card-thumb';
+              const thumb = document.createElement('img');
+              thumb.src = item.thumbSrc;
+              thumb.alt = '';
+              thumb.loading = 'lazy';
+              thumbWrap.appendChild(thumb);
+
+              if (layout === 'single') {
+                thumbWrap.classList.add('pmd-card-thumb--inline');
+              } else {
+                media.appendChild(thumbWrap);
+              }
+            }
+
+            const body = document.createElement('div');
+            body.className = 'pmd-card-body';
+            body.innerHTML = `<h3 class="pmd-card-title">${item.titleHtml}</h3>${item.detailsHtml}`;
+
+            if (layout === 'single' && thumbWrap) {
+              body.prepend(thumbWrap);
+            }
+
+            card.append(media, body);
+            grid.appendChild(card);
+
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'pmd-carousel-dot';
+            if (itemIndex === 0) dot.classList.add('is-active');
+            dot.addEventListener('click', () => {
+              goToSlide(itemIndex);
+            });
+            dots.appendChild(dot);
+          });
+
+          grid.scrollTo({ left: 0, behavior: 'auto' });
+          updateDots();
+        };
+
+        groups.forEach((group, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'pmd-tab';
+          button.textContent = group.title;
+          button.setAttribute('role', 'tab');
+          button.setAttribute('aria-selected', 'false');
+          button.addEventListener('click', () => {
+            tabs.querySelectorAll('.pmd-tab').forEach((tab) => {
+              tab.classList.remove('is-active');
+              tab.setAttribute('aria-selected', 'false');
+            });
+            button.classList.add('is-active');
+            button.setAttribute('aria-selected', 'true');
+            renderCards(index);
+          });
+          tabs.appendChild(button);
+        });
+
+        carousel.append(grid, prevButton, nextButton, dots);
+        header.append(heading, tabs);
+        target.append(header, carousel);
+        target.dataset.ready = 'true';
+
+        prevButton.addEventListener('click', () => {
+          goToSlide(getActiveIndex() - 1);
+        });
+
+        nextButton.addEventListener('click', () => {
+          goToSlide(getActiveIndex() + 1);
+        });
+
+        let ticking = false;
+        grid.addEventListener('scroll', () => {
+          if (!mobileQuery.matches || ticking) return;
+
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            updateDots();
+            ticking = false;
+          });
+        }, { passive: true });
+
+        mobileQuery.addEventListener('change', () => {
+          if (!mobileQuery.matches) {
+            grid.scrollTo({ left: 0, behavior: 'auto' });
+            return;
+          }
+
+          updateDots();
+        });
+
+        const defaultIndex = Math.max(0, groups.findIndex((group) => group.title.toLowerCase() === 'shelter'));
+        const defaultTab = tabs.children[defaultIndex];
+        if (defaultTab) defaultTab.click();
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProductMetaDescriptions);
+    } else {
+      initProductMetaDescriptions();
+    }
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "limit": 1,
+  "name": "Product Meta Description",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "info": "Scroll target ID",
+      "default": "Included"
+    },
+    {
+      "type": "text",
+      "id": "download_button_text",
+      "label": "Download button text",
+      "default": "Download Free Content List"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "presets": [
+    {
+      "name": "Product Meta Description"
+    }
+  ]
+}
+{% endschema %}

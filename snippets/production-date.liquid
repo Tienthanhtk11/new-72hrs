@@ -1,0 +1,137 @@
+{%- comment -%}
+  "Made in <Month Year>" production-date messaging (Oct 29, 2026 · tag-driven update Nov 5, 2026)
+
+  Where the data comes from (metafield first, product tag as the no-code fallback):
+    Production month  – metafield custom.production_date (type: date). Pick any day in the production month
+                        in Shopify admin; only the month and year are shown ("Made in September 2026").
+                        Tag fallback: made_in:YYYY-MM (e.g. "made_in:2026-09").
+    Shelf life        – metafield custom.shelf_life_years (integer, e.g. 5)  → "5-year shelf life".
+                        Tag fallback: "Shelf life 5 years" – the SAME tag that drives the green
+                        "5-Year Shelf Life" badge under the title (snippets/shelf-life-badge.liquid).
+    Best before       – computed automatically as production month + shelf-life years ("Best before September 2031").
+                        Metafield custom.best_before (date) overrides the computed value when set.
+  Leave custom.production_date empty (and no made_in tag) and nothing renders.
+
+  Usage:
+    {% render 'production-date', type: 'badge', product: product %}  ONE green badge under the title:
+                                                                       "5-Year Shelf Life · Made in September 2026"
+                                                                       (shelf-life-badge.liquid skips itself when a
+                                                                       made_in date exists, so nothing is duplicated)
+    {% render 'production-date', type: 'pill',  product: product %}  status chip beside "Currently in stock"
+                                                                       ("Made in September 2026 · 5-year shelf life")
+    {% render 'production-date', type: 'form',  product: product %}  card above ADD TO CART + hidden
+                                                                       line-item property "Made in"
+    {% render 'production-date', type: 'card',  product: product %}  card only
+  Styles: snippets/production-date-styles.liquid
+  Note: the AdRelate paid-traffic card (templates/product.adrelate-mre.context.ca.json → custom_liquid) carries an
+  inline copy of the card markup because app blocks cannot render theme snippets. Keep the wording in sync.
+{%- endcomment -%}
+
+{%- liquid
+  assign made_raw = ''
+  assign made_label = ''
+  assign shelf_years = 0
+  assign shelf_label = ''
+  assign best_label = ''
+
+  if product != blank
+    if product.metafields.custom.production_date != blank
+      assign made_raw = product.metafields.custom.production_date.value
+    else
+      for t in product.tags
+        assign t_lc = t | downcase | strip
+        if t_lc contains 'made_in:'
+          assign made_raw = t_lc | remove: 'made_in:' | strip
+          if made_raw.size == 7
+            assign made_raw = made_raw | append: '-01'
+          endif
+          break
+        endif
+      endfor
+    endif
+
+    if made_raw != blank
+      assign made_label = made_raw | date: '%B %Y'
+    endif
+
+    if product.metafields.custom.shelf_life_years != blank
+      assign shelf_years = product.metafields.custom.shelf_life_years.value | plus: 0
+    endif
+    if shelf_years == 0
+      for t in product.tags
+        assign t_lc = t | downcase | strip
+        assign t_prefix = t_lc | slice: 0, 11
+        if t_prefix == 'shelf life '
+          assign shelf_years = t_lc | slice: 11, 20 | strip | split: ' ' | first | plus: 0
+          break
+        endif
+      endfor
+    endif
+    if shelf_years > 0
+      assign shelf_label = shelf_years | append: '-year shelf life'
+    endif
+
+    if product.metafields.custom.best_before != blank
+      assign best_label = product.metafields.custom.best_before.value | date: '%B %Y'
+    elsif shelf_years > 0 and made_raw != blank
+      assign best_year = made_raw | date: '%Y' | plus: shelf_years
+      assign best_month = made_raw | date: '%B'
+      assign best_label = best_month | append: ' ' | append: best_year
+    endif
+  endif
+
+  comment
+    Copy used by the card. Edit here to change the wording store-wide.
+  endcomment
+  assign card_title = 'Made in ' | append: made_label
+  if shelf_label != blank
+    assign card_title = card_title | append: ' · <span class="made-notice__shelf">' | append: shelf_label | append: '</span>'
+  endif
+  if shelf_years > 0
+    assign card_body = 'Fresh production run — every case in this listing comes from this batch, so you get the full ' | append: shelf_years | append: ' years of storage life (stored cool and dry).'
+  else
+    assign card_body = 'Fresh production run — every case in this listing comes from this batch. A recent production date means more storage life on your shelf.'
+  endif
+
+  assign property_value = made_label
+  if shelf_label != blank
+    assign property_value = property_value | append: ' · ' | append: shelf_label
+  endif
+-%}
+
+{%- if made_label != blank -%}
+  {%- if type == 'badge' -%}
+    {%- comment -%} One badge, one line: "5-Year Shelf Life · Made in September 2026" (green, same family as shelf-life-badge).
+        shelf-life-badge.liquid steps aside when a made_in date exists so the two facts are never split into two tags. {%- endcomment -%}
+    {%- assign badge_shelf = '' -%}
+    {%- if shelf_years > 0 -%}{%- assign badge_shelf = shelf_years | append: '-Year Shelf Life' -%}{%- endif -%}
+    <span class="shelf-life-badge shelf-life-badge--made" data-made-badge aria-label="{% if badge_shelf != blank %}{{ badge_shelf | escape }}, {% endif %}Made in {{ made_label | escape }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span class="shelf-life-badge__text">{% if badge_shelf != blank %}<span class="shelf-life-badge__shelf">{{ badge_shelf }}</span><span class="shelf-life-badge__sep" aria-hidden="true">·</span>{% endif %}<span class="shelf-life-badge__made">Made in {{ made_label }}</span></span>
+    </span>
+
+  {%- elsif type == 'pill' -%}
+    <span class="made-pill" data-made-pill>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+      <span class="made-pill__text">Made in {{ made_label }}</span>
+      {%- if shelf_label != blank -%}
+        <span class="made-pill__text made-pill__text--shelf">{{ shelf_label }}</span>
+      {%- endif -%}
+    </span>
+
+  {%- elsif type == 'form' or type == 'card' -%}
+    <div class="made-notice" data-made-notice>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+      <div class="made-notice__body">
+        <strong class="made-notice__title">{{ card_title }}</strong>
+        <span class="made-notice__text">{{ card_body }}</span>
+        {%- if best_label != blank -%}
+          <span class="made-notice__best">Best before {{ best_label }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if type == 'form' -%}
+      <input type="hidden" name="properties[Made in]" value="{{ property_value | escape }}">
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

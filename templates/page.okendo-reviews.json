@@ -1,0 +1,105 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "customer_reviews_zzjp4j": {
+      "type": "customer-reviews",
+      "blocks": {
+        "heading_KtAL4y": {
+          "type": "heading",
+          "settings": {
+            "title": "CUSTOMER REVIEWS"
+          }
+        },
+        "text_HymkMd": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>See what our customers are saying! Over <strong>6,500 REVIEWS</strong> and counting.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_KtAL4y",
+        "text_HymkMd"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "1",
+        "divider": false
+      }
+    },
+    "rich_text_ePDiyN": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_6AbaNf": {
+          "type": "heading",
+          "settings": {
+            "title": "CUSTOMER REVIEWS"
+          }
+        },
+        "text_RQXbW9": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>See what our customers are saying! Over <strong>6,000</strong> reviews and counting.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_6AbaNf",
+        "text_RQXbW9"
+      ],
+      "disabled": true,
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "1",
+        "divider": false
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "1731434741baca7420": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_gNm8NH": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "",
+            "widget_type": "combined_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_gNm8NH"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": false,
+        "disable_redeem_rewards": true
+      }
+    }
+  },
+  "order": [
+    "customer_reviews_zzjp4j",
+    "rich_text_ePDiyN",
+    "main",
+    "1731434741baca7420"
+  ]
+}

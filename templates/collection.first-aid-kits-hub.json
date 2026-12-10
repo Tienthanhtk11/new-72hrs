@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": false,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "fak_card_01": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/first_aid_kit_d9ef2d14-64e4-4835-a670-29363f76245a.png",
+            "title": "Home First Aid Kit",
+            "link": "shopify://collections/home-first-aid-kit"
+          }
+        },
+        "fak_card_02": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/travel_first_aid_kit.png",
+            "title": "Travel First Aid Kits",
+            "link": "shopify://collections/travel-first-aid-kits"
+          }
+        },
+        "fak_card_03": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/csa_first_aid_kit.png",
+            "title": "CSA Z1220 First Aid Kits",
+            "link": "shopify://collections/csa-first-aid-kit"
+          }
+        },
+        "fak_card_04": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/DSC01304_26be310b-8791-4072-9f94-bede7985ebcc.png",
+            "title": "Federal First Aid Kits",
+            "link": "shopify://collections/federal-type-a-b-c-d-first-aid-kits-and-supplies"
+          }
+        },
+        "fak_card_05": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/provincial_first_aid_kit.png",
+            "title": "Provincial First Aid Kit",
+            "link": "shopify://collections/provincial-first-aid-kits-1"
+          }
+        },
+        "fak_card_06": {
+          "type": "fak_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Molle_Trauma_Kit.jpg",
+            "title": "Molle Trauma Kit",
+            "link": "shopify://collections/molle-first-aid-kit"
+          }
+        },
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "fak_card_01",
+        "fak_card_02",
+        "fak_card_03",
+        "fak_card_04",
+        "fak_card_05",
+        "fak_card_06",
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "main-collection"
+  ]
+}

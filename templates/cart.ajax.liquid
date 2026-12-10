@@ -1,0 +1,39 @@
+{% comment %}
+  JS-load cart markup without bloat of a full layout.
+
+  This is used in both the mini cart drawer and cart page.
+  When a quantity is changed, this file is scraped and data-products
+    is fully replaced to account for possible cart discounts changing
+
+  The cart-wide discount div also replaces what is originally in the cart
+    as it can change anytime a cart-item changes
+{% endcomment %}
+{% layout none %}
+
+<div class="cart__items"
+     data-count="{{ cart.item_count }}"
+     data-cart-subtotal="{{ cart.total_price }}">
+    {%- render 'shipping-delay', type: 'cart' -%}
+    {% for item in cart.items %}
+        {% if item.variant.compare_at_price > item.variant.price %}
+            {% assign saving = item.variant.compare_at_price | minus: item.variant.price | times: item.quantity %}
+            {% assign total_saving = saving | plus: total_saving %}
+        {% endif %}
+
+        {%- render 'cart-item', product: item -%}
+    {% endfor %}
+    <free-gift></free-gift>
+</div>
+<div class="cart__discounts text-right">
+    <div>
+        {% if total_saving > 0 or cart.total_discount > 0 %}
+            <div class="cart__discount">
+                <h2 ><span>You saved :</span>
+                    <span id="total-save-money">
+                      {% comment %}{{ total_saving | plus: cart.total_discount | money }}{% endcomment %}
+                  </span>
+                </h2>
+            </div>
+        {% endif %}
+    </div>
+</div>

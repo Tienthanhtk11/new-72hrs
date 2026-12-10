@@ -1,0 +1,170 @@
+
+
+
+
+
+{%- if product.metafields.custom.buy_it_with.value != blank -%}
+    <div
+            data-section-id="{{ product.id }}"
+            data-subsection
+            data-section-type="collection-template"
+            class="index-section index-section--sub-product product-frequently-bought">
+        <div class="page-width">
+            <header class="section-header">
+                <div class="h3 section-header__title">
+                    {{ section.settings.product_recommendations_heading }}
+                </div>
+            </header>
+        </div>
+        <div class="page-width page-width--flush-small">
+
+            <div class="product-recommendations frequently-bought-products">
+                <div class="new-grid product-grid scrollable-grid--small product-recommendations-scroll" data-view="scrollable">
+                    {% assign featured_product = product.metafields.custom.buy_it_with.value %}
+                    {% for featured_products in featured_product limit: 4 %}
+                        {%- assign product = featured_products -%}
+
+                        {%- render 'frequently-bought-product-grid-item', product: product, no_num: forloop.index, no_actions: true, item_check: true -%}
+                    {% endfor %}
+
+                    <div class="section-footer text-center grid-item grid-product">
+                        <div>
+                            <h4>TOTAL PRICE: <span class="total-price">$0.00</span></h4>
+                            <button class="btn product-frequently-bought-button">Add select product to cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%- endif -%}
+
+
+{% comment %}
+{% if product.tags contains 'product-recommendation' %}
+
+    {%- if section.settings.featured_product_1 != blank -%}
+        <div
+                data-section-id="{{ product.id }}"
+                data-subsection
+                data-section-type="collection-template"
+                class="index-section index-section--sub-product product-frequently-bought">
+            <div class="page-width">
+                <header class="section-header">
+                    <div class="h3 section-header__title">
+                        {{ section.settings.product_recommendations_heading }}
+                    </div>
+                </header>
+            </div>
+            <div class="page-width page-width--flush-small">
+
+                <div class="product-recommendations sdfsfsdfsdfds">
+                    <div class="new-grid product-grid scrollable-grid--small product-recommendations-scroll" data-view="scrollable">
+                        {% assign featured_product = section.settings.featured_product_1 | split: "," %}
+                        {% for featured_products in featured_product %}
+                            {%- assign product = all_products[featured_products] -%}
+                            {%- render 'frequently-bought-product-grid-item', product: product, no_num: forloop.index, no_actions: true, item_check: true -%}
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="page-width">
+                <div class="section-footer text-center">
+                    <h4>TOTAL PRICE: <span class="total-price">$0.00</span></h4>
+                    <button class="btn product-frequently-bought-button">Add select product to cart</button>
+                </div>
+            </div>
+        </div>
+    {%- endif -%}
+{% else  %}
+    {% if collection and collection.all_products_count > 1 %}
+        {% assign col = collection.handle %}
+    {% else %}
+        {% assign col = product.collections.last.handle %}
+    {% endif %}
+
+    {% for tag in product.tags %}
+        {% if tag contains 'meta-related-collection-' %}
+            {% assign related_collection_handle = tag | remove: 'meta-related-collection-' %}
+            {% if collections[related_collection_handle].all_products_count > 0 %}
+                {% assign col = related_collection_handle %}
+                {% assign collection = collections[col] %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% if col %}
+        {% if collections[col].all_products_count != 1 or collections[col].products.first.id != product.id %}
+            {% assign skip_product = product %}
+            {% assign products = collections[col].products %}
+            <div
+            data-section-id="{{ product.id }}"
+            data-subsection
+            data-section-type="collection-template"
+            class="index-section index-section--sub-product product-frequently-bought">
+            <div class="page-width">
+                <header class="section-header">
+                    <div class="h3 section-header__title">
+                        {{ section.settings.product_recommendations_heading }}
+                    </div>
+                </header>
+            </div>
+            <div class="page-width page-width--flush-small">
+            {% assign limit = section.settings.related_count %}
+            {% if col and collections[col].all_products_count > 0 %}
+
+                <div class="product-recommendations">
+                    <div class="new-grid product-grid scrollable-grid--small product-recommendations-scroll" data-view="scrollable">
+                        {%- for product in products limit: limit -%}
+                            {%- render 'frequently-bought-product-grid-item', product: product, no_num: forloop.index, no_actions: true, item_check: true -%}
+                        {%- endfor -%}
+
+                        <div class="grid-item grid-product grid-product--total">
+                            <div class="section-footer text-center">
+                                <h4>TOTAL PRICE: <span class="total-price">$0.00</span></h4>
+                                <button class="btn product-frequently-bought-button">
+                                    Add selected product to cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {%- liquid
+                        if settings.quick_shop_enable
+                            for product in related_collections.products
+                                render 'quick-shop-modal', product: product
+                            endfor
+                        endif
+                    -%}
+                </div>
+            {% endif %}
+        {% endif %}
+        </div>
+        </div>
+    {% endif %}
+{% endif %}
+{% endcomment %}
+
+
+{%- schema -%}
+{
+    "name": "Frequently bought",
+    "class": "index-section frequently-bought",
+    "settings": [
+        {
+            "type": "text",
+            "id": "product_recommendations_heading",
+            "label": "t:sections.product-recommendations.settings.product_recommendations_heading.label",
+            "default": "Frequently bought"
+        }
+    ],
+  "presets": [
+    {
+      "name": "Frequently bought"
+    }
+  ]
+}
+{%- endschema -%}

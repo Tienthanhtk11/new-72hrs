@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "medivex-bzk-landing",
+      "settings": {
+        "product": "bzk-antiseptic-wipes-100-count-alcohol-free-individually-wrapped",
+        "bulk_minimum": 10,
+        "bulk_discount_percent": "3.643",
+        "subscription_savings": 5
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

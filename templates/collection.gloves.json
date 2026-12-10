@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "loyalty_banner_HhDwRE": {
+      "type": "loyalty-banner",
+      "blocks": {
+        "heading_xqbtiL": {
+          "type": "heading",
+          "settings": {
+            "heading": "BUY MORE, <strong>SAVE MORE</strong>"
+          }
+        },
+        "content_zUJNtb": {
+          "type": "content",
+          "settings": {
+            "side_content": "15%",
+            "content": "<p><strong>OFF ON MONTHLY SUBSCRIPTIONS</strong></p>",
+            "align_content": "middle"
+          }
+        },
+        "content_ULgVDR": {
+          "type": "content",
+          "settings": {
+            "side_content": "10%",
+            "content": "<p><strong>Price Beat Guarantee</strong><br/><em>Terms and conditions apply, view footer for more details*</em></p>",
+            "align_content": "middle"
+          }
+        },
+        "content_KjQCB6": {
+          "type": "content",
+          "settings": {
+            "side_content": "2%",
+            "content": "<p><strong>MONEY BACK ON EVERY PURCHASE</strong></p>",
+            "align_content": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xqbtiL",
+        "content_zUJNtb",
+        "content_ULgVDR",
+        "content_KjQCB6"
+      ],
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/buy_more_save_more_banner_expanded_and_edited_2.png",
+        "image_mobile": "shopify://shop_images/buy_more.jpg",
+        "container_full": false,
+        "container_size": 1920,
+        "container_fill": true,
+        "color_heading": "#ffffff",
+        "color_heading_bg": "#d73630",
+        "color_text": "#000000",
+        "color_bg": "linear-gradient(0deg, rgba(241, 239, 242, 1) 0.67%, rgba(233, 232, 235, 1) 26.86%, rgba(225, 224, 229, 1) 30.26%, rgba(240, 239, 244, 1) 55.58%, rgba(240, 239, 244, 1) 76.36%, rgba(238, 239, 243, 1) 100%)"
+      }
+    },
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_review_cfCM3y": {
+          "type": "collection_review",
+          "settings": {
+            "review_column": 5,
+            "border_radius": 23,
+            "color_bg": "#D73630",
+            "color_text": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "collection_review_cfCM3y"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_grid_columns_afkB8n": {
+      "type": "custom-grid-columns",
+      "disabled": true,
+      "settings": {
+        "contaianr_pg": false,
+        "subheading": "Join the ranks of prepared households with the <a href=\"/collections/fire-blanket\" title=\"Fire Blankets\"><strong>72HRS FIRE BLANKET</strong></a>",
+        "below_heading": true,
+        "heading": "Real Safety in Real Scenarios",
+        "secondery_font": false,
+        "enable_review": false,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "17106683687824424e": {
+      "type": "apps",
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    }
+  },
+  "order": [
+    "loyalty_banner_HhDwRE",
+    "collection-header",
+    "main-collection",
+    "recently-viewed",
+    "custom_grid_columns_afkB8n",
+    "17106683687824424e"
+  ]
+}

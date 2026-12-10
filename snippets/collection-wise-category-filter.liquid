@@ -1,0 +1,70 @@
+{%- comment -%}
+  Hardcoded Category navigation (link list) for brand parent + sub-collections.
+  ReadyWise: wise-food-storage
+  Mountain House: mountain-house
+{%- endcomment -%}
+
+{%- liquid
+  assign show_category_filter = false
+  assign category_filter_suffix = ''
+  assign hub_cat_handles = ''
+  assign hub_cat_titles = ''
+
+  assign current_handle_token = collection.handle | prepend: '|' | append: '|'
+
+  assign wise_family_handles = '|wise-food-storage|wise-grab-and-go-kits|wise-long-term-food-kits|wise-freeze-dried-fruits|wise-freeze-dried-vegetables|wise-freeze-dried-meat|readywise-10-can|'
+  assign mountain_house_family_handles = '|mountain-house|mountain-house-pouches-1|mountain-house-long-term-food-pouches|mountain-house-10-cans|mountain-house-10-cans-lunch-dinner-entrees|'
+
+  if wise_family_handles contains current_handle_token
+    assign show_category_filter = true
+    assign category_filter_suffix = 'wise'
+    assign hub_cat_handles = 'wise-grab-and-go-kits|wise-long-term-food-kits|wise-freeze-dried-fruits|wise-freeze-dried-vegetables|wise-freeze-dried-meat|readywise-10-can' | split: '|'
+    assign hub_cat_titles = 'Grab And Go Kits|Breakfast & Entree|Freeze Dried Fruits|Freeze Dried Vegetables|Freeze Dried Meats|ReadyWise #10 Can' | split: '|'
+  elsif mountain_house_family_handles contains current_handle_token
+    assign show_category_filter = true
+    assign category_filter_suffix = 'mountain-house'
+    assign hub_cat_handles = 'mountain-house-pouches-1|mountain-house-long-term-food-pouches|mountain-house-10-cans|mountain-house-10-cans-lunch-dinner-entrees' | split: '|'
+    assign hub_cat_titles = 'Mountain House® Pouches|Mountain House® Pouch Packages|Mountain House® #10 Cans|Mountain House® #10 Can Entree Packages' | split: '|'
+  endif
+-%}
+
+{%- if show_category_filter -%}
+  {%- assign category_filter_id = 'filter-category-' | append: category_filter_suffix -%}
+  <div class="collection-sidebar__group--category-hub category-hub-sidebar-filter">
+    <div class="collection-sidebar__group">
+      {%- render 'collection-sidebar-filter-trigger',
+            id: category_filter_id,
+            location: location,
+            title: 'Category',
+            index: category_filter_id,
+            collapsed_state: false -%}
+      <div
+        data-id="{{ location }}-category-{{ category_filter_suffix }}"
+        data-collapsible-id="{{ category_filter_id }}"
+        class="collapsible-content collapsible-content--all is-open"
+        style="height: auto;">
+        <div class="collapsible-content__inner">
+          <ul class="no-bullets tag-list tag-list--checkboxes category-hub-filter-list">
+            {%- for handle in hub_cat_handles -%}
+              {%- assign cat_index = forloop.index0 -%}
+              {%- assign cat_title = hub_cat_titles[cat_index] -%}
+              {%- assign cat_coll = collections[handle] -%}
+              {%- if cat_coll != blank -%}
+                {%- assign cat_url = cat_coll.url -%}
+              {%- else -%}
+                {%- assign cat_url = '/collections/' | append: handle -%}
+              {%- endif -%}
+              <li class="tag category-hub-filter__item{% if collection.handle == handle %} tag--active{% endif %}">
+                <a href="{{ cat_url }}"
+                   class="category-hub-filter__link brand-hub-filter__link tag__checkbox-wrapper{% if collection.handle == handle %} is-active{% endif %}">
+                  <span class="category-hub-filter__checkbox brand-hub-filter__checkbox tag__checkbox" aria-hidden="true"></span>
+                  <span class="category-hub-filter__text brand-hub-filter__text tag__text">{{ cat_title }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

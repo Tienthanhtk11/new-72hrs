@@ -1,0 +1,55 @@
+{% comment %}Determine the base URLs for each region{% endcomment %}
+{% assign ca_base_url = 'https://72hours.ca' %}
+{% assign us_base_url = 'https://72hours.com' %}
+
+
+{% comment %}Set the hreflang and canonical tags for different page types{% endcomment %}
+{% case request.page_type %}
+  {% when 'product' %}
+    {% if product %}
+      <!-- Self-referencing hreflang for Canada -->
+      <link rel="alternate" hreflang="en-ca" href="{{ ca_base_url }}{{ product.url }}">
+
+      <!-- hreflang for the US if available -->
+      {% if product.tags contains 'available-in-us' %}
+        <link rel="alternate" hreflang="en-us" href="{{ us_base_url }}{{ product.url }}">
+      {% endif %}
+    {% endif %}
+    
+  {% when 'collection' %}
+    {%- liquid
+      assign seo_collection_filtered = false
+      for filter in collection.filters
+        if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+          assign seo_collection_filtered = true
+        endif
+      endfor
+    -%}
+    {% if collection and current_page == 1 and current_tags == blank and seo_collection_filtered == false %}
+      <!-- Self-referencing hreflang for Canada -->
+      <link rel="alternate" hreflang="en-ca" href="{{ ca_base_url }}/collections/{{ collection.handle }}">
+
+      <!-- hreflang for the US if available -->
+      {% if collection.metafields.custom.available-in-us %}
+        <link rel="alternate" hreflang="en-us" href="{{ us_base_url }}/collections/{{ collection.handle }}">
+      {% endif %}
+    {% endif %}
+  
+  {% when 'page' %}
+    {% if page %}
+      <!-- Self-referencing hreflang for Canada -->
+      <link rel="alternate" hreflang="en-ca" href="{{ ca_base_url }}/pages/{{ page.handle }}">
+
+      <!-- hreflang for the US if available -->
+      {% if page.metafields.custom.available-in-us %}
+        <link rel="alternate" hreflang="en-us" href="{{ us_base_url }}/pages/{{ page.handle }}">
+      {% endif %}
+    {% endif %}
+  
+  {% when 'index' %}
+    <!-- Self-referencing hreflang for Canada -->
+    <link rel="alternate" hreflang="en-ca" href="{{ ca_base_url }}">
+
+    <!-- hreflang for the US -->
+    <link rel="alternate" hreflang="en-us" href="{{ us_base_url }}">
+{% endcase %}

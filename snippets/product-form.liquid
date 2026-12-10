@@ -1,0 +1,112 @@
+{%- liquid
+  if form_id == blank
+    assign form_id = 'AddToCartForm-' | append: section_id | append: '-' | append: product.id
+  endif
+-%}
+{%- form 'product', product, id: form_id, class: 'product-single__form' -%}
+
+  {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
+    <div class="product__policies rte">
+      {%- if shop.taxes_included -%}
+        {{ 'products.product.include_taxes' | t }}
+      {%- endif -%}
+      {%- if shop.shipping_policy.body != blank -%}
+        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+      {%- endif -%}
+
+
+      <span>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" class="icon icon-truck" viewBox="0 0 64 64"><defs><style>.a{stroke-miterlimit:10}</style></defs><path d="M16.5 43.22H6.88V16.5h33.14v26.72H23.94m21.48 0h-5.4V30.4h17.1v12.82h-4.23m4.23-12.82-6.41-8.56H40.02" class="a"></path><circle cx="20.24" cy="43.76" r="3.74" class="a"></circle><path d="M45.42 43.23a3.82 3.82 0 1 1 0 .37z" class="a"></path></svg>
+        <strong>Free Shipping on </strong><a href="/pages/shipping-faq" title="Shipping Policy"><strong>all orders over $99.99</strong></a></span>
+
+
+    </div>
+  {%- endif -%}
+
+  {% comment %} Lead-time notice + hidden line-item property for products tagged "Ships in 3-4 weeks" (snippets/shipping-delay.liquid) {% endcomment %}
+  {%- render 'shipping-delay', type: 'form', product: product -%}
+
+  {% comment %} Production date card + hidden "Made in" line-item property (metafield custom.production_date or tag made_in:YYYY-MM, snippets/production-date.liquid) {% endcomment %}
+  {%- render 'production-date', type: 'form', product: product -%}
+
+  {%- liquid
+    assign enable_dynamic_buttons = false
+    if template != 'product.preorder'
+      assign enable_dynamic_buttons = true
+    endif
+  -%}
+
+  {%- if enable_dynamic_buttons -%}
+    <div class="payment-buttons">
+  {%- endif -%}
+
+    {%- liquid
+      assign default_text = 'products.product.add_to_cart' | t
+      assign button_text = 'products.product.add_to_cart' | t
+      if template contains 'preorder'
+        assign default_text = 'products.product.preorder' | t
+        assign button_text = 'products.product.preorder' | t
+      endif
+      unless current_variant.available
+        assign button_text = 'products.product.sold_out' | t
+      endunless
+    -%}
+
+    <button
+      {% if product.empty? %}type="button"{% else %}type="submit"{% endif %}
+      name="add"
+      data-add-to-cart
+      class="btn btn--full add-to-cart{% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+    {% unless current_variant.available %} disabled="disabled"{% endunless %}>
+      <span data-add-to-cart-text data-default-text="{{ default_text }}">
+        {{ button_text }}
+      </span>
+    </button>
+
+    {%- if enable_dynamic_buttons and product.available -%}
+      {{ form | payment_button }}
+    {%- endif -%}
+  {%- if enable_dynamic_buttons -%}
+    </div>
+  {%- endif -%}
+  {%- if enable_dynamic_buttons and product.available -%}
+    <div class="more-payment-options">
+      <button type="button" class="more-payment-options__trigger">More payment options</button>
+    </div>
+    <script>
+      (function () {
+        var form = document.getElementById({{ form_id | json }});
+        if (!form) return;
+
+        var trigger = form.querySelector('.more-payment-options__trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function (event) {
+          event.preventDefault();
+          var nativeBtn = form.querySelector('.shopify-payment-button__more-options');
+          if (nativeBtn) nativeBtn.click();
+        });
+      })();
+    </script>
+  {%- endif -%}
+
+  {%- unless skip_payment_terms -%}
+    <div class="shopify-payment-terms product__policies">{{ form | payment_terms }}</div>
+  {%- endunless -%}
+
+  <select name="id" data-product-select class="product-single__variants no-js">
+    {%- for variant in product.variants -%}
+      {%- if variant.available -%}
+        <option {% if variant == product.selected_or_first_available_variant %}
+          selected="selected"{% endif %}
+          value="{{ variant.id }}">
+          {{ variant.title }} - {{ variant.price | money_with_currency }}
+        </option>
+      {%- else -%}
+        <option disabled="disabled">
+          {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+        </option>
+      {%- endif -%}
+    {%- endfor -%}
+  </select>
+{%- endform -%}

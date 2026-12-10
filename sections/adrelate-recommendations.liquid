@@ -1,0 +1,267 @@
+{% assign ajax_collection = null %}
+{% assign ajax_product = null %}
+{% if request.page_type == 'collection' %}
+  {% assign ajax_collection = collection %}
+{% elsif request.page_type == 'product' %}
+  {% assign ajax_product = product %}
+{% endif %}
+
+{% assign pagination_limit = section.settings.products_per_page | divided_by: section.settings.columns_desktop %}
+{% assign pagination_limit = pagination_limit | times: section.settings.columns_desktop %}
+{% comment %}
+Always use 50 as the pagination_limit due to a few reasons:
+
+-sometimes you change the recommended products settings but forget to change the corresponding settings in adrealte-ajax.json
+
+-returning the max possible number of products means that you are fetching more in advance.
+for example, if pagination is 12, 50 products are loaded anyway, then on the next page request we are up to 24.
+those products will just be returned from the cache and it does not result in another call
+-however, returning fewer products than requested results in errors
+{% endcomment %}
+{% assign pagination_limit = 50 %}
+
+<ajax-loading style="display: none;">
+  
+  {% if ajax_collection %}
+  {%- paginate ajax_collection.products by pagination_limit -%}
+    <ul
+      id="product-grid-ajax-{{ section.id }}"
+      data-info="product-grid-ajax"
+      data-id="{{ section.id }}"
+      data-count="{{ ajax_collection.products_count }}"
+      class="
+        adrelate-grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+        grid--{{ section.settings.columns_desktop }}-col-desktop
+      "
+    >
+      {%- for product in ajax_collection.products limit: pagination_limit -%}
+        {% assign lazy_load = false %}
+        {%- if forloop.index > 8 -%}
+          {%- assign lazy_load = true -%}
+        {%- endif -%}
+
+      {%- liquid
+            assign itemHideTag = false
+            if product.tags contains 'hideproduct'
+                assign itemHideTag = true
+            endif
+        -%}
+        
+        <li
+          class="adrelate-grid__item {% if paginate.current_page == paginate.pages and forloop.last %} last-grid-item{% endif %}"
+          data-product-handle="{{ product.handle }}"
+          data-product-id="{{ product.id }}"
+          data-product-title="{{ product.title | escape }}"
+          data-product-price="{{ product.price_min }}"
+          data-product-date="{{ product.created_at | date: '%Y-%m-%d' }}"
+        >
+          {%- render 'product-grid-item', product: product, grid_style_mobile: '' -%}
+          {%- render 'quick-shop-modal', product: product -%}
+        </li>
+      
+      {%- endfor -%}
+    </ul>
+  {%- endpaginate -%}
+  {% elsif ajax_product %}
+    {% assign product = ajax_product %}
+      <li
+        class="adrelate-grid__item"
+        data-product-handle="{{ product.handle }}"
+        data-product-title="{{ product.title | escape }}"
+        data-product-price="{{ product.price_min }}"
+        data-product-date="{{ product.created_at | date: '%Y-%m-%d' }}"
+      >
+        {%- render 'product-grid-item', product: product, grid_style_mobile: '' -%}
+        {%- render 'quick-shop-modal', product: product -%}
+      </li>
+  {% endif %}
+</ajax-loading>
+
+{% schema %}
+{
+  "name": "Adrelate Ajax",
+  "tag": "section",
+  "class": "section display-on-streamline",
+  "settings": [
+    {
+      "type": "text",
+      "id": "gullfoss_title",
+      "label": "t:gullfoss-col.settings.gullfoss_title.label",
+      "default": "t:gullfoss-col.settings.gullfoss_title.default"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 12,
+      "max": 60,
+      "step": 4,
+      "default": 16,
+      "label": "Products Per Page"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "Columns"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "Mobile Columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Default product categories"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:gullfoss-col.settings.collection_list.label",
+      "info": "Each collection is it's own tab."
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list_concat",
+      "label": "t:gullfoss-col.settings.collection_list_concat.label",
+      "info": "All collections selected here will be merged into a single tab."
+    },
+    {
+      "type": "header",
+      "content": "Product Card Options"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "square",
+      "label": "Image ratio"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "Show secondary image"
+    },
+    {
+      "type": "checkbox",
+      "id": "compare_at_price",
+      "default": false,
+      "label": "Show compare at price"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "Show vendor"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "Show rating"
+    },
+    {
+      "type": "header",
+      "content": "Sorting and Filtering"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "Filters"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "drawer",
+          "label": "Drawer"
+        }
+      ],
+      "default": "left",
+      "label": "Filter Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "Sorting"
+    },
+    {
+      "type": "header",
+      "content": "Font sizing and colors"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 13,
+      "unit": "px",
+      "label": "Product Card Title size"
+    },
+    {
+      "type": "range",
+      "id": "filter_label_size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 15,
+      "unit": "px",
+      "label": "Label size",
+      "info": "For filters, select, inputs, etc."
+    },
+    {
+      "type": "color",
+      "id": "tab_color",
+      "label": "Tab Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tab_background_color",
+      "label": "Tab Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "tab_border_color",
+      "label": "Tab border color",
+      "default": "#000000"
+    }
+  ]
+}
+{% endschema %}

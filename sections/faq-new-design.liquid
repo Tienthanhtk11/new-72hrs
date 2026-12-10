@@ -1,0 +1,85 @@
+<div class="page-width">
+    <header class="section-header">
+        <div class="h1 section-header__title">HAVE A QUESTION? LET US HELP!</div>
+    </header>
+     <div class="product-faq faq-section">
+        <div class="metafield-rich_text_field">
+            {%- for block in section.blocks -%}
+                {%- if block.settings.text != blank -%}
+                    <div class="product-faq-item collapsibles-wrapper faq-question {% if forloop.index == 1 %}has-active{% endif %}">
+                        {{ block.settings.text }}
+                    </div>
+                {%- endif -%}
+            {%- endfor -%}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(event) {
+        // Get all the <h4> elements
+        var container = document.querySelector('.metafield-rich_text_field');
+        if(container) {
+            var h4Elements = container.querySelectorAll('h4');
+
+            // Loop through each <h4> element and insert a <div> after it with custom content
+            for (var i = 0; i < h4Elements.length; i++) {
+                var parentDiv = document.createElement('div');
+                parentDiv.className = 'product-faq-item collapsibles-wrapper faq-question'; // Add a class for the selector
+
+                if(i === 0){
+                    parentDiv.className += " has-active"
+                }
+
+                // Move the <h4> element and its siblings into the parent <div>
+                while (h4Elements[i].nextSibling && h4Elements[i].nextSibling.tagName !== 'H4') {
+                    parentDiv.appendChild(h4Elements[i].nextSibling);
+                }
+
+                h4Elements[i].parentNode.insertBefore(parentDiv, h4Elements[i].nextSibling);
+                parentDiv.insertBefore(h4Elements[i], parentDiv.firstChild);
+            }
+
+            var faqItems = document.querySelectorAll('.product-faq-item');
+            h4Elements.forEach(function (h4, index) {
+                h4.addEventListener('click', function () {
+                    // Toggle the 'active' class on the corresponding .product-faq-item
+                    faqItems[index].classList.toggle('has-active');
+                });
+            });
+        }
+
+    });
+</script>
+
+{% schema %}
+{
+  "name": "FAQ new design",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Heading",
+      "default": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "FAQ",
+      "settings": [
+        {
+          "id": "text",
+          "type": "richtext",
+       		"label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ new design"
+    }
+  ]
+}
+{% endschema %}

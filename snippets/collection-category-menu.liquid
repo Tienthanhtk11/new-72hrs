@@ -1,0 +1,104 @@
+{% liquid
+  assign chosen_menu = collection_menu | default: default_collection_menu
+  assign force_emergency_kit_group = false
+  assign current_collection_title_handle = collection.title | handleize
+
+  if template.suffix == 'survival-kit-customize' or template.suffix == 'survival-kit-customize-without-banner'
+    assign force_emergency_kit_group = true
+  endif
+%}
+
+<div class="collection_category-menu">
+  {% if collection_menu != blank %}
+    <h3 class="category_menu-title">{{ linklists[collection_menu].title }}</h3>
+    <ul class="category_menu-childs no-bullets">
+   {% for link in linklists[collection_menu].links %}
+     {% unless link.url == '#' %}
+      <li>
+        <a title="{{ link.title }}" href="{{ link.url }}" class="category_child-link{% if link.active %} category_child-active{% endif %}">
+          <span>
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6" width="20" heigh="20">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+            </svg>
+          </span>
+          {{ link.title }}
+        </a>
+      </li>
+     {% endunless %}
+     {% for childlink in link.links %}
+     {% liquid
+       assign child_title_handle = childlink.title | handleize
+       assign child_collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+       if child_title_handle == 'tick-kit' or child_collection_handle == 'tick-kit' or child_collection_handle == 'tick-kit-2'
+         continue
+       endif
+     %}
+     {% unless childlink.url == '#' %}
+      <li>
+        <a title="{{ childlink.title }}" href="{{ childlink.url }}" class="category_child-link{% if childlink.active %} category_child-active{% endif %}">
+          <span>
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6" width="20" heigh="20">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+            </svg>
+          </span>
+          {{ childlink.title }}
+        </a>
+      </li>
+     {% endunless %}
+    {% endfor %}
+   {% endfor %}
+    </ul>
+  {% elsif default_collection_menu != blank  %}
+   {% for link in linklists[default_collection_menu].links %}
+      {% liquid
+        assign is_emergency_kit_group = false
+        assign show_default_menu_group = false
+
+        for childlink in link.links
+          assign child_collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+          if child_collection_handle == 'emergency-kit'
+            assign is_emergency_kit_group = true
+          endif
+        endfor
+
+        if link.active or link.child_active
+          assign show_default_menu_group = true
+        elsif force_emergency_kit_group and is_emergency_kit_group
+          assign show_default_menu_group = true
+        endif
+      %}
+      {% if show_default_menu_group %}
+        <h3 class="category_menu-title">{{ link.title }}</h3>
+        <ul class="category_menu-childs no-bullets">
+          {% for childlink in link.links %}
+            {% liquid
+              assign child_title_handle = childlink.title | handleize
+              assign child_collection_handle = childlink.url | split: '?' | first | split: '#' | first | split: '/' | last
+              assign child_is_active = childlink.active
+              assign child_url = childlink.url
+
+              if child_title_handle == 'tick-kit' or child_collection_handle == 'tick-kit' or child_collection_handle == 'tick-kit-2'
+                continue
+              endif
+
+              if force_emergency_kit_group and child_title_handle == current_collection_title_handle
+                assign child_is_active = true
+                assign child_url = collection.url
+              endif
+            %}
+            <li>
+              <a title="{{ childlink.title }}" href="{{ child_url }}" class="category_child-link{% if child_is_active %} category_child-active{% endif %}">
+                <span>
+                  <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6" width="20" heigh="20">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                {{ childlink.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+   {% endfor %}
+  {%- endif -%}
+</div>

@@ -1,0 +1,309 @@
+<section id="{{ section.settings.scroll_id | handleize }}" class="pte-section">
+  <div class="pte-inner">
+    {% if section.settings.heading != blank %}
+      <h2 class="pte-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="pte-panel">
+      {% liquid
+        assign hero_image = section.settings.hero_image
+        assign hero_image_mobile = section.settings.hero_image_mobile
+      %}
+
+      {% if hero_image != blank %}
+        <div class="pte-hero{% if hero_image_mobile != blank %} small--hide{% endif %}">
+          {{ hero_image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: hero_image.alt }}
+        </div>
+      {% endif %}
+
+      {% if hero_image_mobile != blank %}
+        <div class="pte-hero medium-up--hide">
+          {{ hero_image_mobile | image_url: width: 900 | image_tag: loading: 'lazy', alt: hero_image_mobile.alt }}
+        </div>
+      {% endif %}
+
+      <div class="pte-cards">
+        {% for block in section.blocks %}
+          <article class="pte-card" {{ block.shopify_attributes }}>
+            <div class="pte-card__icon" aria-hidden="true">
+              {% case block.settings.icon %}
+                {% when 'bag' %}
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M8 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 8h14v12H5z" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="m9 13 2 2 4-5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                {% when 'flashlight' %}
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M7 3h10v5l-3 3v10h-4V11L7 8z" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 7h6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M3 11 12 3l9 8" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+              {% endcase %}
+            </div>
+
+            {% if block.settings.heading != blank %}
+              <h3 class="pte-card__title">{{ block.settings.heading }}</h3>
+            {% endif %}
+
+            {% if block.settings.content != blank %}
+              <div class="pte-card__copy">{{ block.settings.content }}</div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pte-section {
+    background: #e7261d;
+    padding: 64px 80px;
+    margin: 0;
+  }
+
+  .pte-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .pte-heading {
+    margin: 0;
+    color: #fff;
+    font-family: Inter, var(--typeHeaderPrimary), var(--typeBasePrimary), sans-serif;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .pte-panel {
+    width: 100%;
+    padding: 24px;
+    background: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pte-hero {
+    width: 100%;
+    background: #fff;
+  }
+
+  .pte-hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .pte-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pte-card {
+    min-width: 0;
+    padding: 24px;
+    background: #fff;
+    color: #333;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+  }
+
+  .pte-card__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d73630;
+    color: #fff;
+  }
+
+  .pte-card__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pte-card__title {
+    margin: 0 0 8px;
+    color: #000;
+    font-family: Inter, var(--typeHeaderPrimary), var(--typeBasePrimary), sans-serif;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .pte-card__copy {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .pte-card__copy p {
+    margin: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .pte-section {
+      padding: 48px 24px;
+    }
+
+    .pte-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 589px) {
+    .pte-section {
+      padding: 64px 16px;
+    }
+
+    .pte-inner {
+      gap: 32px;
+    }
+
+    .pte-heading {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    .pte-panel {
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .pte-card {
+      padding: 24px;
+    }
+
+    .pte-card__icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+    }
+
+    .pte-card__icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .pte-card__title {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .pte-card__copy {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Thought of everything",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "default": "overview"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We’ve Thought Of Everything"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Hero image mobile"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "home",
+          "options": [
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "bag",
+              "label": "Bag"
+            },
+            {
+              "value": "flashlight",
+              "label": "Flashlight"
+            }
+          ]
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Warm and Protected"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>The kit includes high-quality thermal blankets, rain ponchos and a tube tent to keep you warm and dry in harsh weather conditions, ensuring your comfort and safety during emergencies.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Thought of everything",
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "bag",
+            "heading": "Portable and Reliable",
+            "content": "<p>The durable, water-resistant backpack has cushioned backing for comfort and built-in Molle straps for easy customization and expansion.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "flashlight",
+            "heading": "Stay Informed",
+            "content": "<p>The NOAA AM/FM radio provides critical updates during emergencies. The LED flashlight offers bright light with an emergency siren.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

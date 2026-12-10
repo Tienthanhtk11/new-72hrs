@@ -1,0 +1,222 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "outdoor_card_01": {
+          "type": "outdoor_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Collection_Camping_Cot.jpg",
+            "title": "Camping Cot",
+            "link": "shopify://collections/camping-cot"
+          }
+        },
+        "outdoor_card_02": {
+          "type": "outdoor_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Collection_Camping_Toilet.jpg",
+            "title": "Camping Toilet",
+            "link": "shopify://collections/camping-toilet-from-72hours-ca"
+          }
+        },
+        "outdoor_card_03": {
+          "type": "outdoor_category_card",
+          "settings": {
+            "image": "shopify://shop_images/fullwindsor-camping-utensil_s.webp",
+            "title": "Camping Utensils",
+            "link": "shopify://collections/utensils"
+          }
+        },
+        "outdoor_card_04": {
+          "type": "outdoor_category_card",
+          "settings": {
+            "image": "shopify://shop_images/Collection_Camping_Shovel.jpg",
+            "title": "Camping Shovels",
+            "link": "shopify://collections/camping-shovel"
+          }
+        },
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "large",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "outdoor_card_01",
+        "outdoor_card_02",
+        "outdoor_card_03",
+        "outdoor_card_04",
+        "subcollections",
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "0bdb6634-71cf-412a-8dd6-f391382313cb": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Collection_Camping_Cot.jpg",
+            "image_width": 650,
+            "title": "Camping Cot",
+            "title_top": false,
+            "text": "<p>Elevate your outdoor experience with our durable camping cot – perfect for ensuring a restful night away from the cold, hard ground. It's a must-have for every adventurer seeking comfort in the wilderness. </p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/camping-cot"
+          }
+        },
+        "text_block_8QF7a6": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/camping_food_99f2bcc9-ded7-4c98-bd23-8c5ca0919518.jpg",
+            "image_width": 650,
+            "title": "Camping Food",
+            "title_top": false,
+            "text": "<p>Discover a diverse selection of camping food, including freeze-dried meals and MREs, ideal for outdoor adventures or emergency kits. Enjoy convenient, nutritious options from top brands like Mountain House and ReadyWise.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/camping-cot"
+          }
+        },
+        "f53f5c80-9293-427b-a43a-b7a2079f2e47": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Collection_Camping_Toilet.jpg",
+            "image_width": 650,
+            "title": "Camping Toilet",
+            "title_top": false,
+            "text": "<p>Discover the perfect companion for your wilderness adventures with range of camping toilets. Durable, compact, and designed for the great outdoors, It ensure nature’s call is answered with convenience and comfort.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/camping-toilet-from-72hours-ca"
+          }
+        },
+        "a56c4f4a-edb6-43a8-9398-1b547cbb97ea": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/fullwindsor-camping-utensil_s.webp",
+            "image_width": 650,
+            "title": "Camping Utensils",
+            "title_top": false,
+            "text": "<p>Embark on culinary adventures in the wild with our dependable camping utensils. Each piece is designed to elevate your outdoor dining, blending functionality with the spirit of exploration.</p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/utensils"
+          }
+        },
+        "10710920-9116-4f44-81a6-1885fc0bcd91": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Collection_Camping_Shovel.jpg",
+            "image_width": 650,
+            "title": "Camping Shovel",
+            "title_top": false,
+            "text": "<p>The Tactical Camping Shovels are versatile tool ideal for outdoor enthusiasts. Its compact design allows for easy storage, transport, making it a reliable companion for camping, hiking & other outdoor adventures. </p>",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/camping-shovel"
+          }
+        }
+      },
+      "block_order": [
+        "0bdb6634-71cf-412a-8dd6-f391382313cb",
+        "text_block_8QF7a6",
+        "f53f5c80-9293-427b-a43a-b7a2079f2e47",
+        "a56c4f4a-edb6-43a8-9398-1b547cbb97ea",
+        "10710920-9116-4f44-81a6-1885fc0bcd91"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "16529676676e10b60b": {
+      "type": "rich-text",
+      "blocks": {
+        "1652967667b2167a30-0": {
+          "type": "heading",
+          "settings": {
+            "title": "To our valued customers,"
+          }
+        },
+        "1652967667b2167a30-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<p>Due to recent events, the demand for masks, sanitation products, as well as emergency supplies has increased drastically. Suppliers and manufacturers have increased their prices exponentially due to this demand and the shortage of materials. To continue to fulfill our customer’s demands and inquiry for these products, 72Hours have accepted these high costs regardless of the supplier’s ridiculous inflated prices.</p><p>At 72Hours, we strive to provide our customers with the best customer service and high-quality products at the best price. We understand the shortages of these products and are trying to provide our customers with what is available on the market. Our price reflects the inflated cost of buying the products and having it imported into Canada. The cost of keeping the company running and paying our working employees also adds to the final cost of the product. Our employees have worked additional hours over the last two months to ensure that the orders are being shipped to our customers. We would like to explain to our customers that 72Hours is not trying to price gouge nor are we trying to take advantage of a truly unfortunate situation.<br/><br/>We are simply trying to ensure that we, as a company, can continue to pay our hard-working employees who have put in additional hours to ensure that the customers get their orders.<br/><br/><strong>At 72Hours, we ensure that we also give back to the community. We have donated the following amounts to aid in the Coronavirus epidemic in China:</strong></p><p>Foshan Government - 10,000 Nitrile Gloves<br/>Wanzhou Government - 3,000 Surgical Grade Mask<br/><br/>If you have any questions about our products or how we conduct business, please do not hesitate to contacts us.<br/><br/>We thank you for your patience and understanding during these troubled times.</p><p><br/>Sincerely,<br/><strong>72Hours</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "1652967667b2167a30-0",
+        "1652967667b2167a30-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "align_text": "left",
+        "narrow_column": false,
+        "color_scheme": "none",
+        "divider": false
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "main-collection",
+    "16529579508b005ac5",
+    "16529676676e10b60b",
+    "recently-viewed"
+  ]
+}

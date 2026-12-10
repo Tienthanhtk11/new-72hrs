@@ -1,0 +1,72 @@
+@media (max-width: 959px) {
+  #HalloweenBundle .hbpage-hb-after .hbpage-fcard {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  #HalloweenBundle .hbpage-hb-after .hbpage-fcard > img {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  #HalloweenBundle .hbpage-hb-after .hbpage-fcard > div {
+    position: relative;
+    flex: 1 0 auto;
+    min-width: 0;
+    padding: 1.25rem;
+    background: #fff;
+  }
+
+  #HalloweenBundle .hbpage-sticky-buy {
+    gap: 0.75rem;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  #HalloweenBundle .hbpage-sticky-buy.hbpage-is-visible {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #HalloweenBundle .hbpage-sticky-buy > div {
+    min-width: 0;
+  }
+
+  #HalloweenBundle .hbpage-sticky-buy .hbpage-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+    white-space: normal;
+    text-align: center;
+  }
+
+  #HalloweenBundle .hbpage-sticky-buy strong {
+    font-size: 1.25rem;
+  }
+
+  #HalloweenBundle .hbpage-sticky-buy span {
+    font-size: 0.6875rem;
+  }
+
+  body.template-page-halloween-bundle:has(#hbpage-stickyBuy.hbpage-is-visible)
+    .okeLoyalty--floatingWidget .c-app.is-floating {
+    bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+  }
+
+  body.template-page-halloween-bundle:has(#hbpage-stickyBuy.hbpage-is-visible)
+    shopify-chat::part(activator) {
+    translate: 0 calc(-112px - env(safe-area-inset-bottom));
+  }
+
+  body.template-page-halloween-bundle [class*="kl-teaser-"] {
+    display: none !important;
+  }
+}

@@ -1,0 +1,348 @@
+<div
+  id="car-emergency-category-list"
+  class="section-water-category-list car-emergency-category-list"
+  data-collection-title="{{ collection.title | escape }}"
+  data-product-count="{{ collection.products_count }}"
+>
+  <style>
+    #car-emergency-category-list {
+      padding: 40px 0;
+    }
+
+    #car-emergency-category-list .page-width {
+      width: 100%;
+      max-width: 1600px;
+      padding-right: var(--pageWidthPadding, 40px);
+      padding-left: var(--pageWidthPadding, 40px);
+    }
+
+    #car-emergency-category-list .water-category-list__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 197px);
+      justify-content: flex-start;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #car-emergency-category-list .water-category-list__item,
+    #car-emergency-category-list .water-category-list__link {
+      width: 197px;
+      max-width: 197px;
+    }
+
+    #car-emergency-category-list .water-category-list__link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      height: 100%;
+      padding: 8px;
+      border: 1px solid transparent;
+      background: #fff;
+      color: #000;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    #car-emergency-category-list .water-category-list__link:hover,
+    #car-emergency-category-list .water-category-list__link:focus {
+      background: #f6f6f6;
+      border-color: #e4e4e4;
+      box-shadow: none;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    #car-emergency-category-list .water-category-list__link.is-active {
+      background: #f6f6f6;
+      border-color: #e4e4e4;
+      box-shadow: none;
+      color: #000;
+      transform: none;
+    }
+
+    #car-emergency-category-list .water-category-list__link.is-active:hover,
+    #car-emergency-category-list .water-category-list__link.is-active:focus {
+      transform: translateY(-2px);
+    }
+
+    #car-emergency-category-list .water-category-list__image-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    #car-emergency-category-list .water-category-list__image,
+    #car-emergency-category-list .placeholder-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #car-emergency-category-list .water-category-list__title {
+      width: 100%;
+      color: #000;
+      font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: .595px;
+      text-align: center;
+      text-transform: none;
+    }
+
+    body.template-car-emergency-kit .collection-content .tag__checkbox-wrapper,
+    body.template-automotive-tools .collection-content .tag__checkbox-wrapper,
+    body.template-booster-cable .collection-content .tag__checkbox-wrapper,
+    body.template-car-snow-shovel .collection-content .tag__checkbox-wrapper,
+    body.template-car-emergency-kit .collection-filter__sort,
+    body.template-automotive-tools .collection-filter__sort,
+    body.template-booster-cable .collection-filter__sort,
+    body.template-car-snow-shovel .collection-filter__sort,
+    body.template-car-emergency-kit .collection-filter__sort option,
+    body.template-automotive-tools .collection-filter__sort option,
+    body.template-booster-cable .collection-filter__sort option,
+    body.template-car-snow-shovel .collection-filter__sort option {
+      font-style: normal !important;
+    }
+
+    body.template-collection-car-emergency-kit .collection-sidebar .collapsible-trigger,
+    body.template-collection-car-emergency-kit .collection-sidebar .collapsible-trigger-btn,
+    body.template-collection-car-emergency-kit .collection-sidebar .collapsible-trigger > .collapsible-trigger__layout > span,
+    body.template-collection-car-emergency-kit .collection-sidebar .collapsible-trigger-btn > span {
+      text-transform: none !important;
+      font-weight: 600 !important;
+    }
+
+    @media screen and (max-width: 768px) {
+      #car-emergency-category-list {
+        padding: 24px 0 22px;
+        overflow: hidden;
+      }
+
+      #car-emergency-category-list .page-width {
+        padding-right: 0;
+        padding-left: 17px;
+      }
+
+      #car-emergency-category-list .water-category-list__grid {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 20px 2px 0;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #car-emergency-category-list .water-category-list__grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      #car-emergency-category-list .water-category-list__item {
+        flex: 0 0 auto;
+        width: auto;
+        scroll-snap-align: start;
+      }
+
+      #car-emergency-category-list .water-category-list__link {
+        display: inline-flex;
+        flex-direction: row;
+        justify-content: center;
+        width: 230px;
+        min-width: 230px;
+        max-width: 230px;
+        min-height: 42px;
+        padding: 8px 20px;
+        border: 1px solid #ddd;
+        border-radius: 999px;
+        transform: none;
+      }
+
+      #car-emergency-category-list .water-category-list__image-wrap {
+        display: none;
+      }
+
+      #car-emergency-category-list .water-category-list__title {
+        overflow: hidden;
+        font-size: 15px;
+        line-height: 1.2;
+        letter-spacing: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  </style>
+
+  <div class="water-category-list">
+    <div class="page-width">
+      <ul class="water-category-list__grid" role="list">
+        {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign car_link = block.settings.link | default: '#'
+            assign car_handle = car_link | split: '?' | first | split: '#' | first | split: '/' | last
+            assign car_href = car_link
+            if car_link contains '/collections/'
+              unless car_link contains 'view='
+                if car_link contains '?'
+                  assign car_href = car_link | append: '&view=car-emergency-kit'
+                else
+                  assign car_href = car_link | append: '?view=car-emergency-kit'
+                endif
+              endunless
+            endif
+            assign car_collection = collections[car_handle]
+            assign car_title = block.settings.title | default: car_collection.title
+            assign car_image = block.settings.image | default: car_collection.image | default: car_collection.products.first.featured_image
+            if car_image == blank and car_handle == 'automotive-tools'
+              assign traction_mat = all_products['car-traction-mat-set-of-2-55-x-18cm-orange']
+              assign car_image = traction_mat.featured_image
+            endif
+            assign is_active = false
+            if collection.handle == car_handle
+              assign is_active = true
+            endif
+          -%}
+          <li class="water-category-list__item" {{ block.shopify_attributes }}>
+            <a
+              class="water-category-list__link{% if is_active %} is-active{% endif %}"
+              href="{{ car_href }}"
+              {% if is_active %}aria-current="page"{% endif %}
+            >
+              <span class="water-category-list__image-wrap">
+                {%- if car_image != blank -%}
+                  {{ car_image | image_url: width: 420 | image_tag: class: 'water-category-list__image', loading: 'lazy', widths: '180, 240, 320, 420', alt: car_title }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'water-category-list__image placeholder-svg' }}
+                {%- endif -%}
+              </span>
+              {%- if car_title != blank -%}
+                <span class="water-category-list__title">{{ car_title | escape }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+        {%- else -%}
+          {%- assign fallback_handles = 'car-emergency-kit|automotive-tools|booster-cable|car-snow-shovel' | split: '|' -%}
+          {%- assign fallback_titles = 'Car Emergency Kit|Automotive Tools|Booster Cables|Car Snow Shovel' | split: '|' -%}
+          {%- for car_handle in fallback_handles -%}
+            {%- liquid
+              assign car_collection = collections[car_handle]
+              assign car_title = fallback_titles[forloop.index0]
+              assign car_image = car_collection.image | default: car_collection.products.first.featured_image
+              if car_image == blank and car_handle == 'automotive-tools'
+                assign traction_mat = all_products['car-traction-mat-set-of-2-55-x-18cm-orange']
+                assign car_image = traction_mat.featured_image
+              endif
+              assign car_href = '/collections/' | append: car_handle | append: '?view=car-emergency-kit'
+              assign is_active = false
+              if collection.handle == car_handle
+                assign is_active = true
+              endif
+            -%}
+            <li class="water-category-list__item">
+              <a
+                class="water-category-list__link{% if is_active %} is-active{% endif %}"
+                href="{{ car_href }}"
+                {% if is_active %}aria-current="page"{% endif %}
+              >
+                <span class="water-category-list__image-wrap">
+                  {%- if car_image != blank -%}
+                    {{ car_image | image_url: width: 420 | image_tag: class: 'water-category-list__image', loading: 'lazy', widths: '180, 240, 320, 420', alt: car_title }}
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'water-category-list__image placeholder-svg' }}
+                  {%- endif -%}
+                </span>
+                <span class="water-category-list__title">{{ car_title | escape }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.body.classList.add('template-collection-water');
+
+    var section = document.getElementById('car-emergency-category-list');
+    if (!section) return;
+    var list = section.querySelector('.water-category-list__grid');
+    var home = section.querySelector('.water-category-list .page-width');
+    var mobileQuery = window.matchMedia('(max-width: 768px)');
+
+    function mountCarCategoryPills() {
+      if (!list || !home) return;
+      var collectionFilter = document.querySelector('.collection-filter');
+      if (collectionFilter) collectionFilter.classList.add('collection-filter--water');
+      var productGrid = document.getElementById('Huratips-Loop');
+      if (productGrid) productGrid.setAttribute('data-view', 'small');
+      document.querySelectorAll('.collection-filter__grid-view .grid-view-btn').forEach(function (button) {
+        button.classList.toggle('is-active', button.getAttribute('data-view') === 'small');
+      });
+      var gridWrapper = document.querySelector('.collection-grid__wrapper');
+      if (gridWrapper && !gridWrapper.querySelector('.collection-grid__title--car-emergency')) {
+        var heading = document.createElement('h2');
+        heading.className = 'collection-grid__title collection-grid__title--car-emergency';
+        heading.textContent = section.getAttribute('data-collection-title') || 'Car Emergency Kit';
+        gridWrapper.insertBefore(heading, gridWrapper.firstChild);
+      }
+      var filterInner = document.querySelector('.collection-filter .collection-filter__inner');
+      if (filterInner && !filterInner.querySelector('.collection-filter__item--count')) {
+        var count = document.createElement('div');
+        count.className = 'collection-filter__item collection-filter__item--count small--hide';
+        count.textContent = (section.getAttribute('data-product-count') || '0') + ' products';
+        var right = filterInner.querySelector('.collection-filter__item--right');
+        if (right) filterInner.insertBefore(count, right);
+      }
+      if (!mobileQuery.matches) {
+        if (list.parentNode !== home) home.appendChild(list);
+        section.classList.remove('category-list-mounted');
+        return;
+      }
+
+      var target = document.querySelector('.collection-filter .collection-filter__inner');
+      if (!target) return;
+      var holder = target.querySelector('.collection-filter__item--category-pills');
+      if (!holder) {
+        holder = document.createElement('div');
+        holder.className = 'collection-filter__item collection-filter__item--category-pills';
+        var drawer = target.querySelector('.collection-filter__item--drawer');
+        if (drawer && drawer.nextSibling) target.insertBefore(holder, drawer.nextSibling);
+        else target.insertBefore(holder, target.firstChild);
+      }
+      if (list.parentNode !== holder) holder.appendChild(list);
+      section.classList.add('category-list-mounted');
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCarCategoryPills);
+    else mountCarCategoryPills();
+    window.addEventListener('resize', mountCarCategoryPills);
+    document.addEventListener('shopify:section:load', mountCarCategoryPills);
+    setTimeout(mountCarCategoryPills, 600);
+    setTimeout(mountCarCategoryPills, 1600);
+    setTimeout(mountCarCategoryPills, 2600);
+    setTimeout(mountCarCategoryPills, 4200);
+
+    var collectionContent = document.getElementById('CollectionAjaxContent');
+    if (collectionContent && window.MutationObserver) {
+      var observer = new MutationObserver(function () {
+        window.requestAnimationFrame(mountCarCategoryPills);
+      });
+      observer.observe(collectionContent, { childList: true, subtree: true });
+    }
+  })();
+</script>

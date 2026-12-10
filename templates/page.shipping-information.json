@@ -1,0 +1,179 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq-1": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "What are your shipping charges?",
+            "text": "<p>We offer free shipping on orders over CAD $99.99 within BC and all Canadian Cities, the shipping charges for your entire order are as follows:<\/p><p><strong>ORDER TOTAL (before Tax) - SHIPPING<\/strong><\/p><p>$0.00 to $99.98 - $12.99<\/p><p>$99.99 and above - FREE<\/p><p>Expedited or Overnight Shipments - Rates vary depending on location<\/p><p>Any order that includes a group special - FREE<\/p><p> <\/p><p><strong>British Columbia Lower Mainland-<\/strong><\/p><p>Abbotsford | Anmore | Belcarra | Bowen Island | Burnaby | Chilliwack | Coquitlam | Delta | Gibsons | Harrison Hot Springs | Hope | Horseshoe Bay | Ladner | Langley | Lions Bay | Lund | Maple Ridge | Mission | New Westminister | North Vancouver | Pemberton | Pitt Meadows| Port Coquitlam | Port Moody | Powell River | Richmond | Sechelt | Squamish | Surrey | Tsawwassen | Vancouver | West Vancouver | Whistler | White Rock<\/p><p> <\/p><p><strong>Vancouver Island-<\/strong><\/p><p>Bamfield | Black Creek | Campbell River | Chemainus | Cobble Hill | Colwood | Cowichan Bay | Crofton | Cumberland | Courtenay | Duncan| Errington | Esquimalt | Fanny Bay | Gold River | Highlands | Knights Inlet | Ladysmith | Lake Cowichan | Lazo | Malahat | Metchosin | Mill Bay | Nanaimo | Nanoose Bay | North Saanich | Parksville | Port Alberni | Port Alice | Port Hardy | Port Mc Neill | Renfrew | Qualicum Beach | Royston | Saanich | Salt Spring Island | Saratoga Beach | Sayward | Shawnigan Lake | Sidney | Sooke | Tahsis | Telegraph Cove | Tofino | Ucluelet | Victoria | Zeballos<\/p><p> <\/p><p><strong>Others- <\/strong><\/p><p>100 Mile House | Armstrong | Ashcroft | Blind Bay | Bowen Island | Burns Lake | Cache Creek | Castlegar | Chase | Chetwynd | Cranbrook | Creston | Cultus Lake | Dallas | Dawson Creek | Duck Lake | Elkford | Enderby | Fernie | Fort Nelson | Fort St. James | Fort St. John | Fraser Lake | Fruitvale | Gibsons | Golden | Grand Forks | Houston | Invermere<br\/> | Kamloops | Kelowna | Kimberley | Kitimat | Lillooet |Logan Lake, Lumby, Mackenzie, Merritt, Miller's Landing, Nakusp | Nelson | Oliver | Osoyoos | Pemberton | Penticton | Powell River | Prince George | Prince Rupert | Princeton | Quesnel | Revelstoke | Robert's Creek | Rossland | Salmo | Salmon Arm | Sechelt | Sicamous | Smithers | Sparwood | Squamish | Summerland | Terrace | Trail | Tumbler Ridge | Vanderhoof | Vernon | Welcome Beach | Whistler | Williams Lake<\/p><p> <\/p><p><strong>Canadian Cities-<\/strong><\/p><p>Calgary | Edmonton | Alberta | Regina and Saskatoon | Saskatechewan | Winnipeg | Manitoba | Toronto | Ottawa | London | Kitchener | St. Catharines-Niagara | Windsor | Oshawa | Sudbury | Kingston | Thunder Bay | Berrie and Hamilton | Ontario | Quebec City | City Square | Chicoutimi | Sherbrooke | Trois Riveres and Montreal | Quebec | Moncton and Saint John | New Brunswick | Halifax and  Sydney | Nova Scotia | Charlottetown | Prince Edward Island | St. John’s | Newfoundland and more!<\/p><p> <\/p><p><strong>Exceptions- Please note that Free Shipping is not available to areas with the following FSA (Forward Sortation Areas – first half of Canadian Postal Codes):<\/strong><\/p><p>JOM – Nunavik, QC<\/p><p>XOA - Qikiqtaaluk Region, NT<\/p><p>XOB – Kitikmeot Region, NU<\/p><p>XOC – Kivalliq Region, NU<\/p><p>XOE – Central Northwest Territories, NT<\/p><p>XOG – Southwestern Northwest Territories, NT<\/p><p>YOA – Southeastern Yukon, YT<\/p><p>YOB – Central Yukon, YT<br\/><br\/>Y1A – Whitehorse, YT<\/p><p>Please call us at 1.800.964.8699 or email us at orders@72hours.ca with your order and we will give you a quote. If an order does not ship in its entirety due to some items being backordered, there is no additional shipping charge when the backordered items are shipped.<\/p>"
+          }
+        },
+        "faq-2": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "What is your shipping time?",
+            "text": "<p>The majority of orders ship out from our warehouse within 1-3 business days based on product availability. However, there may be extenuating circumstances that cause an order to ship outside that time period. If you have any questions or concerns about getting your order within a specific time frame, please call us at 1.800.964.8699 and we will do our best to help.<\/p>"
+          }
+        },
+        "faq-4": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Who will deliver my order?",
+            "text": "<p>The majority of orders are shipped through Canada Post or UPS. Exceptionally large orders may be shipped through another common carrier.<\/p>"
+          }
+        },
+        "f6c587da-f843-45bb-8e87-2b9094b204a1": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Can you ship to my PO Box?",
+            "text": "<p>Yes, we can ship to PO Box.<\/p>"
+          }
+        },
+        "32adaccf-db78-43bd-9d2a-475192d91e8c": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Can you email me a tracking number when my order ships?",
+            "text": "<p>If you have given us your email address, our system will automatically send you an email with this information.<\/p><p><\/p><p><strong>NOTE:<\/strong> Please allow 24-48 hours for the carrier's website to update tracking information before it can be tracked. If orders have been shipped in multiple boxes, you will have multiple tracking numbers and your order may be delivered at separate times.<\/p>"
+          }
+        },
+        "8e52cdd1-bcea-4619-849e-c959bb26776d": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Do you ship outside of Canada?",
+            "text": "<p>No, we do not currently ship outside Canada. However, we will be shipping outside of Canada soon. Please check back again.<\/p>"
+          }
+        },
+        "2f5392c4-1b9b-44a6-99b7-18c4ea8f472a": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "What methods of payment do you accept?",
+            "text": "<p>If your order is placed over the phone, payment can be paid via credit card (Visa, MasterCard or American Express).<br\/><br\/>If your order is made through the Internet, you can use PayPal or a credit card (Visa, MasterCard, American Express or Discover) to pay for your order.<br\/><br\/>For larger volume orders, we accept personal checks, money orders, PayPal or a credit card (Visa, MasterCard, American Express or Discover) to pay for your order.<br\/><\/p>"
+          }
+        },
+        "24dccb3e-e1eb-42d0-a9ef-d42e8c15bc53": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "I want to order a large quantity of an item. How can I get a discount?",
+            "text": "<p>When requesting a quantity discount please call us via 1.800.964.8699 or email orders@72hours.ca and let us know what item(s) you are interested in and an estimated quantity and we will get you a quote.<\/p>"
+          }
+        },
+        "c58465fd-868b-4ca3-9325-23e27234fd83": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "What kind of guarantee\/warranty do you offer on your products?",
+            "text": "<p>We want you to be happy with our products. That’s why we offer a 30-DAY 100% SATISFACTION GUARANTEE. If anything, you purchase from us fails to meet your expectations, please call us. We’ll make it right. We’re confident you won’t find a better deal anywhere else. But if you find the same product anywhere else for less within 30 days of your purchase, let us know. We’ll match the price.<\/p><p><\/p><p><strong>ONE-YEAR WARRANTY<\/strong><\/p><p>We offer a one-year warranty on the day of delivery against defects in material and workmanship on all non-food products. Many products contain a manufacturer’s warranty to cover them.<\/p><p>Please call us to determine how to take advantage of these warranties when needed. If you need to return a product, please call us for a return authorization number.<\/p>"
+          }
+        },
+        "faq_MfKBD7": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>What are your shipping charges?<\/h4><p><\/p><p>We offer free shipping on orders over CAD $99.99 within BC and all Canadian Cities, the shipping charges for your entire order are as follows:<\/p><p><strong>ORDER TOTAL (before Tax) - SHIPPING<\/strong><\/p><p>$0.00 to $99.98 - $12.99<\/p><p>$99.99 and above - FREE<\/p><p>Expedited or Overnight Shipments - Rates vary depending on location<\/p><p>Any order that includes a group special - FREE<\/p><p> <\/p><p><strong>British Columbia Lower Mainland-<\/strong><\/p><p>Abbotsford | Anmore | Belcarra | Bowen Island | Burnaby | Chilliwack | Coquitlam | Delta | Gibsons | Harrison Hot Springs | Hope | Horseshoe Bay | Ladner | Langley | Lions Bay | Lund | Maple Ridge | Mission | New Westminister | North Vancouver | Pemberton | Pitt Meadows| Port Coquitlam | Port Moody | Powell River | Richmond | Sechelt | Squamish | Surrey | Tsawwassen | Vancouver | West Vancouver | Whistler | White Rock<\/p><p> <\/p><p><strong>Vancouver Island-<\/strong><\/p><p>Bamfield | Black Creek | Campbell River | Chemainus | Cobble Hill | Colwood | Cowichan Bay | Crofton | Cumberland | Courtenay | Duncan| Errington | Esquimalt | Fanny Bay | Gold River | Highlands | Knights Inlet | Ladysmith | Lake Cowichan | Lazo | Malahat | Metchosin | Mill Bay | Nanaimo | Nanoose Bay | North Saanich | Parksville | Port Alberni | Port Alice | Port Hardy | Port Mc Neill | Renfrew | Qualicum Beach | Royston | Saanich | Salt Spring Island | Saratoga Beach | Sayward | Shawnigan Lake | Sidney | Sooke | Tahsis | Telegraph Cove | Tofino | Ucluelet | Victoria | Zeballos<\/p><p> <\/p><p><strong>Others- <\/strong><\/p><p>100 Mile House | Armstrong | Ashcroft | Blind Bay | Bowen Island | Burns Lake | Cache Creek | Castlegar | Chase | Chetwynd | Cranbrook | Creston | Cultus Lake | Dallas | Dawson Creek | Duck Lake | Elkford | Enderby | Fernie | Fort Nelson | Fort St. James | Fort St. John | Fraser Lake | Fruitvale | Gibsons | Golden | Grand Forks | Houston | Invermere<br\/> | Kamloops | Kelowna | Kimberley | Kitimat | Lillooet |Logan Lake, Lumby, Mackenzie, Merritt, Miller's Landing, Nakusp | Nelson | Oliver | Osoyoos | Pemberton | Penticton | Powell River | Prince George | Prince Rupert | Princeton | Quesnel | Revelstoke | Robert's Creek | Rossland | Salmo | Salmon Arm | Sechelt | Sicamous | Smithers | Sparwood | Squamish | Summerland | Terrace | Trail | Tumbler Ridge | Vanderhoof | Vernon | Welcome Beach | Whistler | Williams Lake<\/p><p> <\/p><p><strong>Canadian Cities-<\/strong><\/p><p>Calgary | Edmonton | Alberta | Regina and Saskatoon | Saskatechewan | Winnipeg | Manitoba | Toronto | Ottawa | London | Kitchener | St. Catharines-Niagara | Windsor | Oshawa | Sudbury | Kingston | Thunder Bay | Berrie and Hamilton | Ontario | Quebec City | City Square | Chicoutimi | Sherbrooke | Trois Riveres and Montreal | Quebec | Moncton and Saint John | New Brunswick | Halifax and  Sydney | Nova Scotia | Charlottetown | Prince Edward Island | St. John’s | Newfoundland and more!<\/p><p> <\/p><p><strong>Exceptions- Please note that Free Shipping is not available to areas with the following FSA (Forward Sortation Areas – first half of Canadian Postal Codes):<\/strong><\/p><p>JOM – Nunavik, QC<br\/><br\/>XOA - Qikiqtaaluk Region, NT<br\/><br\/>XOB – Kitikmeot Region, NU<br\/><br\/>XOC – Kivalliq Region, NU<br\/><br\/>XOE – Central Northwest Territories, NT<br\/><br\/>XOG – Southwestern Northwest Territories, NT<br\/><br\/>YOA – Southeastern Yukon, YT<br\/><br\/>YOB – Central Yukon, YT<br\/><br\/>Y1A – Whitehorse, YT<\/p><p>Please call us at 1.800.964.8699 or email us at orders@72hours.ca with your order and we will give you a quote. If an order does not ship in its entirety due to some items being backordered, there is no additional shipping charge when the backordered items are shipped.<\/p>"
+          }
+        },
+        "faq_G8AXUk": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>What is your shipping time?<\/h4><p>The majority of orders ship out from our warehouse within 1-3 business days based on product availability. However, there may be extenuating circumstances that cause an order to ship outside that time period. If you have any questions or concerns about getting your order within a specific time frame, please call us at 1.800.964.8699 and we will do our best to help.<\/p>"
+          }
+        },
+        "faq_qfciPq": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>Who will deliver my order?<\/h4><p>The majority of orders are shipped through Canada Post or UPS. Exceptionally large orders may be shipped through another common carrier.<\/p>"
+          }
+        },
+        "faq_bYhECY": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>Can you ship to my PO Box?<\/h4><p>Yes, we can ship to PO Box.<\/p>"
+          }
+        },
+        "faq_hAcQyt": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>Can you email me a tracking number when my order ships?<\/h4><p>If you have given us your email address, our system will automatically send you an email with this information.<\/p><p><\/p><p><strong>NOTE:<\/strong> Please allow 24-48 hours for the carrier's website to update tracking information before it can be tracked. If orders have been shipped in multiple boxes, you will have multiple tracking numbers and your order may be delivered at separate times.<\/p>"
+          }
+        },
+        "faq_AfPHTb": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>Do you ship outside of Canada?<\/h4><p>No, we do not currently ship outside Canada. However, we will be shipping outside of Canada soon. Please check back again.<\/p>"
+          }
+        },
+        "faq_VE3BkH": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>What methods of payment do you accept?<\/h4><p>If your order is placed over the phone, payment can be paid via credit card (Visa, MasterCard or American Express).<br\/><br\/>If your order is made through the Internet, you can use PayPal or a credit card (Visa, MasterCard, American Express or Discover) to pay for your order.<br\/><br\/>For larger volume orders, we accept personal checks, money orders, PayPal or a credit card (Visa, MasterCard, American Express or Discover) to pay for your order.<br\/><\/p>"
+          }
+        },
+        "faq_6tAQtW": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>I want to order a large quantity of an item. How can I get a discount?<\/h4><p>When requesting a quantity discount please call us via 1.800.964.8699 or email orders@72hours.ca and let us know what item(s) you are interested in and an estimated quantity and we will get you a quote.<\/p>"
+          }
+        },
+        "faq_kp8M8x": {
+          "type": "FAQ",
+          "settings": {
+            "text": "<h4>What kind of guarantee\/warranty do you offer on your products?<\/h4><p>We want you to be happy with our products. That’s why we offer a 30-DAY 100% SATISFACTION GUARANTEE. If anything, you purchase from us fails to meet your expectations, please call us. We’ll make it right. We’re confident you won’t find a better deal anywhere else. But if you find the same product anywhere else for less within 30 days of your purchase, let us know. We’ll match the price.<\/p><p><\/p><p><strong>ONE-YEAR WARRANTY<\/strong><\/p><p>We offer a one-year warranty on the day of delivery against defects in material and workmanship on all non-food products. Many products contain a manufacturer’s warranty to cover them.<\/p><p>Please call us to determine how to take advantage of these warranties when needed. If you need to return a product, please call us for a return authorization number.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq-1",
+        "faq-2",
+        "faq-4",
+        "f6c587da-f843-45bb-8e87-2b9094b204a1",
+        "32adaccf-db78-43bd-9d2a-475192d91e8c",
+        "8e52cdd1-bcea-4619-849e-c959bb26776d",
+        "2f5392c4-1b9b-44a6-99b7-18c4ea8f472a",
+        "24dccb3e-e1eb-42d0-a9ef-d42e8c15bc53",
+        "c58465fd-868b-4ca3-9325-23e27234fd83",
+        "faq_MfKBD7",
+        "faq_G8AXUk",
+        "faq_qfciPq",
+        "faq_bYhECY",
+        "faq_hAcQyt",
+        "faq_AfPHTb",
+        "faq_VE3BkH",
+        "faq_6tAQtW",
+        "faq_kp8M8x"
+      ],
+      "settings": {
+        "title": "Shipping & Return Policy",
+        "secondery_title": false,
+        "bg_image": "shopify:\/\/shop_images\/Shipping_Return.jpg",
+        "color_scheme": "1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

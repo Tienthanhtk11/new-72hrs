@@ -1,0 +1,238 @@
+{{ 'component-video-text-columns.css' | asset_url | stylesheet_tag }}
+
+<style>
+  {% if block.settings.desktop_hide %}
+    @media screen and (min-width: 1025px) {
+      #shopify-section-{{ section.id }}.video--columns-mobile {
+        display: none;
+      }
+    }
+  {% else %}
+    .video-text--slider .component-swiper,
+    .video-text--slider .text__video--popup {
+      max-width: 100%;
+    }
+  {% endif %}
+</style>
+
+{% liquid
+  assign columns_mobile = 'one-whole'
+  if section.settings.columns_mobile == '2'
+    assign columns_mobile = 'one-half'
+  endif
+
+  assign columns_desktop = 'one-whole'
+  case section.settings.columns_desktop
+    when 2
+      assign columns_desktop = 'one-half'
+    when 3
+      assign columns_desktop = 'one-third'
+    when 4
+      assign columns_desktop = 'one-quarter'
+    when 5
+      assign columns_desktop = 'one-fifth'
+  endcase
+%}
+
+<div class="video-text-columns page-width"  style="--min-height:{{ section.settings.min_height }}px">
+  {% if section.settings.heading != blank %}
+    <div class="video-text--header{% if section.settings.heading_centered %} text-center{% endif %}">
+      <h2 
+        class="video-text--heading{% if section.settings.heading_secondery %} video-text--secondery-heading{% endif %}"
+        style="color: {{ section.settings.color_heading }};"
+      >
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+  {% endif %}
+
+  {% if section.blocks.size > 0 %}
+    <component-swiper
+      class="component-swiper icon-text--swiper"
+      data-columns-mobile="{{ section.settings.columns_mobile }}"
+      data-columns-desktop="{{ section.settings.columns_desktop }}"
+    >
+      <div id="Swiper-{{ section.id }}" class="swiper">
+        <div class="video-text--columns__list swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide video-text--column {{ columns_mobile }} medium-up--{{ columns_desktop }}" {{ block.shopify_attributes }}>
+              <div 
+                style="--animation-order: {{ forloop.index }};"
+                class="video-text--column__inner animation-contents{% if section.settings.contents_centered %} text-center{% endif %}"
+              >
+                <div class="video-text--column__box">
+                  {% if block.settings.heading != blank %}
+                    <h4 class="video-text--column__heading">{{ block.settings.heading }}</h4>
+                  {% endif %}
+
+                  {% if block.settings.content != blank %}
+                    <div class="video-text--column__content rte">
+                      {{ block.settings.content }}
+                    </div>
+                  {% endif %}
+                  
+                  {% if block.settings.icon != blank %}
+                    <div class="video-element--icon">
+                      <img alt="{{ block.settings.icon.alt }}" class="lazyload" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination"></div>
+
+        <div class="swiper-buttons">
+          <div id="SwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev"></div>
+          <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next"></div>
+        </div>
+      </div>
+    </component-swiper>
+  {% endif %}
+
+  {% if section.settings.note != blank %}
+    <div class="video-text--note rte small--hide">
+      {{ section.settings.note }}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Icon text slider",
+  "class": "icon-text--slider video-text--slider video-text--columns video--columns-mobile index-section",
+  "settings": [
+{
+"type": "range",
+"id": "min_height",
+"label": "Min height of the slide",
+"default": 560,
+"step": 20,
+"max": 1000,
+"min": 0
+},
+    {
+      "type": "checkbox",
+      "id": "desktop_hide",
+      "label": "Hide on desktop",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use bold text to make them small on mobile and create new line."
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_secondery",
+      "label": "Use secondery heading",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_centered",
+      "label": "Align heading center",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns per row desktop",
+      "info": "Slider columns is optimized for tablet and laptop (769px - 1440px) devices.",
+      "default": 4,
+      "step": 1,
+      "max": 5,
+      "min": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "contents_centered",
+      "label": "Align column contents center",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row mobile",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 columns"
+        },
+        {
+          "value": "1.5",
+          "label": "1.5 columns"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Column heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Recommended image size 100x100px or ratio 1:1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon text slider",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

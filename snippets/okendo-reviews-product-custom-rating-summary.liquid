@@ -1,0 +1,21 @@
+{% if product != blank %}
+    {% capture product_data_attribute %}data-oke-reviews-product-id="shopify-{{ product.id }}"{% endcapture %}
+{% endif %}
+<div style="display:flex;align-items:center;">
+  <div data-oke-star-rating {{ product_data_attribute }}>
+  	{{ product.metafields.okendo.StarRatingSnippet }}
+  </div>
+  <span style="padding:4px;">|</span>
+  <a style="font-size:var(--oke-text-regular);" href="#reviews-widget">Write A Review</a>
+</div>
+
+<style>
+div.okeReviews.oke-sr[data-oke-container] .oke-sr-rating {
+    display: none;
+}
+{% if product.metafields.okendo.summaryData.reviewCount > 0 or product.metafields.okendo.ReviewCount > 0%}
+  div.okeReviews.oke-sr[data-oke-container] div.oke-sr-rating {
+      display: inline;
+  }
+{% endif %}
+</style>

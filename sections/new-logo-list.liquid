@@ -1,0 +1,360 @@
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+
+  <style>
+   .new-logo-list-wrap-content {
+    display: flex;
+    padding: 20px 0;
+}
+.new-logo-list-wrap-title {
+    width: 40%;
+    display: inline-flex;
+    align-items: center;
+    border-right: 3px solid;
+}
+.new-logo-list-wrap-title .section-header__title {
+    font-size: 32px;
+}
+.new-logo-list-wrap-content--wrap {
+    width: 60%;
+}
+.new-logo-list-wrap-logo{
+  align-items: center;
+}
+.logo-bar__item-custom {
+    display: flex;
+    justify-content: center;
+}
+
+
+{
+  list-style-type: none;
+}
+/* marquee_2 styles */
+.marquee_2__content li:before {
+    content: '';
+    display: block;
+    margin-right: 10rem;
+    width: 4px;
+    height: 4px;
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.marquee_2__content li {
+  display: flex;
+  align-items: center;
+  color: rgba(var(--color-foreground));
+}
+
+@media screen and (min-width: 750px) {
+  .marquee_2 {
+    padding: 1.4rem 0;
+  }
+}
+
+.marquee_2 {
+    --gap: 0rem;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--gap);
+    width: 100%;
+}
+
+.marquee_2__content {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: var(--gap);
+  min-width: fit-content;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* Animation keyframes */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+/* Enable animation with dynamic speed */
+.enable-animation .marquee_2__content {
+  animation: scroll var(--animation-duration) linear infinite;
+}
+
+/* Attempt to size parent based on content. */
+.marquee_2--fit-content {
+  max-width: fit-content;
+}
+
+.marquee_2--pos-absolute .marquee_2__content:last-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Enable position absolute animation on the duplicate content */
+.enable-animation .marquee_2--pos-absolute .marquee_2__content:last-child {
+  animation-name: scroll-abs;
+}
+
+@keyframes scroll-abs {
+  from {
+    transform: translateX(calc(100% + var(--gap)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Other page demo styles */
+.marquee_2__content > * {
+    flex: 0 0 auto;
+    font-size: 1.1rem;
+    margin: 0 20px;
+}
+
+ul.marquee_2__content > div {
+  height: 70px;
+}
+
+ul.marquee_2__content img {
+    height: 100%;
+    object-fit: contain;
+    width: 100px;
+}
+
+/* Mobile styles */
+@media screen and (max-width: 749px) {
+  /* .enable-animation .marquee_2__content {
+    animation: scroll calc(var(--animation-duration) * 1.8) linear infinite;
+  } */
+
+  .marquee_2__content li:before {
+    content: '';
+    display: block;
+    margin-right: 5rem;
+    width: 4px;
+    height: 4px;
+    background-color: currentColor;
+    border-radius: 50%;
+  }
+
+  .marquee_2__content > * {
+    flex: 0 0 auto;
+    font-size: 1rem;
+    margin: 0 20px;
+  }
+
+  ul.marquee_2__content > div {
+    height: 70px;
+  }
+} 
+
+@media screen and (max-width: 768px) {
+  .new-logo-list-wrap-content {
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.new-logo-list-wrap-title {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    border-right: unset;
+    text-align: center;
+    justify-content: center;
+}
+.new-logo-list-wrap-content--wrap {
+    width: 100%;
+}
+.new-logo-list-wrap-title .section-header__title {
+    font-size: 24px;
+}
+.new-logo-list-wrap-title .section-header__title strong {
+    display: block;
+}
+}
+
+
+.ticker-area {
+    --animation-duration: {{ section.settings.speed | default: 45 }}s;
+  }
+  </style>
+  
+  <div class="page-width " {% if section.settings.section_id != blank %}id="{{ section.settings.section_id | handleize }}"{% endif %}>
+    <div class="new-logo-list-wrap-content">
+      {%- if section.settings.title != blank -%}
+        <div class="new-logo-list-wrap-title">
+          <h2 class="section-header__title">{{ section.settings.title }}</h2>
+        </div>
+      {%- endif -%}
+    <div class="new-logo-list-wrap-content--wrap">
+      <div class="ticker-area overflow-hidden enable-animation">
+        <div class="ticker-wrapper primary-bg-color">
+          <div class="ticker marquee_2">
+            <ul class="marquee_2__content">
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'logo_image' -%}
+                    {% if block.settings.image != blank %}
+                      <div>
+                        <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.image.alt }}">
+                      </div>
+                    {% else %}
+                      <div>
+                        {{ 'image' | placeholder_svg_tag }}
+                      </div>
+                    {% endif %}
+                {%- endcase -%}
+              {%- endfor -%}
+            </ul>
+            <ul class="marquee_2__content">
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'logo_image' -%}
+                    {% if block.settings.image != blank %}
+                      <div>
+                        <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.image.alt }}">
+                      </div>
+                    {% else %}
+                      <div>
+                        {{ 'image' | placeholder_svg_tag }}
+                      </div>
+                    {% endif %}
+                {%- endcase -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  
+  {%- if section.settings.divider -%}</div>{%- endif -%}
+  
+    {%- if section.settings.section_id != blank -%}
+      <div id="{{ section.settings.section_id }}"></div>
+    
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+          activateStickyForElement('{{ section.settings.section_id }}');
+
+          function activateStickyForElement(elementId) {
+            var targetElement = document.getElementById(elementId);
+            var header = document.querySelector('.{{ section.settings.section_id }}-js');
+
+            console.log("Element ID:", elementId);
+            console.log("Target Element:", targetElement);
+            console.log("Header Element:", header);
+
+            if (!targetElement) {
+              console.error("Error: Target element not found with ID:", elementId);
+              return;
+            }
+
+            if (!header) {
+              console.error("Error: Header element not found with class:", '.{{ section.settings.section_id }}-js');
+              return;
+            }
+
+            var offsetTop = targetElement.offsetTop;
+
+            function handleScroll() {
+              if (!header) return; // আবার চেক করা হলো
+              if (window.pageYOffset >= offsetTop) {
+                header.classList.add('active');
+              } else {
+                header.classList.remove('active');
+              }
+            }
+
+            window.addEventListener('scroll', handleScroll);
+          }
+        });
+
+
+
+      </script>
+    {%- endif -%} 
+
+
+  {% schema %}
+  {
+    "name": "new logo list",
+    "class": "logo-list new-logo-list",
+    "max_blocks": 16,
+    "settings": [
+      {
+    "type": "text",
+    "id": "section_id",
+    "label": "Unique section ID",
+    "info": "your-id"
+  },
+      
+      {
+        "type": "inline_richtext",
+        "id": "title",
+        "label": "t:sections.logo-list.settings.title.label",
+        "default": "Our brands"
+      },
+      {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "s",
+      "label": "Marquee Speed",
+      "default": 45
+    }
+      
+    ],
+    "blocks": [
+      {
+        "type": "logo_image",
+        "name": "t:sections.logo-list.blocks.logo.name",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.logo-list.blocks.logo.settings.image.label",
+            "info": "t:sections.logo-list.blocks.logo.settings.image.info"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "new logo list",
+        "blocks": [
+          {
+            "type": "logo_image"
+          },
+          {
+            "type": "logo_image"
+          },
+          {
+            "type": "logo_image"
+          },
+          {
+            "type": "logo_image"
+          },
+          {
+            "type": "logo_image"
+          },
+          {
+            "type": "logo_image"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+  

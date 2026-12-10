@@ -1,0 +1,59 @@
+{%- comment -%}
+  Shelf-life badge – green pill shown directly under the product title.
+
+  Tag-driven, like the "Ships in …" lead-time labels:
+    tag "Shelf life 30 years"  ->  "30-Year Shelf Life"
+    tag "Shelf life 25 years"  ->  "25-Year Shelf Life"
+  Add the tag to a product to show the badge, remove it to hide it. No theme edit needed.
+  (First use: Mountain House® pouches, Pro-Paks, buckets and #10 cans incl. early-expiry /
+   clearance items, Nov 3 2026. ReadyWise and mixed-brand bundles are intentionally untagged.)
+
+  Params:
+    product  – the product
+    styles   – pass true from ONE render per page (the desktop header) so the CSS is emitted once
+{%- endcomment -%}
+{%- liquid
+  assign shelf_label = ''
+  comment
+    Nov 5 2026: when the product also has a production month (metafield custom.production_date or tag made_in:YYYY-MM),
+    snippets/production-date.liquid renders ONE combined badge ("5-Year Shelf Life · Made in September 2026") right after
+    this snippet, so this standalone badge steps aside. Styles are still emitted below when styles == true.
+  endcomment
+  assign has_made_in = false
+  if product.metafields.custom.production_date != blank
+    assign has_made_in = true
+  else
+    for made_tag in product.tags
+      assign made_tag_lc = made_tag | downcase | strip
+      if made_tag_lc contains 'made_in:'
+        assign has_made_in = true
+        break
+      endif
+    endfor
+  endif
+  for shelf_tag in product.tags
+    assign shelf_tag_lc = shelf_tag | downcase | strip
+    assign shelf_prefix = shelf_tag_lc | slice: 0, 11
+    if shelf_prefix == 'shelf life '
+      assign shelf_years = shelf_tag_lc | slice: 11, 20 | strip | split: ' ' | first
+      if shelf_years != blank
+        assign shelf_label = shelf_years | append: '-Year Shelf Life'
+      endif
+      break
+    endif
+  endfor
+-%}
+{%- if styles -%}
+<style>
+  .shelf-life-badge{display:inline-flex;align-items:center;gap:8px;margin:4px 0 14px;padding:7px 16px 7px 13px;border-radius:999px;background:#E6F4E8;border:1.5px solid #A5D9AE;color:#1B7F2A;font-size:16px;font-weight:700;line-height:1.2;letter-spacing:.01em;white-space:nowrap;vertical-align:middle;text-transform:none}
+  .shelf-life-badge svg{width:20px;height:20px;flex:0 0 auto;display:block}
+  .product-single__header--mobile .shelf-life-badge{margin:6px 0 10px;font-size:15px;padding:6px 14px 6px 12px}
+  .product-single__header--mobile .shelf-life-badge svg{width:18px;height:18px}
+</style>
+{%- endif -%}
+{%- if shelf_label != blank and has_made_in == false -%}
+<span class="shelf-life-badge" data-shelf-life-badge aria-label="{{ shelf_label | escape }}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+  <span>{{ shelf_label }}</span>
+</span>
+{%- endif -%}

@@ -1,0 +1,625 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "slideshow_mPVVG3": {
+      "type": "slideshow",
+      "blocks": {
+        "hero_HNzHhg": {
+          "type": "hero",
+          "settings": {
+            "top_subheading": "",
+            "title": "<p><strong>Equip Your Organization for Any Emergency</strong></p>",
+            "secondery_font": false,
+            "title_size": 40,
+            "subheading": "Planning an emergency preparedness order for your organization? Fill out the form below, and our team will provide a custom quote.",
+            "subheading_1": "",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "#new-logo-list",
+            "link_text": "SHOP NOW",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#ffffff",
+            "color_accent_2": "#d73630",
+            "btn_text_2": "#ffffff",
+            "text_align": "vertical-center horizontal-right",
+            "image": "shopify://shop_images/group_kit_photo_1_1_dcbbd02f-cd5f-4734-9848-218f3d846f0a.png",
+            "image_mobile": "shopify://shop_images/equip_your_organization_for_any_emergency_1.png",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-center mobile-horizontal-center",
+            "focal_point": "20% 50%"
+          }
+        }
+      },
+      "block_order": [
+        "hero_HNzHhg"
+      ],
+      "settings": {
+        "full_width": true,
+        "emergency_kit": false,
+        "desktop_size": 0,
+        "desktop_padding": 18,
+        "mobile_size": 0,
+        "min_size": 360,
+        "min_size_mobile": 280,
+        "style": "arrows",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "content_container_full": true
+      }
+    },
+    "new_text_note_qGM9D4": {
+      "type": "new-text-note",
+      "blocks": {
+        "text_rkYkGn": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Frame_3.png",
+            "title": "<strong>Unbeatable</strong> <em>Bulk Pricing</em>"
+          }
+        },
+        "text_8NeVLQ": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Frame_3.png",
+            "title": "<em>Meets</em> <strong>Safety Standards</strong>"
+          }
+        },
+        "text_MzztBG": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Frame_3.png",
+            "title": "<strong>Customizable</strong> <em>Options</em>"
+          }
+        },
+        "text_rR8nEN": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Frame_3.png",
+            "title": "<strong>Fast & Reliable</strong> <em>Shipping</em>"
+          }
+        }
+      },
+      "block_order": [
+        "text_rkYkGn",
+        "text_8NeVLQ",
+        "text_MzztBG",
+        "text_rR8nEN"
+      ],
+      "settings": {
+        "note_1": "49% of Canadian families",
+        "note": "Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.",
+        "show_danger_icon": true,
+        "color_bg": "#d73630",
+        "color_text": "#ffffff"
+      }
+    },
+    "custom_grid_columns_fgqmfm": {
+      "type": "custom-grid-columns",
+      "settings": {
+        "contaianr_pg": true,
+        "subheading": "Prepare for Large-scale Emergencies",
+        "below_heading": false,
+        "heading": "Trusted by 10,000+ Organizations",
+        "secondery_font": false,
+        "enable_review": true,
+        "review_product": "10-person-deluxe-kit-1",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_columns_review": true,
+        "section_id": "Empowering-Families",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "featured_collection_6pQjnf": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "home_featured_products": "emergency-kits",
+        "count": 4,
+        "mobile_scrollable": true,
+        "view_all": true,
+        "header_divider": false
+      }
+    },
+    "custom_grid_columns_Fg6bFG": {
+      "type": "custom-grid-slider",
+      "blocks": {
+        "column_XTfjeX": {
+          "type": "column",
+          "settings": {
+            "product": "10-person-deluxe-kit-1",
+            "heading": "10 Person Deluxe Emergency Earthquake Group Kit",
+            "variant": "",
+            "image": "shopify://shop_images/10ps_Deluxe_Group_Kit.png",
+            "badge": "up to 100 Person",
+            "content": "<p>+ Complete kit with food, shelter and first aid, etc.<br/>+ Durable bucket for easy transport and access.<br/>+ 5-year shelf life for food & water</p>",
+            "price": "From $174.99",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_VU3c8R": {
+          "type": "column",
+          "settings": {
+            "product": "100-person-emergency-cabinet-kit",
+            "heading": "72HRS Cabinet Emergency Kit - 100 Person",
+            "variant": "",
+            "image": "shopify://shop_images/60_person_Cabinet_Kit_-_60_person_cabinet_kit_shown_7967475e-43b4-4356-83ee-7c54dc68e85c.jpg",
+            "badge": "up to 1000 Person",
+            "content": "<p>+ Essential food, water, blankets, and lighting, etc.<br/>+ Secure cabinet storage for easy organization.<br/>+ Perfect for schools, offices, and facilities.</p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_tM7X9M": {
+          "type": "column",
+          "settings": {
+            "product": "person-school-kit",
+            "heading": "Emergency Earthquake Individual Student Kit",
+            "variant": "",
+            "image": "shopify://shop_images/Individual_Student_Kit_-_2019.jpg",
+            "badge": "Perfect for schools",
+            "content": "<p>+ Personal emergency food, water, and hygiene.<br/>+ Compact and lightweight for easy carry.<br/>+ 5-year shelf life for reliable preparedness.</p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        },
+        "column_4iM8ek": {
+          "type": "column",
+          "settings": {
+            "product": "10-person-essential-kit",
+            "heading": "10 Person Deluxe Emergency Earthquake Group Kit",
+            "variant": "",
+            "image": "shopify://shop_images/10ps_essential_1.jpg",
+            "badge": "up to 100 Person",
+            "content": "<p>+ Complete kit with food, shelter and first aid, etc.<br/>+ Durable bucket for easy transport and access.<br/>+ 5-year shelf life for food & water</p>",
+            "price": "",
+            "save_more": true,
+            "product_badge": "FAST DELIVERY",
+            "button_label": "SHOP NOW"
+          }
+        }
+      },
+      "block_order": [
+        "column_XTfjeX",
+        "column_VU3c8R",
+        "column_tM7X9M",
+        "column_4iM8ek"
+      ],
+      "settings": {
+        "subheading": "",
+        "below_heading": false,
+        "heading": "",
+        "enable_review": false,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 3,
+        "swiper_desktop": true,
+        "columns_mobile": "1",
+        "swiper_mobile": true,
+        "enable_pagination": true,
+        "enable_columns_review": true,
+        "section_id": "",
+        "bg_color": "transparent",
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "marquee_aFitft": {
+      "type": "marquee",
+      "blocks": {
+        "logo_image_dLkH9H": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/HUB_international_logo_1.png"
+          }
+        },
+        "logo_image_b3yRDT": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/TD-Bank-Logo_2.png"
+          }
+        },
+        "logo_image_gejGY9": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/wawanesa-insurance-logo-vector_1.png"
+          }
+        },
+        "logo_image_grzTD7": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/g12.png"
+          }
+        },
+        "logo_image_JkMtQN": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/FortisBC_logo.svg_2.png"
+          }
+        },
+        "logo_image_yYeNYL": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Canada_wordmark.svg_1_c867dad4-ea50-4597-ba95-7ba0175d581d.png"
+          }
+        },
+        "logo_image_Y8iBPr": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Royal-Bank-of-Canada-Logo_1_ff6a8c7f-75ac-4a59-ae6a-b913a22ee127.png"
+          }
+        },
+        "logo_image_yHUtCV": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Telus-Logo_1_99183ef6-a82f-451b-893c-1e4bc9a8f2e1.png"
+          }
+        },
+        "logo_image_QxqYQD": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_1.png"
+          }
+        },
+        "logo_image_CbfhXG": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/1617124-nsr-documentary-web_3.png"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_dLkH9H",
+        "logo_image_b3yRDT",
+        "logo_image_gejGY9",
+        "logo_image_grzTD7",
+        "logo_image_JkMtQN",
+        "logo_image_yYeNYL",
+        "logo_image_Y8iBPr",
+        "logo_image_yHUtCV",
+        "logo_image_QxqYQD",
+        "logo_image_CbfhXG"
+      ],
+      "settings": {
+        "section_id": "",
+        "title": "<strong>Our Clients</strong>",
+        "speed": 45
+      }
+    },
+    "floating-cart": {
+      "type": "floating-add-to-cart",
+      "blocks": {
+        "scroll_to_button_XhtBBJ": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Why 72HRS?",
+            "scroll_target": "custom-new-multicolumn-slider-js",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_h8GPJA": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Compare Kits",
+            "scroll_target": "custom-table-with",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_VJ6dHB": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "FAQs",
+            "scroll_target": "faq-new",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_4PMTFc": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Request Pricing",
+            "scroll_target": "new-request-pricing",
+            "scroll_review_target": false
+          }
+        }
+      },
+      "block_order": [
+        "scroll_to_button_XhtBBJ",
+        "scroll_to_button_h8GPJA",
+        "scroll_to_button_VJ6dHB",
+        "scroll_to_button_4PMTFc"
+      ],
+      "settings": {}
+    },
+    "new_request_pricing_zPBcxJ": {
+      "type": "new-request-pricing",
+      "settings": {
+        "section_id": "New request pricing",
+        "title": "<strong>REQUEST</strong> PRICING",
+        "form_heading": "<p>Bulk Discounts, Personalized Branding,<strong>& Customized Kits</strong></p>",
+        "image": "shopify://shop_images/consultation_2_1_1.png",
+        "color_bg": "linear-gradient(90deg, rgba(170, 29, 24, 1), rgba(215, 54, 48, 1) 48.5%, rgba(170, 29, 24, 1) 100%)",
+        "color_text": "#ffffff",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "new_multicolumn_AiWVrP": {
+      "type": "new-multicolumn",
+      "blocks": {
+        "column_Gd4kXP": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Vector_67dcb973-939a-46af-877f-582f5972fdc4.png",
+            "image_width": 80,
+            "heading": "AMAZING LOW PRICES",
+            "content": "<h4><strong>Best Value for Bulk Orders</strong></h4><ul><li>Get cost-effective pricing without compromising quality.</li><li>unbeatable wholesale rates ensure maximum value for large-scale purchases.</li></ul>"
+          }
+        },
+        "column_tRTTEN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Layer_3.png",
+            "image_width": 80,
+            "heading": "TRUSTED STORE",
+            "content": "<h4><strong>Compliance with Safety Regulations</strong></h4><ul><li>Meets workplace safety standards.</li><li>Designed for corporate, government, and institutional use.</li></ul>"
+          }
+        },
+        "column_qYTEKC": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Vector_17.png",
+            "image_width": 80,
+            "heading": "LOW MINIMUMS",
+            "content": "<h4><strong>Customizable Kits to Fit Your Needs</strong></h4><ul><li>Tailored solutions for your organization.</li><li>Flexible storage options.</li><li>Expert support to build the ideal emergency plan.</li></ul>"
+          }
+        },
+        "column_kNBcm8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2_1e0e8aee-3a3f-4ca7-9e3a-b2679f6dc526.png",
+            "image_width": 80,
+            "heading": "FAST SHIPPING",
+            "content": "<h4><strong>Fast & Reliable Shipping</strong></h4><ul><li>Quick processing & nationwide delivery</li><li>Proven track record in large-scale disaster preparedness.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "column_Gd4kXP",
+        "column_tRTTEN",
+        "column_qYTEKC",
+        "column_kNBcm8"
+      ],
+      "settings": {
+        "subheading": "",
+        "below_heading": false,
+        "heading": "Why Organizations Trust <strong>72HRS for Bulk Emergency Kits</strong>",
+        "enable_review": true,
+        "review_product": "",
+        "align_header_content": "center",
+        "columns_desktop": 4,
+        "swiper_desktop": true,
+        "columns_mobile": "1",
+        "swiper_mobile": true,
+        "enable_pagination": true,
+        "enable_columns_review": true,
+        "section_id": "New multicolumn slider",
+        "bg_color": "transparent",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "auto_multicolumn_slider_EMEK8K": {
+      "type": "auto-multicolumn-slider",
+      "blocks": {
+        "column_WTcPzH": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"45\" viewbox=\"0 0 56 45\" fill=\"none\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n<rect width=\"55.8492\" height=\"44.9221\" fill=\"url(#pattern0_9514_399)\"></rect>\n<defs>\n<pattern id=\"pattern0_9514_399\" patterncontentunits=\"objectBoundingBox\" width=\"1\" height=\"1\">\n<use xlink:href=\"#image0_9514_399\" transform=\"matrix(0.00804348 0 0 0.01 0.0978261 0)\"></use>\n</pattern>\n<image id=\"image0_9514_399\" width=\"100\" height=\"100\" preserveaspectratio=\"none\" xlink:href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAADtklEQVR4nO2dvW7UQBSFtwdBBwVCAkQVz/Uqc00ogY6kRKJH4QkQP214AQQUlCA6JHoogAeIyM/OmPAKlPwXQYqy6G5ShI1mWd/x7Nqb80nuEp+ZPT4zvruecacDAAAAAAAAAAAAAAAAqflUZGc900NvzSvH9Drm8ExPe5xdS97oWaWcN7ln890z9es6HNOuY3N32n1rJY7NhzrNOGDKH5fnp6bdv9bh2fxOYcjgKGhx2v1rHcnMYOqXTDen3b/WAUMaBgxpGEfBkNWFiyccm2ee6Ut0v6zZ8UyfvaVbSRp7FAxx1rxN0scUpsy6Ib1L3SxZH63Zqr3BQ47/cDa7Jx9k1UOuFm/NZtMMcfPZjYSG7KQ25H7MudxCfr5phpRysSQcBRptSFnQBRhS85DlmR7ohyzqwZBIZn1SL1s9ZMGQPgxJDBJSYchyhVneq3oH1W+SivmQIZYeuTw/pjG31+2eG76178zKkOX2zKhHa4Qpw4bI1ygxn5fj7PZMGuLl6p5AxXwoIZG/0Tg2L2fTEKsYphQV87AhjmlbvttSPjOwPqw9O4ZwvVrjGjIpXRgSAIYgIXFgyCIMWQLmkABICCEhwr+3omZDquBOgooZk7piUneFWe4kqphhiMYQphepKmYYorztdUxrKSpmGII6JA7cZRHusgTUIQGQEEJCBCQkABJCSIiAhARAQggJEZCQAEgIISECEhIACSEkREBCAiAhhIQISEgAJISQEAEJCYCEEBIiICEBkBBCQgQkJAASQg1PiKWPqsUslt7IYhj1Uye2ku6a9jGgvQU7g7ZqFuysTdYQS89jzlWyWVIZYqvrysN1KkPm8+tVtTS6amIf6TzIOvPJpj9KutqqRZ/WbMoGMprzbM3NHZc9e3UJMZV0B3uqDG3jMf6QZR5LWzV9rKKrBpM6NXxSr/HAok8FMIQanJAJ7ijnI3RlX6/9raQ0c8iGtFXZx7F1W7ejnI/UlX29NIZUWakVo9u6HeX8lAzR3kVW1Y0RmMqOcj5CV/7WWfqpMWQwrGqHrAq69RiCu6x+syZ1GNKHIVzPhRC64LDGEIVhHBiyqMGFIeaQfgMMmc4rj3yNuo7pV1CnoMVU/Rulq8ZZep+osdujXgrmatR1lt6FdMrL5rS8oCxJH0foqvFM5Nl8q9mMXc90ZxK6jumrK3IzSkte4bffpjr7+F9dNb1u94yzZqWOF0s6Nk/KwlxJrevlf6xZkXOMpcXZVWlb9IszK+oCAAAAAAAAAAAAAABAJ4a/JzvMIw6vFusAAAAASUVORK5CYII=\"></image>\n</defs>\n</svg>",
+            "icon_arrow": true,
+            "heading": "<strong>Schools & Daycares</strong>",
+            "content": ""
+          }
+        },
+        "column_WdBHnA": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"42\" height=\"42\" viewbox=\"0 0 42 42\" fill=\"none\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n<rect opacity=\"0.7\" x=\"0.437988\" width=\"41.2798\" height=\"41.2798\" fill=\"url(#pattern0_9514_405)\"></rect>\n<defs>\n<pattern id=\"pattern0_9514_405\" patterncontentunits=\"objectBoundingBox\" width=\"1\" height=\"1\">\n<use xlink:href=\"#image0_9514_405\" transform=\"scale(0.01)\"></use>\n</pattern>\n<image id=\"image0_9514_405\" width=\"100\" height=\"100\" preserveaspectratio=\"none\" xlink:href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD2UlEQVR4nO2dTYgURxTHOyIqKMnBgwgRBTdEp+vNOu/NrqAJe0kCMX7lIOLFs+ghR0+CxEQUP+7qRaNJwGsuMQrmIMSDOvV6FwNe9CTJwYMeBPFjQo2rkd1pdT+66u3M/wd/GGiarVe/7q7q2umeLAMAAAAAAAAAAACYFVqSb/RCF1TcvyHh82gz34DujcjdkZWLvNR3K1NLhdrd4oVuK9N3vl5fDDkVcWvduk880xHP9KBMxKQwPfRCp1pDgznEzALtLJtXNOkLFfrNC714bxHd5VwrhHZcHRmZDzlTpFjvlhVC+1Xo3owkdM/9cKbpMH0MMe8SwSThEqPsHlcgYuI488QLXQxnIMRMcZDW6uX8HSYBY7Xakr6VM61BWirO+CTAN+su6wdmdZCWyuX07iSg4kG6XXF6ZxKgTJ8ru1/DAFrVJUaZ9t6QNctDlGmfZ3pU2SSA3S9e6p9lc3GQ9kK+8qO3SV9P/PuFuC+rvhzOiUlA9EGa3VhZWzpLJ/06CfCN+hYv7kr8Qdr9XtYmFboUsy2hds902XO+OUvFDZGPPNMfcSXQ/53A9M9YrbZgYrvuDAwsfLn6m6Zd4UC5PjzwYXQh4YhIVzS9yvF2ln3wqk3hs2d30kC7LkWV0ZL8KwNFtzthuhoG2M5yO9OfydsznqhLMip0LHXBajye3dGYQs6nLlith+mnmEK+T16wmM/BaEJGG/laZffMQNFtk2H3VJv0aRaTcAQkL1xsxos7EFXGaylMe00tn0tiEUwPvLg9WUrCjVj4Ok5Yqu7ntCTf2O1GFQAAAAAA9CTlN0t0sWyfsK1sv6yEMNUs2ydsS90+M0CIMSDEGBBiDAgxBoQYA0KMASHGgBBjQIgxIMQYEGIMCDEGhBgDQowBIcaAEGNAiDEgxBgQYgwIMQaEGANCjAEhxoAQY0BIQlqDg6tUaNubD6685TGvv8oedgnb3vYtxKJLlOlE6dNMTCdK96uwfdqkrTcba1cmkaFCh73Q89SPkamxhD7x7H6IKqPF7tvUhavxFOK2RxMSXuSVumA1nvDa83hCxP2cumA1nqhCwumYumA1nqiXrIAX9yMGdZosg90zz+5QloLRZr4iTPVSPyNeGEnoi554eykAAAAAQH9xe2jNUmV3rvOOdQM3WzqX03kLtjsb+nTaPy2h4q4nL0R6K2Ep/813Db83RdONpG689mim9QsLKrQrdcO1R+Mb+c4pCxlr1AbM/wqOzL2EPh2VfPWUhYyfJYdTF6A9lhn/N7El7hsv7kx4Iw5CM+gDd7oQt2lGMgAAAAAAAAAAAAAAACAr4T8ZFoSMcSvYJAAAAABJRU5ErkJggg==\"></image>\n</defs>\n</svg>",
+            "icon_arrow": true,
+            "heading": "<strong>Municipalities & Government Agencies</strong>",
+            "content": ""
+          }
+        },
+        "column_y8Jiir": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"35\" height=\"37\" viewbox=\"0 0 35 37\" fill=\"none\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n<rect opacity=\"0.7\" x=\"0.983398\" y=\"0.915039\" width=\"33.9951\" height=\"35.2093\" fill=\"url(#pattern0_9514_406)\"></rect>\n<defs>\n<pattern id=\"pattern0_9514_406\" patterncontentunits=\"objectBoundingBox\" width=\"1\" height=\"1\">\n<use xlink:href=\"#image0_9514_406\" transform=\"matrix(0.01 0 0 0.00965517 0 0.0172414)\"></use>\n</pattern>\n<image id=\"image0_9514_406\" width=\"100\" height=\"100\" preserveaspectratio=\"none\" xlink:href=\"data:image/png;base64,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\"></image>\n</defs>\n</svg>",
+            "icon_arrow": true,
+            "heading": "<strong>Event Venues & Large Gatherings</strong>",
+            "content": ""
+          }
+        },
+        "column_ra3xqm": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"42\" height=\"45\" viewbox=\"0 0 42 45\" fill=\"none\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n<rect opacity=\"0.7\" x=\"0.0585938\" y=\"0.848633\" width=\"41.2798\" height=\"43.708\" fill=\"url(#pattern0_9514_404)\"></rect>\n<defs>\n<pattern id=\"pattern0_9514_404\" patterncontentunits=\"objectBoundingBox\" width=\"1\" height=\"1\">\n<use xlink:href=\"#image0_9514_404\" transform=\"matrix(0.01 0 0 0.00944444 0 0.0277778)\"></use>\n</pattern>\n<image id=\"image0_9514_404\" width=\"100\" height=\"100\" preserveaspectratio=\"none\" xlink:href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE00lEQVR4nO2dS4gcZRCAf434QHyAiqiIDxYMmaqezF+duAZhLwp68aKDET2IAUVyEMX4QsXXUUkiigiiIOph8aQggoYQUSOyyVT1DgYDQdegBxHFqGtE48o/Y1Cke2bT9qOmtz6o2yzd9X//o7v/xzpnGIZhGIZhGIZhGIZhGCuIPZ3O+b0O3CIetySE99cd7Fv3chxtnCM6260keH10iXh4kwmPCOGSuvDwBxO+nFwO57qmMx+3NrDH72ovdBof7OEgxxG4ptJrty+eFBlyVArhQmO7sNBN1V3AkksKPOeaOIAz4Z91F67kCQ+LHEWnuiYxeJrKTniePb5Xd4iHz7PuMSG42jUJJnggQ0Z/ybnjnAJ2zsycIITfpHZbMdzmmoQQPpYuBHc6RYiHfsZ9bnZNwoQow4Qow4Qow4Qow4Qow4Qow4Qow4Qow4Qow4Qow4Qow4Qoo8lClpw7XjzeKh5fZcLZfAGvM8E9H09Pn1JNog0WwoSvFTg7uXv/1NRJ5SfaUCFC6IueoUw83Fx+og0VwnG0sWghQvhE+Yk2VEhvXbtVtBCOo+vLT7ShQgJMsK0wGR7eme12V7myabKQgMR4rRA+zYQv5gkh3C6EN1UiI8AeHk2tEQQfOEUw4b70+4zudE0iJJTeRPHXUPsSwm7dIR63hHW9tfXrVZJ04IoSnkYqiyTGS12TCG+z7PFA3QUreQZagt3j8gtv2OJxOonxqjzBFF3Za7fPdFUy6BYmTgYeSWKYGZUXd6JrCllE7mGxR3BHdUaGj4hbJ0qIhwdH5fPZutVnscdDRVYAjqNOdUaGj8D3hdpQd2HLyNqKPzK1Ni0jlxsKrwQEj7iqmY9bFwrh4+Lxw8HGGMLvR0TGqnn4Oe33QvDLiJ1Ro66zwAS7QqvYu3btOcvJI3RXJVSIu51mhODbtBsPY1Lq7z1uzhDSL/re+mvWnCgE+4uTAT+ErRtOM5qFHN0ZJoRv/59umAl/Y48fJR2InXa0C1lxmBBlmBBlmJAKSDwSe3hqOBjip0w4lxXi4ffUgdDjgYy/WcgYQxZHXafKCDmH3NnDk2EauD4RHYiY4P0Snt2XJjkGm04JsVIZg/ln7W/oVGOEFtxp3ViJjMGMWsZcgwX+01LC+S8xXlf6ZxIm/MkKHpfbfR3qtdsXlCaECV4xGXiM3Re+VIqMT9ZPnc6Eh7MvDjvCoQKJx9s1hBB8nV5r4Y0irzM8SAF2ZLYSwsP7Nlx2WtWTUg87ZUjFBweET+2ZUsqYxxePD2Vc8MswretWuJDZbncVe/wqz+RYLv5eb5TWVb3lFCI1HK0RyiKj0m4v/GLhrKmMPnLWKURqEBLKorJzukzIeEzICKyFKEOsy5oYIc/mXQQ3fpEc7LIx5FiF1BA2qDsTog6xFqILMSG6EBOiCzEhuhB7D9GFmBBdiAnRhZgQXYgJ0YWYEF2ICdGFmJBJEQJ7858WNyY8HLSvvRnYm7oyZAV8OtmWtRLQKYQJ9tQt4l+zlM+UkGBrU9rFwr86dQrh4dlV9csIlbaMrQlfzFx0cji85T8DZD+s+XUKmaPV52XuwKo04N3SVnaGk3IG52V5fEE83lXKIuICmSM6IyyMY4Ln854Qlz9ga2gZGpfZGoZhGIZhGIZhGIbhlslfYPNl9o3vS2MAAAAASUVORK5CYII=\"></image>\n</defs>\n</svg>",
+            "icon_arrow": true,
+            "heading": "<strong>Workplaces & Job Sites</strong>",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_WTcPzH",
+        "column_WdBHnA",
+        "column_y8Jiir",
+        "column_ra3xqm"
+      ],
+      "settings": {
+        "heading": "Is your Organization Prepared?",
+        "heading_uppercase": true,
+        "heading_aside": false,
+        "heading_size": "h2",
+        "heading_position": "center",
+        "subtext": "<p>Being responsible for your organization’s safety starts with preparedness. Our tailored emergency kits <br/>ensure you're ready to handle large-scale emergencies with confidence.</p>",
+        "columns_desktop": 2,
+        "columns_alignment": "center",
+        "section_space": true,
+        "color_bg": "#efefef",
+        "color_text": "#000000",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_table_jECGw7": {
+      "type": "custom-table",
+      "settings": {
+        "section_id": "custom Table with",
+        "heading": "Compare Our Popular Kits",
+        "html": "<div class=\"table\">\n        <div class=\"table--container\">\n    <table class=\"custom-table-d \">\n        <tbody>\n         <tr class=\"images-row\">\n           <td></td>\n            <th class=\"first-th\">\n<img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/10ps_Deluxe_Group_Kit_1.png?v=1739955574\" alt=\"Deluxe Group Kit\">\n<a class=\"comparison-table_btn\" href=\"https://72hours.ca/collections/survival-kits/products/5-person-deluxe-group-kits\">Buy Now &gt; </a>\n\n\n</th>\n            <th class=\"second-th\">\n<img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/30ps_essential_1_7c0c7d85-6a46-412f-91d7-81fc022455e7_2.png?v=1739955574\" alt=\"Essential Group Kit\">\n<a class=\"comparison-table_btn\" href=\"https://72hours.ca/collections/survival-kits/products/5-person-essential-kit\">Buy Now &gt;</a>\n</th>\n            <th class=\"second-th\">\n<img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/60_person_Cabinet_Kit_-_60_person_cabinet_kit_shown_7967475e-43b4-4356-83ee-7c54dc68e85c_1.png?v=1739955574\" alt=\"Emergency Cabinet Kit\">\n<a class=\"comparison-table_btn\" href=\"https://72hours.ca/collections/survival-kits/products/20-person-emeregency-cabinet-kit\">Buy Now &gt;</a>\n</th>\n            <th class=\"last-th\">\n<img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Individual_Student_Kit_-_2019_1_1.png?v=1739955574\" alt=\"Individual Student Kit\">\n<a class=\"comparison-table_btn\" href=\"https://72hours.ca/collections/school-survival-kits\">Buy Now &gt;</a>\n</th>\n        </tr>\n          <tr class=\"custom-tr-title\">\n            <th>FEATURE</th>\n            <th>DELUXE GROUP KIT</th>\n            <th>ESSENTIAL GROUP KIT</th>\n            <th>EMERGENCY CABINET KIT</th>\n            <th>INDIVIDUAL STUDENT KIT</th>\n        </tr>\n        <tr>\n            <td class=\"gray\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Clipboard_List.png?v=1739957745\" alt=\"\">\n    INTENDED USE</td>\n            <td class=\"border-td\">Comprehensive \n                Preparedness\n            </td>\n            <td class=\"border-td\">Basic Emergency Needs</td>\n            <td class=\"border-td\">High-Capacity, Stationary</td>\n            <td class=\"border-td\">Personal Preparedness</td>\n        </tr>\n        <tr>\n            <td class=\"gray\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/People_0568bf8c-6e53-4038-8b2e-e04460f2ae89.png?v=1739958784\" alt=\"\">\n                NUMBER OF PEOPLE</td>\n            <td class=\"border-td\">5-100</td>\n            <td class=\"border-td\">5-100</td>\n            <td class=\"border-td\">20-1000</td>\n            <td class=\"border-td\">1</td>\n        </tr>\n        <tr>\n            <td class=\"gray\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/school_2_svg.png?v=1739958784\" alt=\"\">\n                STORAGE TYPE</td>\n            <td class=\"border-td\">Bucket</td>\n            <td class=\"border-td\">Bucket</td>\n            <td class=\"border-td\">Wall-Mounted Cabinet</td>\n            <td class=\"border-td\">Compact Bag</td>\n        </tr>\n        <tr>\n            <td class=\"gray\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Ruler_Combined.png?v=1739958784\" alt=\"\">\n                DIMENSIONS</td>\n            <td class=\"border-td\">30.5 CM Ø x 37 CM H</td>\n            <td class=\"border-td\">30.5 CM Ø x 37 CM H</td>\n            <td class=\"border-td\">182.9 x 91.4 x 45.7 CM</td>\n            <td class=\"border-td\">25 CM x 33 CM</td>\n        </tr>\n        <tr>\n            <td class=\"gray last-child\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Price_Tag.png?v=1739958784\" alt=\"\">\n                PRICE &amp; DETAILS</td>\n            <td class=\"price\">From $439.99</td>\n            <td class=\"price\">From $269.99</td>\n            <td class=\"price\">From $2629.99</td>\n            <td class=\"price\">$29.99</td>\n        </tr>\n    </tbody>\n    </table>\n</div>\n</div>",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "new_request_pricing_3BeBAM": {
+      "type": "new-request-pricing",
+      "settings": {
+        "section_id": "",
+        "title": "<strong>REQUEST</strong> PRICING",
+        "form_heading": "<p>Bulk Discounts, Personalized Branding,<strong>& Customized Kits</strong></p>",
+        "image": "shopify://shop_images/consultation_2_1_1.png",
+        "color_bg": "linear-gradient(90deg, rgba(170, 29, 24, 1), rgba(215, 54, 48, 1) 48.5%, rgba(170, 29, 24, 1) 100%)",
+        "color_text": "#ffffff",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "faq_new_hW9tdp": {
+      "type": "faq-new",
+      "blocks": {
+        "faq_item_LfJajP": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does the food and water supply last in a real emergency?",
+            "answer": "Each kit is designed to provide <a href=\"https://72hours.ca/collections/food\" target=\"_blank\" title=\"food and water\">food and water</a> for <strong>3-5 days per person</strong>, ensuring sufficient nourishment in disaster situations."
+          }
+        },
+        "faq_item_3RnRap": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are the food and water packs freeze-resistant?",
+            "answer": "Yes, our <a href=\"https://72hours.ca/collections/emergency-water-2\" target=\"_blank\" title=\"https://72hours.ca/collections/emergency-water-2\">emergency water</a> and <a href=\"https://72hours.ca/collections/emergency-food-rations\" target=\"_blank\" title=\"https://72hours.ca/collections/emergency-food-rations\">food rations </a>are designed to withstand <strong>temperature fluctuations</strong>, making them <strong>suitable for most indoor and outdoor storage conditions</strong>."
+          }
+        },
+        "faq_item_6gT4pA": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I customize the contents of the group emergency kits?",
+            "answer": "Yes, we offer <strong>customizable configurations</strong> to meet <strong>specific workplace, school, or institutional needs</strong>. 📞<strong>Contact us </strong>through our <a href=\"https://72hours.ca/pages/request-pricing\">Request Pricing Form</a> for available customization options."
+          }
+        },
+        "faq_item_ypPkt3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer corporate branding on the emergency kits?",
+            "answer": "Yes, we provide corporate branding options, allowing organizations to feature their logos and colors on emergency kits. Branding options may vary depending on the kit type and order size. 📞 Contact us through our <a href=\"https://72hours.ca/pages/request-pricing\">Request Pricing Form</a> to explore branding possibilities."
+          }
+        },
+        "faq_item_dXTbrf": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What payment methods do you accept for bulk orders?",
+            "answer": "We accept major credit cards, PayPal, and purchase orders (POs) for qualified organizations."
+          }
+        },
+        "faq_item_7xrmqY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are there discounts available for non-profit organizations or schools?",
+            "answer": "Yes, we offer <strong>special pricing for schools, government institutions, and non-profits</strong> to ensure emergency preparedness is accessible. 📞Contact us for discount eligibility and bulk pricing options."
+          }
+        },
+        "faq_item_BeN9Gy": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How often should the emergency kits be inspected or replaced?",
+            "answer": "We recommend <strong>an annual inspection</strong> to check for expired food, water, and first aid items. Replace any <strong>used or expired</strong> supplies to maintain full readiness."
+          }
+        },
+        "faq_item_CprmgY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are the first aid kits in these packages government-approved?",
+            "answer": "Yes, we provide CSA-compliant first aid kits that meet government and industry safety standards. These kits ensure <strong>compliance with workplace and institutional regulations</strong>"
+          }
+        },
+        "faq_item_wh8CHj": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do we manage large emergency kits across multiple locations?",
+            "answer": "We offer <strong>bulk shipping to multiple locations</strong> and <strong>custom distribution plans</strong> for organizations with offices, schools, or facilities across different sites. 📞Contact us for tailored shipping solutions."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_LfJajP",
+        "faq_item_3RnRap",
+        "faq_item_6gT4pA",
+        "faq_item_ypPkt3",
+        "faq_item_dXTbrf",
+        "faq_item_7xrmqY",
+        "faq_item_BeN9Gy",
+        "faq_item_CprmgY",
+        "faq_item_wh8CHj"
+      ],
+      "settings": {
+        "section_id": "faq new",
+        "heading": "Frequently Asked Questions",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_mPVVG3",
+    "new_text_note_qGM9D4",
+    "custom_grid_columns_fgqmfm",
+    "featured_collection_6pQjnf",
+    "custom_grid_columns_Fg6bFG",
+    "marquee_aFitft",
+    "floating-cart",
+    "new_request_pricing_zPBcxJ",
+    "new_multicolumn_AiWVrP",
+    "auto_multicolumn_slider_EMEK8K",
+    "custom_table_jECGw7",
+    "new_request_pricing_3BeBAM",
+    "faq_new_hW9tdp"
+  ]
+}

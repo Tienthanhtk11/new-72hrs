@@ -1,0 +1,161 @@
+{%- comment -%}
+  sections/shipping-delay-callout.liquid
+  Bold green banner (same palette as the ready-to-ship banner) for collection pages whose products currently ship with a delay
+  (first use: Mountain House – "Ships in 2–4 weeks", Oct 30 2026). Same layout as the green
+  in-stock banner (sections/ready-to-ship-callout.liquid) so the two read as one system.
+
+  "Show on these collections" limits the banner to the chosen collections, so it can live on a shared
+  template (e.g. collection.by-brand.json) without appearing on every brand page. Leave it empty to show
+  the banner on every page that uses the template.
+  Placeholders in the text: [weeks] → the lead time, [count] → number of items in the linked in-stock collection.
+{%- endcomment -%}
+{%- liquid
+  assign show = false
+  if section.settings.collections.size > 0
+    if collection != blank
+      for c in section.settings.collections
+        if c.handle == collection.handle
+          assign show = true
+          break
+        endif
+      endfor
+    endif
+  else
+    assign show = true
+  endif
+
+  assign target = section.settings.link_collection
+  if target == blank
+    assign target = collections['ready-to-ship']
+  endif
+  assign item_count = 0
+  if target != blank
+    assign item_count = target.all_products_count | default: 0
+  endif
+  capture count_html
+    echo '<strong>' | append: item_count | append: '</strong>'
+  endcapture
+  assign weeks = section.settings.weeks | default: '2 weeks'
+  assign weeks_esc = weeks | escape
+  capture weeks_html
+    echo '<strong style="white-space:nowrap">' | append: weeks_esc | append: '</strong>'
+  endcapture
+  assign heading_text = section.settings.heading | replace: '[weeks]', weeks
+  assign body_text = section.settings.text | escape | replace: '[weeks]', weeks_html | replace: '[count]', count_html
+-%}
+{%- if show -%}
+<style>
+  .sdc-callout{margin:18px 0 8px}
+  .sdc-callout__band{position:relative;display:flex;align-items:center;gap:20px 28px;padding:22px 28px;border-radius:12px;background:#1B7F2A;color:#fff;box-shadow:0 6px 18px rgba(27,127,42,.22);overflow:hidden;text-align:left}
+  .sdc-callout__band::after{content:'';position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+  .sdc-callout__icon{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#fff;color:#1B7F2A}
+  .sdc-callout__main{position:relative;z-index:1;flex:1 1 auto;min-width:0}
+  .sdc-callout__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+  .sdc-callout__dot{width:8px;height:8px;border-radius:50%;background:#8CF58C;animation:sdcPulse 2s infinite}
+  @keyframes sdcPulse{0%{box-shadow:0 0 0 0 rgba(140,245,140,.65)}70%{box-shadow:0 0 0 8px rgba(140,245,140,0)}100%{box-shadow:0 0 0 0 rgba(140,245,140,0)}}
+  @media (prefers-reduced-motion:reduce){.sdc-callout__dot{animation:none}}
+  .sdc-callout .sdc-callout__title{margin:9px 0 5px;font-size:27px;line-height:1.2;font-weight:800;color:#fff;text-transform:none;letter-spacing:0;text-align:left}
+  .sdc-callout .sdc-callout__text{margin:0;font-size:16px;line-height:1.45;font-weight:500;color:#fff;text-align:left}
+  .sdc-callout__text strong{font-weight:800}
+  .sdc-callout .sdc-callout__btn{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:16px 26px;border-radius:8px;background:#fff;color:#1B7F2A;font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap;line-height:1.2;transition:transform .15s ease,box-shadow .15s ease}
+  .sdc-callout .sdc-callout__btn:hover,.sdc-callout .sdc-callout__btn:focus-visible{color:#14641F;transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+  .sdc-callout .sdc-callout__btn svg{flex:0 0 auto}
+  @media screen and (max-width:768px){
+    .sdc-callout{margin:4px 0 14px}
+    .sdc-callout__band{flex-wrap:wrap;align-items:flex-start;gap:12px 14px;padding:16px 16px 18px;border-radius:10px}
+    .sdc-callout__icon{width:44px;height:44px;margin-top:2px}
+    .sdc-callout__icon svg{width:22px;height:22px}
+    .sdc-callout__main{flex:1 1 calc(100% - 60px)}
+    .sdc-callout .sdc-callout__title{font-size:20px;margin:7px 0 4px}
+    .sdc-callout .sdc-callout__text{font-size:14.5px}
+    .sdc-callout .sdc-callout__btn{flex:1 1 100%;padding:14px 16px;font-size:14.5px}
+  }
+</style>
+
+<aside class="sdc-callout" aria-label="{{ heading_text | escape }}" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="sdc-callout__band">
+      <span class="sdc-callout__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <div class="sdc-callout__main">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="sdc-callout__eyebrow"><span class="sdc-callout__dot" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if heading_text != blank -%}
+          <h2 class="sdc-callout__title">{{ heading_text | escape }}</h2>
+        {%- endif -%}
+        {%- if body_text != blank -%}
+          <p class="sdc-callout__text">{{ body_text }}</p>
+        {%- endif -%}
+      </div>
+      {%- if target != blank and item_count > 0 and section.settings.button_label != blank -%}
+        <a class="sdc-callout__btn" href="{{ target.url }}">
+          {{ section.settings.button_label | escape }}
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</aside>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shipping delay banner",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Show on these collections",
+      "info": "Only these collections show the banner (useful on a shared template). Leave empty to show it on every page using this template."
+    },
+    {
+      "type": "text",
+      "id": "weeks",
+      "label": "Lead time",
+      "default": "2 weeks",
+      "info": "Replaces [weeks] in the heading and text."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Shipping update"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Mountain House orders ship in [weeks]"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "info": "[weeks] is replaced with the lead time, [count] with the number of items in the linked in-stock collection.",
+      "default": "Mountain House products are in high demand right now, so orders with Mountain House items currently dispatch [weeks] after they’re placed. Need supplies sooner? [count] emergency items are in stock and ship right away."
+    },
+    {
+      "type": "collection",
+      "id": "link_collection",
+      "label": "In-stock collection to link to",
+      "info": "Defaults to Emergency Items Ready to Ship (/collections/ready-to-ship)."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop in-stock items"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shipping delay banner"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["collection", "index", "page", "product"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,338 @@
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --testimonial-bg: {{ section.settings.bg_color }};
+    --testimonial-title: {{ section.settings.title_color }};
+    --testimonial-card-bg: {{ section.settings.card_color_bg }};
+    --testimonial-text: {{ section.settings.card_text_color }};
+    --testimonial-ratings: {{ section.settings.card_ratings_color }};
+    --oke-stars-foregroundColor: {{ section.settings.card_ratings_color }};
+    --oke-stars-borderColor: transparent ;
+  }
+</style>
+
+{{ 'component-testimonial-swiper.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} <script src="{{ 'testimonial-swiper.js' | asset_url }}" defer="defer"></script> {% endcomment %}
+
+{% liquid
+  assign enable_review = section.settings.enable_review
+  assign review_product = all_products[section.settings.review_product]
+%}
+
+<div class="testimonial-wrap">
+  <div class="index-section">
+    <div class="page-width">
+      {% if section.settings.heading != blank or section.settings.content != blank or section.settings.enable_review %}
+        <div class="section-header text-center">
+          {% if section.settings.heading != blank %}
+            <h2 class="section-header--title {% unless section.settings.secondery_font %} hero__title-secondery{% endunless %}">{{ section.settings.heading }}</h2>
+          {% endif %}
+
+          {% if section.settings.content != blank %}
+            <div class="section-header--content">
+              {{ section.settings.content }}
+            </div>
+          {% endif %}
+
+          {% if enable_review %}
+            <div class="section-header--ratings">
+              <div data-oke-star-rating data-oke-reviews-product-id="shopify-{{ review_product.id }}">{{ product.metafields.okendo.StarRatingSnippet }}</div>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <testimonial-swiper
+          data-swiper
+          data-spaceBetween="20"
+          class="testimonial-swiper"
+        >
+          <div
+            class="swiper"
+            id="Swiper-{{ section.id }}"
+          >
+            <div class="swiper-wrapper">
+              {% for block in section.blocks %}
+                <div class="swiper-slide">
+                  <div class="testimonial-inner">
+                    <div class="testimonial-header">
+                      {% if block.settings.title != blank %}
+                        <h3 class="testimonial-title text-center">{{ block.settings.title }}</h3>
+                      {% endif %}
+
+                      {% if block.settings.content != blank %}
+                        <div class="testimonial-content">{{ block.settings.content }}</div>
+                      {% endif %}
+                    </div>
+
+                    <div class="testimonial-footer">
+                      {% if block.settings.ratings != 0 %}
+                        <div class="testimonial-ratings">
+                          {% assign rating_count = block.settings.ratings %}
+                          {% for i in (1..rating_count) %}
+                            <span>★</span>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+
+                      {% if block.settings.author != blank or block.settings.verified_buyer %}
+                        <div class="testimonial-author">
+                          <span class="testimonial-author--name">{{ block.settings.author }}</span>
+                          {%- if block.settings.verified_buyer -%}
+                            <span class="verified-buyer">Verified buyer</span>
+                          {%- endif -%}
+
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+
+            <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination"></div>
+
+            <div id="SwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-prev">
+                <path d="M16 28L3 15L16 2" stroke="currentColor" stroke-width="4"/>
+              </svg>
+            </div>
+            <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-next">
+                <path d="M2 2L15 15L2 28" stroke="currentColor" stroke-width="4"/>
+              </svg>
+            </div>
+          </div>
+        </testimonial-swiper>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+
+  
+// swiper
+if(!customElements.get('testimonial-swiper')) {
+  customElements.define(
+    'testimonial-swiper',
+    class SwiperComponents extends HTMLElement {
+      constructor() {
+        super();
+        this.swiper = this.querySelector('[id^="Swiper-"]');
+        this.initSwiper = this.getAttribute('data-swiper');
+        this.spaceBetween = this.getAttribute('data-spaceBetween');
+
+        if(this.initSwiper === 'false') return;
+        this.swiperSlide();
+
+        window.addEventListener('resize', () => {
+          this.resetHeight(this);
+          setTimeout(() => this.style.setProperty('--swiper-height', `${this.querySelector('.swiper-wrapper').offsetHeight}px`), 400);
+        });
+      }
+
+      swiperSlide() {
+        var swiper = new Swiper(this.swiper, {
+          loop: true,
+          initialSlide: 1,
+          slidesPerView: 1,
+          roundLengths: true,
+          // centeredSlides: true, 
+          loopAdditionalSlides: 6,
+          spaceBetween: this.calculateSpaceBetween(),
+          // pagination: {
+          //   clickable: true,
+          //   el: this.querySelector('[id^=SwiperPagination-]'),
+          // },
+          navigation: {
+            prevEl: this.querySelector('[id^="SwiperPrev-"]'),
+            nextEl: this.querySelector('[id^="SwiperNext-"]')
+          },
+          breakpoints: {
+            1025: {
+              slidesPerView: 3,
+              spaceBetween: this.spaceBetween,
+            }
+          }
+        });
+
+        this.style.setProperty('--swiper-height', `${this.querySelector('.swiper-wrapper').offsetHeight}px`);
+      }
+
+      calculateSpaceBetween() {
+        return this.spaceBetween.toString() === '0' ? 0 : Math.floor(this.spaceBetween / 2);
+      }
+
+      setSwiperHeight() {
+        const parentElement = this;
+        const mutationConfig = { attributes: true, childList: true, subtree: true };
+        function onMutationChangeCallack(mutationConfigList) {
+          for(const mutationConfig of mutationConfigList) {
+            if(mutationConfig.type === 'attributes') {
+              parentElement.resetHeight(parentElement);
+              parentElement.style.setProperty('--swiper-height', `${parentElement.querySelector('.swiper-wrapper').offsetHeight}px`);
+              // console.log(`${mutationConfig.attributeName} attribute changed`);
+            } else if(mutationConfig.type === 'childList') {
+              parentElement.resetHeight(parentElement);
+              parentElement.style.setProperty('--swiper-height', `${parentElement.querySelector('.swiper-wrapper').offsetHeight}px`);
+              // console.log("A child node has been added or removed.");
+            } else {
+              parentElement.resetHeight(parentElement);
+              parentElement.style.setProperty('--swiper-height', `${parentElement.querySelector('.swiper-wrapper').offsetHeight}px`);
+              // console.log("A subtree has been added or removed.");
+            }
+          }
+        }
+
+        const observer = new MutationObserver(onMutationChangeCallack);
+        observer.observe(this.swiper, mutationConfig);
+        console.log("set swiper height");
+      }
+
+      resetHeight(el) {
+        return el.style.removeProperty('--swiper-height');
+      }
+    }
+  )
+}
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Testimonial Swiper",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Experiences, Genuine Safety"
+    },
+    {
+        "type": "checkbox",
+        "id": "secondery_font",
+        "label": "Secondery font",
+        "default": false
+      },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>See how our 72HRS EMERGENCY KITS have helped real families stay safe in emergencies.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_review",
+      "label": "Show review",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "review_product",
+      "label": "Review product"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#D73630"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Text",
+      "default": "#fff"
+    },
+    {
+      "type": "color_background",
+      "id": "card_color_bg",
+      "label": "Column Background",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Text",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "card_ratings_color",
+      "label": "Ratings",
+      "default": "#D3232A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Subject"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>"
+        },
+        {
+          "type": "range",
+          "id": "ratings",
+          "label": "Ratings",
+          "default": 5,
+          "step": 1,
+          "max": 5,
+          "min": 0
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Author's name"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified_buyer",
+          "label": "Verified Buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial Swiper",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

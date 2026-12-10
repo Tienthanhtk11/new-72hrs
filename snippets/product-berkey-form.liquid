@@ -1,0 +1,72 @@
+{%- liquid
+  if form_id == blank
+    assign form_id = 'AddToCartForm-' | append: section_id | append: '-' | append: product.id
+  endif
+-%}
+{%- form 'product', product, id: form_id, class: 'product-single__form' -%}
+
+  <div class="nwblk product__quantity-break-table">
+    {% comment %}
+            <p class="bulksvmsg">buy more, save more</p>
+    <div id='dtldisplay'>
+        &nbsp;
+    </div>
+
+    <div class="space20"></div>
+    {% endcomment %}
+
+    <div class="form-berkey-btn-qty" {{ block.shopify_attributes }}>
+      <input id='berkyttl' value='0' disabled />
+      <button
+              {% if product.empty? %}type="button"{% else %}type="submit"{% endif %}
+              name="add"
+              id="AddToCart-{{ section_id }}"
+              class="btn btn--full add-to-cart{% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+      {% unless current_variant.available %} disabled="disabled"{% endunless %}>
+            <span id="AddToCartText-{{ section_id }}" data-default-text="Add to Cart">
+              Add to Cart
+            </span>
+      </button>
+    </div>
+
+    <div class="payment-buttons">
+      {{ form | payment_button }}
+    </div>
+    <div class="more-payment-options">
+      <button type="button" class="more-payment-options__trigger">More payment options</button>
+    </div>
+    <script>
+      (function () {
+        var form = document.getElementById({{ form_id | json }});
+        if (!form) return;
+
+        var trigger = form.querySelector('.more-payment-options__trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function (event) {
+          event.preventDefault();
+          var nativeBtn = form.querySelector('.shopify-payment-button__more-options');
+          if (nativeBtn) nativeBtn.click();
+        });
+      })();
+    </script>
+
+
+
+
+    <div class=" " id='savdtotal'>
+      &nbsp;
+    </div>
+
+    <textarea id="VariantsJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Product JSON">
+    {{ product.variants | json }}
+  </textarea>
+    {%- if product.options.size > 1 -%}
+      <textarea id="CurrentVariantJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Variant JSON">
+      {{ current_variant | json }}
+    </textarea>
+    {%- endif -%}
+
+  </div>
+
+{%- endform -%}

@@ -1,0 +1,70 @@
+{{ 'component-geo-location.css' | asset_url | stylesheet_tag }}
+
+{% if section.blocks.size > 0 %}
+  <div class="geo-locations--wrap" data-section-type="geo-location-popup" data-section-id="{{ section.id }}"
+       data-test-mode="{{ request.design_mode }}">
+    {% render 'geo-location', heading: section.settings.heading, content: section.settings.content, store_heading: section.settings.store_heading, store_button: section.settings.store_button %}
+  </div>
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Geo Location",
+  "class": "geo-location--section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hello!"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Shopping from the united states? click below to switch!</p>"
+    },
+    {
+      "type": "header",
+      "content": "Stores"
+    },
+    {
+      "type": "text",
+      "id": "store_heading",
+      "label": "Stors select heading",
+      "default": "Select your location"
+    },
+    {
+      "type": "text",
+      "id": "store_button",
+      "label": "Store button label",
+      "default": "Shop now"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Store",
+      "type": "store",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Keep this field empty for the current store."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

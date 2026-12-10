@@ -1,0 +1,493 @@
+{%- liquid
+  assign category_columns_desktop = section.settings.columns_desktop
+  assign category_grid_width = category_columns_desktop | times: 197
+  assign category_grid_gaps = category_columns_desktop | minus: 1 | times: 20
+  assign category_grid_max_width = category_grid_width | plus: category_grid_gaps
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ppe-category-list {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .ppe-category-list {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    /* Match food .collection-food-category-bar page-width inset */
+    #shopify-section-{{ section.id }} .ppe-category-list .page-width {
+      width: 100% !important;
+      max-width: 1600px !important;
+      padding-right: var(--pageWidthPadding, 40px) !important;
+      padding-left: var(--pageWidthPadding, 40px) !important;
+      box-sizing: border-box;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, minmax(0, 1fr));
+    gap: 28px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    /* Keep the same six-card desktop rhythm as emergency-supplies. */
+    #shopify-section-{{ section.id }} .ppe-category-list__grid {
+      grid-template-columns: repeat(6, 197px);
+      gap: 20px;
+      /* Override the shared water layout added for the native product grid. */
+      justify-content: space-between !important;
+      width: 100%;
+      max-width: none;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__item,
+    #shopify-section-{{ section.id }} .ppe-category-list__link {
+      width: 197px;
+      max-width: 197px;
+      height: auto;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__link {
+      min-height: 0;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px;
+    border: 1px solid transparent;
+    background: #fff;
+    color: #000;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__link:hover,
+  #shopify-section-{{ section.id }} .ppe-category-list__link:focus {
+    background: #f6f6f6;
+    border-color: #e4e4e4;
+    box-shadow: none;
+    color: #000;
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__link.is-active {
+    background: #f6f6f6;
+    border-color: #e4e4e4;
+    box-shadow: none;
+    color: #000;
+    transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__link.is-active:hover,
+  #shopify-section-{{ section.id }} .ppe-category-list__link.is-active:focus {
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__image-wrap {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__link:hover .ppe-category-list__image,
+  #shopify-section-{{ section.id }} .ppe-category-list__link:focus .ppe-category-list__image,
+  #shopify-section-{{ section.id }} .ppe-category-list__link.is-active .ppe-category-list__image {
+    transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .ppe-category-list__title {
+    margin: 0;
+    color: inherit;
+    font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.595px;
+    text-transform: none;
+    text-align: center;
+    word-break: break-word;
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Mobile pills — match food .collection-mobile-category-list exactly */
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ppe-category-list {
+      padding-top: 24px;
+      padding-bottom: 22px;
+      overflow: hidden;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list .page-width {
+      padding-right: 0;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__grid {
+      display: flex;
+      align-items: stretch;
+      grid-template-columns: none;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0 20px 2px 0;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__item {
+      flex: 0 0 auto;
+      width: auto;
+      scroll-snap-align: start;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__link {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 230px;
+      min-width: 230px;
+      max-width: 230px;
+      min-height: 42px;
+      padding: 8px 20px;
+      border: 1px solid #dddddd;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: none;
+      transform: none;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__link:hover,
+    #shopify-section-{{ section.id }} .ppe-category-list__link:focus,
+    #shopify-section-{{ section.id }} .ppe-category-list__link.is-active {
+      border-color: #000;
+      background: #f6f6f6;
+      box-shadow: none;
+      transform: none;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__image-wrap {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .ppe-category-list__title {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0;
+      color: #000;
+      text-align: center;
+    }
+  }
+{%- endstyle -%}
+
+<div class="ppe-category-list">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="section-header text-{{ section.settings.align_text }}">
+        <h2>{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <ul class="ppe-category-list__grid water-category-list__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ppe-category-list__item water-category-list__item" {{ block.shopify_attributes }}>
+          {%- liquid
+            assign item_link = block.settings.link | default: '#'
+            assign item_handle = item_link | split: '?' | first | split: '#' | first | split: '/' | last
+            assign item_href = item_link
+            if item_link contains '/collections/'
+              unless item_link contains 'view='
+                if item_link contains '?'
+                  assign item_href = item_link | append: '&view=ppe'
+                else
+                  assign item_href = item_link | append: '?view=ppe'
+                endif
+              endunless
+            endif
+          -%}
+          {%- assign is_active = false -%}
+          {%- if collection and collection.handle == item_handle -%}
+            {%- assign is_active = true -%}
+          {%- endif -%}
+          <a
+            class="ppe-category-list__link water-category-list__link{% if is_active %} is-active{% endif %}"
+            href="{{ item_href }}"
+            data-collection-handle="{{ item_handle | escape }}"
+            {% if is_active %}aria-current="page"{% endif %}
+          >
+            <span class="ppe-category-list__image-wrap water-category-list__image-wrap">
+              {%- if block.settings.image != blank -%}
+                {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                <img
+                  class="ppe-category-list__image water-category-list__image lazyload"
+                  data-src="{{ img_url }}"
+                  data-widths="[180, 240, 320, 420, 540]"
+                  data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                  data-sizes="auto"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.title | escape }}">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'ppe-category-list__image placeholder-svg' }}
+              {%- endif -%}
+            </span>
+
+            {%- if block.settings.title != blank -%}
+              <span class="ppe-category-list__title water-category-list__title">{{ block.settings.title | escape }}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+<script>
+  (function() {
+    document.body.classList.add('template-collection-water');
+
+    var section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+
+    var list = section.querySelector('.ppe-category-list__grid');
+    var home = section.querySelector('.ppe-category-list .page-width');
+    var mobileQuery = window.matchMedia('(max-width: 768px)');
+    var collectionTitle = {{ collection.title | json }};
+
+    function mountPills() {
+      if (!list || !home) return;
+
+      var collectionFilter = document.querySelector('.collection-filter');
+      if (collectionFilter) collectionFilter.classList.add('collection-filter--water');
+
+      var productGrid = document.getElementById('Huratips-Loop');
+      if (productGrid) productGrid.setAttribute('data-view', 'small');
+
+      document.querySelectorAll('.collection-filter__grid-view .grid-view-btn').forEach(function(button) {
+        button.classList.toggle('is-active', button.getAttribute('data-view') === 'small');
+      });
+
+      var gridWrapper = document.querySelector('.collection-grid__wrapper');
+      if (gridWrapper && !gridWrapper.querySelector('.collection-grid__title--ppe')) {
+        var heading = document.createElement('h2');
+        heading.className = 'collection-grid__title collection-grid__title--ppe';
+        heading.textContent = collectionTitle || 'PPE';
+        gridWrapper.insertBefore(heading, gridWrapper.firstChild);
+      }
+
+      if (!mobileQuery.matches) {
+        if (list.parentNode !== home) home.appendChild(list);
+        section.classList.remove('category-list-mounted');
+        return;
+      }
+
+      var target = document.querySelector('.collection-filter .collection-filter__inner');
+      if (!target) return;
+
+      var holder = target.querySelector('.collection-filter__item--category-pills');
+      if (!holder) {
+        holder = document.createElement('div');
+        holder.className = 'collection-filter__item collection-filter__item--category-pills';
+        var drawer = target.querySelector('.collection-filter__item--drawer');
+        if (drawer && drawer.nextSibling) target.insertBefore(holder, drawer.nextSibling);
+        else target.insertBefore(holder, target.firstChild);
+      }
+
+      if (list.parentNode !== holder) holder.appendChild(list);
+      section.classList.add('category-list-mounted');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountPills);
+    } else {
+      mountPills();
+    }
+    window.addEventListener('resize', mountPills);
+    document.addEventListener('shopify:section:load', mountPills);
+    setTimeout(mountPills, 600);
+    setTimeout(mountPills, 1600);
+    setTimeout(mountPills, 2600);
+    setTimeout(mountPills, 4200);
+
+    var collectionContent = document.getElementById('CollectionAjaxContent');
+    if (collectionContent && window.MutationObserver) {
+      var observer = new MutationObserver(function() {
+        window.requestAnimationFrame(mountPills);
+      });
+      observer.observe(collectionContent, { childList: true, subtree: true });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PPE category list",
+  "class": "section-ppe-category-list",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "select",
+      "id": "align_text",
+      "label": "Title alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "default": 6,
+      "min": 3,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "default": 3,
+      "min": 1,
+      "max": 3,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image max width",
+      "default": 170,
+      "min": 80,
+      "max": 260,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "default": "1.45 / 1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 48,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_item",
+      "name": "Category item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PPE category list",
+      "blocks": [
+        {
+          "type": "category_item"
+        },
+        {
+          "type": "category_item"
+        },
+        {
+          "type": "category_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

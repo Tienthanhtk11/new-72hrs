@@ -1,0 +1,68 @@
+{% liquid
+  assign bkpkred = "-person-72hrs-essential-toilet-emergency-survival-kit"
+  assign bkpkblk = ""
+  assign people = "1,2,3,4,"
+  assign current = bkpkred
+  if product.handle contains 'xtactical'
+    assign current = bkpkblk
+  endif
+  assign replacement = current | append: ','
+  assign prodlist = people | replace: ',', replacement
+  if product.handle contains 'xtactical'
+    assign peer_hdl = product.handle | replace: bkpkblk, bkpkred
+    assign pred = all_products[peer_hdl]
+    assign pblack = product 
+  else
+    assign peer_hdl = product.handle | replace: bkpkred, bkpkblk
+    assign pblack = all_products[peer_hdl]
+    assign pred = product 
+  endif
+
+  assign people = prodlist | split: ','
+%}
+
+<div class="kits-toilet-e">
+
+    <div class="secnttl">Choose Number of People:</div>
+
+    <div class="secncontent peerselll">
+        <div class='secndsc'>
+            How many people are you preparing for?
+        </div>
+
+        <div class="swatch_options swatch d-flex kitppl">
+
+            {% for peer in  people%}
+                {% liquid
+                    assign produkt = all_products[peer]
+                    assign lbl = peer | remove: current | replace: '-',''
+                %}
+
+                {% if produkt != blank %}
+                    <div  class="pele swatch-element {% if produkt.available %}available{% else %}soldout{% endif %}" >
+                        <label class="bg-covered {%if peer == product.handle %}selected{%endif%} newvarswatch " data-sku="{{produkt.selected_or_first_available_variant.sku}}" data-ttl="{{produkt.title}}" data-ppl="{{peer}}" data-price="{{produkt.selected_or_first_available_variant.price | money }}">
+                            <a href="{{ produkt.url }}"><p class="text-center">{{lbl}}</p></a>
+                        </label>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <hr class='hr--nomargin'/>
+    <span class="m24">&nbsp</span>
+    {% comment %}{% render 'instock', product: product%}{% endcomment %}
+
+    {% unless current_variant.available %}
+        <a class="notifyPrdAvlbl klaviyo-bis-trigger btn" href="#">Notify Me When Available</a>
+    {% endunless %}
+    <div class="clearfix"></div>
+    <textarea id="VariantsJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Product JSON">
+    {{ product.variants | json }}
+  </textarea>
+    {%- if product.options.size > 1 -%}
+        <textarea id="CurrentVariantJson-{{ section_id }}" class="hide" aria-hidden="true" aria-label="Variant JSON">
+      {{ current_variant | json }}
+    </textarea>
+    {%- endif -%}
+</div>

@@ -1,0 +1,11 @@
+{% comment %}
+  Template to load paginated collection using load more link at bottom of collection page.
+{% endcomment %}
+{% layout none %}
+{% paginate collection.products by 16 %}
+
+{% for product in collection.products limit: 16 %}
+        {% include 'product-grid-item', product: product, variant: product.variants.first %}
+{% endfor %}
+
+{%endpaginate%}

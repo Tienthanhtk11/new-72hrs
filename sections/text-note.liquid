@@ -1,0 +1,80 @@
+
+{% if section.settings.note != blank %}
+  <style>
+    #shopify-section-{{ section.id }} {
+      --text-note-bg: {{ section.settings.color_bg }};
+      --text-note-text: {{ section.settings.color_text }};
+    }
+  </style>
+
+  <div class="text-note text-center">
+    <div class="page-width">
+      <div class="text-note--wrap">
+        {% if section.settings.show_danger_icon %}
+          <span class="text-note--icon small-hide medium-hide large-up-hide">{% render 'icon-danger' %}</span>
+        {% endif %}
+
+        <span class="text-note--content">
+          <span class="text-note--content-wrap">
+            {% if section.settings.show_danger_icon %}
+              <span class="text-note--icon">{% render 'icon-danger' %}</span>
+            {% endif %}
+            <span>{{ section.settings.note_1 }}</span>
+          </span>
+          {{ section.settings.note }}
+        </span>
+
+        {% if section.settings.show_danger_icon %}
+          <span class="text-note--icon small-hide medium-hide large-up-hide">{% render 'icon-danger' %}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Text note",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "note_1",
+      "label": "Note heading",
+      "default": "49% of Canadian families"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note",
+      "default": "Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_danger_icon",
+      "label": "Show danger icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#d73630"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text note"
+    }
+  ]
+}
+{% endschema %}

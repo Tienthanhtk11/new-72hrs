@@ -1,0 +1,147 @@
+
+{{ 'business-and-group-kits.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .business-and-group-kits-wrap {
+    background: url({{ section.settings.background_color | img_url: 'master' }});
+    color: {{ section.settings.text_color }};
+    padding-top: 58px;
+    padding-bottom: 100px;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  
+@media screen and (max-width: 749px) {
+    .business-and-group-kits-wrap {
+    background: url({{ section.settings.background_color_1 | img_url: 'master' }});
+    padding-top: 60px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding-bottom: 60px;
+    background-position: right;
+}
+
+}
+
+</style>
+
+<section class="business-and-group-kits-wrap">
+  <div class="page-width">
+    <div class="business-and-group-kits-content-wrap">
+        {% if section.settings.main_heading != blank or section.settings.sub_heading != blank or section.settings.link_text != blank %}
+            <div class="difference-title business-and-group-kits-content-wrap-title">
+                <h2 class="main-heading">{{ section.settings.main_heading }}</h2>
+                <div class="sub-heading">
+                    {{ section.settings.sub_heading }}
+                </div>
+                <div class="business-and-group-kits-btn small-hide">
+                    {%- if section.settings.link_text != blank -%}
+                    <a href="{{ section.settings.link }}" class="btn{% if section.settings.rounded_button %} btn--rounded{% endif %}">
+                      {{ section.settings.link_text }}
+                    </a>
+                  {%- endif -%}
+                </div>
+            </div>
+        {% endif %}
+          
+                <div class="business-and-group-kits-content-blocks">
+                {% for block in section.blocks %}
+                <div class="business-and-group-kitst-blocks-content">
+                    {% if block.settings.image != blank %}
+                        <div class="business-and-group-kitst-blocks-content-img">
+                             <img src="{{ block.settings.image |  img_url: 'master' }}" alt="">
+                        </div>
+                    {% endif %}
+                    {% if block.settings.title_1 != blank %}
+                        
+                        <div class="business-and-group-kitst-blocks-content-text">
+                           {{ block.settings.title_1 }} 
+                        </div>
+                    {% endif %}
+    
+                </div>
+                {% endfor %}
+                </div>
+
+                <div class="business-and-group-kits-btn medium-hide large-up-hide">
+                    {%- if section.settings.link_text != blank -%}
+                    <a href="{{ section.settings.link }}" class="btn{% if section.settings.rounded_button %} btn--rounded{% endif %}">
+                      {{ section.settings.link_text }}
+                    </a>
+                  {%- endif -%}
+                </div>
+    </div>
+  </div>
+
+
+</section>
+
+{% schema %}
+{
+  "name": "Business and group kits",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "What is the Difference?"
+    },
+    {
+      "type": "richtext",
+      "id": "sub_heading",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_color",
+      "label": "Background image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_color_1",
+      "label": "Background image mobile"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+        "type": "url",
+        "id": "link",
+        "label": "t:sections.slideshow.blocks.hero.settings.link.label"
+    },
+    {
+        "type": "text",
+        "id": "link_text",
+        "label": "t:sections.slideshow.blocks.hero.settings.link_text.label",
+        "default": "Optional button"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "business-and-group-kits",
+      "name": "item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "title_1",
+          "label": "Title",
+          "default": "<p>Kits for 5 to 100+ people</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Business and group kits"
+    }
+  ]
+}
+{% endschema %}

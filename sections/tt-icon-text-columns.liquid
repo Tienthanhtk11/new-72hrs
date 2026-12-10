@@ -1,0 +1,156 @@
+
+{{ 'component-icon-text-columns.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --icon-text: {{ section.settings.color_text }};
+    --icon-text--bg: {{ section.settings.color_bg }};
+  }
+</style>
+
+<div id="{{ section.settings.scroll_id | handleize }}" class="icon_text--columns index-section">
+  <div class="page-width">
+    <swiper-component
+      class="swiper-component"
+      data-slides="{{ section.settings.columns_desktop }}"
+      data-slides-mobile="2.2"
+      data-space-between="20"
+    >
+      <div id="Swiper-{{ section.id }}" class="swiper">
+        <div class="swiper-wrapper icon_text--list">
+          {% for block in section.blocks %}
+            {% liquid
+              assign icon_contents = false
+              if block.settings.heading != blank or block.settings.content != blank
+                assign icon_contents = true
+              endif
+            %}
+
+            {% if block.settings.icon != blank or icon_contents %}
+              <div class="icon_text--col swiper-slide">
+                <div class="icon_text--inner{% if block.settings.icon != blank %} icon_text--grid{% endif %}">
+                  {% if block.settings.icon != blank %}
+                    <div class="icon_text--icon">
+                      <img alt="{{ block.settings.icon.alt }}" src="{{ block.settings.icon | img_url: 'master' }}"/>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.heading != blank or block.settings.content != blank %}
+                    <div class="icon_text--box">
+                      {% if block.settings.heading != blank %}
+                        <h3 class="icon_text--title">{{ block.settings.heading }}</h3>
+                      {% endif %}
+
+                      {% if block.settings.content != blank %}
+                        <div class="icon_text--content rte">
+                          {{ block.settings.content }}
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination"></div>
+      </div>
+
+      <div id="SwiperPrev-{{ sectin.id }}" class="swiper-button swiper-button-prev">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-prev">
+          <path d="M16 28L3 15L16 2" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+      <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="30" viewBox="0 0 18 30" fill="none" class="icon icon-arrow-next">
+          <path d="M2 2L15 15L2 28" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+    </swiper-component>
+  </div>
+</div>
+
+<script defer src="{{ 'swiper-component.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+    "name": "Icon text columns TT",
+    "class": "section-icon__text",
+    "settings": [
+      {
+        "type": "text",
+        "id": "scroll_id",
+        "label": "Scroll ID",
+        "info": "Scroll target ID"
+      },
+      {
+        "type": "range",
+        "id": "columns_desktop",
+        "label": "Columns on desktop",
+        "default": 4,
+        "step": 1,
+        "max": 4,
+        "min": 2
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#000000"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "column",
+        "name": "Column",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "Heading"
+          },
+          {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Icon text columns TT",
+        "blocks": [
+          {
+            "type": "column"
+          },
+          {
+            "type": "column"
+          },
+          {
+            "type": "column"
+          },
+          {
+            "type": "column"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

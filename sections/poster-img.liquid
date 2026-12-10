@@ -1,0 +1,110 @@
+<style>
+  .custom_poster {
+    border-radius: 12px;
+  }
+  .custom_poster.section-header__title a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+
+
+<div id="{{ section.settings.scroll_id | handleize }}" class="{% if section.settings.fullWidth -%}page-full {% else %}page-width {%- endif %} text-{{ section.settings.align_content }}">
+  {% if section.settings.heading != blank %}
+    <div class="section-header text-note">
+      {% if section.settings.color_bg != blank %}
+        <h2 class="section-header__title custom_poster text-note--wrap" style="font-family: var(--typeHeaderPrimary),var(--typeHeaderFallback); color: {{ section.settings.color_heading }}; background: {{ section.settings.color_bg }}">{{ section.settings.heading }}</h2>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% liquid
+    assign poster_image = section.settings.image
+    assign poster_image_mobile = section.settings.image_mobile
+  %}
+
+  {% if poster_image != blank %}
+    <div class="poster-img--wrap{% if poster_image_mobile != blank %} small--hide{% endif %}">
+      <img alt="{{ poster_image.alt }}" height="{{ poster_image.height }}" src="{{ poster_image | image_url: width: poster_image.width }}" width="{{ poster_image.width }}"/>
+    </div>
+
+    {% if poster_image_mobile != blank %}
+      <div class="medium-up--hide">
+        <img alt="{{ poster_image_mobile.alt }}" height="{{ poster_image_mobile.height }}" src="{{ poster_image_mobile | image_url: width: poster_image_mobile.width }}" width="{{ poster_image_mobile.width }}"/>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Poster Image",
+  "class": "section--poster-img index-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "scroll_id",
+      "label": "Scroll ID",
+      "info": "Scroll target ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "fullWidth",
+      "label": "Full width"
+    },
+    {
+      "type": "select",
+      "id": "align_content",
+      "label": "Align content",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Color",
+      "default": "#D73630"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background",
+      "default": "#fff"
+    },
+    {
+      "type": "header",
+      "content": "Poster"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Poster Image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,847 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "400b1a9f-f516-4ed5-ae03-abdb0d4c9316": {
+      "type": "slideshow",
+      "blocks": {
+        "template--14255737438304__400b1a9f-f516-4ed5-ae03-abdb0d4c9316-1665289779f6065384-1": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "secondery_font": false,
+            "title_size": 44,
+            "subheading": "",
+            "subheading_1": "And optional subtext",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "https:\/\/72hours.ca\/collections\/emergency-water-2",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#ffffff",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/desktop_bc382275-b859-41a8-9d72-bc652eec9895.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/mobile_4b54a993-7ac7-4099-923b-3624802451fd.jpg",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "center center"
+          }
+        },
+        "24059596-0c5d-4d1e-9dbf-a35c345df196": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "secondery_font": false,
+            "title_size": 44,
+            "subheading": "",
+            "subheading_1": "And optional subtext",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "shopify:\/\/collections\/emergency-kit",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#000000",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/banner_5-9_days.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/banner_5-9_days_mobile.jpg",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "center center"
+          }
+        },
+        "256db315-d182-42ef-ada2-83696a105e93": {
+          "type": "hero",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "secondery_font": false,
+            "title_size": 44,
+            "subheading": "",
+            "subheading_1": "And optional subtext",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "shopify:\/\/collections\/molle-first-aid-kit",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#000000",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/desktop_6b2906b6-aa12-475d-8d3a-9f67f5d393ef.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/mobile_a8404621-3284-45b7-b945-eba7074db337.jpg",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "center center"
+          }
+        },
+        "template--14255737438304__400b1a9f-f516-4ed5-ae03-abdb0d4c9316-1665289779f6065384-0": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "top_subheading": "",
+            "title": "<p>72HOURS<\/p>",
+            "secondery_font": false,
+            "title_size": 44,
+            "subheading": "Canada's leading provider of emergency preparedness kits and survival supplies with a diverse selection of first aid products, freeze-dried food, PPE, home, garden, and camping supplies at a great value.",
+            "subheading_1": "",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "https:\/\/72hours.ca\/collections\/emergency-kit",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#d73630",
+            "btn_text": "#ffffff",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/emergency_kit_banner2_2b0b243f-1f28-4baf-a224-91c44ee1fb3a.jpg",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "center center"
+          }
+        },
+        "hero_8WxE6i": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "secondery_font": false,
+            "title_size": 44,
+            "subheading": "",
+            "subheading_1": "And optional subtext",
+            "slide_badge": "",
+            "rounded_button": false,
+            "product": "",
+            "link": "https:\/\/72hours.ca\/collections\/emergency-kit",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "text_color": "#ffffff",
+            "color_accent": "#ffffff",
+            "btn_text": "#000000",
+            "color_accent_2": "#ffffff",
+            "btn_text_2": "#000000",
+            "text_align": "vertical-bottom horizontal-left",
+            "image": "shopify:\/\/shop_images\/desktop_0ccf0488-1d44-498c-8cd9-d29f4ff4df46.png",
+            "image_mobile": "shopify:\/\/shop_images\/mobile_1585f857-70c7-44a0-8cfd-40b622617c05.png",
+            "overlay_opacity": 0,
+            "text_align_1": "mobile-vertical-bottom mobile-horizontal-left",
+            "focal_point": "top center"
+          }
+        }
+      },
+      "block_order": [
+        "template--14255737438304__400b1a9f-f516-4ed5-ae03-abdb0d4c9316-1665289779f6065384-1",
+        "24059596-0c5d-4d1e-9dbf-a35c345df196",
+        "256db315-d182-42ef-ada2-83696a105e93",
+        "template--14255737438304__400b1a9f-f516-4ed5-ae03-abdb0d4c9316-1665289779f6065384-0",
+        "hero_8WxE6i"
+      ],
+      "settings": {
+        "full_width": true,
+        "emergency_kit": false,
+        "desktop_size": 0,
+        "desktop_padding": 0,
+        "mobile_size": 0,
+        "min_size": 100,
+        "min_size_mobile": 250,
+        "style": "arrows",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "content_container_full": false
+      }
+    },
+    "1cb9d3e2-fd84-4c07-a06c-49b335b1d98e": {
+      "type": "promo-grid",
+      "blocks": {
+        "a73eefd1-41de-4a41-ae30-adcfe9ec8c21": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/emergency-kits-supplies",
+            "text": "Emergency Kits and Supplies",
+            "image": "shopify:\/\/shop_images\/emergency_kit_69bb76cb-c217-4747-9566-8d4daced6b76.jpg",
+            "width": "33",
+            "height": 300
+          }
+        },
+        "45a98e86-dd8a-49ca-a797-233774367094": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/ppe",
+            "text": "PPE Personal Protection Equipment",
+            "image": "shopify:\/\/shop_images\/ppe_81aca2da-e94b-4c6a-89ec-0fa83f91ce7b.jpg",
+            "width": "33",
+            "height": 300
+          }
+        },
+        "fd3a31ac-9272-489a-b112-e4cb342e361b": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/food",
+            "text": "Food and Water",
+            "image": "shopify:\/\/shop_images\/food_and_water_492a4317-f2a0-47ef-a63d-cb431072a9c9.jpg",
+            "width": "33",
+            "height": 300
+          }
+        },
+        "1814cf65-1515-443c-95a9-293414dab1d2": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/first-aid",
+            "text": "First Aid",
+            "image": "shopify:\/\/shop_images\/first_aid_c92cd0e9-5ce8-461e-9978-48b4b8998908.jpg",
+            "width": "33",
+            "height": 300
+          }
+        },
+        "0515a294-9e23-420f-bfef-65f2f14d5e02": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/packaging-1",
+            "text": "Packaging",
+            "image": "shopify:\/\/shop_images\/packaging_68b03410-efb4-4346-a007-81231adbf84d.jpg",
+            "width": "33",
+            "height": 300
+          }
+        },
+        "50b86723-78d5-47a0-adf1-28ddc28093f4": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/camping",
+            "text": "Camping",
+            "image": "shopify:\/\/shop_images\/Collection_Camping_Toilet_a1b8c1a2-9f20-4b05-9f0c-a6981bd0c0a3.jpg",
+            "width": "33",
+            "height": 300
+          }
+        }
+      },
+      "block_order": [
+        "a73eefd1-41de-4a41-ae30-adcfe9ec8c21",
+        "45a98e86-dd8a-49ca-a797-233774367094",
+        "fd3a31ac-9272-489a-b112-e4cb342e361b",
+        "1814cf65-1515-443c-95a9-293414dab1d2",
+        "0515a294-9e23-420f-bfef-65f2f14d5e02",
+        "50b86723-78d5-47a0-adf1-28ddc28093f4"
+      ],
+      "settings": {
+        "title": "FEATURED CATEGORIES",
+        "header_divider": true,
+        "full_width": false,
+        "bg_gradiant": true,
+        "gutter_size": 10,
+        "space_above": false,
+        "space_below": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "db8b4847-91b0-42df-bc47-72934f38d0eb": {
+      "type": "featured-collections",
+      "blocks": {
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "emergency-kits-supplies",
+            "title": ""
+          }
+        },
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "ppe",
+            "title": ""
+          }
+        },
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "food",
+            "title": "Food & Water"
+          }
+        },
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-3": {
+          "type": "collection",
+          "settings": {
+            "collection": "first-aid",
+            "title": ""
+          }
+        },
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-4": {
+          "type": "collection",
+          "settings": {
+            "collection": "packaging-1",
+            "title": ""
+          }
+        },
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-5": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-garden",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-0",
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-1",
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-2",
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-3",
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-4",
+        "template--14255737438304__db8b4847-91b0-42df-bc47-72934f38d0eb-1665289881390c7e83-5"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Featured categories",
+        "header_divider": true
+      }
+    },
+    "33ca140c-6452-4451-b9db-8cd763724977": {
+      "type": "promo-grid",
+      "blocks": {
+        "a58275c5-2681-4fd9-87d0-ced5fc085f37": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/products\/black-industrial-grade-nitrile-gloves-100pcs-8mil-72hrs",
+            "text": "8 Mil Black Industrial Gloves",
+            "image": "shopify:\/\/shop_images\/New_Arrivals_black_8mil_gloves.jpg",
+            "width": "50",
+            "height": 300
+          }
+        },
+        "1776269f-af89-457a-bad6-774e885b1437": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/products\/dr-numb-5-lidocaine-topical-anesthetic-numbing-cream-10g",
+            "text": "Dr. Numb 5% Lidocaine Numbing Cream",
+            "image": "shopify:\/\/shop_images\/New_Arrivals_dr_numb.jpg",
+            "width": "50",
+            "height": 300
+          }
+        },
+        "0c8fc553-e071-4811-9df2-4e7b42ff6625": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/molle-first-aid-kit",
+            "text": "Molle Trauma Kit & First Aid Kit",
+            "image": "shopify:\/\/shop_images\/New_Arrivals_molle_kit.jpg",
+            "width": "50",
+            "height": 300
+          }
+        },
+        "5f2dfb53-71ab-46bd-9684-68c89f43b26e": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/surgical-mask",
+            "text": "ASTM Level 3 Surgical Mask",
+            "image": "shopify:\/\/shop_images\/new_arrival.jpg",
+            "width": "50",
+            "height": 300
+          }
+        }
+      },
+      "block_order": [
+        "a58275c5-2681-4fd9-87d0-ced5fc085f37",
+        "1776269f-af89-457a-bad6-774e885b1437",
+        "0c8fc553-e071-4811-9df2-4e7b42ff6625",
+        "5f2dfb53-71ab-46bd-9684-68c89f43b26e"
+      ],
+      "settings": {
+        "title": "NEW ARRIVALS",
+        "header_divider": true,
+        "full_width": false,
+        "bg_gradiant": true,
+        "gutter_size": 20,
+        "space_above": false,
+        "space_below": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "promo_grid_fredVH": {
+      "type": "promo-grid",
+      "blocks": {
+        "simple_8Qd3b4": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/slightly-defective-products",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/clearance.png",
+            "width": "33",
+            "height": 240
+          }
+        },
+        "simple_4LDEpy": {
+          "type": "simple",
+          "settings": {
+            "link": "https:\/\/72hours.ca\/collections\/slightly-defective-products",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/open_box.png",
+            "width": "33",
+            "height": 240
+          }
+        },
+        "simple_7aDMFF": {
+          "type": "simple",
+          "settings": {
+            "link": "shopify:\/\/collections\/molle-first-aid-kit",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/current_promotion.png",
+            "width": "33",
+            "height": 240
+          }
+        }
+      },
+      "block_order": [
+        "simple_8Qd3b4",
+        "simple_4LDEpy",
+        "simple_7aDMFF"
+      ],
+      "settings": {
+        "title": "LATEST OFFERS",
+        "header_divider": true,
+        "full_width": false,
+        "bg_gradiant": false,
+        "gutter_size": 20,
+        "space_above": false,
+        "space_below": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "promo_grid_WA7XGw": {
+      "type": "promo-grid",
+      "blocks": {
+        "simple_CbgdMH": {
+          "type": "simple",
+          "settings": {
+            "link": "https:\/\/72hours.ca\/collections\/sale",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/sales.png",
+            "width": "50",
+            "height": 300
+          }
+        },
+        "simple_G4pUMx": {
+          "type": "simple",
+          "settings": {
+            "link": "https:\/\/72hours.ca\/collections\/first-aid-kit-clearance",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/clearance.png",
+            "width": "50",
+            "height": 300
+          }
+        },
+        "simple_mHDtAC": {
+          "type": "simple",
+          "settings": {
+            "link": "https:\/\/72hours.ca\/collections\/slightly-defective-products",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/open_box.png",
+            "width": "50",
+            "height": 300
+          }
+        },
+        "simple_RPbtnN": {
+          "type": "simple",
+          "settings": {
+            "link": "https:\/\/72hours.ca",
+            "text": "‎",
+            "image": "shopify:\/\/shop_images\/current_promotion.png",
+            "width": "50",
+            "height": 300
+          }
+        }
+      },
+      "block_order": [
+        "simple_CbgdMH",
+        "simple_G4pUMx",
+        "simple_mHDtAC",
+        "simple_RPbtnN"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "title": "Current Offers",
+        "header_divider": true,
+        "full_width": false,
+        "bg_gradiant": false,
+        "gutter_size": 20,
+        "space_above": false,
+        "space_below": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "logo_list_TUNVaw": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_image_Hn9hBR": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/CBC_logo_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 150
+          }
+        },
+        "logo_image_cBUgn3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Citytv_logo.svg_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 150
+          }
+        },
+        "logo_image_cCd7Kb": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Global_News_New_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 150
+          }
+        },
+        "logo_image_efmEPW": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/theprovince-500x500_1.png",
+            "text": "",
+            "link": "",
+            "custom_width": 150
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_Hn9hBR",
+        "logo_image_cBUgn3",
+        "logo_image_cCd7Kb",
+        "logo_image_efmEPW"
+      ],
+      "settings": {
+        "remove_space": false,
+        "full_width_section": false,
+        "title": "FEATURED ON",
+        "heading_centered": false,
+        "header_divider": true,
+        "divider": false,
+        "logo_align_auto": true,
+        "logo_custom_width": false,
+        "column_count": "small",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#333333"
+      }
+    },
+    "067b56ba-2c5c-4db1-a1bb-42bbdf059877": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "BEST SELLERS",
+        "home_featured_products": "best-sellers",
+        "count": 8,
+        "mobile_scrollable": true,
+        "view_all": false,
+        "header_divider": true
+      }
+    },
+    "b7360b16-4850-428f-b1ee-4060d86025a9": {
+      "type": "hero-video",
+      "settings": {
+        "full_width": true,
+        "title": "",
+        "title_size": 70,
+        "subheading": "",
+        "link_text": "",
+        "link": "",
+        "color_accent": "#ffffff",
+        "text_align": "vertical-center horizontal-center",
+        "video_url": "https:\/\/youtu.be\/MkOz3JS85BI",
+        "overlay_opacity": 0,
+        "height": 750,
+        "height_mobile": 250
+      }
+    },
+    "reqards_pricing_ErT6PT": {
+      "type": "rewards-pricing",
+      "blocks": {
+        "column_AUqAnj": {
+          "type": "column",
+          "settings": {
+            "html": "<div class=\"rewards__item-program rewards__item-bg\" style=\"background-image: url(https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Layer_bg.png?v=1722058389);\">\n  <div class=\"rewards__item-header\">\n    <span class=\"rewards__item-icon rewards__icon-1\">\n      <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Phone_icon_8b917c0b-b3fa-4d4c-ae15-9b90ccbebc23.png?v=1722058388\" alt=\"\">\n    <\/span>\n    <span class=\"rewards__item-icon rewards__icon-2\">\n      <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Thumbs_icon_92c69412-7840-47ed-8770-e0673d5ead61.png?v=1722058388\" alt=\"\">\n    <\/span>\n    \n    <span class=\"rewards__item-heading\">REWARDS <br>PROGRAM<\/span>\n\n    <span class=\"rewards__item-icon rewards__icon-3\">\n      <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Writing_icon_ad92acb0-14a9-4c42-8bb8-1eb26a792b12.png?v=1722058389\" alt=\"\">\n    <\/span>\n    <span class=\"rewards__item-icon rewards__icon-4\">\n      <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Chat_icon_d7c7eb9a-d33a-4518-867e-2eca02b9cf2f.png?v=1722058389\" alt=\"\">\n    <\/span>\n  <\/div>\n  <div class=\"rewards__item-content\">\n    <span><a href=\"https:\/\/72hours.ca\/pages\/loyalty-points\">2% POINTS BACK FOR EVERY PURCHASE<\/a><span><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" width=\"18\" height=\"18\" viewbox=\"0 0 18 18\" fill=\"none\">\n<path d=\"M8.66667 0L7.13917 1.5275L13.1842 7.58333H0V9.75H13.1842L7.13917 15.8058L8.66667 17.3333L17.3333 8.66667L8.66667 0Z\" fill=\"currentColor\"><\/path>\n<\/svg><\/span><\/span>\n  <\/div>\n<\/div>"
+          }
+        },
+        "column_FMXtQV": {
+          "type": "column",
+          "settings": {
+            "html": "<div class=\"rewards__item-pricing\">\n  <div class=\"rewards__item-header\">\n    <span class=\"rewards__item-heading\">REQUEST <br>PRICING<\/span>\n    <span class=\"rewards__item-icon rewards__icon-1\">\n      <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Pen_icon_d43509bf-0ce5-4eb4-b3b6-365329b1b6ce.png?v=1722058827\" alt=\"\">\n    <\/span>\n    <span class=\"rewards__item-icon rewards__icon-2\">\n      <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0077\/3898\/2463\/files\/Blocks_icon_0270d23d-9c4f-41cf-8fd2-444053ab8691.png?v=1722058827\" alt=\"\">\n    <\/span>\n  <\/div>\n\n  <div class=\"rewards__item-content\">\n    <span><a href=\"https:\/\/72hours.ca\/pages\/request-pricing\">10% PRICE BEAT GUARANTEE<\/a><span><svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" width=\"18\" height=\"18\" viewbox=\"0 0 18 18\" fill=\"none\">\n<path d=\"M8.66667 0L7.13917 1.5275L13.1842 7.58333H0V9.75H13.1842L7.13917 15.8058L8.66667 17.3333L17.3333 8.66667L8.66667 0Z\" fill=\"currentColor\"><\/path>\n<\/svg><\/span><\/span>\n  <\/div>\n<\/div>"
+          }
+        }
+      },
+      "block_order": [
+        "column_AUqAnj",
+        "column_FMXtQV"
+      ],
+      "settings": {
+        "color_bg": "#ffffff",
+        "color_text": "#d3232a"
+      }
+    },
+    "7fdc92e7-fbcc-48b5-a908-0ef91e6b6595": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "EMERGENCY SURVIVAL KITS",
+        "home_featured_products": "emergency-kit",
+        "count": 8,
+        "mobile_scrollable": true,
+        "view_all": true,
+        "header_divider": true
+      }
+    },
+    "logo_list_mBDNCw": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_image_hFdDg3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/72HRS_CMYK-01-01_x70_2x_d008d848-713c-42dd-b495-b17c6f05f5f1.png",
+            "text": "",
+            "link": "shopify:\/\/collections\/antiseptics-ointments-medicated-wipes-sanitizing-products",
+            "custom_width": 150
+          }
+        },
+        "logo_image_XxQCTe": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ready_first_aid_ea7b25cf-8902-4d08-aab8-36a5ac8c9ddf.jpg",
+            "text": "",
+            "link": "https:\/\/72hours.ca\/collections\/first-aid-kits",
+            "custom_width": 150
+          }
+        },
+        "logo_image_jbJkVV": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Mountain_house_7996e5c4-19ca-41b9-8e18-642e4e287c28.jpg",
+            "text": "",
+            "link": "shopify:\/\/collections\/mountain-house",
+            "custom_width": 150
+          }
+        },
+        "logo_image_93faic": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/readywise.jpg",
+            "text": "",
+            "link": "shopify:\/\/collections\/wise-food-storage",
+            "custom_width": 150
+          }
+        },
+        "logo_image_jXmhrh": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/SOS_30b2e9ca-a5dd-4836-9248-80df49c93ead.jpg",
+            "text": "",
+            "link": "shopify:\/\/collections\/s-o-s",
+            "custom_width": 150
+          }
+        },
+        "logo_image_Ma8heX": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Brands_Logo-Mira.png",
+            "text": "",
+            "link": "shopify:\/\/collections\/gas-masks",
+            "custom_width": 150
+          }
+        },
+        "logo_image_CeLUar": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Brands_Logo-Datrex.png",
+            "text": "",
+            "link": "shopify:\/\/collections\/datrex",
+            "custom_width": 150
+          }
+        },
+        "logo_image_3nQRPq": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Brands_Logo-Lifestraw_84c2f2b9-24c3-485f-97b5-f68eb7f97c84.png",
+            "text": "",
+            "link": "shopify:\/\/collections\/lifestraw",
+            "custom_width": 150
+          }
+        },
+        "logo_image_y4JAXc": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Brands_Logo-Berkey.png",
+            "text": "",
+            "link": "https:\/\/72hours.ca\/collections\/berkey-water-filter-system",
+            "custom_width": 150
+          }
+        },
+        "logo_image_FbePV6": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Sabre_Logo.jpg",
+            "text": "",
+            "link": "shopify:\/\/collections\/pepper-spray",
+            "custom_width": 150
+          }
+        },
+        "logo_image_EA6iRC": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/UBpL-ni__400x400_7ec0632a-9be9-4f8b-9b1b-759a187f5f4d.jpg",
+            "text": "",
+            "link": "shopify:\/\/collections\/macks-ear-plugs",
+            "custom_width": 150
+          }
+        },
+        "logo_image_Hg8Gyq": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/645c04ede1676500f6ea7e93_Armstrong_Bird_Food_-_high_res_transparent_back.png",
+            "text": "",
+            "link": "shopify:\/\/collections\/bird-feed",
+            "custom_width": 150
+          }
+        },
+        "logo_image_XFWaCN": {
+          "type": "logo_image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/00df3cd507a69defb484e4f9efa51aa1.w400.h400.jpg",
+            "text": "",
+            "link": "",
+            "custom_width": 150
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_hFdDg3",
+        "logo_image_XxQCTe",
+        "logo_image_jbJkVV",
+        "logo_image_93faic",
+        "logo_image_jXmhrh",
+        "logo_image_Ma8heX",
+        "logo_image_CeLUar",
+        "logo_image_3nQRPq",
+        "logo_image_y4JAXc",
+        "logo_image_FbePV6",
+        "logo_image_EA6iRC",
+        "logo_image_Hg8Gyq",
+        "logo_image_XFWaCN"
+      ],
+      "settings": {
+        "remove_space": true,
+        "full_width_section": false,
+        "title": "BRANDS WE CARRY",
+        "heading_centered": false,
+        "header_divider": true,
+        "divider": false,
+        "logo_align_auto": false,
+        "logo_custom_width": true,
+        "column_count": "6-3",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#333333"
+      }
+    },
+    "6e49c14c-cdf0-41f8-8405-8d82a64aae88": {
+      "type": "blog-posts",
+      "settings": {
+        "title": "BLOG POSTS",
+        "header_divider": false,
+        "blog": "72hours-blog",
+        "count": 2,
+        "view_blog": true,
+        "blog_show_tags": false,
+        "blog_show_date": false,
+        "blog_show_comments": false,
+        "blog_show_author": false,
+        "blog_image_size": "wide",
+        "divider": false
+      }
+    },
+    "79dc9621-6706-473a-b4e4-94f05875ee38": {
+      "type": "newsletter",
+      "blocks": {
+        "template--14255737438304__79dc9621-6706-473a-b4e4-94f05875ee38-1665292066cd28bfe0-0": {
+          "type": "title",
+          "settings": {
+            "title": "JOIN 72HRS MAILING LIST",
+            "text": "<p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.<\/p>"
+          }
+        },
+        "template--14255737438304__79dc9621-6706-473a-b4e4-94f05875ee38-1665292066cd28bfe0-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>SAVE 10% ON YOUR FIRST ORDER<\/strong><\/p><p>Be the first to get the latest news, newly launched products, and exclusive offers.<\/p>"
+          }
+        },
+        "template--14255737438304__79dc9621-6706-473a-b4e4-94f05875ee38-1665292066cd28bfe0-2": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "template--14255737438304__79dc9621-6706-473a-b4e4-94f05875ee38-1665292066cd28bfe0-0",
+        "template--14255737438304__79dc9621-6706-473a-b4e4-94f05875ee38-1665292066cd28bfe0-1",
+        "template--14255737438304__79dc9621-6706-473a-b4e4-94f05875ee38-1665292066cd28bfe0-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "narrow_container": true,
+        "bg_img": "shopify:\/\/shop_images\/jonathan-gallegos-HoMqP_ldh-s-unsplash_1_ae2f7a5e-e134-4dfe-9125-e3c5db084d0d.jpg",
+        "color_scheme": "none"
+      }
+    }
+  },
+  "order": [
+    "400b1a9f-f516-4ed5-ae03-abdb0d4c9316",
+    "1cb9d3e2-fd84-4c07-a06c-49b335b1d98e",
+    "db8b4847-91b0-42df-bc47-72934f38d0eb",
+    "33ca140c-6452-4451-b9db-8cd763724977",
+    "promo_grid_fredVH",
+    "promo_grid_WA7XGw",
+    "logo_list_TUNVaw",
+    "067b56ba-2c5c-4db1-a1bb-42bbdf059877",
+    "b7360b16-4850-428f-b1ee-4060d86025a9",
+    "reqards_pricing_ErT6PT",
+    "7fdc92e7-fbcc-48b5-a908-0ef91e6b6595",
+    "logo_list_mBDNCw",
+    "6e49c14c-cdf0-41f8-8405-8d82a64aae88",
+    "79dc9621-6706-473a-b4e4-94f05875ee38"
+  ]
+}

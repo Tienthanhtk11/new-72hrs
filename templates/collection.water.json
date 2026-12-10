@@ -1,0 +1,171 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "title": "Water",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/water_banner_for_US_2.jpg",
+        "image_mobile": "shopify://shop_images/water_banner_for_US_mobile_1.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 30
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "water-category-list",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "category_item",
+          "settings": {
+            "image": "shopify://shop_images/Big-Berkey-System-NMCL-E-Commerce-1_720x_ca167f84-bf57-43a6-a2ae-17c8274a33bc.webp",
+            "title": "Berkey Water",
+            "link": "shopify://collections/berkey-water-filter-system"
+          }
+        },
+        "db7ca50a-5284-4039-a284-33b7b2ef4e75": {
+          "type": "category_item",
+          "settings": {
+            "image": "shopify://shop_images/EMERGENCY_WATER_FILTRATION_068495d7-5d89-4635-b840-47ac3e7cfccf.jpg",
+            "title": "Emergency Water Filtration",
+            "link": "shopify://collections/emergency-water-filtration"
+          }
+        },
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "category_item",
+          "settings": {
+            "image": "shopify://shop_images/Emergency_Water.webp",
+            "title": "Emergency Water",
+            "link": "shopify://collections/emergency-water-2"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "category_item",
+          "settings": {
+            "image": "shopify://shop_images/Emergency_Water_Storage.png",
+            "title": "Emergency Water Storage",
+            "link": "shopify://collections/water-storage"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "db7ca50a-5284-4039-a284-33b7b2ef4e75",
+        "1f41ca78-89d7-4ec7-9026-823a9e711124",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "columns_desktop": 4,
+        "columns_mobile": 2,
+        "image_width": 150,
+        "image_ratio": "1.45 / 1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": false,
+        "category_link_style": "none",
+        "enable_collection_category_button": false,
+        "category_list": ""
+      }
+    },
+    "1652971853909b858d": {
+      "type": "rich-text",
+      "blocks": {
+        "1652971853de0acf50-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Water"
+          }
+        },
+        "1652971853de0acf50-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<p>Water is the very essence of life. It keeps us alive, an integral part of cooking, and makes up most of who we are. While the human body can last weeks without food, water is a necessity for survival. Following a disaster, clean drinking water may not be available. Your regular water source could be cut off or compromised through contamination.  Having a proper form of access to clean drinking water can provide health, safety, and convenience when in an emergency, such as earthquakes, or a disaster. Prepare yourself by building a supply of water that will meet your family's need during an emergency.<br/><br/><strong>Why Water Storage<br/><br/></strong>Water is essential to survival, as it is used not only for hydration, but also for personal hygiene, cooking, and cleaning. Government studies recommend a minimum of four litres of water per person per day--for drinking, food preparation, personal hygiene, and dishwashing. When disasters such as an earthquake strikes, access to clean drinking water may be interrupted for an undetermined amount of time. In the event of a disaster or emergency, having a safe and accessible form of water storage can allow you to survive.<br/><br/><strong>Water Storage Fast Facts</strong><br/></p><p>You should treat all water of uncertain purity before using it for drinking, food preparation or hygiene In terms of basic survival, water will keep you alive longer than food.<br/> While you can survive without food for 14+ days, you can only go about 3 days without water.  <br/>Active adults need a minimum of 4L of drinking water per day.<br/>Find a way to store enough clean water for you and your family for the long-term, with 2+ methods to purify and/or filter water in case your supply becomes contaminated.<br/>Always have emergency water ready to carry with you, should you need to evacuate.<br/><br/><strong>Water Ration</strong><br/><br/>U.S. Coast Guard approved DATREX Emergency Water Rations are the perfect water companion item to any survival kit. Individually packaged with materials designed for optimum durability and no oxygen transfer, Datrex Emergency Water Rations can withstand temperatures ranging from 40°C to 99°C without bursting. With a shelf life of 5-years, Datrex Emergency Water Rations are best used for home, business, outdoor, marine, or emergency preparedness.<br/><br/><strong>Water Purification</strong><br/><br/>We offer different methods to purify and filter water such as:<br/><br/>Boiling Water: We offer portable stoves to help you purify water as an alternative to chemical treatment.<br/>Chemical Water purification/treatment options such as Aquatabs Water Purification Tablets that are effective at killing microorganisms.<br/>Water Filters: Microfilters such as the Berkey Water System provides an innovative gravity filtration process to remove microorganisms.<br/><br/>Having access to clean drinking water can be achieved through the use of water filtration processes such as Berkey Water Systems or LifeStraw. These filtration systems are effective and efficient in purifying and filtering water sources, especially if you can't have permanent water storage because of limited space. At 72HOURS, we offer advanced technological water filtration systems from Berkey and chemical water purification/treatment options such as Aquatabs Water Purification Tablets.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "1652971853de0acf50-0",
+        "1652971853de0acf50-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "align_text": "left",
+        "narrow_column": false,
+        "color_scheme": "none",
+        "divider": false
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "main-collection",
+    "1652971853909b858d",
+    "recently-viewed"
+  ]
+}

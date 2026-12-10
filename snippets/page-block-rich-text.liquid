@@ -1,0 +1,31 @@
+{% liquid
+  assign  title = block.settings.title
+  assign  text = block.settings.text
+
+  if product != blank
+    if product.metafields.my_fields[block.settings.mftitle] != blank
+      assign title = product.metafields.my_fields[block.settings.mftitle]
+    endif
+    if product.metafields.my_fields[block.settings.mftext] != blank
+      assign text = product.metafields.my_fields[block.settings.mftext]
+    endif
+  endif
+
+%}
+
+<div class=" {{ section_class }}">
+  <div class="page-width{% if block.settings.narrow_column %} page-width--narrow{% endif %} text-{{ block.settings.align_text }}">
+    {%- if title != blank -%}
+      <p class="h2 prodttl">
+        {{ title | escape }}
+      </p>
+    {%- endif -%}
+    {%- if text != blank -%}
+      <div class="rte prodttxt">
+        {%- if block.settings.enlarge_text %}<div class="enlarge-text">{% endif -%}
+          {{ text }}
+        {%- if block.settings.enlarge_text %}</div>{% endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

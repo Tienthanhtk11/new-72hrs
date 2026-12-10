@@ -1,0 +1,71 @@
+
+{{ 'component-points-chart.css' | asset_url | stylesheet_tag }}
+
+<points-chart class="points__chart text-center">
+  <div class="page-width points__chart-container">
+    <div class="points__chart-header">
+      {% if customer %}
+        <div class="points__chart--heading">
+          <span class="points__chart--subheading">YOU HAVE</span>
+          <div id="stamped-rewards-points-placeholder" class="stamped__rewards-points js-rewards-points"></div>
+        </div>
+      {% else %}
+        <h2 class="points__chart--heading">EARN POINTS NOW</h2>
+      {% endif %}
+    </div>
+  
+    <div class="points__chart-wrap">
+      <div class="points__chart-progress-wrap">
+        <div class="points__chart--progress">
+          {% for i in (1..6) %}
+            {% liquid
+              assign pointsPerStep = 0
+              case forloop.index
+                when 2
+                  assign pointsPerStep = 250
+                when 3
+                  assign pointsPerStep = 350
+                when 4
+                  assign pointsPerStep = 500
+                when 5
+                  assign pointsPerStep = 1000
+                when 6
+                  assign pointsPerStep = 2500
+              endcase
+            %}
+            <div class="points__chart-step chart__step-{{ forloop.index }}">
+              <span class="points__step">{{ pointsPerStep }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="points__chart-active-progress">
+          <div class="points__chart-current-progress"></div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="points__chart-buttons">
+      {% if customer %}
+        <a href="#" class="points__chart-btn btn js-points-btn">CLAIM REWARDS</a>
+      {% else %}
+        <a href="{{ routes.account_register_url }}" class="points__chart-btn btn">SIGN UP</a>
+        <a href="{{ routes.account_login_url }}" class="chart__btn-underline">SIGN IN</a>
+      {% endif %}
+    </div>
+  </div>
+</points-chart>
+
+<script src="{{ 'points-chart.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Points chart",
+  "class": "esction--points-chart index-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Points chart"
+    }
+  ]
+}
+{% endschema %}

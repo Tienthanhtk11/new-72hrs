@@ -1,0 +1,169 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "form": {
+      "type": "corporate-branding",
+      "disabled": true,
+      "settings": {
+        "title": "REQUEST PRICING",
+        "text": "<p>10% Price Beat Guarantee*<\/p>",
+        "bg_image": "shopify:\/\/shop_images\/Request_Pricing.jpg",
+        "show_phone": true,
+        "narrow_column": true,
+        "color_scheme": "2",
+        "text_note": "<p><strong>Customer Care<br\/><\/strong>Tel: 1.800.964.8699<br\/>(Mon to Fri   9:30am-5:00pm PST)<\/p><p><strong>Pickup<\/strong><br\/>Address:<br\/>8063 North Fraser Way<br\/>Burnaby, BC<br\/>V5J 5M8<\/p><p><strong>Hours of Operation:<\/strong><br\/>Mon to Fri    10:00am-4:00pm <\/p>",
+        "note_bg": "#eeeeef",
+        "note_text": "#000000",
+        "padding_top": 80
+      }
+    },
+    "request_pricing_AAFRNR": {
+      "type": "request-pricing",
+      "settings": {
+        "title": "REQUEST PRICING",
+        "text": "<h3>10% Price Beat Guarantee*<\/h3>",
+        "bg_image": "shopify:\/\/shop_images\/Request_Pricing.jpg",
+        "show_phone": true,
+        "narrow_column": true,
+        "color_scheme": "2",
+        "text_note": "<p><strong>Customer Care<br\/><\/strong>Tel: 1.800.964.8699<br\/>(Mon to Fri   9:30am-5:00pm PST)<\/p><p><strong>Pickup<\/strong><br\/>Address:<br\/>8063 North Fraser Way<br\/>Burnaby, BC<br\/>V5J 5M8<\/p><p><strong>Hours of Operation:<\/strong><br\/>Mon to Fri    10:00am-4:00pm <\/p>",
+        "note_bg": "#eeeeef",
+        "note_text": "#000000",
+        "padding_top": 80
+      }
+    },
+    "loyalty_banner_J6PphE": {
+      "type": "loyalty-banner",
+      "blocks": {
+        "heading_gLrkCm": {
+          "type": "heading",
+          "settings": {
+            "heading": "BUY MORE, <strong>SAVE MORE<\/strong>"
+          }
+        },
+        "content_jNJ4K6": {
+          "type": "content",
+          "settings": {
+            "side_content": "10%",
+            "content": "<p><strong>Price Beat Guarantee<\/strong><br\/><em>Terms and conditions apply, view footer for more details*<\/em><\/p>",
+            "align_content": "middle"
+          }
+        },
+        "content_gniQmy": {
+          "type": "content",
+          "settings": {
+            "side_content": "2%",
+            "content": "<p><strong>BACK IN POINTS ON ALL ORDERS<\/strong><\/p>",
+            "align_content": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gLrkCm",
+        "content_jNJ4K6",
+        "content_gniQmy"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/buy_more_save_more_banner_expanded_and_edited_2.png",
+        "image_mobile": "shopify:\/\/shop_images\/buy_more.jpg",
+        "container_full": false,
+        "container_size": 1920,
+        "container_fill": true,
+        "color_heading": "#ffffff",
+        "color_heading_bg": "#d73630",
+        "color_text": "#000000",
+        "color_bg": "linear-gradient(0deg, rgba(241, 239, 242, 1) 0.67%, rgba(233, 232, 235, 1) 26.86%, rgba(225, 224, 229, 1) 30.26%, rgba(240, 239, 244, 1) 55.58%, rgba(240, 239, 244, 1) 76.36%, rgba(238, 239, 243, 1) 100%)"
+      }
+    },
+    "fb971f08-d058-47da-b9a1-6ae38a0645be": {
+      "type": "logo-list",
+      "blocks": {
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-0": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_23_f642e4fa-bc72-4742-a25a-b1546c2e0beb.png",
+            "text": "LOW MINIMUMS",
+            "link": "",
+            "custom_width": 90
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-1": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame.png",
+            "text": "FAST SHIPPING",
+            "link": "",
+            "custom_width": 90
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-2": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame1.png",
+            "text": "FREE SETUP NO HIDDEN CHARGES",
+            "link": "",
+            "custom_width": 80
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-3": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame2.png",
+            "text": "TRUSTED STORE",
+            "link": "",
+            "custom_width": 80
+          }
+        },
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-4": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_23_878a771c-876c-4206-b981-bdd5de866a32.png",
+            "text": "AMAZING LOW PRICES",
+            "link": "",
+            "custom_width": 90
+          }
+        }
+      },
+      "block_order": [
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-0",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-1",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-2",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-3",
+        "template--14209713274976__fb971f08-d058-47da-b9a1-6ae38a0645be-1666794971df5f1d35-4"
+      ],
+      "settings": {
+        "remove_space": true,
+        "full_width_section": true,
+        "title": "",
+        "heading_centered": false,
+        "header_divider": false,
+        "divider": false,
+        "logo_align_auto": true,
+        "logo_custom_width": true,
+        "column_count": "6-3",
+        "bg_color": "#8bc345",
+        "text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form",
+    "request_pricing_AAFRNR",
+    "loyalty_banner_J6PphE",
+    "fb971f08-d058-47da-b9a1-6ae38a0645be"
+  ]
+}

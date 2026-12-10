@@ -1,0 +1,47 @@
+{% comment %} This is examples "How to load various objects in the preload mode" {% endcomment %}
+{% comment %}
+<link rel="preload" as="image" href="hero-image.jpg">
+<link rel="preload" href="{{ '' | asset_url }}" as="style">
+<link rel="preload" href="{{ '' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '' | asset_url }}" as="script">
+<link rel="preload" href="https://fonts.googleapis.com/css?family=Roboto&display=swap" as="style">
+<link rel="preload" href="https://use.typekit.net/urw2bvy.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+{% endcomment %}
+
+<!-- preload_image_lcp -->
+{%- if template contains 'collection' -%}
+  {%- assign banner_img = collection.metafields.my_fields.banner -%}
+  {%- assign banner_mobile_img = collection.metafields.my_fields.banner_mobile -%}
+  
+  {%- comment -%}
+  {%- if banner_mobile_img != blank -%}
+    <link rel="preload" as="image" href="{{ banner_mobile_img | image_url: width: 750 }}" 
+      imagesrcset="{{ banner_mobile_img | image_url: width: 375 }} 375w, {{ banner_mobile_img | image_url: width: 550 }} 550w, {{ banner_mobile_img | image_url: width: 750 }} 750w" 
+      imagesizes="(max-width: 768px) 100vw, 50vw" media="(max-width: 768px)" fetchpriority="high">
+  {%- elsif banner_img == blank and collection.products.first.featured_media.preview_image != blank -%}
+    {%- assign first_prod_img = collection.products.first.featured_media.preview_image -%}
+    <link rel="preload" as="image" href="{{ first_prod_img | image_url: width: 540 }}" 
+      imagesrcset="{{ first_prod_img | image_url: width: 360 }} 360w, {{ first_prod_img | image_url: width: 540 }} 540w, {{ first_prod_img | image_url: width: 720 }} 720w" 
+      imagesizes="(max-width: 768px) 50vw, 300px" media="(max-width: 768px)" fetchpriority="high">
+  {%- endif -%}
+  {%- endcomment -%}
+
+  {%- if banner_img != blank -%}
+    <link rel="preload" as="image" href="{{ banner_img | image_url: width: 1400 }}" 
+      imagesrcset="{{ banner_img | image_url: width: 600 }} 600w, {{ banner_img | image_url: width: 800 }} 800w, {{ banner_img | image_url: width: 1100 }} 1100w, {{ banner_img | image_url: width: 1400 }} 1400w, {{ banner_img | image_url: width: 1600 }} 1600w, {{ banner_img | image_url: width: 1920 }} 1920w, {{ banner_img | image_url: width: 2500 }} 2500w" 
+      imagesizes="(min-width: 769px) 100vw, 100vw" media="(min-width: 769px)" fetchpriority="high">
+  {%- elsif banner_img == blank and collection.products.first.featured_media.preview_image != blank -%}
+    {%- assign first_prod_img = collection.products.first.featured_media.preview_image -%}
+    <link rel="preload" as="image" href="{{ first_prod_img | image_url: width: 540 }}" 
+      imagesrcset="{{ first_prod_img | image_url: width: 360 }} 360w, {{ first_prod_img | image_url: width: 540 }} 540w, {{ first_prod_img | image_url: width: 720 }} 720w" 
+      imagesizes="(min-width: 1200px) 300px, 25vw" media="(min-width: 769px)">
+  {%- endif -%}
+{%- elsif template contains 'product' -%}
+  {%- assign first_image = product.featured_media.preview_image -%}
+  {%- if first_image != blank -%}
+    <link rel="preload" as="image" href="{{ first_image | image_url: width: 900 }}"
+      imagesrcset="{{ first_image | image_url: width: 360 }} 360w, {{ first_image | image_url: width: 540 }} 540w, {{ first_image | image_url: width: 720 }} 720w, {{ first_image | image_url: width: 900 }} 900w, {{ first_image | image_url: width: 1080 }} 1080w, {{ first_image | image_url: width: 1200 }} 1200w, {{ first_image | image_url: width: 1500 }} 1500w, {{ first_image | image_url: width: 1800 }} 1800w, {{ first_image | image_url: width: 2000 }} 2000w"
+      imagesizes="(min-width: 1600px) 820px, (min-width: 769px) 55vw, 100vw"
+      fetchpriority="high">
+  {%- endif -%}
+{%- endif -%}

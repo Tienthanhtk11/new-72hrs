@@ -1,0 +1,215 @@
+{%- liquid
+
+    assign productTemplateSuffix = product.template_suffix
+    assign useProductSubscriptionUi = false
+    if product.template_suffix == 'product-subscription'
+        assign useProductSubscriptionUi = true
+    endif
+
+    if product.metafields.custom.choose_button.value != blank
+        assign getMetaObjectValue = product.metafields.custom.choose_button.value
+
+        assign button_title_1 = getMetaObjectValue.button_title_1
+        assign button_image_1 = getMetaObjectValue.button_image_1
+        assign product_1 = getMetaObjectValue.product_1.value.url
+        assign currentProductHandle = product.handle
+
+        assign button_title_2 = getMetaObjectValue.button_title_2
+        assign button_image_2 = getMetaObjectValue.button_image_2
+        assign product_2 = getMetaObjectValue.product_2.value.url
+
+        assign button_title_3 = getMetaObjectValue.button_title_3
+        assign button_image_3 = getMetaObjectValue.button_image_3
+        assign product_3 = getMetaObjectValue.product_3.value.url
+
+        assign product_1_Handle = product_1 | handleize | replace: "products-", ""
+        assign product_2_Handle = product_2 | handleize | replace: "products-", ""
+        assign product_2_Handle = product_2 | handleize | replace: "products-", ""
+    endif
+
+    if product.metafields.custom.multiple_choice_button.value != blank
+        assign getMultipleMetaObjectValue = product.metafields.custom.multiple_choice_button.value
+        assign currentProductWord = product.title | split: " (" | last | remove: ")"
+        assign currentProductHandle = product.handle
+
+        assign hasPrimaryMultipleChoiceItems = false
+        assign hasSecondaryMultipleChoiceItems = false
+
+        for i in (1..5)
+            assign primaryButtonTitleKey = 'button_title_' | append: i
+            assign primaryProductKey = 'product_' | append: i
+            if getMultipleMetaObjectValue[primaryProductKey] != blank or getMultipleMetaObjectValue[primaryButtonTitleKey] != blank
+                assign hasPrimaryMultipleChoiceItems = true
+            endif
+
+            assign secondaryButtonTitleKey = '2nd_button_title_' | append: i
+            assign secondaryButtonImageKey = '2nd_button_image_' | append: i
+            assign secondaryButtonProductKey = '2nd_button_product_' | append: i
+            assign secondaryProductTitleKey = '2nd_product_title_' | append: i
+            assign secondaryProductImageKey = '2nd_product_image_' | append: i
+            assign secondaryProductProductKey = '2nd_product_' | append: i
+            assign plainProductTitleKey = 'product_title_' | append: i
+            assign plainProductImageKey = 'product_image_' | append: i
+            assign plainProductProductKey = 'product_' | append: i
+            assign secondaryButtonTitleValue = getMultipleMetaObjectValue[secondaryButtonTitleKey] | default: getMultipleMetaObjectValue[secondaryProductTitleKey] | default: getMultipleMetaObjectValue[plainProductTitleKey]
+            assign secondaryButtonImageValue = getMultipleMetaObjectValue[secondaryButtonImageKey] | default: getMultipleMetaObjectValue[secondaryProductImageKey] | default: getMultipleMetaObjectValue[plainProductImageKey]
+            assign secondaryButtonProductValue = getMultipleMetaObjectValue[secondaryButtonProductKey].value | default: getMultipleMetaObjectValue[secondaryProductProductKey].value | default: getMultipleMetaObjectValue[plainProductProductKey].value
+            if secondaryButtonTitleValue != blank or secondaryButtonProductValue != blank or secondaryButtonImageValue != blank
+                assign hasSecondaryMultipleChoiceItems = true
+            endif
+        endfor
+
+        assign secondaryMultipleChoiceTitle = getMultipleMetaObjectValue.title_2
+        if useProductSubscriptionUi and secondaryMultipleChoiceTitle == blank and hasPrimaryMultipleChoiceItems == false
+            assign secondaryMultipleChoiceTitle = getMultipleMetaObjectValue.title_1
+        endif
+
+        assign showPrimaryMultipleChoice = true
+        assign showSecondaryMultipleChoice = true
+        if useProductSubscriptionUi
+            assign showPrimaryMultipleChoice = hasPrimaryMultipleChoiceItems
+            assign showSecondaryMultipleChoice = hasSecondaryMultipleChoiceItems
+        endif
+    endif
+-%}
+{%- if getMetaObjectValue != blank -%}
+    <div class="varqbtemplate" style="margin-top: 15px">
+        {%- if getMetaObjectValue.title != blank -%}
+            <div class="secnttl">{{ getMetaObjectValue.title }}</div>
+        {%- endif -%}
+
+        <div class="secncontent">
+            <div class="swatch_options swatch clearfix kitcol  tttttttt">
+                {% for i in (1..5) %}
+                    {% assign button_title_key = 'button_title_' | append: i %}
+                    {% assign button_image_key = 'button_image_' | append: i %}
+                    {% assign product_key = 'product_' | append: i %}
+                    {% assign button_product = getMetaObjectValue[product_key].value %}
+
+                    {%- if getMetaObjectValue[button_title_key] != blank or button_product != blank -%}
+                        {% if button_product.url != blank and currentProductHandle != button_product.handle %}
+                            <a href="{{ button_product.url }}">
+                        {% endif %}
+
+                        <div class=" swatch-element {% unless currentProductHandle != button_product.handle %}available{% endunless %}">
+                            <label class="bkpkred bg-covered  newvarswatch {% unless currentProductHandle != button_product.handle %}selected{% endunless %}" style="background-image: url({{ getMetaObjectValue[button_image_key] | img_url: 'small' }}); background-repeat: no-repeat">
+                                <div>
+                                    <p>{{ getMetaObjectValue[button_title_key] }}</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        {% if button_product.url != blank and currentProductHandle != button_product.handle %}
+                            </a>
+                        {% endif %}
+                    {%- endif -%}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{%- endif -%}
+
+{%- if getMultipleMetaObjectValue != blank and showPrimaryMultipleChoice -%}
+    <div class="varqbtemplate size-three-column color-three-columns" style="margin-top: 15px">
+        {%- if getMultipleMetaObjectValue.title_1 != blank -%}
+            <div class="secnttl">{{ getMultipleMetaObjectValue.title_1 }}</div>
+        {%- endif -%}
+        {% comment %}        {% endcomment %}
+        <div class="secncontent">
+            <div class="swatch_options swatch clearfix kitcol uuuuu">
+                {% for i in (1..5) %}
+                    {% assign button_title = 'button_title_' | append: i %}
+                    {% assign product = 'product_' | append: i %}
+
+                    {% assign takeLastWord = getMultipleMetaObjectValue[product].value.title | split: " (" | last | remove: ")" %}
+                    {%- if getMultipleMetaObjectValue[product] != blank or getMultipleMetaObjectValue[button_title] != blank -%}
+
+                        <div class="swatch-element {% unless currentProductWord != takeLastWord %}available{% endunless %}">
+                            <a href="{{ getMultipleMetaObjectValue[product].value.url }}"></a>
+
+                            <label class="bkpkred bg-covered  newvarswatch {% unless currentProductWord != takeLastWord %}selected{% endunless %}" style="background-image: url({{ button_image_1 | img_url:
+                            'small' }}); background-repeat: no-repeat">
+                                <div>
+                                    <p>{{ getMultipleMetaObjectValue[button_title]  }}</p>
+                                </div>
+                            </label>
+                        </div>
+
+                    {%- endif -%}
+
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+{%- endif -%}
+
+{%- if getMultipleMetaObjectValue != blank and showSecondaryMultipleChoice -%}
+    <div class="varqbtemplate color-three-columns{% if template.suffix == 'product-subscription' %} product-subscription-size-options{% endif %}" style="margin-top: 15px">
+        {%- if secondaryMultipleChoiceTitle != blank -%}
+            <div class="secnttl">{{ secondaryMultipleChoiceTitle }}</div>
+        {%- endif -%}
+        <div class="secncontent">
+            <div class="swatch_options swatch clearfix kitcol nnnnnnn multiple-choice-size-grid{% if template.suffix == 'product-subscription' %} product-subscription-size-options__grid{% endif %}">
+                {% for j in (1..5) %}
+                    {% assign button_title2 = '2nd_button_title_' | append: j %}
+                    {% assign button_image2 = '2nd_button_image_' | append: j %}
+                    {% assign button_product2 = '2nd_button_product_' | append: j %}
+                    {% assign product_title2 = '2nd_product_title_' | append: j %}
+                    {% assign product_image2 = '2nd_product_image_' | append: j %}
+                    {% assign product_product2 = '2nd_product_' | append: j %}
+                    {% assign plain_product_title2 = 'product_title_' | append: j %}
+                    {% assign plain_product_image2 = 'product_image_' | append: j %}
+                    {% assign plain_product_product2 = 'product_' | append: j %}
+                    {% assign button_title2_value = getMultipleMetaObjectValue[button_title2] | default: getMultipleMetaObjectValue[product_title2] | default: getMultipleMetaObjectValue[plain_product_title2] %}
+                    {% assign button_image2_value = getMultipleMetaObjectValue[button_image2] | default: getMultipleMetaObjectValue[product_image2] | default: getMultipleMetaObjectValue[plain_product_image2] %}
+                    {% assign button_product2_value = getMultipleMetaObjectValue[button_product2].value | default: getMultipleMetaObjectValue[product_product2].value | default: getMultipleMetaObjectValue[plain_product_product2].value %}
+                    {%- if button_title2_value != blank or button_product2_value != blank or button_image2_value != blank -%}
+
+
+                        <div class=" swatch-element {% unless currentProductHandle != button_product2_value.handle %}available{% endunless %}">
+                            <a href="{{ button_product2_value.url }}"></a>
+
+
+                            <label class="bkpkred bg-covered  newvarswatch {% unless currentProductHandle != button_product2_value.handle %}selected{% endunless %}" style="background-image: url({{ button_image2_value | img_url: 'small' }}); background-repeat: no-repeat">
+                                <div>
+                                    {%- if productTemplateSuffix == 'trio-mylar' -%}
+                                        {%- assign sizeLabelWords = button_title2_value | split: ' ' -%}
+                                        {%- assign sizeLabelName = '' -%}
+                                        {%- assign sizeLabelDimensions = '' -%}
+                                        {%- assign sizeLabelHasDimensions = false -%}
+                                        {%- for sizeLabelWord in sizeLabelWords -%}
+                                            {%- if sizeLabelWord contains '"' -%}
+                                                {%- assign sizeLabelHasDimensions = true -%}
+                                            {%- endif -%}
+                                            {%- if sizeLabelHasDimensions -%}
+                                                {%- assign sizeLabelDimensions = sizeLabelDimensions | append: ' ' | append: sizeLabelWord -%}
+                                            {%- else -%}
+                                                {%- assign sizeLabelName = sizeLabelName | append: ' ' | append: sizeLabelWord -%}
+                                            {%- endif -%}
+                                        {%- endfor -%}
+                                        {%- assign sizeLabelName = sizeLabelName | strip -%}
+                                        {%- assign sizeLabelDimensions = sizeLabelDimensions | strip -%}
+                                        {%- if sizeLabelDimensions != blank -%}
+                                            <p class="mylar-size-option-label">
+                                                <span class="mylar-size-option-label__name">{{ sizeLabelName }}</span>
+                                                <span class="mylar-size-option-label__dimensions">{{ sizeLabelDimensions }}</span>
+                                            </p>
+                                        {%- else -%}
+                                            <p>{{ button_title2_value }}</p>
+                                        {%- endif -%}
+                                    {%- else -%}
+                                        <p>{{ button_title2_value }}</p>
+                                    {%- endif -%}
+                                </div>
+                            </label>
+                        </div>
+
+                    {%- endif -%}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+{%- endif -%}

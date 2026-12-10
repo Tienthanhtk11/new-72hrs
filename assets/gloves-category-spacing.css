@@ -1,0 +1,10 @@
+/* Gloves collection category cards: match water/food spacing under top menu
+   Water: main-content 56px + category list padding-top 40px */
+@media screen and (min-width: 769px) {
+  body.template-collection-gloves-generic .collection-gloves-category-bar,
+  body.template-collection-gloves .collection-gloves-category-bar,
+  body[class*="template-collection-gloves"] .collection-gloves-category-bar,
+  .collection-gloves-category-bar {
+    padding-top: 40px !important;
+  }
+}

@@ -1,0 +1,44 @@
+{% doc %}
+  Shows published guides for the current English-language collection.
+  @param {collection} collection - The current collection.
+  @param {string} section_id - The containing section identifier.
+{% enddoc %}
+{%- if request.locale.iso_code == 'en' -%}
+  {%- liquid
+    assign guide_keys = ''
+    case collection.handle
+      when 'gloves'
+        assign guide_keys = 'nitrile-vs-latex-vs-vinyl-gloves-comparison-guide|nitrile-glove-size-chart-fit-guide-canada|itrile-glove-thickness-guide-3-4-6-mil'
+      when 'black-nitrile-gloves'
+        assign guide_keys = 'black-nitrile-gloves-guide-canada|nitrile-glove-size-chart-fit-guide-canada'
+      when 'food-service-gloves'
+        assign guide_keys = 'best-food-prep-gloves-canada-guide|when-to-change-gloves-food-preparation'
+      when 'first-aid-kits'
+        assign guide_keys = 'workplace-first-aid-kit-placement|buying-first-aid-kits-multiple-locations'
+      when 'emergency-kit'
+        assign guide_keys = 'apartment-power-outage-kit|winter-emergency-kit-checklist-canada|winter-power-outage-guide-canada'
+      when 'emergency-food-packages'
+        assign guide_keys = 'why-people-stockpiling-emergency-supplies|30-day-emergency-food-supply'
+    endcase
+    assign guide_handles = guide_keys | split: '|'
+    assign now_epoch = 'now' | date: '%s' | plus: 0
+  -%}
+  {%- capture guide_links -%}
+    {%- for guide_handle in guide_handles -%}
+      {%- assign guide_key = '72hours-blog/' | append: guide_handle -%}
+      {%- assign guide_article = articles[guide_key] -%}
+      {%- if guide_article != blank -%}
+        {%- assign published_epoch = guide_article.published_at | date: '%s' | plus: 0 -%}
+        {%- if published_epoch <= now_epoch -%}
+          <li><a href="{{ guide_article.url }}">{{ guide_article.title | escape }}</a></li>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if guide_links != blank -%}
+    <aside class="page-width" aria-labelledby="SeoGuides-{{ section_id }}" style="margin-top:32px;margin-bottom:32px">
+      <h2 id="SeoGuides-{{ section_id }}">{{ 'sections.seo_related_guides.title' | t }}</h2>
+      <div class="rte"><ul>{{ guide_links }}</ul></div>
+    </aside>
+  {%- endif -%}
+{%- endif -%}

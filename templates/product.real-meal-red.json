@@ -1,0 +1,1129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "okendo_star_rating_8pBqiV": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "additional_discount_text_gn63Ag": {
+          "type": "additional_discount_text",
+          "settings": {}
+        },
+        "8c835de3-86cf-4675-89df-516ed772cc01": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"metafield--description\">\n{{ product.metafields.my_fields.key_features }}\n</div>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "6a2e18f5-67ea-4b28-a343-b57460c7f430": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "4ffa2073-f976-4f34-8e36-8e9a31ca2d33": {
+          "type": "earn_point",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": false
+          }
+        },
+        "icon_text_WDc8P9": {
+          "type": "icon_text",
+          "settings": {
+            "icon_1": "package",
+            "richtext_1": "<h4>1-YEAR <br/>WARRANTY</h4><p>on defects<br/><a href=\"/pages/warranty\" title=\"Warranty\"><strong>warranty policy</strong></a></p>",
+            "icon_2": "gift",
+            "richtext_2": "<h4>FREE SHIPPING</h4><h4></h4><p>on orders <br/>over <strong>$99.99</strong></p>",
+            "icon_3": "shield",
+            "richtext_3": "<h4>14 DAY<br/>RETURNS<br/><a href=\"/pages/privacy-policy\" title=\"Privacy Policy\"><strong>view policy</strong></a></h4>"
+          }
+        },
+        "key_features_4PTWLR": {
+          "type": "keyFeatures",
+          "settings": {}
+        },
+        "social_icons_RCREgK": {
+          "type": "social_icons",
+          "settings": {
+            "heading": "Follow Us On",
+            "heading_uppercase": true,
+            "icon_fallback": true
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_8pBqiV",
+        "price",
+        "additional_discount_text_gn63Ag",
+        "8c835de3-86cf-4675-89df-516ed772cc01",
+        "variant_picker",
+        "6a2e18f5-67ea-4b28-a343-b57460c7f430",
+        "4ffa2073-f976-4f34-8e36-8e9a31ca2d33",
+        "buy_buttons",
+        "icon_text_WDc8P9",
+        "key_features_4PTWLR",
+        "social_icons_RCREgK"
+      ],
+      "settings": {
+        "sku_enable": true,
+        "image_position": "left",
+        "image_container_size": "large",
+        "product_image_size": "square",
+        "product_zoom_enable": true,
+        "thumbnail_position": "beside",
+        "thumbnail_height": "flexible",
+        "thumbnail_arrows": false,
+        "mobile_layout": "partial",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "frequently-bought": {
+      "type": "product-frequently-bought",
+      "settings": {
+        "product_recommendations_heading": "BUY IT WITH"
+      }
+    },
+    "floating-cart": {
+      "type": "floating-add-to-cart",
+      "blocks": {
+        "scroll_to_button_bhUgrL": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Overview",
+            "scroll_target": "",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_kda43b": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "What's Included",
+            "scroll_target": "included",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_iNRfJy": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Specifications",
+            "scroll_target": "Specifications",
+            "scroll_review_target": false
+          }
+        },
+        "scroll_to_button_He8ghn": {
+          "type": "scroll_to_button",
+          "settings": {
+            "title": "Reviews & Questions",
+            "scroll_target": "reviews-widget",
+            "scroll_review_target": true
+          }
+        }
+      },
+      "block_order": [
+        "scroll_to_button_bhUgrL",
+        "scroll_to_button_kda43b",
+        "scroll_to_button_iNRfJy",
+        "scroll_to_button_He8ghn"
+      ],
+      "settings": {}
+    },
+    "video_with_text_g6cyFE": {
+      "type": "video-with-text",
+      "blocks": {
+        "subheading_dWHwbF": {
+          "type": "subheading",
+          "settings": {
+            "heading": "<p>Perfect for Outdoor<br/>Adventures or Emergencies</p>",
+            "color": "#d73630",
+            "secondery_font": false
+          }
+        },
+        "content_XgeL7w": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": false,
+            "content": "<p>Perfect for outdoor adventures or emergencies, the Real Meal Emergency Survival Kit contains a comprehensive supply of 30-year shelf life gourmet freeze-dried food from Mountain House along with up to 5-year shelf life water rations. Use the 72HRS Piezo Ignition Cooking Stove's powerful flame to prepare hearty gourmet meals in a flash.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_dWHwbF",
+        "content_XgeL7w"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "poster": "shopify://shop_images/backpack_timelaps_2-11_1.jpg",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "video_first",
+        "center_align_row": true,
+        "layout_mobile": false
+      }
+    },
+    "poster_img_TCWbUG": {
+      "type": "poster-img",
+      "settings": {
+        "scroll_id": "",
+        "fullWidth": false,
+        "align_content": "center",
+        "heading": "",
+        "color_heading": "#d73630",
+        "color_bg": "#fff",
+        "image": "shopify://shop_images/32b2ff03-e2bf-47f5-9c4b-c8b394b571a0.jpg"
+      }
+    },
+    "tt_icon_text_columns_UHHFr4": {
+      "type": "tt-icon-text-columns",
+      "blocks": {
+        "column_CAfiJH": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_17_ea5be6f3-1686-42ce-ada7-1bebffa253a0.png",
+            "heading": "DELICIOUS",
+            "content": "<p>Taste fresh as if you just made it</p>"
+          }
+        },
+        "column_AmaBdc": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_18.png",
+            "heading": "NUTRITIOUS",
+            "content": "<p>Freeze dried process vitamins and enzymes in food</p>"
+          }
+        },
+        "column_xm4KbA": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_19_355ae620-ce6b-4808-83e8.png",
+            "heading": "EASY TO PREPARE",
+            "content": "<p>Rehydrates even in cold water</p>"
+          }
+        },
+        "column_VakMgy": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_20_f64f0135-4032-46b0-93ee.png",
+            "heading": "CONVENIENT",
+            "content": "<p>When you are done dispose of the pouch</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_CAfiJH",
+        "column_AmaBdc",
+        "column_xm4KbA",
+        "column_VakMgy"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "columns_desktop": 4,
+        "color_bg": "#ffffff",
+        "color_text": "#000000"
+      }
+    },
+    "video_with_text_QrNjcq": {
+      "type": "video-with-text",
+      "blocks": {
+        "subheading_grHWWL": {
+          "type": "subheading",
+          "settings": {
+            "heading": "<p>Ready for Any Emergency, Anytime, Anywhere</p>",
+            "color": "#d73630",
+            "secondery_font": false
+          }
+        },
+        "content_AV6yQi": {
+          "type": "content",
+          "settings": {
+            "enlarge_content": false,
+            "enlarge_bold_content": false,
+            "content": "<p>Prepare yourself for any emergency with Search and Rescue supplies such as a safety whistle to call for help, N95 dust masks to protect your face from dust, and a handy multi-function army containing seven stainless steel tools, and more. Exclusive to the Real Meal Emergency Survival Kit is the Crusader One NOAA weather band radio with several more features.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_grHWWL",
+        "content_AV6yQi"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "poster": "shopify://shop_images/DSC04049_1.jpg",
+        "small_poster": false,
+        "enable_poster": true,
+        "layout_desktop": "video_first",
+        "center_align_row": true,
+        "layout_mobile": false
+      }
+    },
+    "video_text_columns_LYW9Dt": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_9aEBpj": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/Deluxe_Red_A__4a_mobile_1.jpg",
+            "heading": "Set Up Shelter and Stay Warm",
+            "content": "<p>Quickly set up the tube tent and use the poncho and blanket to stay dry and warm. These items ensure immediate protection from harsh weather conditions.</p>"
+          }
+        },
+        "column_BB4wEc": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/banner1_1.jpg",
+            "heading": "Stay Informed and Nourished",
+            "content": "<p>Turn on the NOAA radio for updates. Use the flashlight for visibility. Prepare easy, nutritious meals with provided water. Stay updated, see clearly, and maintain your energy with minimal effort.</p>"
+          }
+        },
+        "column_macmcB": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/treat_injuries_and_connect_1.jpg",
+            "heading": "Treat Injuries and Connect",
+            "content": "<p>Treat injuries with the 108-piece first aid kit. Use the power bank to keep your devices charged and stay connected. Ensure quick medical attention and maintain vital communication.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_9aEBpj",
+        "column_BB4wEc",
+        "column_macmcB"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": false,
+        "tab_class": "",
+        "tab_arrow": false,
+        "heading": "",
+        "subheading": "<h2>Feel Ready and Secure the Moment You Open Your Kit</h2><h4><em><strong>Confidently Face Any Emergency with Our All-In-One Solution</strong></em></h4>",
+        "secondery_font": false,
+        "note": "",
+        "columns_desktop": 3,
+        "enable_poster": true,
+        "enable_index": true,
+        "columns_mobile": "1",
+        "color_bg": "rgba(211, 35, 42, 0.1)"
+      }
+    },
+    "product_meta_description_8WGkVi": {
+      "type": "product-meta-description",
+      "settings": {
+        "scroll_id": "What's Included"
+      }
+    },
+    "poster_img_7ad89p": {
+      "type": "poster-img",
+      "settings": {
+        "scroll_id": "Specifications",
+        "fullWidth": false,
+        "align_content": "center",
+        "heading": "",
+        "color_heading": "#d73630",
+        "color_bg": "#fff",
+        "image": "shopify://shop_images/image_46.png"
+      }
+    },
+    "tt_icon_text_columns_N36hp9": {
+      "type": "tt-icon-text-columns",
+      "blocks": {
+        "column_d3NP3f": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_20_787500e2-ef6f-454b-97a3.png",
+            "heading": "PREPARE MEALS EASILY",
+            "content": "<p>Mountain House food offers nutrient-rich meals that taste like real food, last for 30 years and are easy to prepare with included heating elements and water.</p>"
+          }
+        },
+        "column_A6DEh3": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_21.png",
+            "heading": "PORTABLE AND RELIABLE",
+            "content": "<p>The durable, water-resistant backpack has cushioned backing for comfort and built-in Molle straps for easy customization and expansion.</p>"
+          }
+        },
+        "column_jUhTMD": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/Group_22.png",
+            "heading": "STAY INFORMED",
+            "content": "<p>The NOAA AM/FM radio provides critical updates during emergencies. The LED flashlight offers bright light with an emergency siren.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_d3NP3f",
+        "column_A6DEh3",
+        "column_jUhTMD"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "columns_desktop": 3,
+        "color_bg": "#ffffff",
+        "color_text": "#000000"
+      }
+    },
+    "video_text_columns_NctYGy": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_WykcPG": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/10L_water_1_1.jpg",
+            "heading": "10 Liter Water Capacity",
+            "content": "<p><strong>Ample Storage:</strong> This container holds up to 10 litres of water, providing essential hydration for emergencies, camping, or daily use.</p>"
+          }
+        },
+        "column_jCJNkh": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/10L_water_2_1.jpg",
+            "heading": "Aquatabs for Water Purification",
+            "content": "<p><strong>Safe Drinking Water Anywhere:</strong> Purify water from streams or other sources with the included Aquatabs. Simply add the tablet to your water, and within minutes, you’ll have clean, drinkable water that’s safe to store.</p>"
+          }
+        },
+        "column_RHpEAc": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/10L_water_3_1.jpg",
+            "heading": "Compact and Foldable Design",
+            "content": "<p><strong>Space-Saving and Portable:</strong> The container folds down flat when not in use, making it easy to pack and store in your emergency kit, backpack, or vehicle.</p>"
+          }
+        },
+        "column_TLEini": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/10L_water_4_1.jpg",
+            "heading": "Durable, Food-Grade Material",
+            "content": "<p><strong>Safe and Reusable:</strong> Made from BPA-free, food-grade plastic, this container ensures your water remains safe for drinking. It’s durable enough for repeated use in various conditions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_WykcPG",
+        "column_jCJNkh",
+        "column_RHpEAc",
+        "column_TLEini"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": false,
+        "tab_class": "",
+        "tab_arrow": false,
+        "heading": "<strong>Store and Purify Water On-the-Go</strong>",
+        "subheading": "<p><strong>Portable 10-Litre Water Container with Aquatabs for Safe Drinking Water</strong></p>",
+        "secondery_font": false,
+        "note": "",
+        "columns_desktop": 4,
+        "enable_poster": true,
+        "enable_index": false,
+        "columns_mobile": "1",
+        "color_bg": "rgba(35, 100, 211, 0.1)"
+      }
+    },
+    "video_with_text_TfYVxB": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_FNE6Qh": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Crusader One NOAA Weather Radio</p>",
+            "secondery_font": false
+          }
+        },
+        "icon_with_text_PjBHCQ": {
+          "type": "icon_with_text",
+          "settings": {
+            "heading": "",
+            "subheading": "",
+            "content": "<h4><strong>NOAA Weather Band and Alert System</strong></h4><p><strong>Always Informed:</strong> Tune into the latest weather alerts and emergency broadcasts with the built-in NOAA Weather Band. Stay ahead of storms and disasters with up-to-the-minute updates.</p>"
+          }
+        },
+        "icon_with_text_JmVHB9": {
+          "type": "icon_with_text",
+          "settings": {
+            "heading": "",
+            "subheading": "",
+            "content": "<h4><strong>Multiple Power Sources for Reliability</strong></h4><p><strong>Never Run Out of Power:</strong> Equipped with a <em><strong>hand crank</strong></em>, <em><strong>solar panel</strong></em>, and <em><strong>rechargeable battery</strong></em>, this radio ensures you’re never left in the dark. It’s ready to go no matter the situation.</p>"
+          }
+        },
+        "icon_with_text_q7kBRU": {
+          "type": "icon_with_text",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "subheading": "",
+            "content": "<h4><strong>Built-In Flashlight and Reading Lamp</strong></h4><p><strong>Illuminate Your Path:</strong> The bright LED flashlight and adjustable reading lamp are perfect for navigating in the dark or reading maps and instructions during an emergency.</p>"
+          }
+        },
+        "icon_with_text_MYYciz": {
+          "type": "icon_with_text",
+          "settings": {
+            "heading": "",
+            "subheading": "",
+            "content": "<h4><strong>SOS Alarm and Phone Charger</strong></h4><p><strong>Signal for Help:</strong> The loud SOS alarm grabs attention when you need it most. Plus, the built-in USB port allows you to charge your phone, keeping you connected to the outside world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_FNE6Qh",
+        "icon_with_text_PjBHCQ",
+        "icon_with_text_JmVHB9",
+        "icon_with_text_q7kBRU",
+        "icon_with_text_MYYciz"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "video": "shopify://files/videos/1 Person 72HRS Real Meal Emergency Survival Kit – 72Hours.com.mp4",
+        "small_poster": true,
+        "enable_poster": false,
+        "layout_desktop": "text_first",
+        "center_align_row": true,
+        "layout_mobile": false
+      }
+    },
+    "video_text_columns_LFc6Fa": {
+      "type": "video-text--columns",
+      "blocks": {
+        "column_wiNaYM": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/Piezo_and_Jetboil.jpg",
+            "heading": "Ultra-Compact",
+            "content": "<p>Designed for ultimate portability. It folds down to fit easily into your emergency kit, making it the perfect companion for on-the-go readiness without adding unnecessary bulk.</p>"
+          }
+        },
+        "column_Rkx3Rh": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/Piezo_Boiling_water.jpg",
+            "heading": "Easy Ignition",
+            "content": "<p>With its built-in Piezo ignition, this stove lights up with just the push of a button—no need for matches or lighters. This quick and easy ignition system ensures you can start cooking immediately, even in challenging conditions.</p><h3></h3>"
+          }
+        },
+        "column_yPfYbg": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/image.jpg",
+            "heading": "Efficient",
+            "content": "<p>Despite its small size, this stove delivers impressive power with adjustable flame control. Whether you need a gentle simmer or a rapid boil, it efficiently uses fuel to cook meals and boil water in minutes.</p><h3></h3>"
+          }
+        },
+        "column_ErCPDr": {
+          "type": "column",
+          "settings": {
+            "video_fill": false,
+            "poster": "shopify://shop_images/Piezo_Water_Boiling.jpg",
+            "heading": "Reliability",
+            "content": "<p>Crafted from high-quality materials, the Piezo Ignition Compact Camping Stove is built to withstand the rigors of emergency use. Its robust construction ensures consistent performance, so you can rely on it when it matters most.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_wiNaYM",
+        "column_Rkx3Rh",
+        "column_yPfYbg",
+        "column_ErCPDr"
+      ],
+      "settings": {
+        "scroll_id": "",
+        "enable_slide": false,
+        "tab_class": "",
+        "tab_arrow": false,
+        "heading": "<strong>Reliable Cooking Power in Any Situation</strong>",
+        "subheading": "<p><strong>Compact, Portable, and Ready to Ignite with Just a Push</strong></p>",
+        "secondery_font": false,
+        "note": "",
+        "columns_desktop": 4,
+        "enable_poster": true,
+        "enable_index": false,
+        "columns_mobile": "1",
+        "color_bg": "rgba(211, 138, 35, 0.1)"
+      }
+    },
+    "poster_img_LVH38C": {
+      "type": "poster-img",
+      "settings": {
+        "scroll_id": "",
+        "fullWidth": false,
+        "align_content": "center",
+        "heading": "HOW TO PREPARE",
+        "color_heading": "#d73630",
+        "color_bg": "#fff",
+        "image": "shopify://shop_images/how_to_use_1_8cdadb0a-d855-459c.png"
+      }
+    },
+    "product_meta_faq_BHeejp": {
+      "type": "product-meta-faq",
+      "settings": {}
+    },
+    "productTabs": {
+      "type": "product-sections-template",
+      "blocks": {
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523": {
+          "type": "tabslist",
+          "settings": {
+            "list": "description,reviews & questions",
+            "tlistname": "description_tabs"
+          }
+        },
+        "f96efadd-49fd-4bf2-bb6e-1996df794264": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "overview",
+            "hide_seperator": true
+          }
+        },
+        "bb580d4c-5f90-47f2-b0f7-86b28ef0cd43": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "Overview title and brief description",
+            "mftitle": "brief_title",
+            "title": "",
+            "mftext": "overview_text",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": false,
+            "enlarge_text": false
+          }
+        },
+        "7129c520-fb28-4b22-9d05-4bbeb771eca8": {
+          "type": "hero-video",
+          "settings": {
+            "full_width": false,
+            "nousetitle": "Overview Video",
+            "title": "",
+            "title_size": 70,
+            "subheading": "",
+            "link_text": "",
+            "link": "",
+            "text_align": "vertical-center horizontal-center",
+            "mfvideo": "overview_video",
+            "video_url": "",
+            "overlay_opacity": 0,
+            "height": 650,
+            "height_mobile": 300
+          }
+        },
+        "e6a72d08-c409-451e-9699-32de8c1f4f6e": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "overview image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "overview_image",
+            "mfname_mobile": "overview_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "7cc50566-29d2-46b1-a977-09cb7b4f46bd": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "947a13bf-3277-4994-b16c-fd6fe027ccb5": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "What's Included",
+            "hide_seperator": true
+          }
+        },
+        "ab6ab9e0-4bf1-4bce-9568-af2f4c2b836d": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": true,
+            "full_width_color": "#eeeeee",
+            "nousetitle": "Features Image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "features_image",
+            "mfname_mobile": "features_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "b2629f12-34c4-46a4-96b3-e5564eaf9f39": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "58d8394a-5a7e-4fbe-873c-2b1a6b003e33": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "Features",
+            "hide_seperator": true
+          }
+        },
+        "e1b6cd7f-e1cc-4fda-9a06-5524abbb7998": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "whats included image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "included_image",
+            "mfname_mobile": "included_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "dfb264d7-38e3-4b3f-8af5-e1183ea62bcc": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image",
+            "mfname_html": "features_imgtxt_text",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "a10e0f94-bec2-45b2-9182-c03601e6b2c8": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image1",
+            "mfname_html": "features_imgtxt_text1",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "05db53aa-97f3-4ddc-ac66-3d23a55f04c1": {
+          "type": "text-and-image",
+          "settings": {
+            "nousetitle": "Features image text",
+            "mfname_img": "features_imgtxt_image2",
+            "mfname_html": "features_imgtxt_text2",
+            "image_width": 500,
+            "subtitle": "",
+            "title": "",
+            "text": "",
+            "button_label": "Optional button",
+            "button_link": "",
+            "layout": "left",
+            "color_scheme": "none"
+          }
+        },
+        "1d86a99b-e370-43ac-ae3a-e024f3c72f8c": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": true,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "included_image_2",
+            "mfname_mobile": "included_image_2_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "271ef23e-28dc-426a-858d-257faa40f193": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "specifications text",
+            "mftitle": "",
+            "title": "",
+            "mftext": "",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": true,
+            "enlarge_text": false
+          }
+        },
+        "00d259c9-b124-4fc8-87af-e79087583dbc": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "specs image",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "specs_image",
+            "mfname_mobile": "specs_image_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "96067d0e-6b87-4923-893e-db59b64afafc": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "c665b220-306c-4808-9309-e54d05a8a0f5": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "specifications",
+            "hide_seperator": true
+          }
+        },
+        "487c42d9-87da-4662-9827-bbe83b9df802": {
+          "type": "json-table",
+          "settings": {
+            "nousetitle": "spec json",
+            "mfjson": "spec_table"
+          }
+        },
+        "17d7c623-87ef-4528-b8f7-56898903d69e": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "962a2304-f092-4a53-8638-d7bb75189f37": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "further details",
+            "hide_seperator": true
+          }
+        },
+        "94ff8eef-8a26-42b2-ba34-3874129cac9a": {
+          "type": "rich-text",
+          "settings": {
+            "nousetitle": "Additional Specifications",
+            "mftitle": "",
+            "title": "",
+            "mftext": "further_details",
+            "text": "",
+            "align_text": "center",
+            "narrow_column": false,
+            "enlarge_text": false
+          }
+        },
+        "5fd242c0-6c90-466d-95e9-6dccb0c8786b": {
+          "type": "image-hero",
+          "settings": {
+            "full_width": false,
+            "full_width_bg": false,
+            "full_width_color": "#f7f7f7",
+            "nousetitle": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "#ffffff",
+            "text_align": "vertical-bottom horizontal-left",
+            "mfname": "specs_image_2",
+            "mfname_mobile": "specs_image_2_mobile",
+            "focal_point": "center center",
+            "desktop_size": 0,
+            "mobile_size": 0
+          }
+        },
+        "f1ff98fc-4117-4499-b528-195c0a5fde6e": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "23a41089-2a09-48d6-aac0-eabd43ec844f": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "description",
+            "hide_seperator": true
+          }
+        },
+        "f5d1a798-8fbc-450e-86fc-ac5fd3774c71": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "b0220935-64cc-4a44-8784-88513c115600": {
+          "type": "prod-description",
+          "settings": {
+            "full_width": false,
+            "space_around": false,
+            "show_description_condition": "{%unless product.tags contains 'hidedescription'%}{{product.description  | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!'}}\n{%else%}\n{%endunless%}"
+          }
+        },
+        "f215441b-9ae4-4457-a946-e4c6091df9eb": {
+          "type": "seo-prod-description",
+          "settings": {
+            "seo_desc": false
+          }
+        },
+        "fc6a9479-a98c-4517-9920-c9658fbec1de": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "eff83cff-0086-43f8-bbe4-b03b8e44db72": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "FAQ",
+            "hide_seperator": true
+          }
+        },
+        "85fef535-ed67-4d91-83ac-b872f5a416e3": {
+          "type": "productFaq",
+          "settings": {}
+        },
+        "89a9ccd6-8ede-4ef7-8d26-a4de1d5ca45e": {
+          "type": "tabend",
+          "settings": {}
+        },
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd": {
+          "type": "tabstart",
+          "settings": {
+            "tabname": "reviews & questions",
+            "hide_seperator": true
+          }
+        },
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a": {
+          "type": "product-reviews",
+          "settings": {}
+        },
+        "5f144264-fe7e-4f7e-9fd2-0a2058836285": {
+          "type": "tabend",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "3b9c1d8c-0161-45b6-866e-7114fdb81523",
+        "f96efadd-49fd-4bf2-bb6e-1996df794264",
+        "bb580d4c-5f90-47f2-b0f7-86b28ef0cd43",
+        "7129c520-fb28-4b22-9d05-4bbeb771eca8",
+        "e6a72d08-c409-451e-9699-32de8c1f4f6e",
+        "7cc50566-29d2-46b1-a977-09cb7b4f46bd",
+        "947a13bf-3277-4994-b16c-fd6fe027ccb5",
+        "ab6ab9e0-4bf1-4bce-9568-af2f4c2b836d",
+        "b2629f12-34c4-46a4-96b3-e5564eaf9f39",
+        "58d8394a-5a7e-4fbe-873c-2b1a6b003e33",
+        "e1b6cd7f-e1cc-4fda-9a06-5524abbb7998",
+        "dfb264d7-38e3-4b3f-8af5-e1183ea62bcc",
+        "a10e0f94-bec2-45b2-9182-c03601e6b2c8",
+        "05db53aa-97f3-4ddc-ac66-3d23a55f04c1",
+        "1d86a99b-e370-43ac-ae3a-e024f3c72f8c",
+        "271ef23e-28dc-426a-858d-257faa40f193",
+        "00d259c9-b124-4fc8-87af-e79087583dbc",
+        "96067d0e-6b87-4923-893e-db59b64afafc",
+        "c665b220-306c-4808-9309-e54d05a8a0f5",
+        "487c42d9-87da-4662-9827-bbe83b9df802",
+        "17d7c623-87ef-4528-b8f7-56898903d69e",
+        "962a2304-f092-4a53-8638-d7bb75189f37",
+        "94ff8eef-8a26-42b2-ba34-3874129cac9a",
+        "5fd242c0-6c90-466d-95e9-6dccb0c8786b",
+        "f1ff98fc-4117-4499-b528-195c0a5fde6e",
+        "23a41089-2a09-48d6-aac0-eabd43ec844f",
+        "f5d1a798-8fbc-450e-86fc-ac5fd3774c71",
+        "b0220935-64cc-4a44-8784-88513c115600",
+        "f215441b-9ae4-4457-a946-e4c6091df9eb",
+        "fc6a9479-a98c-4517-9920-c9658fbec1de",
+        "eff83cff-0086-43f8-bbe4-b03b8e44db72",
+        "85fef535-ed67-4d91-83ac-b872f5a416e3",
+        "89a9ccd6-8ede-4ef7-8d26-a4de1d5ca45e",
+        "8ceb10d0-84ba-4ee0-a9c0-08a0e45031cd",
+        "7096753a-0427-47ad-a3b2-9c3ca4f58c7a",
+        "5f144264-fe7e-4f7e-9fd2-0a2058836285"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "1728035785afc0f7c1": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_RAEYAm": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_RAEYAm"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "medium",
+        "title_center": true,
+        "header_divider": false,
+        "full_width": false,
+        "space_around": true,
+        "disable_redeem_rewards": false
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "sub": {
+      "type": "product-full-width",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "is_tab": true
+          }
+        },
+        "tab": {
+          "type": "tab",
+          "settings": {
+            "title": "Shipping information",
+            "content": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.</p><p>Ex: Shipping and return policies, size guides, and other common questions.</p>",
+            "page": ""
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Ask a question",
+            "phone": false
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "tab",
+        "contact"
+      ],
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "more-products-vendor": {
+      "type": "more-products-vendor",
+      "disabled": true,
+      "settings": {}
+    },
+    "more-products-collection": {
+      "type": "more-products-collection",
+      "disabled": true,
+      "settings": {}
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "frequently-bought",
+    "floating-cart",
+    "video_with_text_g6cyFE",
+    "poster_img_TCWbUG",
+    "tt_icon_text_columns_UHHFr4",
+    "video_with_text_QrNjcq",
+    "video_text_columns_LYW9Dt",
+    "product_meta_description_8WGkVi",
+    "poster_img_7ad89p",
+    "tt_icon_text_columns_N36hp9",
+    "video_text_columns_NctYGy",
+    "video_with_text_TfYVxB",
+    "video_text_columns_LFc6Fa",
+    "poster_img_LVH38C",
+    "product_meta_faq_BHeejp",
+    "productTabs",
+    "1728035785afc0f7c1",
+    "recommendations",
+    "recently-viewed",
+    "sub",
+    "more-products-vendor",
+    "more-products-collection",
+    "collection-return"
+  ]
+}

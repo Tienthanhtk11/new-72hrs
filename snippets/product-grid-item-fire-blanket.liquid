@@ -1,0 +1,470 @@
+{%- liquid
+    assign on_sale = false
+    if product.compare_at_price > product.price
+        assign on_sale = true
+    endif
+
+    assign product_tags = product.tags | join: ','
+    assign has_custom_label = false
+    assign custom_labels = ''
+    if product.metafields.theme.label and product.metafields.theme.label != blank
+        assign has_custom_label = true
+        assign custom_labels = product.metafields.theme.label.value
+    elsif product_tags contains '_label_'
+        for tag in product.tags
+            if tag contains '_label_'
+                assign tag_starts_with = tag | slice: 0
+                if tag_starts_with == '_'
+                    assign has_custom_label = true
+                    assign custom_label = tag | replace: '_label_', ''
+                    assign custom_labels = custom_labels | append: custom_label | append: ','
+                endif
+            endif
+        endfor
+    endif
+    assign itemHideTag = false
+    if product.tags contains 'hideproduct'
+        assign itemHideTag = true
+    endif
+-%}
+{%- unless product.tags contains 'gift_products_hide' -%}
+    <div
+            class="grid-item {{ grid_style_mobile }} grid-product {% if product.available %}
+     product-available-js {% endif %}tt-product-grid{% if product.variants.size > 1 %} {% else %} recommendation-popup-js{% endif %}  {{ classes }}"
+            data-product-handle="{{ product.handle }}"
+            data-product-id="{{ product.id }}"
+    >
+        <div class="grid-item__content">
+            {%- liquid
+                assign fixed_aspect_ratio = false
+                unless settings.product_grid_image_size == 'natural'
+                    assign fixed_aspect_ratio = true
+                endunless
+
+                assign preview_image = product.featured_media.preview_image
+                assign img_url = preview_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.'
+            -%}
+
+            <div class="grid-item__link">
+                {%- if highlight != blank -%}
+                    <span class="highlight-text custom-highlight-text">{{ highlight }}</span>
+                {%- endif -%}
+                {% if icon != blank %}
+                    <span class="column-image--badge-custom">
+            <img alt="{{ icon.alt }}" class="lazyload" src="{{ icon | img_url: 'master' }}"/>
+          </span>
+                {% endif %}
+                <div class="grid-product__image-wrap">
+                    <div class="grid-product__tags product-status-{{ product.available }}">
+                        {%- if product.tags contains 'Approved_by' and product.available -%}
+                            <div class="approved-by-tag">
+                                <img src="https://cdn.shopify.com/s/files/1/0077/1092/files/Approved_by.jpg" style="max-width: 90px;height: auto"/>
+                            </div>
+                        {%- endif -%}
+                        {%- if product.tags contains 'Best_Seller' -%}
+                            <div class="approved-by-tag best-seller-tag comparison__item-label">best seller</div>
+                        {%- endif -%}
+                        {%- if has_custom_label -%}
+                            {%- assign labels = custom_labels | split: ',' -%}
+                            {%- for label in labels -%}
+                                <div class="grid-product__tag grid-product__tag--custom">
+                                    {{ label }}
+                                </div>
+                            {%- endfor -%}
+                        {%- endif -%}
+
+                        {%- unless product.available -%}
+                            <div class="grid-product__tag grid-product__tag--sold-out">
+                                {{ 'products.product.sold_out' | t }}
+                            </div>
+                        {%- endunless -%}
+                        {%- if on_sale and product.available -%}
+                            <div class="grid-product__tag grid-product__tag--sale">
+                <span>
+                  {{-
+                  product.compare_at_price
+                  | minus: product.price
+                  | times: 100.0
+                  | divided_by: product.compare_at_price
+                  | round
+                  -}}
+                  % OFF
+                </span>
+                            </div>
+                        {%- endif -%}
+                    </div>
+
+                    {%- if fixed_aspect_ratio -%}
+                        <div
+                                class="grid__image-ratio grid__image-ratio--{{ settings.product_grid_image_size }}"
+                        >
+                            <img
+                                    class="lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                                    data-src="{{ img_url }}"
+                                    data-widths="[160, 200, 280, 360, 540, 720, 900]"
+                                    data-aspectratio="{{ preview_image.aspect_ratio }}"
+                                    data-sizes="auto"
+                                    alt="{{ preview_image.alt | escape }}"
+                            >
+                            <noscript>
+                                <img
+                                        class="grid-product__image lazyloaded"
+                                        src="{{ preview_image | img_url: '400x' }}"
+                                        alt="{{ preview_image.alt | escape }}"
+                                >
+                            </noscript>
+                        </div>
+                    {%- else -%}
+                        {%- liquid
+                            assign ratio = 1
+                            if preview_image != blank
+                                assign ratio = preview_image.aspect_ratio
+                            endif
+                        -%}
+                        <div style="height: 0; padding-bottom: {{ 100 | divided_by: ratio }}%;">
+                            <img
+                                    class="grid-product__image lazyload"
+                                    data-src="{{ img_url }}"
+                                    data-widths="[360, 540, 720, 900, 1080]"
+                                    data-aspectratio="{{ preview_image.aspect_ratio }}"
+                                    data-sizes="auto"
+                                    alt="{{ preview_image.alt | escape }}"
+                            >
+                            <noscript>
+                                <img
+                                        class="grid-product__image lazyloaded"
+                                        src="{{ preview_image | img_url: '400x' }}"
+                                        alt="{{ preview_image.alt | escape }}"
+                                >
+                            </noscript>
+                        </div>
+                    {%- endif -%}
+
+                    {%- if settings.product_hover_image and product.media.size > 1 -%}
+                        {%- for media in product.media offset: 1 limit: 1 -%}
+                            {%- assign second_image = media.preview_image -%}
+                        {%- endfor -%}
+                        <div class="grid-product__secondary-image small--hide">
+                            {%- assign img_url = second_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                            <img
+                                    class="lazyload"
+                                    data-src="{{ img_url }}"
+                                    data-widths="[360, 540, 720, 1000]"
+                                    data-aspectratio="{{ second_image.aspect_ratio }}"
+                                    data-sizes="auto"
+                                    alt="{{ second_image.alt }}"
+                            >
+                        </div>
+                    {%- endif -%}
+
+                    {%- if settings.enable_swatches -%}
+                        {%- assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase -%}
+                        {%- for option in product.options_with_values -%}
+                            {%- liquid
+                                assign option_name = option.name | downcase
+                                assign is_color = false
+                                if option_name contains swatch_trigger
+                                    assign is_color = true
+                                elsif swatch_trigger == 'color' and option_name contains 'colour'
+                                    assign is_color = true
+                                endif
+                            -%}
+                            {%- if is_color -%}
+                                {%- assign option_index = forloop.index0 -%}
+                                {%- assign values = '' -%}
+                                {%- for variant in product.variants -%}
+                                    {%- assign value = variant.options[option_index] %}
+                                    {%- unless values contains value -%}
+                                        {%- assign values = values | join: ',' | append: ',' | append: value | split: ',' -%}
+
+                                        {%- if variant.image -%}
+                                            <div
+                                                    class="grid-product__color-image grid-product__color-image--{{ variant.id }}"
+                                            ></div>
+                                        {%- endif -%}
+                                    {%- endunless -%}
+                                {%- endfor -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                    {%- endif -%}
+                </div>
+
+                <div class="grid-item__meta grid-item__meta-fix">
+                    <div class="grid-item__meta-main">
+                        {%- if settings.enable_swatches -%}
+                            {%- liquid
+                                assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                                assign swatch_file_extension = 'png'
+                                assign color_count = 0
+                                assign max_colors_show = 4
+                                assign more_than_max = false
+                            -%}
+
+                            {%- for option in product.options_with_values -%}
+                                {%- liquid
+                                    assign option_name = option.name | downcase
+                                    assign is_color = false
+                                    if option_name contains swatch_trigger
+                                        assign is_color = true
+                                    elsif swatch_trigger == 'color' and option_name contains 'colour'
+                                        assign is_color = true
+                                    endif
+                                -%}
+                                {%- if is_color -%}
+                                    {%- assign option_index = forloop.index0 -%}
+                                    {%- assign values = '' -%}
+                                    <div class="grid-product__colors">
+                                        {%- for variant in product.variants -%}
+                                            {%- assign value = variant.options[option_index] %}
+                                            {%- unless values contains value -%}
+                                                {%- liquid
+                                                    assign values = values | join: ',' | append: ',' | append: value | split: ','
+
+                                                    assign color_file_name = value | handle | append: '.' | append: swatch_file_extension
+                                                    assign color_image = color_file_name | file_img_url: '50x50' | prepend: 'https:' | split: '?' | first
+                                                    assign color_swatch_fallback = value | split: ' ' | last | handle
+                                                    assign color_count = color_count | plus: 1
+                                                -%}
+
+                                                {%- if color_count <= max_colors_show -%}
+                                                    <span
+                                                            class="color-swatch color-swatch--small color-swatch--{{ value | handle }}{% if variant.image %} color-swatch--with-image{% endif %}"
+                                                            data-url="{{ variant.url | within: collection }}"
+                            {% if variant.image %}
+                                data-variant-id="{{ variant.id }}"
+                                data-variant-image="{{ variant.image | img_url: '400x' }}"
+                            {% endif %}
+                            style="background-color: {{ color_swatch_fallback }};{% if images[color_file_name] != blank %}  background-image: url({{ color_image }});{% endif %}"
+                                                    >
+                            <span class="visually-hidden">{{ value }}</span>
+                          </span>
+                                                {%- else -%}
+                                                    {%- assign more_than_max = true -%}
+                                                {%- endif -%}
+                                            {%- endunless -%}
+                                        {%- endfor -%}
+
+                                        {%- if more_than_max -%}
+                                            {%- assign more_colors = color_count | minus: max_colors_show -%}
+                                            <small class="color-swatch__more">+{{ more_colors }}</small>
+                                        {%- endif -%}
+                                    </div>
+                                {%- endif -%}
+                            {%- endfor -%}
+                        {%- endif -%}
+
+                        <div class="grid-product__title">{{ product.title }}</div>
+                        {%- if settings.vendor_enable -%}
+                            <div class="grid-product__vendor">{{ product.vendor }}</div>
+                        {%- endif -%}
+                    </div>
+
+                    <div class="">
+                        <div class="grid-item__meta-secondary">
+                            <div class="grid-product__price dfdfdfdf">
+                                {%- if product.price_varies -%}
+                                    <span class="grid-product__price--current">
+                    {%- render 'price-varies', price: product.price_min -%}
+                  </span>
+                                {%- else -%}
+                                    {%- if on_sale -%}
+                                        <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+                                    {%- endif -%}
+                                    <span
+                                            data-qbreaks="
+                      {%- for t in product.tags -%}{%- if t contains 'adisc' -%}{{ t }}{%- endif -%}{%-
+                                                    endfor -%}
+                    "
+                                            class="
+                      grid-product__price--current reg-price{% if on_sale %} reg-price-now{% endif
+                                            %}{% for t in
+                                                    product.tags %} {{ t }} {% if t contains 'adisc' %} rngprice{% endif %}{% endfor %}
+                    "
+                                    >
+                    {%- render 'price' with product.price -%}
+                  </span>
+                                {%- endif -%}
+                                {%- if on_sale -%}
+                                    <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+                                    <span class="grid-product__price--original sale-price-color">
+                    {%- render 'price' with product.compare_at_price -%}
+                  </span>
+
+                                    {%- if settings.product_save_amount -%}
+                                        {%- if settings.product_save_type == 'dollar' -%}
+                                            {%- capture saved_amount -%}{{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}{%- endcapture -%}
+                                        {%- else -%}
+                                            {%- capture saved_amount -%}{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%{%- endcapture -%}
+                                        {%- endif -%}
+                                        {% assign current_variant = product.selected_or_first_available_variant %}
+                                        {%- capture saved_amount2 -%}{{ current_variant.compare_at_price | minus: current_variant.price | money_without_trailing_zeros }}{%- endcapture -%}
+
+                                        <span class="grid-product__price--savings">
+                      {{ 'products.general.save_html' | t: saved_amount: saved_amount2 }} ({{ saved_amount }})
+                    </span>
+                                    {%- endif -%}
+                                {%- endif -%}
+
+                                {%- assign product_variant = product.selected_or_first_available_variant -%}
+                                {%- if product_variant.unit_price_measurement -%}
+                                    <div class="product__unit-price">
+                                        {%- capture unit_price_base_unit -%}
+                                            {%- if product_variant.unit_price_measurement -%}
+                                                {%- if product_variant.unit_price_measurement.reference_value != 1 -%}
+                                                    {{ product_variant.unit_price_measurement.reference_value }}
+                                                {%- endif -%}
+                                                {{ product_variant.unit_price_measurement.reference_unit }}
+                                            {%- endif -%}
+                                        {%- endcapture -%}
+
+                                        {{ product_variant.unit_price | money }}/{{ unit_price_base_unit }}
+                                    </div>
+                                {%- endif -%}
+                            </div>
+
+                            {%- if product.tags contains 'bmsm' -%}
+                                <div class="grid-column--note grid-column--note-fix">
+                                    <span>Buy More, Save More</span>
+                                </div>
+                            {%- endif -%}
+
+                            <div class="product-availability">
+                                {% render 'additional-discount-text', product: product %}
+                                {% render 'collection-additional-discount', product: product %}
+
+                                {%- if product.available == false -%}
+                                    <span style="color: red; font-weight: 700;">{{- 'products.product.sold_out' | t -}}</span>
+                                {%- else -%}
+                                    <span style="color: rgb(29, 183, 29); font-weight: 700;">Currently In Stock</span>
+                                {%- endif -%}
+                            </div>
+
+                            {%- if settings.enable_product_reviews -%}
+                                {% render 'okendo-reviews-product-rating-summary', product: product %}
+                            {%- endif -%}
+                        </div>
+
+                        {%- if earn_point != blank -%}
+                            <div class="earn-point-txt">
+                                <span>{{ earn_point }}</span>
+                            </div>
+                        {%- endif -%}
+
+                        {%- if free_text != blank -%}
+                            <div class="grid-column--badge free-delivery-txt">
+                                <span class="column--badge">{{ free_text }}</span>
+                            </div>
+                        {%- endif -%}
+
+                        {%- unless no_actions -%}
+                            {%- if settings.quick_add_enable or settings.quick_shop_enable -%}
+                                <div class="grid-product__actions-fix">
+                                    {%- if settings.quick_add_enable and product.available -%}
+                                        {% comment %}
+                                          Quick add feature:
+                                            - when a single variant option, product is immediately added
+                                            - when multiple variants, popup with product form appears
+                                        {% endcomment %}
+                                        {%- if product.variants.size > 1 -%}
+                                            {% comment %}<a href="{{ product.url }}" class="text-link btn--full quick-add-btn"><span class="btn btn--icon btn--full">{{ 'products.product.add_to_cart' | t }}</span></a>{% endcomment %}
+
+                                            {%- if settings.quick_shop_enable -%}
+                                                {%- if product.tags contains 'berkeypage'
+                                                or product.tags contains 'productLink'
+                                                and product.available
+                                                -%}
+                                                    <a href="{{ product.url }}" class="tt-choose-option text-link btn--full quick-add-btn">
+                                                        <span class="btn btn--icon btn--full">SELECT OPTIONS</span>
+                                                    </a>
+                                                {% else %}
+                                                    <button
+                                                            class="tt-choose-option text-link cutom_slide-btn  btn--full quick-add-btn quick-view-product__btn quick-product__btn js-modal-open-quick-modal-{{ product.id }}"
+                                                            title="{{ 'products.general.quick_shop' | t }}"
+                                                            tabindex="-1"
+                                                            data-handle="{{ product.handle }}"
+                                                    >
+                           <span class="">
+                                {%- if btnText != blank -%}
+                                    {{ btnText }}
+                                {% else %}
+                                    SELECT OPTIONS
+                                {%- endif -%}
+
+                            </span>
+                                                    </button>
+                                                {%- endif -%}
+                                            {%- endif -%}
+
+                                            {% comment %}
+                                              <button type="button" class="tt-choose-option text-link btn--full quick-add-btn js-quick-add-form js-modal-open-quick-add" title="{{ 'products.product.add_to_cart' | t }}" tabindex="-1">
+                                                <span class="btn btn--icon btn--full">choose an option</span>
+
+                                                <span class="btn btn--circle btn--icon">
+                                                  <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 64 64"><path class="cls-1" d="M32 9v46m23-23H9"/></svg>
+                                                  <span class="icon__fallback-text">{{ 'products.product.add_to_cart' | t }}</span>
+                                                </span>
+                                              </button>
+                                            {% endcomment %}
+
+                                        {%- else -%}
+                                            {% assign getCollectionUrl = product.collections | map: 'url' | last %}
+                                            <button
+                                                    data-last-collection="{{ getCollectionUrl }}"
+                                                    type="button"
+                                                    class="
+                          text-link btn--full quick-add-btn
+                          js-quick-add-btn
+                        "
+                                                    title="{{ 'products.product.add_to_cart' | t }}"
+                                                    tabindex="-1"
+                                                    data-id="{{ product.selected_or_first_available_variant.id }}"
+                                            >
+                        <span class="btn btn--icon btn--full">
+                            {%- if button_text != blank -%}
+                                {{ button_text }}
+                            {%- else -%}
+                                {{ 'products.product.add_to_cart' | t }}
+                            {%- endif -%}
+                        </span>
+                                            </button>
+                                        {%- endif -%}
+                                    {%- endif -%}
+
+                                    {% unless product.available %}
+                                        <button
+                                                type="button"
+                                                class="text-link btn btn--full quick-add-btn js-quick-add-btn soldout"
+                                                title="{{ 'products.product.sold_out' | t }}"
+                                                tabindex="-1"
+                                                data-id="{{ product.selected_or_first_available_variant.id }}"
+                                        >
+                      <span class="btn btn--icon btn--full">
+                        <span>{{ 'products.product.sold_out' | t }}</span>
+                      </span>
+                                        </button>
+                                    {% endunless %}
+                                </div>
+                            {%- endif -%}
+                        {%- endunless -%}
+                    </div>
+                </div>
+
+                {% assign collection = product.collections.last %}
+                <a href="{{ product.url | within: collection }}" class="grid_item-overlay uuu" aria-label="{{ product.title | escape }}"></a>
+            </div>
+        </div>
+
+        {% comment %} aaaaqqqq777 {% endcomment %}
+        {% if product.tags contains 'bulkdisc' or product.tags contains 'gridisc' %}
+            {% assign current_variant = product.selected_or_first_available_variant %}
+            {% comment %}
+                <div style="display: none" class="dtldisplay product__quantity-break-table" data-sku="{{ current_variant.sku }}" data-table-tags="{{ product.tags | join:", " }}">&nbsp;</div>
+            {% endcomment %}
+            {% render 'qbreaks',
+                    productTag: productTag,
+                    product: product,
+                    current_variant: product.selected_or_first_available_variant
+            %}
+        {% endif %}
+    </div>
+{%- endunless -%}

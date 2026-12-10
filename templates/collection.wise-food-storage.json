@@ -1,0 +1,417 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+    "sections": {
+        "tt-image-hero": {
+            "type": "tt-image-hero",
+            "settings": {
+                "full_width": true,
+                "title": "ReadyWise Food Storage",
+                "title_size": 52,
+                "subheading": "Explore Readywise emergency food for nutritionally balanced, high-quality meals perfect for any crisis or outdoor adventure. Shop from a wide range of delicious breakfasts, entrees, fruits, vegetables, and meats.",
+                "enable_popup": false,
+                "link": "#CollectionAjaxContent",
+                "link_text": "See All Products",
+                "link_2": "",
+                "link_text_2": "",
+                "color_accent": "#a8201b",
+                "btn_text": "#000000",
+                "text_align": "vertical-center horizontal-center",
+                "image": "shopify://shop_images/Readywise-Header.webp",
+                "image_mobile": "shopify://shop_images/Readywise-Header.webp",
+                "overlay_opacity": 0,
+                "focal_point": "center center",
+                "desktop_size": 10,
+                "mobile_size": 30
+            }
+        },
+        "171882441755c9a581": {
+            "type": "apps",
+            "disabled": true,
+            "settings": {
+                "title": "",
+                "heading_size": "medium",
+                "title_center": true,
+                "header_divider": false,
+                "full_width": true,
+                "space_around": false,
+                "disable_redeem_rewards": false
+            }
+        },
+        "16529579508b005ac5": {
+            "type": "text-columns",
+            "blocks": {
+                "1652957950c61bad10-0": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Grab_and_Go_Kits.jpg",
+                        "image_width": 310,
+                        "title": "Grab and Go Kits",
+                        "title_top": true,
+                        "text": "<p>Pre-packed meals for immediate readiness.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-grab-and-go-kits"
+                    }
+                },
+                "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Long_Term_Food_Kits.jpg",
+                        "image_width": 310,
+                        "title": "Breakfast & Entree",
+                        "title_top": true,
+                        "text": "<p>Extended shelf life meals for enduring preparedness.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-long-term-food-kits"
+                    }
+                },
+                "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Freeze_Dried_Fruits_d3bbae32-df3c-475c-81b3-93ad7c678936.jpg",
+                        "image_width": 310,
+                        "title": "Freeze Dried Fruits",
+                        "title_top": true,
+                        "text": "<p>Fresh, flavorful fruits preserved via freeze-drying.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-freeze-dried-fruits"
+                    }
+                },
+                "d57f79e3-02dc-421e-8443-f6cd6c041e6e": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Freeze_Dried_Vegetables_47bf32b2-1f15-4c0a-89ac-eee9a7cfd390.jpg",
+                        "image_width": 310,
+                        "title": "Freeze Dried Vegetables",
+                        "title_top": true,
+                        "text": "<p>Nutrient-rich vegetables preserved via freeze-drying.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-freeze-dried-vegetables"
+                    }
+                },
+                "39f43fce-b73e-4a8b-880a-24be46d23267": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Freeze_Dried_Meats.jpg",
+                        "image_width": 310,
+                        "title": "Freeze Dried Meats",
+                        "title_top": true,
+                        "text": "<p>Quality meats preserved via freeze-drying for storage.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-freeze-dried-meat"
+                    }
+                },
+                "901361ef-d0d2-47a5-9503-69a8233d67d3": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_10_Can_bafbc754-e16b-4d0a-84ca-8e7213eb83d4.jpg",
+                        "image_width": 310,
+                        "title": "ReadyWise #10 Can",
+                        "title_top": true,
+                        "text": "<p>Bulk food cans for long-lasting freshness.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "https://72hours.ca/collections/readywise-10-can"
+                    }
+                }
+            },
+            "block_order": [
+                "1652957950c61bad10-0",
+                "1f41ca78-89d7-4ec7-9026-823a9e711124",
+                "37c45d0a-c8f8-4eb5-ae37-c8da2944be82",
+                "d57f79e3-02dc-421e-8443-f6cd6c041e6e",
+                "39f43fce-b73e-4a8b-880a-24be46d23267",
+                "901361ef-d0d2-47a5-9503-69a8233d67d3"
+            ],
+            "disabled": true,
+            "settings": {
+                "title": "",
+                "align_text": "center",
+                "grid-width": "16.666%",
+                "grid-mobile-width": "50%",
+                "divider": false,
+                "color_scheme": "none",
+                "enable_border": true,
+                "enable_outline": false
+            }
+        },
+        "text_columns_slideshow_XEi3mq": {
+            "type": "text-columns-slideshow",
+            "blocks": {
+                "text_block_bbNdnY": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Grab_and_Go_Kits.jpg",
+                        "image_width": 310,
+                        "title": "Grab and Go Kits",
+                        "title_top": true,
+                        "text": "<p>Pre-packed meals for immediate readiness.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-grab-and-go-kits"
+                    }
+                },
+                "text_block_cDbBGQ": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Long_Term_Food_Kits.jpg",
+                        "image_width": 310,
+                        "title": "Breakfast & Entree",
+                        "title_top": true,
+                        "text": "<p>Extended shelf life meals for enduring preparedness.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-long-term-food-kits"
+                    }
+                },
+                "text_block_XgGhqi": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Freeze_Dried_Fruits_d3bbae32-df3c-475c-81b3-93ad7c678936.jpg",
+                        "image_width": 310,
+                        "title": "Freeze Dried Fruits",
+                        "title_top": true,
+                        "text": "<p>Fresh, flavorful fruits preserved via freeze-drying.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-freeze-dried-fruits"
+                    }
+                },
+                "text_block_n94Q3Y": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Freeze_Dried_Vegetables_47bf32b2-1f15-4c0a-89ac-eee9a7cfd390.jpg",
+                        "image_width": 310,
+                        "title": "Freeze Dried Vegetables",
+                        "title_top": true,
+                        "text": "<p>Nutrient-rich vegetables preserved via freeze-drying.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-freeze-dried-vegetables"
+                    }
+                },
+                "text_block_cffgXW": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_Freeze_Dried_Meats.jpg",
+                        "image_width": 310,
+                        "title": "Freeze Dried Meats",
+                        "title_top": true,
+                        "text": "<p>Quality meats preserved via freeze-drying for storage.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "shopify://collections/wise-freeze-dried-meat"
+                    }
+                },
+                "text_block_Rcx4VP": {
+                    "type": "text_block",
+                    "settings": {
+                        "enable_image": true,
+                        "image": "shopify://shop_images/ReadyWise_10_Can_bafbc754-e16b-4d0a-84ca-8e7213eb83d4.jpg",
+                        "image_width": 310,
+                        "title": "ReadyWise #10 Can",
+                        "title_top": true,
+                        "text": "<p>Bulk food cans for long-lasting freshness.</p>",
+                        "button_label": "Shop All",
+                        "button_link": "https://72hours.ca/collections/readywise-10-can"
+                    }
+                }
+            },
+            "block_order": [
+                "text_block_bbNdnY",
+                "text_block_cDbBGQ",
+                "text_block_XgGhqi",
+                "text_block_n94Q3Y",
+                "text_block_cffgXW",
+                "text_block_Rcx4VP"
+            ],
+            "settings": {
+                "title": "",
+                "align_text": "center",
+                "grid-width": "6",
+                "grid-mobile-width": "1",
+                "divider": false,
+                "color_scheme": "none",
+                "enable_border": true,
+                "enable_outline": false,
+                "enable_slideshow": true,
+                "padding_top": 40,
+                "padding_bottom": 0
+            },
+            "disabled": true
+        },
+        "main-collection": {
+            "type": "main-collection",
+            "blocks": {
+                "subcollections": {
+                    "type": "subcollections",
+                    "disabled": true,
+                    "settings": {}
+                },
+                "product_grid": {
+                    "type": "product_grid",
+                    "settings": {
+                        "menu": "",
+                        "grid_style": "small",
+                        "Title_1": "",
+                        "Sub_1": "",
+                        "Title_2": "",
+                        "Sub_2": "",
+                        "Title_3": "",
+                        "Sub_3": "",
+                        "name_collection": "wise-food-storage",
+                        "position": 4,
+                        "items_grid": "<div class=\"grid__item--inner grid__item-buy-more bg_inner\">\n<div class=\"bg_inner_img\">\n<img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Frame_1_604540e0-d2b7-4441-a30e-0afb809ef7bc.png?v=1740552194\" alt=\"\">\n</div>\n<h3 class=\"serving_title\">\n<strong>200 SERVING</strong>\nEmergency Food Supply</h3>\n           \n              <div class=\"grid__item--img\">\n<a href=\"https://72hours.ca/collections/food/products/72hrs-200-servings-2000-calories-per-day-emergency-food-supply-survival-food-kit\">\n                <img src=\"https://cdn.shopify.com/s/files/1/0077/1092/files/Frame_3_d26dd196-38ac-4c5d-8b32-fb013812a16c.png?v=1740640920\" alt=\"\"></a>\n              </div>\n<div class=\"grid_items-price\">\n <h4>ONLY <strong>$259.99</strong>\n</h4>\n</div>         \n  <!-- Add to Cart Button -->\n    <div class=\"grid-product__actions-fix\">\n        <button data-last-collection=\"/collections/food\" type=\"button\" class=\"text-link btn--full quick-add-btn js-quick-add-btn\" title=\"Add to cart\" tabindex=\"-1\" data-id=\"40976874733664\">\n            <span class=\"btn btn--icon btn--full\">Add to cart</span>\n        </button>\n    </div>\n   </div>",
+                        "items_grid_1": ""
+                    }
+                },
+                "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+                    "type": "collection_description",
+                    "disabled": true,
+                    "settings": {}
+                }
+            },
+            "block_order": [
+                "subcollections",
+                "product_grid",
+                "0a2ec204-2612-409d-94f5-52700bb8a52e"
+            ],
+            "settings": {
+                "enable_sidebar": true,
+                "collapse_filters": false,
+                "enable_color_swatches": false,
+                "enable_sort": true,
+                "enable_collection_category": true,
+                "category_link_style": "buttons",
+                "enable_collection_category_button": true,
+                "category_list": ""
+            }
+        },
+        "1654656601d49e0cf2": {
+            "type": "rich-text",
+            "blocks": {
+                "1654656601e7a2e97c-0": {
+                    "type": "heading",
+                    "settings": {
+                        "title": "Why ReadyWise?"
+                    }
+                },
+                "1654656601e7a2e97c-1": {
+                    "type": "text",
+                    "settings": {
+                        "enlarge_text": true,
+                        "text": "<p>ReadyWise Food Storage provides a great selection of delicious Breakfast, Entree, Fruits, Vegetables, and Meat options. The buckets are a great choice for long term food storage. </p><p><strong>Easy Preparation:</strong> Just add water for a hassle-free meal solution.</p><p><strong>Up to 25-Year Shelf Life:</strong> Enjoy gourmet-quality food with a shelf life of up to 25 years.</p><p><strong>Premium Quality:</strong> Indulge in high-quality, great-tasting emergency and outdoor foods.</p><p><strong>Affordable and Convenient:</strong> Stock up on dependable and simple meal options.</p>"
+                    }
+                },
+                "4637aa0a-5c85-4d85-9d70-6f609ff12db8": {
+                    "type": "text",
+                    "disabled": true,
+                    "settings": {
+                        "enlarge_text": true,
+                        "text": "<p>Certain ingredients set-up and taste better when freeze-dried (vegetables, fruits, meats) while others do better through dehydration. In these cases, dehydrated ingredients offer all the benefits and better value than foods that have been freeze-dried.<br/><br/><strong>Freeze-Dried and Dehydration Advantages:</strong><br/>ReadyWise takes a unique and innovative approach to food production for camping and long-term emergency preparedness. Our ready-made entrées, meats, vegetables and fruits may be freeze-dried or dehydrated. However, both processes promote extremely long shelf life.</p><ul><li>Food maintains its original flavour, shape, colour, and texture.</li><li>Food better retains its nutritional value.</li><li>Food is condensed, taking up less space</li><li>With all of its water extracted, food is extremely lightweight.</li><li>When water is added, the food completely reconstitutes itself.</li></ul>"
+                    }
+                },
+                "595ff4f7-5571-4dfc-b379-837d03dfe940": {
+                    "type": "heading",
+                    "settings": {
+                        "title": "Frequently Asked Questions (FAQs)"
+                    }
+                },
+                "faq_JEC4By": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>How much water will I need for the meals?</h4><p>Each individual serving requires 1 cup of water on average.</p>"
+                    }
+                },
+                "faq_xYzXAd": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>Where should I store the Bucket?</h4><p>The optimal storage condition is in a cool and dry place.</p>"
+                    }
+                },
+                "d4675448-0d5b-4910-ac2a-83a020de768b": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>Will I need to use boiling water?</h4><p>Hot water is recommended as it will speed up the reconstitution process. However, any temperature water can be used to re-hydrate the food.</p>"
+                    }
+                },
+                "0fadeaa7-5220-46b6-b2a7-ee4db6adb6b8": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>How is the food packaged?</h4><p>ReadyWise foods are packed in 100% airtight mylar bags in perfectly portioned sizes. The pouches are then placed in a convenient bucket for easy storage and accessibility. Each bucket stacks perfectly and securely on top of one another with the help of the grooves on the lid. This makes staking ReadyWise buckets a breeze and can maximize your storage space.</p>"
+                    }
+                },
+                "3e3cfc14-9286-4185-b0db-f699087eb98c": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>Why use both freeze-dried and dehydrated ingredients?</h4><p>ReadyWise uses a combination of technologies to achieve the best taste and quality.</p>"
+                    }
+                },
+                "faq_EDeAQy": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>What are the advantages of freeze-drying and dehydration in food preparation?</h4><p>Both freeze-drying and dehydration processes offer significant benefits. Freeze-drying preserves certain ingredients like vegetables, fruits, and meats while maintaining their original flavor, shape, color, and texture. On the other hand, dehydration is preferable for some ingredients and provides better value, retaining nutritional value and condensing food to take up less space.</p>"
+                    }
+                },
+                "faq_8tMiUP": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>How does ReadyWise approach food production for camping and emergency preparedness?</h4><p>ReadyWise employs a unique and innovative approach to food production, offering ready-made entrées, meats, vegetables, and fruits that may be either freeze-dried or dehydrated. Both processes ensure an exceptionally long shelf life for the food products.</p>"
+                    }
+                },
+                "faq_6UTkMd": {
+                    "type": "FAQ",
+                    "settings": {
+                        "text": "<h4>What are the benefits of freeze-dried and dehydrated foods?</h4><p>Freeze-dried and dehydrated foods maintain their original flavor, shape, color, and texture while retaining their nutritional value. Additionally, both types of foods are condensed, taking up less space and offering the advantage of being lightweight, making them ideal for camping and emergency preparedness. When water is added, these foods completely reconstitute themselves for a satisfying meal.</p>"
+                    }
+                }
+            },
+            "block_order": [
+                "1654656601e7a2e97c-0",
+                "1654656601e7a2e97c-1",
+                "4637aa0a-5c85-4d85-9d70-6f609ff12db8",
+                "595ff4f7-5571-4dfc-b379-837d03dfe940",
+                "faq_JEC4By",
+                "faq_xYzXAd",
+                "d4675448-0d5b-4910-ac2a-83a020de768b",
+                "0fadeaa7-5220-46b6-b2a7-ee4db6adb6b8",
+                "3e3cfc14-9286-4185-b0db-f699087eb98c",
+                "faq_EDeAQy",
+                "faq_8tMiUP",
+                "faq_6UTkMd"
+            ],
+            "settings": {
+                "align_text": "left",
+                "narrow_column": false,
+                "color_scheme": "none",
+                "divider": false
+            }
+        },
+        "recently-viewed": {
+            "type": "recently-viewed",
+            "disabled": true,
+            "settings": {}
+        }
+    },
+    "order": [
+        "tt-image-hero",
+        "171882441755c9a581",
+        "16529579508b005ac5",
+        "text_columns_slideshow_XEi3mq",
+        "main-collection",
+        "1654656601d49e0cf2",
+        "recently-viewed"
+    ]
+}

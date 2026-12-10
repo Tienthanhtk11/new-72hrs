@@ -1,0 +1,345 @@
+
+
+<style>
+  #shopify-section-{{ section.id }} .contact-form__note {
+    background-color: {{ section.settings.note_bg }};
+  }
+
+  #shopify-section-{{ section.id }} .form__note-content {
+    color: {{ section.settings.note_text }};
+  }
+  {%- if section.settings.bg_image != blank -%}
+  @media screen and (min-width: 991px) {
+    #shopify-section-{{ section.id }} .index-section {
+      background: url({{ section.settings.bg_image | img_url: 'master' }}) no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+  }
+  {%- endif -%}
+
+  .corporate-branding-fix {
+    padding: 20px 0;
+  }
+  @media screen and (min-width: 991px) {
+    .corporate-branding-fix {
+      padding: {{ section.settings.padding_top }}px 0;
+    }
+  }
+
+  .contact-form-fix textarea,
+  .contact-form-fix input{
+    margin-bottom: 15px;
+    border-radius: 9px;
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.25);
+  }
+</style>
+
+{%- if section.settings.title != blank or section.settings.text != blank -%}
+  <div class="corporate-branding index-section newsletter-{{ section.id }} color-scheme-{{ section.settings.color_scheme }}">
+    {%- if section.settings.color_scheme != 'none' -%}
+      {%- render 'color-scheme-texture', color_scheme: section.settings.color_scheme -%}
+    {%- endif -%}
+    <div class="page-width{% if section.settings.narrow_column %} page-width--narrow{% endif %}">
+      {%- if section.settings.title != blank or section.settings.text != blank -%}
+        <div class="section-header text-center">
+          {%- if section.settings.title != blank -%}
+            <h2 class="section-header__title">
+              {{ section.settings.title }}
+            </h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="rte section-header__rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+    
+<div class="corporate-branding corporate-branding-fix contact-form">
+  <div class="page-width{% if section.settings.narrow_column %} page-width--narrow{% endif %}">
+    <div class="form-vertical">
+      {%- assign form_id = 'contact-' | append: section.id -%}
+      {%- form 'contact', id: form_id -%}
+        {%- if form.posted_successfully? -%}
+          <p class="note note--success">
+            {{ 'contact.form.post_success' | t }}
+          </p>
+        {%- endif -%}
+
+        {{ form.errors | default_errors }}
+
+        <div class="grid grid--small">
+          <div class="grid__item medium-up--one-half">
+            <label for="ContactFormName-{{ section.id }}">{{ 'contact.form.name' | t }}*</label>
+            <input type="text" id="ContactFormName-{{ section.id }}" class="input-full" name="contact[name]" autocapitalize="words" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+          </div>
+
+          <div class="grid__item medium-up--one-half">
+            <label for="ContactFormCompany-{{ section.id }}">Company Name*</label>
+            <input type="text" id="ContactFormCompany-{{ section.id }}" class="input-full" name="contact[company]" autocapitalize="words" value="">
+          </div>
+        </div>
+
+        {%- if section.settings.show_phone -%}
+          <label for="ContactFormPhone-{{ section.id }}">{{ 'contact.form.phone' | t }}*</label>
+          <input type="tel" id="ContactFormPhone-{{ section.id }}" class="input-full" name="contact[phone]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+        {%- endif -%}
+
+        <label for="ContactFormEmail-{{ section.id }}">{{ 'contact.form.email' | t }}*</label>
+        <input type="email" id="ContactFormEmail-{{ section.id }}" class="input-full" name="contact[email]" autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+
+        <div class="grid grid--small">
+          <div class="grid__item medium-up--one-half">
+            {% comment %} <label for="ContactFormProductCategory-{{ section.id }}">Product Category</label> {% endcomment %}
+            <label class="text-label" for="ContactFormCategory-multi_select-label">Product Category</label>
+            <multi-select class="multi-select" aria-hidden="false">
+              <select id="ContactFormProductCategory-{{ section.id }}" name="contact[product_category]">
+                <option value="" disabled selected>Select Category</option>
+                <option value="Emergency Kits">Emergency Kits</option>
+                <option value="First Aid Kits">First Aid Kits</option>
+                <option value="Gloves">Gloves</option>
+                <option value="Food & Water">Food & Water</option>
+                <option value="Mylar Bags">Mylar Bags</option>
+                <option value="Buckets">Buckets</option>
+                <option value="Bucket lids">Bucket Lids</option>
+                <option value="Automotive Supplies">Automotive Supplies</option>
+                <option value="Portable Cots">Portable Cots</option>
+                <option value="Masks">Masks</option>
+                <option value="Other">Other</option>
+              </select>
+                    
+              <div class="multi-select--wrap js-multi-options" aria-hidden="true">
+                <div class="multi-select--button">
+                  <div class="multi-select--label js-multi-select">
+                    <input id="ContactFormCategory-multi_select-label" class="input-full" name="contact[product_usage]" type="text" value="" placeholder="Select Category" required readonly>
+                    <div class="selected-list selected-list--shown js-selected-list-shown">
+                      <div class="selected-list--wrap">
+                        <span class="selected-list--hidden js-selected-list"></span>
+                        <span class="selected-list--visible"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="multi-select--inner">
+                  <ul class="multi-select--list">
+                    <li>
+                      <label for="ContactFormCategory-multi_select-1">
+                        <input id="ContactFormCategory-multi_select-1" type="checkbox" class="multi__select-input" value="Emergency Kits">
+                        Emergency Kits
+                      </label>
+                    </li>
+                     <li>
+                      <label for="ContactFormCategory-multi_select-12">
+                        <input id="ContactFormCategory-multi_select-12" type="checkbox" class="multi__select-input" value="Emergency Blankets">
+                        Emergency Blankets
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-2">
+                        <input id="ContactFormCategory-multi_select-2" type="checkbox" class="multi__select-input" value="First Aid Kits">
+                        First Aid Kits
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-3">
+                        <input id="ContactFormCategory-multi_select-3" type="checkbox" class="multi__select-input" value="Gloves">
+                        Gloves
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-4">
+                        <input id="ContactFormCategory-multi_select-4" type="checkbox" class="multi__select-input" value="Food & Water">
+                        Food & Water
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-5">
+                        <input id="ContactFormCategory-multi_select-5" type="checkbox" class="multi__select-input" value="Mylar Bags">
+                        Mylar Bags
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-6">
+                        <input id="ContactFormCategory-multi_select-6" type="checkbox" class="multi__select-input" value="Buckets">
+                        Buckets
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-7">
+                        <input id="ContactFormCategory-multi_select-7" type="checkbox" class="multi__select-input" value="Bucket Lids">
+                        Bucket Lids
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-8">
+                        <input id="ContactFormCategory-multi_select-8" type="checkbox" class="multi__select-input" value="Automotive Supplies">
+                        Automotive Supplies
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-9">
+                        <input id="ContactFormCategory-multi_select-9" type="checkbox" class="multi__select-input" value="Portable Cots">
+                        Portable Cots
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-10">
+                        <input id="ContactFormCategory-multi_select-10" type="checkbox" class="multi__select-input" value="Masks">
+                        Masks
+                      </label>
+                    </li>
+                    <li>
+                      <label for="ContactFormCategory-multi_select-11">
+                        <input id="ContactFormCategory-multi_select-11" type="checkbox" class="multi__select-input" value="Other">
+                        Other
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </multi-select>
+          </div>
+
+          <div class="grid__item medium-up--one-half">
+            <label class="text-label" for="ContactFormType-{{ section.id }}">Inquiry Type</label>
+            <select id="ContactFormType-{{ section.id }}" class="select-input input-full" name="contact[inquiry_type]">
+              <option value="" disabled selected>Select Type</option>
+              <option value="Consumer">Consumer</option>
+              <option value="Reseller">Reseller</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="ContactFormMessage-{{ section.id }}">{{ 'contact.form.message' | t }}</label>
+        <textarea rows="5" id="ContactFormMessage-{{ section.id }}" class="input-full" name="contact[body]">
+          {% if form.body %}
+            {{ form.body }}{% endif %}
+        </textarea>
+
+        <button type="submit" class="btn">
+          {{ 'contact.form.send' | t }}
+        </button>
+
+        {% comment %}
+          Remove the following three lines of code to remove the note
+          about being protected by Google's reCAPTCHA service.
+          By removing it, the small reCAPTCHA widget will appear in the
+          bottom right corner of the page.
+        {% endcomment %}
+        {{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}
+
+      {%- endform -%}
+    </div>
+  </div>
+
+  {%- if section.settings.text_note != blank -%}
+    <div class="contact-form__note">
+      <div class="form__note-content rte">
+        {{ section.settings.text_note }}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<script src="{{ 'multi-select.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Request pricing",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.contact-form.settings.content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.contact-form.settings.title.label",
+      "default": "Corporate branding"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.contact-form.settings.text.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "t:sections.contact-form.settings.show_phone.label"
+    }, 
+    {
+      "type": "checkbox",
+      "id": "narrow_column",
+      "label": "t:sections.contact-form.settings.narrow_column.label",
+      "default": true
+    }, 
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.contact-form.settings.color_scheme.label",
+      "default": "1",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.contact-form.settings.color_scheme.options.none.label"
+        }, 
+        {
+          "value": "1",
+          "label": "1"
+        }, 
+        {
+          "value": "2",
+          "label": "2"
+        }, 
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Note"
+    },
+    {
+      "type": "richtext",
+      "id": "text_note",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "note_bg",
+      "label": "Background",
+      "default": "#333"
+    },
+    {
+      "type": "color",
+      "id": "note_text",
+      "label": "Text",
+      "default": "#fff"
+    },
+    {
+    "type": "range",
+    "id": "padding_top",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Padding top/bottom",
+    "default": 80
+  }
+  ],
+"presets": [
+{
+"name": "Request pricing"
+}
+]
+}
+{% endschema %}

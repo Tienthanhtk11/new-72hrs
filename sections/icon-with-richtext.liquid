@@ -1,0 +1,188 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --icon-with-richtext-bg: {{ section.settings.bg_color }};
+    --icon-with-richtext-title: {{ section.settings.title_color }};
+    --icon-with-richtext-card-bg: {{ section.settings.card_color_bg }};
+    --icon-with-richtext-text: {{ section.settings.card_text_color }};
+  }
+</style>
+
+<div class="icon-with-richtext text-center">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="icon-with-richtext-header">
+        <h2 class="video-text__heading {% unless section.settings.secondery_font %} hero__title-secondery{% endunless %}">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="icon-with-richtext-content new-grid" data-view="small">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.content != blank -%}
+          <div class="grid-item">
+            <div class="icon-with-richtext-item">
+              {%- if block.settings.icon == "cart" -%}
+                <svg width="85" height="85" viewBox="0 0 85 85" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="85" height="85" fill="url(#pattern0_1541_2)"/>
+                  <defs>
+                    <pattern id="pattern0_1541_2" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_1541_2" transform="scale(0.01)"/>
+                    </pattern>
+                    <image id="image0_1541_2" width="100" height="100" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEsElEQVR4nO2dW4hWVRTHf2lSmV1J66WYCgsLsjSk6EIXH4qiC9OIURA9NE9pD120gsJ6KC3IkgLpoTT6CiNQKqEGIiMxwqjpBlFCD0VBZRc1uzCzY8eGgcE863z7uPbe56wf/F+/s9b+n/OdvfbtgGEYhmEYhmEYRn7cBqydpPXAhgrdkzrwtvIS4PrQn8DM1MG3kV6fhnjdnTr4NvJihCHfAFNTJ9A2XogwxOuq1Am0jfWRhryROoG2sS7SkHFgduok2sRzkYZ4PZY6iTZxFzAySZsm1Rx/VRjyEzDUQV0LnFla17gLeg8Y0DTkwgySdpnrS+BwTVM+ziBpl7mGNQ0ZziBhl7me1TTEP46/ZJC0y1irUWZ1Bkm7jLVQ25DZoRBMnbjLUNuAg0jASAbJu8zkb9ILUpjRNaaF7myVIS+nDrQrLBWY4UcxTk0daBc4GvhRYIiN4ymxSmDGTuBYrYC6zACwV2DIHakD7Qo9gRk7gENSB9oFFghrrcHUgXaFdw90EbghoW6iLK4TFoHnxVwkVfX6MzCLcpimVQSmMuRWymKpVhGYwowtqQbaSigCtc3wd9EcymKlZhGobciDlMWAdhGoaYZ/KR5KWfS0i0AtM3x38DLKYkGKIlCr5riP8tgiXHNVUgelWK4XPvU2E6jAwcAXAkP87jJDgSVdnwk8Bpg/SXOBUxLoDGER+DgtZpNy99tFqtUzgUMZNLCrqdbOBB4JfJtBA7saavVM4NMZNLCrqRsOdKM0HfD34SVdhZ/EGcuggV0NvY4CTQe9SDjZM5pBA7sa+lTrRd5k0JuF11yWQQO7GtoIHIUSTQX9O3CS4HonA3syaGRXIT/k/ipwKco0lYCf4pSwWfBbf4S9FPMTaF64afzwSRKaMOMD4Zkmi4W/dy8dJtaMf4BzBNfx/8HfCX7vs/DS7yyxhjwivM4zgt8as+Hs+NMKDhOYcVp4kqoMWRt5cxlCHhWY8YOwoDQaYLvAkButpfX4tcKMN80MXXZXGPJOqN6XFa7TKYSvG6p3XOYqZk9IV45vGqQQrsmgsZwZMsEU4MMMGszZEzLBWcCuDBrN2V/WBAvDML1rqQYpEN81fKulpwYNUjBzwmkIb4fp0R0t0BWpG9UwDMMwtPFf3lkObA3zIHvDt0ZeCeu6fCGZA+cCa4DPQ3f9tzDF/KRw2roIbg+J7a/7+AlwduI1x72Krvl4+JTHDApmTY0+/e4Ux6oCx4WnQBrnaKlbEyS7ktw+9mFo7lKaEuZm6sY5UtrGz5mCvyn3P/KrB7W4JaJK92vOiuH+iETHw0pCDT6KXCxYDNsix4iWKMR4YmSM/sY5gULYGZnsUwoxXh4Zo9dFFMLfkYmuy+S0uCpdTSHE7iNcqRDj+Q0Y4lfPF8HGyESHFGKcITyGaX9bKKZTCDdHJLoLOKKAG8cP+xTD1DAe1E+iDyjGObfPjahjiYd6+mJeH1vZtgtX1zfJij4MKfHoqf+4skbF/j5wfIIY/RDIEzXMWFXasMm+Fjm8VjGouCKDowD9goWvKo4r9F/ybA3+e1V3hp1VvXBXLtbcfix8910CPAw8H/QQcLF9J94wDMMwDMMwDFrCv33PcX/TKgCcAAAAAElFTkSuQmCC"/>
+                  </defs>
+                </svg>
+              {%- elsif block.settings.icon == "foodBar" -%}
+                <svg width="83" height="83" viewBox="0 0 83 83" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="83" height="83" fill="url(#pattern0_1541_3)"/>
+                  <defs>
+                    <pattern id="pattern0_1541_3" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_1541_3" transform="scale(0.01)"/>
+                    </pattern>
+                    <image id="image0_1541_3" width="100" height="100" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEuElEQVR4nO2dbagVRRjHf9cky8yCkoIiKiisSPzQh9QbFVq3KIiKCKSXE1LcCooI6YUkErJSP/YeVJBCJdUXCdSisKT3FDJFUCYqEIMyeu/2cmRgDvdy2Jl9OWd3n519fvB8uWd39r/zvzM7Z3aeOaAoiqIoiqIoklgHbEmIS+sW1lYM0E2ITt3C2opRQ8pjAfBcQqwKnKOGlEjH0/3YSvehhpSIGiKMjrYQWXTUEFl01JDmj7JWec6xZSmKoiiKoshgNnAycETG46cDxwc+PwU4vSFhtdaOrfgbgY3Az33fAb4BXgQuAkamnDMXWA3sAP4rOM8kMUL3UQnXAt9lFPs5cD2wAfh/CBN/EqM2Q2w383RFN2IEVLRoQw4DXqvwRoyAihZtyNqKb8QIqGixhlyW0P+rIZRryLHAUuAl4B3ga+Bj4KmU/9adwF3AecAZwIXAY8BBz/H/AC8DV7jjffiuubzG4e3yKlrIScALwESB//qV7kGfxBxgc9/x+4D5GXVJfL1aZIo/F+PA7wW7n0czlD/dtbje8PeEHNpaZcg04MkBngN7gcMzXmsEuA04OqfGVhnyxIAP5fspH9MWQ5YOYYQ0j/IxbTBkFrA/pbL3AGuAO4G73Yjoxymf7++bnyoL0wZDVgSM+BW42T1ffBOJHwCvUA2mDYbs8xT4J3B+xjKyTq8PSvSGzKv5IZ2X6A0Z9xT2h3u2SMPEbshKT2HvIRMTuyHPewqzWUQSMbEb0pvC6A/7d4kYNUQWJhZDRoElCbHJU9gmz/FVxGgbDInlTZtRQ9SQNLSFEEGXtUdAV9TVLmuSLwRUdFcNmWSLgIruqiGTPOupjK00CxPLKOvewBT7DJqDicWQCwLdxSKag4nFkCOBvz0n2lSApmBiMcTyrufEAzmW79SNicmQOwLdls3taAImJkNODCwNtQsVmoCJyRDLq4FWciXyMbEZsjBgiF19chSyMbEZQsLq86lh0wwkY2I0ZL7LdvWZcgNyMTEaYnkmYMhfwCXIxMRqyKzAikUbvwFjyGOvR++yGjUt82iyWnMxmpIhZdPMbkcW2zxaH6xR00MeTR8WKezWgCG9eCNlu4sq2RBYlFEXvlcbrxctcE0GU34C7hEwxXKfR9+/wDk16DnXXTtJk00GLcRIjnzz74EHamwxcwPabL7izAq1zEx5E3vmoBd4JEfe+YT7PmMXa59VUbJOj08DumzK9mmUj02H/iRFx1C4Bvgloyn9Xdpmt1mkbUE3Ade5kdqSgpGUJGRZnKLFvmZYD9ziftFgWAv4xlyZ6wOvMnpxMUPuFj4qYMqwYyyg8U0B+nxhBx5DZ5ob8vp2XqgiNqZsjLZTQOX3x1cFUr1zcZzLIanLmIUBbacCuwWY0ItdTlMlzHbD3i8rvsnPAtt09PZieVuAGbY1H0NNnA08DLzvVq2UfbMrMmi6uqbWYq95FYKY4Va0jLsvmG8B29082Q9uTqw7YNgvXpdn3Ext1OmwUyzfFtw8xxcTrsxtbmHIosBIUFEURVEURRH1c6IalFYH62LJwu1GEtGkRXcjCTWE+k1QQ6i/4tUQIjDErtZ4XIMq68DWuaIoiqIoiqIoiqIoiqLQNA4BjQQV2DnxsVgAAAAASUVORK5CYII="/>
+                  </defs>
+                </svg>
+              {%- elsif block.settings.icon == "water" -%}
+                <svg width="81" height="81" viewBox="0 0 81 81" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="81" height="81" fill="url(#pattern0_1541_4)"/>
+                  <defs>
+                    <pattern id="pattern0_1541_4" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_1541_4" transform="scale(0.01)"/>
+                    </pattern>
+                    <image id="image0_1541_4" width="100" height="100" xlink:href="data:image/png;base64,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"/>
+                  </defs>
+                </svg>
+              {%- elsif block.settings.icon == "fondue" -%}
+                <svg width="74" height="74" viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="74" height="74" fill="url(#pattern0_1541_5)"/>
+                  <defs>
+                    <pattern id="pattern0_1541_5" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_1541_5" transform="scale(0.01)"/>
+                    </pattern>
+                    <image id="image0_1541_5" width="100" height="100" xlink:href="data:image/png;base64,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"/>
+                  </defs>
+                </svg>
+              {% else %}
+              {%- endif -%}
+              {%- if  block.settings.html != blank  -%}
+                <div class="html-content">
+                  {{ block.settings.html }}
+                </div>
+              {%- endif -%}
+              <div class="">
+                {{ block.settings.content }}
+                {%- if block.settings.text != blank -%}
+                  <small>{{ block.settings.text }}</small>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Icon with richtext",
+  "tag": "section",
+  "class": "icon-with-richtext-wrap index-section",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Heading",
+      "default": "Simply The Best Kit Available"
+    },
+    {
+        "type": "checkbox",
+        "id": "secondery_font",
+        "label": "Secondery font",
+        "default": false
+      },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#93BFCD"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Text",
+      "default": "#000"
+    },
+    {
+      "type": "color_background",
+      "id": "card_color_bg",
+      "label": "Column Background",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Text",
+      "default": "#000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "content",
+      "settings": [
+        {
+          "type": "html",
+          "id": "html",
+          "label": "HTML"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:product_block.sales_point.settings.icon.label",
+          "default": "cart",
+            "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "cart",
+              "label": "Fast Cart"
+            },
+            {
+              "value": "foodBar",
+              "label": "Food Bar"
+            },
+            {
+              "value": "water",
+              "label": "Water"
+            },
+            {
+              "value": "fondue",
+              "label": "Fondue"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "type": "richtext",
+          "label": "Content"
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon with richtext"
+    }
+  ]
+}
+{% endschema %}

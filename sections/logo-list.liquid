@@ -1,0 +1,243 @@
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }}.logo-list,
+  #shopify-section-{{ section.id }} .logo-bar__item {
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  #shopify-section-{{ section.id }} .logo-bar__title {
+    color: {{ section.settings.text_color }};
+  }
+
+  {%- if section.settings.full_width_section -%}
+    #shopify-section-{{ section.id }} .page-width {
+      max-width: 100%;
+    }
+  {%- endif -%}
+
+  {%- unless section.settings.bg_color == 'transparent' -%}
+    #shopify-section-{{ section.id }}.logo-list {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  {%- endunless -%}
+
+  {% if section.settings.remove_space %}
+    #shopify-section-{{ section.id }} {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  {% endif %}
+</style>
+
+<div class="page-width">
+  {%- if section.settings.title != blank -%}
+    <div class="section-header{% if section.settings.heading_centered %} text-center{% endif %}{% if section.settings.header_divider %} section-header-devider{% endif %}">
+      <h2 class="section-header__title">{{ section.settings.title | escape }}</h2>
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="logo-bar logo-bar--{{ section.id }}">
+      <div class="new-grid product-grid{% if section.settings.logo_align_auto %} product-grid-auto-align{% endif %}" data-view="{{ section.settings.column_count }}">
+        {%- for block in section.blocks -%}
+          <div class="grid-item grid-product logo-bar--{{ section.id }}-{{ block.id }}" {{ block.shopify_attributes }}>
+            {%- if section.settings.logo_custom_width -%}
+              <style>
+                .logo-bar--{{ section.id }}-{{ block.id }} img[data-sizes="auto"] {
+                  width: {{ block.settings.custom_width }}px;
+                  height: {{ block.settings.custom_width }}px;
+                  object-fit: contain;
+                }
+              </style>
+            {%- endif -%}
+            <div class="logo-bar__item{% if block.settings.image == blank %} logo-bar__item-svg{% endif %}">
+              {%- if block.settings.link != blank -%}
+                {%- liquid
+                  assign logo_link_label = block.settings.image.alt | default: block.settings.text
+                  if logo_link_label == blank
+                    assign logo_link_label = block.settings.link | split: '/' | last | replace: '-', ' ' | capitalize
+                  endif
+                -%}
+                <a href="{{ block.settings.link }}" class="logo-bar__link" aria-label="{{ logo_link_label | escape }}">
+              {%- endif -%}
+
+              {%- if block.settings.image != blank -%}
+                {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                <img class="logo-bar__image lazyload"
+                    data-src="{{ img_url }}"
+                    data-widths="[360, 540, 720, 1020]"
+                    data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                    data-sizes="auto"
+                    alt="{{ block.settings.image.alt }}">
+              {%- else -%}
+                {{ 'logo' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+              {%- endif -%}
+
+              {%- if block.settings.text != blank -%}
+                <p class="logo-bar__title">{{ block.settings.text }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if section.settings.divider -%}</div>{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.logo-list.name",
+  "class": "index-section logo-list",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "remove_space",
+      "label": "Remove space",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_section",
+      "label": "Full width section",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.logo-list.settings.title.label",
+      "default": "Our brands"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_centered",
+      "label": "Headind centered",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "header_divider",
+      "label": "Header devider",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "t:sections.logo-list.settings.divider.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_align_auto",
+      "label": "Logo align auto",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_custom_width",
+      "label": "Logo custom width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "column_count",
+      "label": "Columns count",
+      "options": [
+        {
+          "value": "6-3",
+          "label": "6-3"
+        },
+        {
+          "value": "small",
+          "label": "4-2"
+        }
+      ],
+      "default": "6-3"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#333"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo_image",
+      "name": "t:sections.logo-list.blocks.logo.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.logo-list.blocks.logo.settings.image.label",
+          "info": "t:sections.logo-list.blocks.logo.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.logo-list.blocks.logo.settings.link.label",
+          "info": "t:sections.logo-list.blocks.logo.settings.link.info"
+        },
+        {
+          "type": "range",
+          "label": "Custom width",
+          "id": "custom_width",
+          "min": 50,
+          "max": 150,
+          "default": 100,
+          "step": 5,
+          "unit": "px"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.logo-list.presets.logo_list.name",
+      "blocks": [
+        {
+          "type": "logo_image"
+        },
+        {
+          "type": "logo_image"
+        },
+        {
+          "type": "logo_image"
+        },
+        {
+          "type": "logo_image"
+        },
+        {
+          "type": "logo_image"
+        },
+        {
+          "type": "logo_image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

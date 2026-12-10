@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "settings": {
+        "full_width": true,
+        "title": "Safety Supplies",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify:\/\/shop_images\/safety-supplies.jpg",
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 10
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/P-SDAD-04_oop-rt__58161.jpg",
+            "image_width": 650,
+            "title": "Pepper Spray",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/pepper-spray"
+          }
+        },
+        "text_block_UwqRLE": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/orange_hard_hat_720x_dba157c6-995d-48f3-8c98-91a113fc2762.webp",
+            "image_width": 650,
+            "title": "Safety And Security Gear",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/safety-and-security-gear"
+          }
+        },
+        "text_block_E3Yxqj": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/ThermaFit-Ear-Plugs-40Pair-5-17-2019-800x800.jpg",
+            "image_width": 650,
+            "title": "Ear Plugs",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify:\/\/collections\/macks-ear-plugs"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "text_block_UwqRLE",
+        "text_block_E3Yxqj"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "large",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "0a2ec204-2612-409d-94f5-52700bb8a52e": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid",
+        "0a2ec204-2612-409d-94f5-52700bb8a52e"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "enable_collection_category_button": true
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "main-collection",
+    "recently-viewed"
+  ]
+}

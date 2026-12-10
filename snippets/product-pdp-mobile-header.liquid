@@ -1,0 +1,48 @@
+{%- comment -%}
+  Mobile PDP title + SKU below product gallery (Figma layout).
+  Params: product, isModal, sku_enable, current_variant
+
+  When index (1–3) is passed, renders two-line benefit icon copy (Figma 58:206).
+{%- endcomment -%}
+{%- if index -%}
+  {%- case index -%}
+    {%- when 1 -%}
+      <p class="bit-title bit-copy bit-copy--en">1-YEAR WARRANTY</p>
+      <p class="bit-subtext bit-copy bit-copy--en"><a href="/pages/warranty" title="Warranty">Warranty Policy</a></p>
+      <p class="bit-title bit-copy bit-copy--fr notranslate" translate="no">GARANTIE 1 AN</p>
+      <p class="bit-subtext bit-copy bit-copy--fr notranslate" translate="no"><a class="notranslate" translate="no" href="/pages/warranty" title="Politique">Politique</a></p>
+    {%- when 2 -%}
+      <p class="bit-title bit-copy bit-copy--en">FREE SHIPPING</p>
+      <p class="bit-subtext bit-copy bit-copy--en">on orders over $99.99</p>
+      <p class="bit-title bit-copy bit-copy--fr notranslate" translate="no">LIVRAISON GRATUITE</p>
+      <p class="bit-subtext bit-copy bit-copy--fr bit-subtext--em notranslate" translate="no">DÈS 99,99 $</p>
+    {%- when 3 -%}
+      <p class="bit-title bit-copy bit-copy--en">14-DAY <span class="pdp-mobile-line-break"></span>RETURNS</p>
+      <p class="bit-subtext bit-copy bit-copy--en"><a href="/pages/privacy-policy" title="Privacy Policy">View Policy</a></p>
+      <p class="bit-title bit-copy bit-copy--fr notranslate" translate="no">RETOURS 14 J</p>
+      <p class="bit-subtext bit-copy bit-copy--fr notranslate" translate="no"><a class="notranslate" translate="no" href="/pages/privacy-policy" title="Politique">Politique</a></p>
+  {%- endcase -%}
+{%- else -%}
+  <div class="product-single__header--mobile product-single__header--under-media medium-up--hide">
+    {%- if isModal -%}
+      <p class="h2 product-single__title">{{ product.title }}</p>
+      {%- render 'shelf-life-badge', product: product -%}{%- render 'production-date', type: 'badge', product: product -%}
+    {%- else -%}
+      <h2 class="h2 product-single__title">
+        {%- unless product.empty? -%}
+          {{ product.title }}
+        {%- else -%}
+          {{ 'home_page.onboarding.product_title' | t }}
+        {%- endunless -%}
+      </h2>
+      {%- render 'shelf-life-badge', product: product -%}{%- render 'production-date', type: 'badge', product: product -%}
+      {%- if sku_enable -%}
+        <div class="product-single__vendor-sku">
+          <span data-sku class="product-single__sku{% if current_variant.sku == blank %} hide{% endif %}">
+            ITEM: <span data-sku-id>{{ current_variant.sku }}</span>
+          </span>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,43 @@
+{%- liquid
+  assign hide_native_product_discovery = false
+  for product_collection in product.collections
+    if product_collection.handle == 'gloves' or product_collection.handle == 'food' or product_collection.handle == 'first-aid-kits' or product_collection.handle == 'ppe'
+      assign hide_native_product_discovery = true
+      break
+    endif
+  endfor
+-%}
+
+{%- unless hide_native_product_discovery -%}
+<div
+  data-subsection
+  data-section-id="{{ section.id }}"
+  data-section-type="recently-viewed"
+  data-product-id="{{ product.id }}">
+  <div class="index-section index-section--sub-product">
+    <div class="page-width">
+      <header class="section-header">
+        <div class="h3 section-header__title">{{ 'products.general.recent_products' | t }}</div>
+      </header>
+    </div>
+
+    <div class="page-width page-width--flush-small">
+      <div id="RecentlyViewed-{{ section.id }}" class="RecentlyViewed-recently-viewed"></div>
+      <div id="RecentlyViewedQuickShop" class="RecentlyViewed-quick-shop"></div>
+    </div>
+  </div>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:sections.recently-viewed.name",
+  "class": "recently-viewed__section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.recently-viewed.settings.content"
+    }
+  ]
+}
+{% endschema %}

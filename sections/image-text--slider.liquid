@@ -1,0 +1,246 @@
+{{ 'component-video-text-columns.css' | asset_url | stylesheet_tag }}
+
+<style>
+  {% if block.settings.desktop_hide %}
+    @media screen and (min-width: 1025px) {
+      #shopify-section-{{ section.id }}.video--columns-mobile {
+        display: none;
+      }
+    }
+  {% else %}
+    .video-text--slider .component-swiper {
+      max-width: 100%;
+    }
+  {% endif %}
+</style>
+
+{% liquid
+  assign columns_mobile = 'one-whole'
+  if section.settings.columns_mobile == '2'
+    assign columns_mobile = 'one-half'
+  endif
+
+  assign columns_desktop = 'one-whole'
+  case section.settings.columns_desktop
+    when 2
+      assign columns_desktop = 'one-half'
+    when 3
+      assign columns_desktop = 'one-third'
+    when 4
+      assign columns_desktop = 'one-quarter'
+  endcase
+%}
+
+<div class="video-text-columns page-width">
+  {% if section.settings.heading != blank %}
+    <div class="video-text--header{% if section.settings.heading_centered %} text-center{% endif %}">
+      <h2 
+        class="video-text--heading{% if section.settings.heading_secondery %} video-text--secondery-heading{% endif %}"
+        style="color: {{ section.settings.color_heading }};"
+      >
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+  {% endif %}
+
+  {% if section.blocks.size > 0 %}
+    <component-swiper
+      class="component-swiper image-text--swiper"
+      data-columns-mobile="{{ section.settings.columns_mobile }}"
+      data-columns-desktop="{{ section.settings.columns_desktop }}"
+    >
+      <div id="Swiper-{{ section.id }}" class="swiper">
+        <div class="video-text--columns__list swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide video-text--column {{ columns_mobile }} medium-up--{{ columns_desktop }}" {{ block.shopify_attributes }}>
+              <div 
+                style="--animation-order: {{ forloop.index }};"
+                class="video-text--column__inner animation-contents{% if section.settings.contents_centered %} text-center{% endif %}"
+              >
+                {% if section.settings.enable_poster %}
+                  <div class="video-text--column__video column__video-poster">
+                    {% if block.settings.poster != blank %}
+                      <div class="poster-element--container" style="--ratio: {{ 1 | divided_by: block.settings.poster.aspect_ratio | times: 100 }}%;">
+                        <img alt="{{ block.settings.poster.alt }}" class="lazyload" src="{{ block.settings.poster | img_url: 'master' }}"/>
+  
+                        {% if section.settings.enable_step %}
+                          <h4 class="video-element--step">Step {{ forloop.index }}</h4>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+  
+                    {% if block.settings.video == blank and block.settings.poster == blank %}
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--no-padding' }}
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.heading != blank or block.settings.content != blank %}
+                  <div class="video-text--column__box">
+                    {% if block.settings.heading != blank %}
+                      <h4 class="video-text--column__heading">{{ block.settings.heading }}</h4>
+                    {% endif %}
+
+                    {% if block.settings.content != blank %}
+                      <div class="video-text--column__content rte">
+                        {{ block.settings.content }}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div id="SwiperPagination-{{ section.id }}" class="swiper-pagination"></div>
+
+        <div class="swiper-buttons">
+          <div id="SwiperPrev-{{ section.id }}" class="swiper-button swiper-button-prev"></div>
+          <div id="SwiperNext-{{ section.id }}" class="swiper-button swiper-button-next"></div>
+        </div>
+      </div>
+    </component-swiper>
+  {% endif %}
+
+  {% if section.settings.note != blank %}
+    <div class="video-text--note rte small--hide">
+      {{ section.settings.note }}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Image text slider",
+  "class": "video-text--slider image-text--slider video-text--columns video--columns-mobile index-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "desktop_hide",
+      "label": "Hide on desktop",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use bold text to make them small on mobile and create new line."
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_secondery",
+      "label": "Use secondery heading",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_centered",
+      "label": "Align heading center",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns per row desktop",
+      "info": "2 columns is default for tablet (769px - 1024px) devices.",
+      "default": 4,
+      "step": 1,
+      "max": 4,
+      "min": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "contents_centered",
+      "label": "Align column contents center",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_poster",
+      "label": "Show image",
+      "info": "Placeholder will be shown when no image is selected.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_step",
+      "label": "Show steps",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row mobile",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 columns"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image text slider",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

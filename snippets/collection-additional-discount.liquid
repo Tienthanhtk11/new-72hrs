@@ -1,0 +1,70 @@
+<!----
+  Additional discount by TT
+ ---->
+
+{% comment %}
+{% assign additionalDiscount = product.collections | map: 'handle' %}
+{% assign additionalDiscountStatus = "" %}
+
+{%- if template contains "collection" -%}
+    {% assign additionalDiscount = collection.handle %}
+{%- endif -%}
+
+{%- for collectionHandle in additionalDiscount -%}
+
+    {%- for i in (1..2) -%}
+        {% assign collection_additional_discount = 'collection_additional_discount_' | append: i %}
+        {%- if collectionHandle == settings[collection_additional_discount] -%}
+            {% assign additionalDiscountStatus = additionalDiscountStatus | append: i | append: "," %}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+
+{%- assign discount_text_loop = additionalDiscountStatus | strip_last: ", " %}
+
+{%- if template contains "product" or template contains "collection" -%}
+    <div>
+        {%- for i in (1..2) -%}
+            {% assign collection_additional_discount_text = 'collection_additional_discount_text_' | append: i %}
+            {%- if settings[collection_additional_discount_text] != blank -%}
+                <span class="collection-discount"
+                      {% if discount_text_loop contains i %}{% else %}style="display: none"{% endif %}>
+                {{ settings[collection_additional_discount_text] }}
+                </span>
+            {%- endif -%}
+        {%- endfor -%}
+    </div>
+{%- endif -%}
+{% endcomment %}
+
+
+{% assign additionalDiscountStatus = "" %}
+{% assign productCollection = "" %}
+
+{% assign additionalDiscountArray = additionalDiscountStatus | split: ", " %}
+{% assign productCollectionArray = product.collections | map: 'handle' %}
+
+{%- for tag in productCollectionArray %}
+    {% assign productCollection = productCollection | append: tag | append: " " %}
+{%- endfor %}
+
+{%- for i in (1..2) -%}
+    {% assign collection_additional_discount = 'collection_additional_discount_' | append: i %}
+    {%- if productCollection contains settings[collection_additional_discount]  -%}
+        {% assign collection_additional_discount_text = 'collection_additional_discount_text_' | append: i %}
+        {%- if  settings[collection_additional_discount_text] != blank -%}
+            <div>
+                 <span class="collection-discount">
+                    {{ settings[collection_additional_discount_text] }}
+                </span>
+            </div>
+        {%- endif -%}
+    {%- endif -%}
+{%- endfor -%}
+
+
+
+
+{%- if customer and customer.tags contains "dev" -%}
+
+{%- endif -%}

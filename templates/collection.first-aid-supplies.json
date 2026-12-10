@@ -1,0 +1,384 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tt-image-hero": {
+      "type": "tt-image-hero",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "title": "First Aid Supplies",
+        "title_size": 40,
+        "subheading": "",
+        "enable_popup": false,
+        "link": "",
+        "link_text": "",
+        "link_2": "",
+        "link_text_2": "",
+        "color_accent": "#812d2d",
+        "btn_text": "#000000",
+        "text_align": "vertical-center horizontal-center",
+        "image": "shopify://shop_images/collection-banner-vinyl-glove.jpg",
+        "overlay_opacity": 0,
+        "focal_point": "center center",
+        "desktop_size": 15,
+        "mobile_size": 45
+      }
+    },
+    "16529579508b005ac5": {
+      "type": "text-columns",
+      "blocks": {
+        "1652957950c61bad10-0": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/COMPACT_FIRST_AID_KITS.jpg",
+            "image_width": 650,
+            "title": "First Aid Kits",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/compact-first-aid-kits"
+          }
+        },
+        "1652957950c61bad10-1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Adhesive_Bandages_ae47618b-5c9e-4d42-a714-895a0ce48652.png",
+            "image_width": 650,
+            "title": "Bandages",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/adhesive-bandages"
+          }
+        },
+        "1652957950c61bad10-2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Antiseptics_Ointments.jpg",
+            "image_width": 650,
+            "title": "Antiseptics",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/antiseptics-ointments-medicated-wipes-sanitizing-products"
+          }
+        },
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Compression_81b86ce1-6b85-4ebb-ba83-8f4004f31f48.png",
+            "image_width": 650,
+            "title": "Compression Bandages",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/elastic-support-compression-bandage"
+          }
+        },
+        "cd0a4443-dd64-461b-8edd-0507ef95783e": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/storage_a3b8b402-1edf-4934-be03-75e1ec6be927.jpg",
+            "image_width": 650,
+            "title": "First Aid Storage",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/empty-first-aid-storage-options"
+          }
+        },
+        "1f41ca78-89d7-4ec7-9026-823a9e711124": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/eye_care_b78598cc-6439-4cab-8c34-7fb5760d9392.jpg",
+            "image_width": 650,
+            "title": "Eye Care",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/eye-care"
+          }
+        },
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/FIRST_AID_SUNDRIES_3769192c-6733-4c44-878b-fb56c9136c2c.jpg",
+            "image_width": 650,
+            "title": "First Aid Accessories",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/first-aid-sundries"
+          }
+        },
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/GAUZE_AND_ABSORBENT_DRESSINGS_eec4a729-5ad1-47dd-8a51-0f69aed85773.jpg",
+            "image_width": 650,
+            "title": "Gauze & Dressings",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/gauze-and-absorbent-dressings"
+          }
+        },
+        "926c9064-15ea-4153-9a7e-ce738e269382": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Triangular_Bandage.jpg",
+            "image_width": 650,
+            "title": "Triangular Bandages",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/triangular-bandages"
+          }
+        },
+        "55aef37e-dcbb-4c8c-a0de-469561de4ad8": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Splint.png",
+            "image_width": 650,
+            "title": "Splints",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/splints"
+          }
+        },
+        "2c6e3c5a-5a61-49a2-9ab1-4eb3613fb2a5": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/ice.png",
+            "image_width": 650,
+            "title": "Cold Packs",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/ice-packs"
+          }
+        },
+        "0ef213eb-2889-494b-abd9-73021cceaa23": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Sanitation_631c3fb7-eecc-4017-bbc3-9e989ea5bc8a.jpg",
+            "image_width": 650,
+            "title": "Hygiene Supplies",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/sanitation-and-hygiene"
+          }
+        },
+        "1f33f44a-c016-4f23-a48f-db7001c0afd3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/tape.png",
+            "image_width": 650,
+            "title": "Medical Tapes",
+            "title_top": false,
+            "text": "",
+            "button_label": "Shop All",
+            "button_link": "shopify://collections/adhesive-medical-tapes"
+          }
+        }
+      },
+      "block_order": [
+        "1652957950c61bad10-0",
+        "1652957950c61bad10-1",
+        "1652957950c61bad10-2",
+        "6aef03f1-0bd7-4e19-9748-a2e68ebd28bc",
+        "cd0a4443-dd64-461b-8edd-0507ef95783e",
+        "1f41ca78-89d7-4ec7-9026-823a9e711124",
+        "37c45d0a-c8f8-4eb5-ae37-c8da2944be82",
+        "e7e926b7-eed2-4b9d-9755-e4546b0f304d",
+        "926c9064-15ea-4153-9a7e-ce738e269382",
+        "55aef37e-dcbb-4c8c-a0de-469561de4ad8",
+        "2c6e3c5a-5a61-49a2-9ab1-4eb3613fb2a5",
+        "0ef213eb-2889-494b-abd9-73021cceaa23",
+        "1f33f44a-c016-4f23-a48f-db7001c0afd3"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "grid-width": "25%",
+        "grid-mobile-width": "100%",
+        "divider": false,
+        "color_scheme": "none",
+        "enable_border": true,
+        "enable_outline": false
+      }
+    },
+    "collection-header": {
+      "type": "collection-header",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "collection_image_enable": true,
+        "parallax": true,
+        "product_count": false
+      }
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "blocks": {
+        "fas_card_01": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/alcohol.png",
+            "title": "Alcohol Prep Pads",
+            "link": "shopify://collections/alcohol-prep-pads"
+          }
+        },
+        "fas_card_02": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/instan_cold.png",
+            "title": "Instant Cold Pack",
+            "link": "shopify://collections/ice-packs"
+          }
+        },
+        "fas_card_03": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/antiseptics.png",
+            "title": "Antiseptics",
+            "link": "shopify://collections/antiseptics-ointments-medicated-wipes-sanitizing-products"
+          }
+        },
+        "fas_card_04": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/gauze.png",
+            "title": "Gauze & Dressings",
+            "link": "shopify://collections/gauze-and-absorbent-dressings"
+          }
+        },
+        "fas_card_05": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/compression_91a9c056-bc36-4fd4-9950-4bb16aac09b3.png",
+            "title": "Compression Bandage",
+            "link": "shopify://collections/elastic-support-compression-bandage"
+          }
+        },
+        "fas_card_06": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/triangular.png",
+            "title": "Triangular Bandages",
+            "link": "shopify://collections/triangular-bandages"
+          }
+        },
+        "fas_card_07": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/medical.png",
+            "title": "Medical Tapes",
+            "link": "shopify://collections/adhesive-medical-tapes"
+          }
+        },
+        "fas_card_08": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/athletic.png",
+            "title": "Athletic Tape",
+            "link": "shopify://collections/sports-tape-and-athletic-tape"
+          }
+        },
+        "fas_card_09": {
+          "type": "fas_category_card",
+          "settings": {
+            "image": "shopify://shop_images/frist-aid-storage.png",
+            "title": "First Aid Storage",
+            "link": "shopify://collections/empty-first-aid-storage-options"
+          }
+        },
+        "subcollections": {
+          "type": "subcollections",
+          "settings": {}
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "menu": "",
+            "grid_style": "small",
+            "Title_1": "",
+            "Sub_1": "",
+            "Title_2": "",
+            "Sub_2": "",
+            "Title_3": "",
+            "Sub_3": "",
+            "name_collection": "",
+            "position": 4,
+            "items_grid": "",
+            "items_grid_1": ""
+          }
+        },
+        "collection_description": {
+          "type": "collection_description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "fas_card_01",
+        "fas_card_02",
+        "fas_card_03",
+        "fas_card_04",
+        "fas_card_05",
+        "fas_card_06",
+        "fas_card_07",
+        "fas_card_08",
+        "fas_card_09",
+        "subcollections",
+        "product_grid",
+        "collection_description"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true,
+        "enable_collection_category": true,
+        "category_link_style": "buttons",
+        "enable_collection_category_button": true,
+        "category_list": ""
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "tt-image-hero",
+    "16529579508b005ac5",
+    "collection-header",
+    "main-collection",
+    "recently-viewed"
+  ]
+}

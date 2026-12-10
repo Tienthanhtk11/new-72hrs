@@ -1,0 +1,131 @@
+
+{% if section.settings.note != blank %}
+    <style>
+      #shopify-section-{{ section.id }} {
+        --text-note-bg: {{ section.settings.color_bg }};
+        --text-note-text: {{ section.settings.color_text }};
+      }
+      .new-text-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.new-text-icon-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.new-text-icon-text-text h3{
+    margin: 0;
+    font-size: 16px;
+}
+.text-note .text-note--wrap.text-note--wrap-custom {
+    padding: 10px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 749px) {
+    .new-text-wrap {
+    flex-wrap: wrap;
+    row-gap: 15px;
+}
+.new-text-icon-text {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    width: 50%;
+}
+
+.new-text-icon-text-text h3 {
+    margin: 0;
+    font-size: 14px;
+    text-align: left;
+}
+}
+    </style>
+  
+    <div class="text-note text-center">
+      <div class="page-width">
+        <div class="text-note--wrap text-note--wrap-custom">
+            <div class="new-text-wrap">
+                {% for block in section.blocks %}
+                    <div class="new-text-icon-text">
+                        <div class="new-text-icon-text-icon">
+                            <img src="{{ block.settings.image |  img_url: 'master' }}" alt="">
+                        </div>
+                        <div class="new-text-icon-text-text">
+                            <h3>{{ block.settings.title }}</h3>
+                    </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  
+  {% schema %}
+  {
+    "name": "Text note new",
+    "settings": [
+      {
+        "type": "inline_richtext",
+        "id": "note_1",
+        "label": "Note heading",
+        "default": "49% of Canadian families"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "note",
+        "label": "Note",
+        "default": "Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_danger_icon",
+        "label": "Show danger icon",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Background",
+        "default": "#d73630"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Color",
+        "default": "#ffffff"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Text",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "title",
+            "label": "Title"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Text note new"
+      }
+    ]
+  }
+  {% endschema %}
