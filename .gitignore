@@ -1,4 +1,7 @@
+.env
+audit/raw/
 .DS_Store
-node_modules/
-.shopify/
+__pycache__/
+*.pyc
 *.log
+

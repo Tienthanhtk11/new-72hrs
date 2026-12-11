@@ -1,0 +1,138 @@
+owner,namespace.key,name,type,metafieldsCount,pinnedPosition,storefront,description
+PRODUCT,kits.list,kits list,single_line_text_field,24,,NONE,
+PRODUCT,kits.people,kits people,single_line_text_field,38,,NONE,
+PRODUCT,kits.type,kits type,single_line_text_field,23,,NONE,
+PRODUCT,multiphotos.list,Product page photos,single_line_text_field,29,,NONE,
+PRODUCT,my_fields.print_spec,print spec,file_reference,33,,NONE,
+PRODUCT,my_fields.overview_text,Overview text,multi_line_text_field,229,11,NONE,
+PRODUCT,my_fields.brief_title,Overview title,single_line_text_field,93,12,NONE,
+PRODUCT,my_fields.features_image,features image,file_reference,75,1,NONE,
+PRODUCT,my_fields.features_image_mobile,features image mobile,file_reference,75,2,NONE,
+PRODUCT,my_fields.included_image,Included Image,file_reference,135,,NONE,
+PRODUCT,my_fields.included_image_mobile,Included Image Mobile,file_reference,134,,NONE,
+PRODUCT,my_fields.specs_image,specs image,file_reference,103,,NONE,
+PRODUCT,my_fields.specs_image_mobile,specs image mobile,file_reference,98,,NONE,
+PRODUCT,my_fields.overview_image,Overview image,file_reference,554,10,NONE,
+PRODUCT,my_fields.overview_image_mobile,Overview image mobile,file_reference,503,9,NONE,
+PRODUCT,my_fields.description_tabs,description tabs,single_line_text_field,206,,NONE,"comma seperated list e.g. overview,features,specifications"
+PRODUCT,my_fields.included_image_2,Included Image 2,file_reference,18,,NONE,Include image2
+PRODUCT,my_fields.included_image_2_mobile,Included Image 2 Mobile,file_reference,15,,NONE,
+PRODUCT,my_fields.specs_image_2,specs image 2,file_reference,6,,NONE,
+PRODUCT,my_fields.specs_image_2_mobile,specs image 2 mobile,file_reference,6,,NONE,
+PRODUCT,my_fields.specs_text,specs text,multi_line_text_field,77,,NONE,
+PRODUCT,my_fields.spec_table,specs table,json,83,,NONE,
+PRODUCT,my_fields.features_imgtxt_image,features imgtxt image,file_reference,5,3,NONE,
+PRODUCT,my_fields.features_imgtxt_text,features imgtxt text,multi_line_text_field,5,4,NONE,
+PRODUCT,my_fields.features_imgtxt_text1,features imgtxt text1,multi_line_text_field,5,5,NONE,
+PRODUCT,my_fields.features_imgtxt_text2,features imgtxt text2,multi_line_text_field,5,6,NONE,
+PRODUCT,my_fields.features_imgtxt_image1,features imgtxt image1,file_reference,5,7,NONE,
+PRODUCT,my_fields.features_imgtxt_image2,features imgtxt image2,file_reference,5,,NONE,
+PRODUCT,peers.colours,peers colours,single_line_text_field,70,,NONE,
+PRODUCT,my_fields.colour_variants,colour variants,single_line_text_field,25,,NONE,
+PRODUCT,my_fields.key_features,key features,multi_line_text_field,1352,,NONE,
+PRODUCT,my_fields.further_details,further details,multi_line_text_field,28,,NONE,
+PRODUCT,seo.language,seo language,single_line_text_field,1,,NONE,"Add other languages/countries where the same url will be available e.g. usa, ca"
+PRODUCT,kits.type_1,kits type,single_line_text_field,1,,NONE,
+PRODUCT,my_fields.food_specs,food specs,file_reference,41,,NONE,
+PRODUCT,my_fields.type_of_kit,type of kit,single_line_text_field,35,,NONE,
+PRODUCT,people_tag.people,People,single_line_text_field,79,8,NONE,People Tag
+PRODUCT,shopify--discovery--product_recommendation.related_products,Related products,list.product_reference,0,,PUBLIC_READ,List of related products
+PRODUCT,shopify--discovery--product_recommendation.related_products_display,Related products settings,single_line_text_field,0,,PUBLIC_READ,Determines how related products are displayed along with algorithmic product recommendations
+PRODUCT,shopify--discovery--product_recommendation.complementary_products,Complementary products,list.product_reference,0,,PUBLIC_READ,List of complementary products
+PRODUCT,shopify--discovery--product_search_boost.queries,Search product boosts,list.single_line_text_field,0,,PUBLIC_READ,List of search queries for which a product gets higher rank in search results
+PRODUCT,my_fields.brief_title_2,Brief Title 2,single_line_text_field,0,,NONE,
+PRODUCT,my_fields.included_image_3,Included Image 3,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_4,Included Image 4,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_4_mobile,Included Image Mobile 4,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_5,Included Image 5,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_5_mobile,Included Image Mobile 5,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_6,Included Image 6,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_6_mobile,Included Image Mobile 6,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_7,Included Image 7,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_7_mobile,Included Image Mobile 7,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_8,Included Image 8,file_reference,0,,NONE,
+PRODUCT,my_fields.included_image_8_mobile,Included Image Mobile 8,file_reference,0,,NONE,
+PRODUCT,custom.buy_it_with,Buy It With,list.product_reference,3,,NONE,Select the product that you want to show in Buy It With section.
+PRODUCT,peers.size,Peers size,multi_line_text_field,215,,PUBLIC_READ,
+PRODUCT,colour_tag.colour,Colour,single_line_text_field,84,13,NONE,Colour
+PRODUCT,custom.csa_type,CSA Z1220 Type,single_line_text_field,49,,NONE,CSA Z1220 Type
+PRODUCT,custom.size,Size,single_line_text_field,96,,NONE,Size
+PRODUCT,custom.type_of_kit,Type of Kit,single_line_text_field,0,,NONE,Type of Kit
+PRODUCT,custom.province,Province,single_line_text_field,74,,NONE,Province
+PRODUCT,custom.first_aid_kit_type,First Aid Kit Type,list.single_line_text_field,0,,NONE,First Aid Kit Type
+PRODUCT,seo.hreflang-url_suffix,SEO Hreflang,list.single_line_text_field,657,,NONE,"List of domain suffixes for hreflang tags, separated by commas. For example, "" [ca], [com] ""."
+PRODUCT,custom.product_faq,Product FAQ,rich_text_field,57,,NONE,
+PRODUCT,custom.choose_button,Choose Button,metaobject_reference,82,17,PUBLIC_READ,
+PRODUCT,custom.thickness,Thickness,single_line_text_field,32,,NONE,Thickness
+PRODUCT,custom.multiple_choice_button,Multiple Choice Button,metaobject_reference,64,16,PUBLIC_READ,
+PRODUCT,mm-google-shopping.custom_product,Google: Custom Product,boolean,0,,NONE,"Use to indicate whether or not the unique product identifiers (UPIs) GTIN, MPN, and brand are available for your product."
+PRODUCT,custom.additional_discount_text,Additional discount text,rich_text_field,0,,PUBLIC_READ,
+PRODUCT,shopify.bird-food-form,Bird food form,list.metaobject_reference,0,,PUBLIC_READ,"Describes the physical form of bird food, such as seeds or pellets"
+PRODUCT,reviews.rating,Product rating,rating,842,,PUBLIC_READ,Average rating from customers
+PRODUCT,reviews.rating_count,Product rating count,number_integer,842,,PUBLIC_READ,Total number of ratings from customers
+PRODUCT,custom.product_meta_description,Product Meta Description,multi_line_text_field,17,,PUBLIC_READ,
+PRODUCT,custom.deluxe_multi_choices,Emergency Kit Multiple Choices,metaobject_reference,19,15,PUBLIC_READ,
+PRODUCT,custom.multiple_size,Multiple Size,metaobject_reference,9,18,PUBLIC_READ,
+PRODUCT,shopify.bag-case-material,Bag/Case material,list.metaobject_reference,18,,PUBLIC_READ,"Identifies the main material used in a bag or case, such as leather or canvas"
+PRODUCT,shopify.first-aid-kit-usage,First aid kit usage,list.metaobject_reference,18,,PUBLIC_READ,"Specifies the intended use for first aid kits, e.g. travel, sport"
+PRODUCT,shopify.usage-type,Usage type,list.metaobject_reference,26,,PUBLIC_READ,"Specifies the product's intended use cycle, e.g. reusable, refillable"
+PRODUCT,shopify.dispenser-type,Dispenser type,list.metaobject_reference,10,,PUBLIC_READ,"Specifies the format for dispensing the product, typically in health and beauty; e.g. stick, jar"
+PRODUCT,shopify.product-form,Product form,list.metaobject_reference,8,,PUBLIC_READ,"Defines the format or presentation of a product, typically for health and beauty; e.g. lotion, serum"
+PRODUCT,shopify.dietary-preferences,Dietary preferences,list.metaobject_reference,31,,PUBLIC_READ,"Helps identify products suitable for specific diets, e.g. vegan, nut free"
+PRODUCT,my_fields.overview_video,Overview Video,url,82,19,PUBLIC_READ,
+PRODUCT,my_fields.overview_video_thumbnail,Overview Video Thumbnail,file_reference,2,,PUBLIC_READ,
+PRODUCT,custom.download_content_list,Download Content List,url,12,,PUBLIC_READ,
+PRODUCT,shopify.color-pattern,Color,list.metaobject_reference,7,,PUBLIC_READ,"Defines the primary color or pattern, such as blue or striped"
+PRODUCT,pricing.bulk_discount,Bulk Discount,json,204,20,PUBLIC_READ,
+PRODUCT,bundled_discount.five_off,Berkey Bundle Products,list.product_reference,8,,PUBLIC_READ,"Products that, if you buy it together with this item, you get 5% off."
+PRODUCT,shopify.material,Material,list.metaobject_reference,4,,PUBLIC_READ,"Defines a product's primary material, such as cotton or wool"
+PRODUCT,shopify.animal-type,Animal type,list.metaobject_reference,1,,PUBLIC_READ,"Specifies the type of animal a product is intended for, such as ducks, deer, or dogs"
+PRODUCT,shopify.pet-supply-product-form,Pet supply product form,list.metaobject_reference,1,,PUBLIC_READ,"Defines the format of a pet product, such as liquid, tablet, or spray"
+PRODUCT,shopify.hardware-material,Hardware material,list.metaobject_reference,1,,PUBLIC_READ,"Specifies the composition of hardware items, such as metal or stainless steel"
+PRODUCT,custom.default_breadcrumb_collection,custom.breadcrumb_collection,collection_reference,1,,PUBLIC_READ,
+PRODUCT,shopify.suitable-space,Suitable space,list.metaobject_reference,2,,PUBLIC_READ,"Defines the ideal location for product use, e.g. indoors, above ground"
+PRODUCT,shopify.application-method,Application method,list.metaobject_reference,3,,PUBLIC_READ,"Defines how a product is applied or used, e.g. gel, liquid, spray"
+PRODUCT,shopify.gardening-use,Gardening use,list.metaobject_reference,2,,PUBLIC_READ,"Defines the gardening purpose of a product, e.g. mulching, landscaping"
+PRODUCT,shopify.nutrient-content,Nutrient content,list.metaobject_reference,2,,PUBLIC_READ,"Specifies the nutritional elements present, typically for fertilizers; e.g. nitrogen, phosphorus"
+PRODUCT,shopify.suitable-for-skin-type,Suitable for skin type,list.metaobject_reference,6,,PUBLIC_READ,"Specifies products for specific skin conditions, such as dry, aging, or sensitive"
+PRODUCT,shopify.compatible-patient-profile,Compatible patient profile,list.metaobject_reference,2,,PUBLIC_READ,"Identifies the suitable patient group for a medical product, such as pediatric or geriatric"
+PRODUCT,shopify.disclosure,Disclosures,list.disclosure_reference,0,21,PUBLIC_READ,Required safety warnings and regulatory disclosures for this product
+PRODUCT,shopify.body-area,Body area,list.metaobject_reference,3,,PUBLIC_READ,"Specifies the body part the product is designed for, e.g. face, bikini line"
+PRODUCT,shopify.cosmetic-function,Cosmetic function,list.metaobject_reference,3,,PUBLIC_READ,"Defines the intended benefit or effect of a cosmetic product, e.g. soothing, healing"
+PRODUCTVARIANT,mm-google-shopping.custom_label_4,Google: Custom Label 4,single_line_text_field,0,,,Label that you assign to a product to help organize bidding and reporting in Shopping campaigns
+PRODUCTVARIANT,mm-google-shopping.custom_label_3,Google: Custom Label 3,single_line_text_field,0,,,Label that you assign to a product to help organize bidding and reporting in Shopping campaigns
+PRODUCTVARIANT,mm-google-shopping.custom_label_2,Google: Custom Label 2,single_line_text_field,0,,,Label that you assign to a product to help organize bidding and reporting in Shopping campaigns
+PRODUCTVARIANT,mm-google-shopping.custom_label_1,Google: Custom Label 1,single_line_text_field,0,,,Label that you assign to a product to help organize bidding and reporting in Shopping campaigns
+PRODUCTVARIANT,mm-google-shopping.custom_label_0,Google: Custom Label 0,single_line_text_field,0,,,Label that you assign to a product to help organize bidding and reporting in Shopping campaigns
+PRODUCTVARIANT,mm-google-shopping.size_system,Google: Size System,single_line_text_field,0,,,The country of the size system used by your product.
+PRODUCTVARIANT,mm-google-shopping.size_type,Google: Size Type,single_line_text_field,0,,,Your apparel product’s cut.
+PRODUCTVARIANT,mm-google-shopping.mpn,Google: MPN,single_line_text_field,0,,,Your product’s Manufacturer Part Number (MPN).
+PRODUCTVARIANT,mm-google-shopping.gender,Google: Gender,single_line_text_field,0,,,The gender for which your product is intended.
+PRODUCTVARIANT,mm-google-shopping.condition,Google: Condition,single_line_text_field,0,,,The condition of your product at time of sale.
+PRODUCTVARIANT,mm-google-shopping.age_group,Google: Age Group,single_line_text_field,0,,,The demographic for which your product is intended.
+COLLECTION,my_fields.banner,banner,file_reference,184,,,
+COLLECTION,my_fields.banner_mobile,banner_mobile,file_reference,183,,,
+COLLECTION,custom.request_pricing_row_number,Request Pricing Grid Number,number_integer,49,,,
+COLLECTION,collection.icon,Collection Icon,file_reference,25,,,
+COLLECTION,custom.available-in-us,Available in US,boolean,30,,,
+COLLECTION,custom.request_pricing,Request pricing,metaobject_reference,46,,,
+COLLECTION,custom.collection_review,Collection Review,list.metaobject_reference,2,,,
+PRODUCT,shopify.fragrance,Fragrance,list.metaobject_reference,1,,PUBLIC_READ,"Defines if a product is scented or not, e.g. floral, unscented"
+PRODUCT,shopify.fragrance-level,Fragrance level,list.metaobject_reference,2,,PUBLIC_READ,"Specifies the scent intensity of a product, e.g. unscented, lightly scented"
+PRODUCT,shopify.ingredient-origin,Ingredient origin,list.metaobject_reference,1,,PUBLIC_READ,"Specifies the source of product ingredients, e.g. natural, synthetic"
+PRODUCT,shopify.package-type,Package type,list.metaobject_reference,3,,PUBLIC_READ,"Defines the type of packaging for a product, e.g. jar, pump"
+PRODUCT,shopify.skin-care-effect,Skin care effect,list.metaobject_reference,3,,PUBLIC_READ,"Defines the intended benefits of skin care products, e.g. anti-aging, plumping"
+PRODUCT,shopify.skin-care-features,Skin care features,list.metaobject_reference,3,,PUBLIC_READ,"Identifies the benefits of skin care items, such as long lasting or UVA/UVB protection"
+PRODUCT,shopify.treatment-objective,Treatment objective,list.metaobject_reference,2,,PUBLIC_READ,"Defines the issue the product addresses, typically for personal care items; e.g. snoring, fever"
+PRODUCT,custom.production_date,Production date (Made in),date,1,22,NONE,Shows a blue 'Made in <Month Year>' pill beside 'Currently in stock' and a production-date card above Add to Cart. Pick any day in the production month – only the month and year are displayed. Leave empty to hide.
+PRODUCT,custom.best_before,Best before (optional),date,0,23,NONE,"Optional. When set, the production-date card on the product page also shows 'Best before <Month Year>'."
+PRODUCT,custom.shelf_life_years,Shelf life (years),number_integer,1,24,NONE,Shown as '<n>-year shelf life' in the blue 'Made in …' pill and card on the product page. Best before = Production date + this many years (unless 'Best before (optional)' is set).
+PRODUCT,shopify.active-ingredient,Active ingredient,list.metaobject_reference,2,,PUBLIC_READ,"Identifies primary substances in personal care items, e.g. vitamin A, retinol"
+PRODUCT,shopify.mounting-type,Mounting type,list.metaobject_reference,0,,PUBLIC_READ,"Specifies how a product is installed or attached, such as clip-on or suction cup"
+PRODUCT,shopify.shoe-organizer-design,Shoe organizer design,list.metaobject_reference,1,,PUBLIC_READ,Identifies the overall style or format of the shoe organizer to help shoppers filter items.
+PRODUCT,shopify.cleanser-type,Cleanser type,list.metaobject_reference,1,,PUBLIC_READ,Describes the specific texture or format of the cleanser
+PRODUCT,shopify.constitutive-ingredients,Constitutive ingredients,list.metaobject_reference,1,,PUBLIC_READ,"Specifies the main components used in a product's formulation, e.g. beeswax, rosehip oil"
+PRODUCT,shopify.exfoliation-method,Exfoliation method,list.metaobject_reference,1,,PUBLIC_READ,"Indicates whether and how the cleanser exfoliates the skin (e.g., physical, chemical, enzyme)"
+PRODUCT,shopify.face-area,Face area,list.metaobject_reference,1,,PUBLIC_READ,"Specifies the area of the face a skincare product targets, such as eyes or neck"
+PRODUCT,shopify.rinse-requirement,Rinse requirement,list.metaobject_reference,1,,PUBLIC_READ,"Clarifies whether the cleanser must be rinsed off, can be left on, or is no-rinse (e.g., micellar water)"
+PRODUCT,shopify.product-sterility,Product sterility,list.metaobject_reference,1,,PUBLIC_READ,Indicates if a product is sterile for health and safety
