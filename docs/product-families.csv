@@ -1,0 +1,394 @@
+family_id,members,active_members,proposed_axis,linked_by (old fields),handles
+F001,26,1,Color,peers.colours,"readywise-1080-serving-fruit-bucket-combo
+readywise-1080-serving-vegetable-bucket-combo
+readywise-120-serving-breakfast-only
+readywise-120-serving-breakfast-only-package-early-manufactured-2021
+readywise-120-serving-entree-only
+readywise-120-serving-entree-only-package-open-box
+readywise-120-serving-fruit-bucket-combo
+readywise-120-serving-fruit-bucket-combo-early-manufactured-2022
+readywise-120-serving-vegetable-bucket-combo
+readywise-120-serving-vegetable-bucket-combo-early-manufactured-2022
+readywise-120-servings-emergency-freeze-dried-meat
+readywise-1440-serving-fruit-bucket-combo
+readywise-1440-serving-vegetable-bucket-combo
+readywise-240-serving-fruit-bucket-combo
+readywise-240-serving-vegetable-bucket-combo
+readywise-240-servings-emergency-freeze-dried-meat
+readywise-360-serving-fruit-bucket
+readywise-360-serving-vegetable-bucket-combo
+readywise-360-servings-emergency-freeze-dried-meat
+readywise-480-serving-fruit-bucket-combo
+readywise-480-serving-vegetable-bucket-combo
+readywise-60-servings-emergency-freeze-dried-meat
+readywise-720-serving-fruit-bucket-combo
+readywise-720-serving-vegetable-bucket-combo
+readywise-720-servings-emergency-freeze-dried-meat
+readywise-90-servings-organic-emergency-freeze-dried-food"
+F002,23,14,Number of People + Color,"custom.deluxe_multi_choices, kits.list","1-person-72hrs-deluxe-backpack-emergency-survival-kit
+1-person-72hrs-deluxe-toilet-emergency-survival-kit
+1-person-72hrs-essential-backpack-emergency-survival-kit
+1-person-72hrs-essential-backpack-emergency-survival-kit-black
+1-person-72hrs-tactical-backpack-with-noaa-weatherband-radio
+1-person-72hrs-tactical-deluxe-backpack-kit-with-noaa-weatherband-radio
+2-person-72hrs-deluxe-backpack-emergency-survival-kit
+2-person-72hrs-deluxe-toilet-emergency-survival-kit
+2-person-72hrs-essential-backpack-emergency-survival-kit
+2-person-72hrs-essential-backpack-emergency-survival-kit-black
+2-person-72hrs-tactical-backpack-with-noaa-weatherband-radio
+3-person-72hrs-deluxe-backpack-emergency-survival-kit
+3-person-72hrs-deluxe-toilet-emergency-survival-kit
+3-person-72hrs-essential-backpack-emergency-survival-kit
+3-person-72hrs-essential-backpack-emergency-survival-kit-black
+3-person-72hrs-tactical-backpack-with-noaa-weatherband-radio
+4-person-72hrs-deluxe-backpack-emergency-survival-kit
+4-person-72hrs-deluxe-toilet-emergency-survival-kit
+4-person-72hrs-essential-backpack-emergency-survival-kit
+4-person-72hrs-essential-backpack-emergency-survival-kit-black
+4-person-72hrs-essential-backpack-emergency-survival-kit-black-early-expiration-06-29
+4-person-72hrs-tactical-backpack-with-noaa-weatherband-radio
+72hrs-deluxe-backpack-emergency-survival-kit"
+F003,19,12,Color + Capacity/Size + Pack Size,"custom.choose_button, custom.multiple_choice_button, peers.size","1-2-gallon-mylar-bag-open-end
+1-gallon-mylar-bag-open-end
+1-gallon-mylar-bag-open-end-5-0-mil-10-x-16-bundle-of-100
+1-gallon-mylar-bag-open-end-5-0-mil-10-x-16-case-of-500
+1-quart-mylar-bag-open-end
+1-quart-mylar-bag-open-end-5-0-mil-6-x-10-bundle-of-100
+1-quart-mylar-bag-open-end-5-0-mil-6-x-10-case-of-1200
+2-gallon-mylar-bag-open-end
+2-gallon-mylar-bag-open-end-5-0-mil-14-x-20-bundle-of-50
+2-gallon-mylar-bag-open-end-5-0-mil-14-x-20-case-of-300
+5-gallon-mylar-bag-open-end
+5-gallon-mylar-bag-open-end-5-0-mil-19-x-29-bundle-of-50
+5-gallon-mylar-bag-open-end-5-0-mil-19-x-29-case-of-150
+green-mylar-bag-for-44-lb-pelletized-hops
+green-mylar-foil-bag-20-32cm-x-25-40cm-8-inches-x-10-inches-bundle-of-100
+green-mylar-foil-bag-20-32cm-x-25-40cm-8-inches-x-10-inches-case-of-500
+green-mylar-foil-bag-45-09cm-x-47-63cm-17-75-inches-x-18-75-inches
+green-mylar-foil-bag-45-09cm-x-47-63cm-17-75-inches-x-18-75-inches-bundle-of-50
+green-mylar-foil-bag-5-0-mil-17-75-x-18-75-case-of-100"
+F004,17,12,Color + Capacity/Size + Pack Size,"custom.choose_button, custom.multiple_choice_button, peers.size","1-oz-stand-up-pouch-one-side-clear
+1-oz-stand-up-pouch-one-side-clear-5-0-mil-5-12-x-3-15-x-1-97-bundle-of-50
+1-oz-stand-up-pouch-one-side-clear-5-0-mil-5-12-x-3-15-x-1-97-case-of-1000
+12-oz-stand-up-pouch-one-side-clear
+12-oz-stand-up-pouch-one-side-clear-5-0-mil-11-x-6-x-3-bundle-of-50
+12-oz-stand-up-pouch-one-side-clear-5-0-mil-11-x-6-x-3-case-of-1000
+2-oz-stand-up-pouch-one-side-clear
+2-oz-stand-up-pouch-one-side-clear-5-0-mil-6-50-x-3-94-x-1-02-bundle-of-50
+2-oz-stand-up-pouch-one-side-clear-5-0-mil-6-50-x-3-94-x-1-02-bundle-of-50-copy
+4-oz-stand-up-pouch-clear-front-black-back-5-0-mil-8-x-5-x-2-5-bundle-of-50
+4-oz-stand-up-pouch-clear-front-black-back-5-0-mil-8-x-5-x-2-5-case-of-1000
+4-oz-stand-up-pouch-one-side-clear
+4-oz-stand-up-pouch-one-side-clear-5-0-mil-8-x-5-x-2-5-bundle-of-50
+4-oz-stand-up-pouch-one-side-clear-5-0-mil-8-x-5-x-2-5-case-of-1000
+8-oz-stand-up-pouch-one-side-clear
+8-oz-stand-up-pouch-one-side-clear-5-0-mil-9-37-x-5-91-x-2-6-bundle-of-50
+8-oz-stand-up-pouch-one-side-clear-5-0-mil-9-37-x-5-91-x-2-6-case-of-1000"
+F005,15,8,Color + Pack Size,"peers.colour, peers.colours","72hrs-all-purpose-ready-seal-lids-black
+72hrs-all-purpose-ready-seal-lids-black-open-box
+72hrs-all-purpose-ready-seal-lids-blue
+72hrs-all-purpose-ready-seal-lids-blue-open-box
+72hrs-all-purpose-ready-seal-lids-green
+72hrs-all-purpose-ready-seal-lids-orange
+72hrs-all-purpose-ready-seal-lids-orange-draft
+72hrs-all-purpose-ready-seal-lids-orange-open-box
+72hrs-all-purpose-ready-seal-lids-red
+72hrs-all-purpose-ready-seal-lids-red-open-box
+72hrs-all-purpose-ready-seal-lids-white
+72hrs-all-purpose-ready-seal-lids-white-open-box
+72hrs-all-purpose-ready-seal-lids-yellow
+72hrs-all-purpose-ready-seal-lids-yellow-open-box
+copy-of-72hrs-all-purpose-ready-seal-lids-green-pack-of-3"
+F006,14,6,Color + Capacity/Size + Pack Size,"custom.choose_button, custom.multiple_choice_button, peers.size","1-2-gallon-mylar-bag-ziplock-5-0-mil-8-x-12-x-4-bundle-of-100
+1-2-gallon-mylar-bag-ziplock-5-0-mil-8-x-12-x-4-bundle-of-50-copy
+1-2-gallon-ziplock-mylar-bag
+1-gallon-mylar-bag-ziplock-5-0-mil-10-x-14-x-4-bundle-of-100
+1-gallon-mylar-bag-ziplock-5-0-mil-10-x-14-x-4-case-of-500
+1-gallon-ziplock-mylar-bag
+1-quart-mylar-bag-ziplock-5-0-mil-6-x-8-x-2-bundle-of-50
+1-quart-mylar-bag-ziplock-5-0-mil-6-x-8-x-2-case-of-1500
+1-quart-ziplock-mylar-bag
+2-gallon-mylar-bag-ziplock-5-0-mil-14-x-18-x-6-bundle-of-50
+2-gallon-mylar-bag-ziplock-5-0-mil-14-x-18-x-6-case-of-300
+2-gallon-ziplock-mylar-bag
+black-shiny-mylar-bag-ziplock-5-0-mil-3-x-4-bundle-of-50
+black-shiny-ziplock-mylar-bag"
+F007,12,12,Number of People,peers.size,"100-person-emergency-cabinet-kit
+1000-person-emergency-cabinet-kit
+20-person-emeregency-cabinet-kit
+250-person-emergency-cabinet-kit
+30-person-emergency-cabinet-kit
+40-person-emergency-cabinet-kit
+50-person-emergency-cabinet-kit
+500-person-emergency-cabinet-kit
+60-person-emergency-cabinet-kit
+70-person-emergency-cabinet-kit
+80-person-emergency-cabinet-kit
+90-person-emergency-cabinet-kit"
+F008,11,11,Number of People,peers.size,"10-person-deluxe-kit-1
+100-person-deluxe-kit
+20-person-deluxe-kit
+30-person-deluxe-kit
+40-person-deluxe-kit
+5-person-deluxe-group-kits
+50-person-deluxe-kit
+60-person-deluxe-survival-kit
+70-person-deluxe-kit
+80-person-deluxe-kit-1
+90-person-deluxe-kit"
+F009,11,11,Number of People,peers.size,"10-person-essential-kit
+100-person-essential-group-kit
+20-person-essential-kit
+30-person-essential-kit
+40-person-essential-kit
+5-person-essential-kit
+50-person-essential-kit
+60-person-essential-group-kit
+70-person-essential-kit
+80-person-essential-kit
+90-person-essential-kit"
+F010,8,0,Color,"custom.choose_button, custom.multiple_choice_button, peers.size","blue-nitrile-all-purpose-gloves-box-of-100-pieces-4-0-mil-72hrs-1
+blue-nitrile-all-purpose-gloves-box-of-200-pieces-4-0-mil-72hrs-1
+copy-of-blue-nitrile-all-purpose-gloves-box-of-100-pieces-4-0-mil-72hrs
+copy-of-blue-nitrile-all-purpose-gloves-box-of-100-pieces-4-0-mil-72hrs-1
+copy-of-blue-nitrile-all-purpose-gloves-box-of-100-pieces-4-0-mil-72hrs-2
+copy-of-blue-nitrile-all-purpose-gloves-box-of-200-pieces-4-0-mil-72hrs
+copy-of-blue-nitrile-all-purpose-gloves-box-of-200-pieces-4-0-mil-72hrs-1
+copy-of-blue-nitrile-all-purpose-gloves-box-of-200-pieces-4-0-mil-72hrs-2"
+F011,8,0,Color + Capacity/Size,peersz.color,"gamma-seal-lid-5-0-black
+gamma-seal-lid-5-0-blue
+gamma-seal-lid-5-0-green
+gamma-seal-lid-5-0-orange
+gamma-seal-lid-5-0-red
+gamma-seal-lid-5-0-white
+gamma-seal-lid-5-0-yellow
+twister-seal-lid-green-3-5-to-7-9-gallon-bucket"
+F012,6,6,CẦN XÁC ĐỊNH,peers.size,"270-day-emergency-food-supply-survival-food-kit-2000-calories-per-day
+72hrs-180-day-6-months-emergency-food-supply-survival-food-kit-2000-calories-per-day
+72hrs-200-servings-2000-calories-per-day-emergency-food-supply-survival-food-kit
+72hrs-30-day-emergency-food-supply-survival-food-kit-2000-calories-per-day
+72hrs-360-day-12-months-emergency-food-supply-survival-food-kit-2000-calories-per-day
+72hrs-90-day-emergency-food-supply-survival-food-kit"
+F013,6,4,CẦN XÁC ĐỊNH,peers.size,"72hrs-0-gauge-battery-jumper-cable-with-gloves-25-ft
+72hrs-0-gauge-battery-jumper-cable-with-gloves-25-ft-copy
+72hrs-10-gauge-battery-jumper-cable-12-ft
+72hrs-4-gauge-battery-jumper-cable-12-ft
+72hrs-6-gauge-battery-jumper-cable-16-ft
+battery-jumper-cable"
+F014,6,0,CẦN XÁC ĐỊNH,peers.colours,"readywise-1080-serving-package
+readywise-1440-serving-package
+readywise-2160-serving-package
+readywise-240-serving-package
+readywise-360-serving-package
+readywise-4320-serving-package"
+F015,5,2,Capacity/Size + Pack Size,"custom.choose_button, peers.size","1-2-gallon-mylar-bag-ziplock-8-0-mil-8-x-12-x-4
+1-gallon-mylar-bag-ziplock-8-0-mil-10-x-14-x-4
+1-gallon-mylar-bag-ziplock-8-0-mil-10-x-14-x-4-bundle-of-100
+1-gallon-mylar-bag-ziplock-8-0-mil-10-x-14-x-4-case-of-400
+1-quart-mylar-bag-ziplock-8-0-mil-6-x-8-x-2"
+F016,5,5,Pack Size,custom.multiple_choice_button,"instant-cold-pack-5-5-x-4-ready-first-aid
+instant-cold-pack-5-5-x-4-ready-first-aid-pack-of-144
+instant-cold-pack-5-5-x-4-ready-first-aid-pack-of-24
+instant-cold-pack-5-5-x-4-ready-first-aid-pack-of-288
+instant-cold-pack-5-5-x-4-ready-first-aid-pack-of-48"
+F017,5,3,Capacity/Size,"custom.multiple_size, peers.size","72hrs-fire-blanket-medium-1-0-m-x-1-0-m-meets-astm-f1989-2005-standards-open-box
+fire-blanket-1-2-m-x-1-2-m-72hrs
+fire-blanket-1-2-m-x-1-8-m-72hrs
+fire-blanket-1-8-m-x-1-8-m-72hrs
+fire-blanket-1-m-x-1-m-72hrs"
+F018,5,0,CẦN XÁC ĐỊNH,peers.size,"72hrs-collapsible-portable-toilet-only
+72hrs-collapsible-portable-toilet-with-bucket-including-12-toilet-bags-open-box
+collapsible-portable-toilet-with-bucket-12-toilet-bags-and-10-toilet-powder
+collapsible-portable-toilet-with-bucket-30-toilet-bags-and-30-toilet-powder
+collapsible-portable-toilet-with-bucket-60-toilet-bags-and-60-toilet-powder"
+F019,4,4,Color,"custom.choose_button, custom.multiple_choice_button","medivex-kn95-5-layer-face-masks-50-pack
+medivex-kn95-5-layer-face-masks-black-20-pack
+medivex-kn95-5-layer-face-masks-white-20-pack
+medivex-kn95-5-layer-face-masks-white-50-pack"
+F020,4,4,Pack Size,custom.multiple_choice_button,"instant-cold-pack-7-5-x-4-5-ready-first-aid-pack-of-24
+instant-cold-pack-7-5-x-4-5-ready-first-aid-pack-of-36
+instant-cold-pack-7-5-x-4-5-ready-first-aid-pack-of-36-copy
+instant-cold-pack-7-5-x-4-5-ready-first-aid-pack-of-6"
+F021,4,4,Pack Size,custom.multiple_choice_button,"instant-cold-pack-9-x-6-size-ready-first-aid-pack-of-120
+instant-cold-pack-9-x-6-size-ready-first-aid-pack-of-24
+instant-cold-pack-9-x-6-size-ready-first-aid-pack-of-36
+instant-cold-pack-9-x-6-size-ready-first-aid-pack-of-6"
+F022,4,0,Number of People,custom.multiple_size,"1-person-72hrs-essential-toilet-emergency-survival-kit
+2-person-72hrs-essential-toilet-emergency-survival-kit
+3-person-72hrs-essential-toilet-emergency-survival-kit
+4-person-72hrs-essential-toilet-emergency-survival-kit"
+F023,4,1,Pack Size,peers.size,"conforming-stretch-bandage-1-2-54cm-x-4-5m-ready-first-aid-pack-of-12
+conforming-stretch-bandage-10-16cm-x-4-5m-ready-first-aid-12-pack
+conforming-stretch-bandage-2-5-08cm-x-4-5m-ready-first-aid-pack-of-12
+conforming-stretch-bandage-3-7-6-cm-x-4-5-m-ready-first-aid-pack-of-12"
+F024,4,0,Color,peers.size,"wool-blanket-50-wool-51-x-80-2lbs-gray-color
+wool-blanket-50-wool-51-x-80-2lbs-gray-colour-ready-first-aid-opened-box
+wool-blanket-gray-color-80-wool-64-x-84-4lb
+wool-blanket-gray-colour-90-wool-66-x-90-ready-first-aid"
+F025,4,4,Number of People,peers.size,"1-person-food-and-water-refill-kit
+2-person-food-and-water-refill-kit
+3-person-food-and-water-refill-kit
+4-person-food-and-water-refill-kit"
+F026,4,2,Pack Size,peers.size,"3600-calorie-datrex-emergency-food-ration
+3600-calorie-datrex-emergency-food-ration-1
+3600-calorie-datrex-emergency-food-ration-early-expiration-11-27
+3600-calorie-datrex-emergency-food-rations-case-of-20"
+F027,3,3,Color,custom.multiple_choice_button,"72hrs-tactical-molle-pouch-and-survival-kit-black
+72hrs-tactical-molle-pouch-and-survival-kit-camo
+72hrs-tactical-molle-pouch-first-aid-bag-red"
+F028,3,0,Color,"custom.multiple_choice_button, custom.multiple_size","72hrs-portable-camping-cot-with-detachable-headrest-and-carry-bag-black
+72hrs-portable-camping-cot-with-detachable-headrest-and-carry-bag-black-copy
+72hrs-portable-camping-cot-with-detachable-headrest-and-carry-bag-blue"
+F029,3,1,Color,custom.multiple_choice_button,"72-hrs-tactical-molle-first-aid-pouch
+72hrs-tactical-molle-pouch-first-aid-bag-camo
+72hrs-tactical-molle-pouch-first-aid-bag-red-1"
+F030,3,2,Pack Size,peers.size,"2400-calorie-datrex-emergency-food-ration-open-box
+2400-datrex-emergency-food-ration
+2400c-datrex-emergency-food-ration-case-of-30"
+F031,3,2,Color + Capacity/Size,peers.size,"72hrs-5-gallon-bucket-with-handle-black
+72hrs-5-gallon-bucket-with-handle-white
+72hrs-5-gallon-bucket-with-handle-white-open-box"
+F032,3,1,Color,peers.size,"72hrs-portable-camping-cot-military-green
+72hrs-portable-camping-cot-navy-blue
+portable-camping-cot-72hrs"
+F033,3,1,CẦN XÁC ĐỊNH,peers.size,"1pc-led-road-flare
+3pc-led-road-flare
+road-flare-led-6pc"
+F034,3,3,CẦN XÁC ĐỊNH,peers.size,"72hrs-50-wool-blanket
+72hrs-80-wool-blanket
+72hrs-90-wool-blanket"
+F035,3,0,CẦN XÁC ĐỊNH,peers.size,"conforming-stretch-bandage-1-2-54cm-x-4-5m-ready-first-aid
+conforming-stretch-bandage-2-5-08cm-x-4-5m-ready-first-aid
+conforming-stretch-bandage-3-7-6-cm-x-4-5-m-ready-first-aid"
+F036,3,0,Number of People,peers.size,"csa-type-1-personal-first-aid-kit-with-metal-cabinet
+csa-type-1-personal-first-aid-kit-with-plastic-box
+csa-z1220-17-type-1-personal-first-aid-kit"
+F037,3,0,CẦN XÁC ĐỊNH,peers.size,"csa-type-2-basic-first-aid-kit-large-51-100-workers
+csa-type-2-basic-first-aid-kit-medium-26-50-workers
+csa-type-2-basic-first-aid-kit-small-2-25-workers"
+F038,3,0,CẦN XÁC ĐỊNH,peers.size,"csa-type-2-basic-first-aid-kit-large-51-100-workers-with-metal-cabinet
+csa-type-2-basic-first-aid-kit-medium-26-50-workers-with-metal-cabinet
+csa-type-2-basic-first-aid-kit-small-2-25-workers-with-metal-cabinet"
+F039,3,0,CẦN XÁC ĐỊNH,peers.size,"csa-type-3-intermediate-first-aid-kit-large-51-100-workers
+csa-type-3-intermediate-first-aid-kit-medium-26-50-workers
+csa-type-3-intermediate-first-aid-kit-small-2-25-workers"
+F040,3,0,CẦN XÁC ĐỊNH,peers.size,"csa-type-3-intermediate-first-aid-kit-large-51-100-workers-with-metal-cabinet
+csa-type-3-intermediate-first-aid-kit-medium-26-50-workers-with-metal-cabinet
+csa-type-3-intermediate-first-aid-kit-small-2-25-workers-with-metal-cabinet"
+F041,3,0,Pack Size,peers.size,"instant-cold-pack-5-5-x-4-ready-first-aid-copy
+instant-cold-pack-5-5-x-4-ready-first-aid-pack-of-8
+instant-cold-pack-5-5-x-4-ready-first-aid-pack-of-9"
+F042,3,1,Color,peers.size,"mira-safety-mb-90-powered-air-purifying-respirator-papr
+mira-safety-mb-90-powered-air-purifying-respirator-papr-with-filters
+mira-safety-mb-90-powered-air-purifying-respirator-papr-with-particularmax-p3-filters-open-box"
+F043,3,0,CẦN XÁC ĐỊNH,peers.size,"s-o-s-emergency-drinking-water-125ml
+s-o-s-emergency-drinking-water-by-the-case-96-packs
+sos-emergency-drinking-water-by-the-case-96-packs"
+F044,3,1,CẦN XÁC ĐỊNH,peers.size,"mira-safety-cm-7m-elite-cbrn-military-grade-gas-mask
+mira-safety-cm-7m-elite-cbrn-military-grade-gas-mask-1
+mira-safety-cm-7m-elite-cbrn-military-grade-gas-mask-large"
+F045,3,1,CẦN XÁC ĐỊNH,peers.colours,"csa-type-2-basic-first-aid-kit-medium-with-first-aid-bag
+csa-type-2-basic-first-aid-kit-medium-with-metal-cabinet
+csa-type-2-basic-first-aid-kit-medium-with-plastic-box"
+F046,3,2,CẦN XÁC ĐỊNH,peers.colours,"csa-type-2-basic-first-aid-kit-small-with-first-aid-bag
+csa-type-2-basic-first-aid-kit-small-with-metal-cabinet
+csa-type-2-basic-first-aid-kit-small-with-plastic-box"
+F047,3,1,CẦN XÁC ĐỊNH,peers.colours,"csa-type-3-intermediate-first-aid-kit-small-with-first-aid-bag
+csa-type-3-intermediate-first-aid-kit-small-with-metal-cabinet
+csa-type-3-intermediate-first-aid-kit-small-with-plastic-box"
+F048,3,0,Color,peers.colours,"72hrs-molle-first-aid-kit-black-large
+72hrs-molle-first-aid-kit-camo-large
+72hrs-molle-first-aid-kit-red-large"
+F049,3,1,Color,peers.colours,"72hrs-molle-bag-first-aid-kit-black-compact
+72hrs-molle-bag-first-aid-kit-camo-compact
+72hrs-molle-bag-first-aid-kit-red-compact"
+F050,2,2,Pack Size,custom.choose_button,"70-alcohol-prep-pads-200-count-individually-wrapped
+70-alcohol-prep-pads-200-count-individually-wrapped-case-of-20"
+F051,2,1,CẦN XÁC ĐỊNH,custom.choose_button,"72hrs-1-week-7-day-2057-calories-per-day-emergency-food-supply-survival-food-kit
+72hrs-3-days-72-hours-2067-calories-per-day-emergency-food-supply-survival-food-kit"
+F052,2,2,CẦN XÁC ĐỊNH,custom.choose_button,"72hrs-freeze-dried-fruit-mix-bucket-120-servings-5-fruits-up-to-15-year-shelf-life
+72hrs-freeze-dried-fruit-mix-bucket-240-servings-6-fruits-up-to-15-year-shelf-life"
+F053,2,2,CẦN XÁC ĐỊNH,custom.choose_button,"72hrs-freeze-dried-vegetable-mix-bucket-120-servings-5-vegetables-up-to-15-year-shelf-life
+72hrs-freeze-dried-vegetable-mix-bucket-240-servings-5-vegetables-up-to-15-year-shelf-life"
+F054,2,2,CẦN XÁC ĐỊNH,custom.choose_button,"72hrs-mre-meals-canada-ready-to-eat
+72hrs-mre-meals-canada-ready-to-eat-survival-food-military-rations-camping-emergency-meals-meat-free-with-meat-copy"
+F055,2,2,CẦN XÁC ĐỊNH,custom.choose_button,"72hrs-mre-meals-pallet-48-cases-canada
+72hrs-mre-meals-pallet-48-cases-of-ready-to-eat-survival-food-military-rations-meat-free"
+F056,2,2,CẦN XÁC ĐỊNH,custom.choose_button,"72hrs-mre-meals-canada-ready-to-eat-survival-food-military-rations-camping-emergency-meals-meat-free-copy
+72hrs-mre-meals-with-heater-bag-canada-ready-to-eat-survival-food-military-rations-camping-emergency-meals-with-meat"
+F057,2,2,Color,custom.choose_button,"black-nitrile-gloves-all-purpose-gloves-box-of-100-pieces-4-0-mil-72hrs
+black-nitrile-gloves-all-purpose-gloves-box-of-200-pieces-4-0-mil-72hrs"
+F058,2,2,Color + Pack Size,custom.choose_button,"blue-nitrile-gloves-100pcs-4mil-72hrs
+blue-nitrile-gloves-case-of-10-packs-100-gloves-4mil-72hrs"
+F059,2,2,Pack Size,custom.choose_button,"bzk-antiseptic-wipes-100-count-alcohol-free-individually-wrapped
+bzk-antiseptic-wipes-case-of-10-packs-x-100-wipes-1000-count-alcohol-free-individually-wrapped"
+F060,2,2,Pack Size,custom.choose_button,"clear-vinyl-gloves-100pcs-4mil-72hrs
+clear-vinyl-gloves-all-purpose-gloves-case-of-10-packs-4-0-mil-72hrs"
+F061,2,2,Color + Pack Size,"custom.choose_button, peers.colours","black-industrial-grade-nitrile-gloves-100pcs-8mil-72hrs
+industrial-grade-nitrile-gloves-black-box-of-100-pieces-8-mil-72hrs-copy"
+F062,2,2,Color + Pack Size,custom.choose_button,"black-industrial-nitrile-gloves-100pcs-6mil-72hrs
+industrial-grade-nitrile-gloves-black-case-of-10-packs-6-mil-72hrs"
+F063,2,2,Color + Pack Size,"custom.choose_button, peers.colours","industrial-grade-nitrile-gloves-orange-case-of-10-packs-100-gloves-8-mil-72hrs
+orange-industrial-nitrile-gloves-100pcs-8mil-72hrs"
+F064,2,2,Color,custom.choose_button,"medivex-pulse-oximeter-canada-fingertip-oxygen-meter-finger-pulse-oximeter-monitor-for-all-ages-accurate-spo2-heart-rate-readings-with-oled-display-black
+medivex-pulse-oximeter-canada-fingertip-oxygen-meter-finger-pulse-oximeter-monitor-for-all-ages-accurate-spo2-heart-rate-readings-with-oled-display-black-copy"
+F065,2,2,Color + Pack Size,custom.choose_button,"pink-nitrile-gloves-all-purpose-case-of-300-packs-30-gloves-4-0-mil-72hrs
+pink-nitrile-gloves-all-purpose-gloves-30-pack-4-0-mil-72hrs"
+F066,2,2,Color + Pack Size,custom.choose_button,"pink-nitrile-gloves-all-purpose-gloves-box-of-100-pieces-4-0-mil-72hrs
+pink-nitrile-gloves-all-purpose-gloves-case-of-10-packs-100-gloves-4-0-mil-72hrs"
+F067,2,2,Pack Size,custom.choose_button,"70-alcohol-prep-pads-large-100-box-individually-wrapped
+70-alcohol-prep-pads-large-100-box-individually-wrapped-case-of-10"
+F068,2,0,Color + Capacity/Size,custom.deluxe_multi_choices,"72hrs-dry-food-storage-container-with-5-gallon-bucket-and-ready-seal-lid-white-open-box
+copy-of-72hrs-dry-food-storage-container-with-5-gallon-bucket-and-ready-seal-lid-black-open-box"
+F069,2,1,Pack Size,peers.size,"3600-calorie-s-o-s-emergency-food-ration
+3600-calorie-s-o-s-emergency-food-ration-case-of-20"
+F070,2,1,Pack Size,peers.size,"72hrs-disposable-hooded-rain-poncho-kids-pack-of-6
+72hrs-hooded-rain-poncho"
+F071,2,2,Color,peers.size,"72hrs-electric-lighter-black
+72hrs-electric-lighter-orange"
+F072,2,2,CẦN XÁC ĐỊNH,peers.size,"abdominal-combine-pad-abd-dressings-5-x-9-ready-first-aid
+ready-first-aid-abdominal-pad-8-x-10-20-3-cm-x-25-4-cm"
+F073,2,1,CẦN XÁC ĐỊNH,peers.size,"datrex-emergency-drinking-water-125ml
+datrex-emergency-drinking-water-by-the-case-64-packs"
+F074,2,1,CẦN XÁC ĐỊNH,peers.size,"dr-numb-5-lidocaine-topical-anesthetic-numbing-cream-10g
+dr-numb-5-lidocaine-topical-anesthetic-numbing-cream-30g"
+F075,2,1,Pack Size,peers.size,"puravai-emergency-drinking-water-1-l
+puravai-emergency-drinking-water-1-l-case-of-6"
+F076,2,1,CẦN XÁC ĐỊNH,peers.size,"3600-calorie-72hours-emergency-food-ration
+copy-of-3600-calorie-72hours-emergency-food-ration-non-gmo"
+F077,2,0,Pack Size,peers.size,"72hours-emergency-drinking-water-125ml
+72hours-emergency-drinking-water-125ml-case-of-96"
+F078,2,0,Color,peers.size,"72hrs-deluxe-backpack-vehicle-kit
+72hrs-deluxe-backpack-vehicle-kit-black"
+F079,2,0,Color,peers.size,"72hrs-essential-backpack-car-kit
+72hrs-essential-backpack-car-kit-black"
+F080,2,0,CẦN XÁC ĐỊNH,peers.size,"72-hrs-toilet-bags-toilet-powder-30-each
+72-hrs-toilet-bags-toilet-powder-60-each"
+F081,2,0,Pack Size,peers.size,"72-hrs-camping-toilet-powder-gel-portable-travel-toilet-power-gel
+72-hrs-camping-toilet-powder-gel-portable-travel-toilet-power-gel-pack-of-30"
+F082,2,0,CẦN XÁC ĐỊNH,peers.size,"csa-type-2-basic-first-aid-kit-medium-26-50-workers-with-plastic-box
+csa-type-2-basic-first-aid-kit-small-2-25-workers-with-plastic-box"
+F083,2,1,CẦN XÁC ĐỊNH,peers.size,"gauze-pad-10-2-cm-x-10-2-cm-12-ply-sterile-ready-first-aid
+ready-first-aid-all-gauze-sponge-compresses-12-ply-pli-3-x-3-7-6-cm-x-7-6-cm"
+F084,2,0,Pack Size,peers.size,"copy-of-instant-cold-pack-7-5-x-4-5-size-ready-first-aid
+instant-cold-pack-7-5-x-4-5-size-ready-first-aid-pack-of-24"
+F085,2,1,CẦN XÁC ĐỊNH,peers.size,"sodium-chloride-irrigation-9-percent-1000ml
+sodium-chloride-irrigation-9-percent-500ml"
+F086,2,2,CẦN XÁC ĐỊNH,peers.size,"72-hrs-10-litre-foldable-water-storage-container-food-grade
+72hrs-20-litre-foldable-water-storage-container-food-grade"
+F087,2,1,CẦN XÁC ĐỊNH,peers.colours,"armstrong-feather-treat-all-season-wild-bird-food-blend
+armstrong-feather-treat-all-season-wild-bird-food-blend-8-8lbs"
+F088,2,2,Color + Pack Size,peers.colours,"astm-level-3-surgical-mask-50pcs-black-ready-first-aid
+astm-level-3-surgical-mask-50pcs-ready-first-aid-1"
+F089,2,2,Number of People,peers.colours,"csa-type-1-personal-first-aid-kit-with-eva-case
+csa-type-1-personal-first-aid-kit-with-plastic-box-1"
+F090,2,2,CẦN XÁC ĐỊNH,peers.colours,"csa-type-3-intermediate-first-aid-kit-medium-with-first-aid-bag
+csa-type-3-intermediate-first-aid-kit-medium-with-metal-cabinet"
+F091,2,2,CẦN XÁC ĐỊNH,peers.colours,"tourniquet-windlass-plastic-rod-ready-first-aid
+tourniquet-windlass-style-recon-medical-1"
+F092,2,0,Color,peers.colours,"72hrs-aluminum-collapsible-3-in-1-car-snow-shovel-blue
+aluminum-compact-multi-purpose-shovel"
+F093,2,0,CẦN XÁC ĐỊNH,peers.colours,"csa-type-2-basic-first-aid-kit-large-with-first-aid-bag
+csa-type-2-basic-first-aid-kit-large-with-metal-cabinet"
+F094,2,0,CẦN XÁC ĐỊNH,peers.colours,"csa-type-3-intermediate-first-aid-kit-large-with-first-aid-bag
+csa-type-3-intermediate-first-aid-kit-large-with-metal-cabinet"

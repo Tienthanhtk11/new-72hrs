@@ -1,0 +1,957 @@
+{
+ "metafields": [
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "short_feature_title",
+   "name": "Short feature – tiêu đề",
+   "type": "single_line_text_field",
+   "validations": {
+    "max": 80
+   },
+   "required_for": [],
+   "used_for": "T, card",
+   "filterable": false,
+   "replaces": "my_fields.brief_title, custom.brief_title_2"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "short_feature",
+   "name": "Short feature",
+   "type": "multi_line_text_field",
+   "validations": {
+    "max": 300
+   },
+   "required_for": [
+    "all_active"
+   ],
+   "used_for": "T, card",
+   "filterable": false,
+   "replaces": "my_fields.overview_text, navigation.description"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "key_features",
+   "name": "Key features",
+   "type": "list.single_line_text_field",
+   "validations": {
+    "max": 120,
+    "list.max": 10
+   },
+   "required_for": [
+    "all_active"
+   ],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "my_fields.key_features, my_fields.product_feature"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "specifications",
+   "name": "Thông số",
+   "type": "list.metaobject_reference",
+   "validations": {
+    "metaobject_definition": "spec_item"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "Product.specifications, product.specifications, products.specifications, product.prod-specifications, product.specification, my_fields.spec_table, my_fields.specs_text, my_fields.food_specs, my_fields.print_spec, my_fields.further_details"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "whats_included",
+   "name": "Thành phần trong bộ",
+   "type": "list.metaobject_reference",
+   "validations": {
+    "metaobject_definition": "included_item"
+   },
+   "required_for": [
+    "kit",
+    "refill",
+    "fa_kit"
+   ],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "product.what-included, kits.list (nội dung)"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "faq",
+   "name": "FAQ",
+   "type": "list.metaobject_reference",
+   "validations": {
+    "metaobject_definition": "faq_item"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "custom.product_faq"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "downloads",
+   "name": "Tài liệu tải về",
+   "type": "list.file_reference",
+   "validations": {
+    "file_type_options": [
+     "GenericFile"
+    ]
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "custom.download_content_list"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "media_blocks",
+   "name": "Khối ảnh/text",
+   "type": "list.metaobject_reference",
+   "validations": {
+    "metaobject_definition": "product_block"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "my_fields.features_image*, features_imgtxt_*, overview_image*, included_image*, specs_image*, hero_img_mobile, multiphotos.list"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "overview_video",
+   "name": "Video",
+   "type": "metaobject_reference",
+   "validations": {
+    "metaobject_definition": "video"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "my_fields.overview_video, my_fields.overview_video_thumbnail, video.videoid"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "people_capacity",
+   "name": "Số người",
+   "type": "number_integer",
+   "validations": {
+    "min": 1,
+    "max": 1000
+   },
+   "required_for": [
+    "kit",
+    "refill"
+   ],
+   "used_for": "F, T",
+   "filterable": true,
+   "replaces": "people_tag.people, kits.people, my_fields.people, my_fields.people_tag, people.people"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "supply_days",
+   "name": "Số ngày",
+   "type": "number_integer",
+   "validations": {
+    "min": 1,
+    "max": 30
+   },
+   "required_for": [
+    "kit",
+    "refill"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "text trong title/mô tả"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "kit_line",
+   "name": "Dòng kit",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "Essential",
+     "Deluxe",
+     "Tactical",
+     "Real Meal",
+     "Basic"
+    ]
+   },
+   "required_for": [
+    "kit"
+   ],
+   "used_for": "F, T, BG",
+   "filterable": true,
+   "replaces": "kits.type, kits.type_1, my_fields.type_of_kit, custom.type_of_kit"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "kit_container",
+   "name": "Kiểu đựng",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "Backpack",
+     "Toilet Bucket",
+     "Duffle Bag",
+     "Cabinet",
+     "Bin",
+     "Pouch"
+    ]
+   },
+   "required_for": [
+    "kit"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "text title, tag GallonBucket/totebag"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "kit_use",
+   "name": "Mục đích",
+   "type": "list.single_line_text_field",
+   "validations": {
+    "choices": [
+     "Home",
+     "Car",
+     "School",
+     "Workplace",
+     "Office",
+     "Pet",
+     "Travel"
+    ]
+   },
+   "required_for": [
+    "kit"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "product type School Emergency Kits / Cabinet Group"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "shelf_life_years",
+   "name": "Hạn dùng (năm)",
+   "type": "number_integer",
+   "validations": {
+    "min": 1,
+    "max": 30
+   },
+   "required_for": [
+    "food",
+    "water"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "custom.shelf_life_years, tag Shelf life N years, text mô tả"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "servings",
+   "name": "Số khẩu phần",
+   "type": "number_integer",
+   "validations": {
+    "min": 1
+   },
+   "required_for": [
+    "food"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "text title"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "production_date",
+   "name": "Ngày sản xuất",
+   "type": "date",
+   "validations": {},
+   "required_for": [],
+   "used_for": "T, BG",
+   "filterable": false,
+   "replaces": "giữ key; tag made_in:YYYY-MM"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "best_before",
+   "name": "Hạn dùng (ghi đè)",
+   "type": "date",
+   "validations": {},
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "giữ key"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "calories_total",
+   "name": "Tổng calo",
+   "type": "number_integer",
+   "validations": {
+    "min": 0
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "text mô tả"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "csa_type",
+   "name": "CSA type",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "Type 1 Personal",
+     "Type 2 Basic",
+     "Type 3 Intermediate",
+     "Refill"
+    ]
+   },
+   "required_for": [],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "custom.csa_type"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "province",
+   "name": "Tỉnh / quy định",
+   "type": "list.single_line_text_field",
+   "validations": {
+    "choices": [
+     "AB",
+     "BC",
+     "MB",
+     "NB",
+     "NL",
+     "NS",
+     "NT",
+     "NU",
+     "ON",
+     "PE",
+     "QC",
+     "SK",
+     "YT",
+     "Federal"
+    ]
+   },
+   "required_for": [],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "custom.province"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "workplace_size",
+   "name": "Quy mô nơi làm việc",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "1 worker",
+     "2-5",
+     "2-15",
+     "6-25",
+     "16-50",
+     "26-50",
+     "51-100",
+     "100+"
+    ]
+   },
+   "required_for": [],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "custom.size"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "thickness_mil",
+   "name": "Độ dày (mil)",
+   "type": "number_decimal",
+   "validations": {
+    "min": 1,
+    "max": 20
+   },
+   "required_for": [
+    "packaging",
+    "gloves"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "custom.thickness"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "capacity",
+   "name": "Dung tích",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "1 oz",
+     "2 oz",
+     "4 oz",
+     "8 oz",
+     "12 oz",
+     "1 Quart",
+     "1/2 Gallon",
+     "1 Gallon",
+     "2 Gallon",
+     "5 Gallon"
+    ]
+   },
+   "required_for": [
+    "packaging"
+   ],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "text title, peers.size"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "bag_style",
+   "name": "Kiểu túi",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "Open End",
+     "Ziplock",
+     "Stand-up",
+     "One Side Clear",
+     "Double Sided Clear"
+    ]
+   },
+   "required_for": [],
+   "used_for": "F",
+   "filterable": true,
+   "replaces": "product type \"… Mylar Bag\""
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "certifications",
+   "name": "Chứng nhận",
+   "type": "list.single_line_text_field",
+   "validations": {
+    "choices": [
+     "CSA Z1220-17",
+     "WorkSafeBC",
+     "US Coast Guard",
+     "ASTM F1989",
+     "FDA",
+     "Health Canada"
+    ]
+   },
+   "required_for": [],
+   "used_for": "F, BG",
+   "filterable": true,
+   "replaces": "tag Approved_by*"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "primary_collection",
+   "name": "Collection chính (breadcrumb)",
+   "type": "collection_reference",
+   "validations": {},
+   "required_for": [
+    "all_active"
+   ],
+   "used_for": "B, canonical",
+   "filterable": false,
+   "replaces": "tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "pricing",
+   "key": "bulk_discount",
+   "name": "Bảng giá sỉ",
+   "type": "json",
+   "validations": {
+    "schema": "xem 02 §3.4"
+   },
+   "required_for": [],
+   "used_for": "L, T",
+   "filterable": false,
+   "replaces": "giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "hide_bulk_qty",
+   "name": "Ẩn cột số lượng bảng sỉ",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "tag bulk_qty_hide"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "additional_discount_text",
+   "name": "Dòng khuyến mãi thêm",
+   "type": "rich_text_field",
+   "validations": {},
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "hide_in_listing",
+   "name": "Ẩn khỏi danh sách",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "L",
+   "filterable": false,
+   "replaces": "tag hideproduct"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "is_gift",
+   "name": "Là quà tặng",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "L",
+   "filterable": false,
+   "replaces": "tag gift_products_hide"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "lead_time_days",
+   "name": "Thời gian giao (ngày)",
+   "type": "number_integer",
+   "validations": {
+    "min": 0,
+    "max": 60
+   },
+   "required_for": [],
+   "used_for": "T, F",
+   "filterable": true,
+   "replaces": "tag Ships in 2 weeks / Ships in 3-4 weeks"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "available_in_us",
+   "name": "Bán sang Mỹ",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "L, F",
+   "filterable": true,
+   "replaces": "tag available-in-us"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "badge",
+   "name": "Nhãn trên thẻ SP",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "Best Seller",
+     "New",
+     "Sale",
+     "Bundle Deal",
+     "Made in Canada"
+    ]
+   },
+   "required_for": [],
+   "used_for": "BG",
+   "filterable": false,
+   "replaces": "theme.label, tag Best_Seller, _label_*"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "condition",
+   "name": "Tình trạng",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "New",
+     "Open Box",
+     "Factory Blemished",
+     "Slightly Dented"
+    ]
+   },
+   "required_for": [],
+   "used_for": "BG, F",
+   "filterable": true,
+   "replaces": "tag blemishedberkey, \"open box\" trong title"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "request_pricing",
+   "name": "Liên hệ báo giá",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "L",
+   "filterable": false,
+   "replaces": "SP giá $0.00 đang bán được"
+  },
+  {
+   "owner": "PRODUCTVARIANT",
+   "namespace": "custom",
+   "key": "pack_quantity",
+   "name": "Số đơn vị trong variant",
+   "type": "number_integer",
+   "validations": {
+    "min": 1
+   },
+   "required_for": [],
+   "used_for": "T (đơn giá)",
+   "filterable": false,
+   "replaces": "text option Pack"
+  },
+  {
+   "owner": "PRODUCTVARIANT",
+   "namespace": "custom",
+   "key": "filter_lifespan_gal",
+   "name": "Tuổi thọ lõi lọc (gal)",
+   "type": "number_integer",
+   "validations": {
+    "min": 1
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "option Lifespan:"
+  },
+  {
+   "owner": "PRODUCTVARIANT",
+   "namespace": "custom",
+   "key": "filtration_rate_gph",
+   "name": "Tốc độ lọc (gal/h)",
+   "type": "number_decimal",
+   "validations": {
+    "min": 0
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "option Filtration Rate:"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "parent_collection",
+   "name": "Collection cha",
+   "type": "collection_reference",
+   "validations": {},
+   "required_for": [],
+   "used_for": "B, menu con",
+   "filterable": false,
+   "replaces": "Navigation.parent, cây menu new-menu"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "breadcrumb_label",
+   "name": "Tên ngắn trên breadcrumb",
+   "type": "single_line_text_field",
+   "validations": {
+    "max": 30
+   },
+   "required_for": [],
+   "used_for": "B",
+   "filterable": false,
+   "replaces": "—"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "show_in_breadcrumb",
+   "name": "Hiện trên breadcrumb",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "B",
+   "filterable": false,
+   "replaces": "—"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "collection_type",
+   "name": "Loại collection",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "category",
+     "promotion",
+     "brand",
+     "feed"
+    ]
+   },
+   "required_for": [],
+   "used_for": "B, sitemap, template",
+   "filterable": false,
+   "replaces": "—"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "filter_group",
+   "name": "Nhóm filter",
+   "type": "single_line_text_field",
+   "validations": {
+    "choices": [
+     "kits",
+     "food_water",
+     "first_aid",
+     "ppe",
+     "packaging",
+     "outdoor",
+     "supplies",
+     "none"
+    ]
+   },
+   "required_for": [],
+   "used_for": "F",
+   "filterable": false,
+   "replaces": "filters.list, handle viết cứng trong collection-grid-filters.liquid"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "show_subcollections",
+   "name": "Hiện collection con",
+   "type": "boolean",
+   "validations": {},
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "displaysubcategories.yesorno, displaycategories.yesorno"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "subcollections",
+   "name": "Collection con (thẻ danh mục)",
+   "type": "list.collection_reference",
+   "validations": {
+    "list.max": 24
+   },
+   "required_for": [],
+   "used_for": "T (thẻ/pill danh mục)",
+   "filterable": false,
+   "replaces": "11 loại block thẻ danh mục + ~71 handle viết cứng ×4 file, menu tra theo tên"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "icon",
+   "name": "Icon danh mục",
+   "type": "file_reference",
+   "validations": {
+    "file_type_options": [
+     "Image"
+    ]
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "collection.icon"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "banner",
+   "name": "Banner",
+   "type": "file_reference",
+   "validations": {
+    "file_type_options": [
+     "Image"
+    ]
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "my_fields.banner, headerimage.url, coverimage.url"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "banner_mobile",
+   "name": "Banner mobile",
+   "type": "file_reference",
+   "validations": {
+    "file_type_options": [
+     "Image"
+    ]
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "my_fields.banner_mobile"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "intro",
+   "name": "Đoạn giới thiệu ngắn",
+   "type": "rich_text_field",
+   "validations": {},
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "description.short"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "faq",
+   "name": "FAQ",
+   "type": "list.metaobject_reference",
+   "validations": {
+    "metaobject_definition": "faq_item"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "section faq trong template collection"
+  },
+  {
+   "owner": "COLLECTION",
+   "namespace": "custom",
+   "key": "request_pricing",
+   "name": "Báo giá",
+   "type": "metaobject_reference",
+   "validations": {
+    "metaobject_definition": "request_pricing (giữ)"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "giữ"
+  }
+ ],
+ "metaobjects": {
+  "spec_item": [
+   {
+    "key": "label",
+    "type": "single_line_text_field",
+    "required": true
+   },
+   {
+    "key": "value",
+    "type": "single_line_text_field",
+    "required": true
+   },
+   {
+    "key": "unit",
+    "type": "single_line_text_field",
+    "required": false
+   }
+  ],
+  "included_item": [
+   {
+    "key": "qty",
+    "type": "number_integer",
+    "required": true
+   },
+   {
+    "key": "name",
+    "type": "single_line_text_field",
+    "required": true
+   },
+   {
+    "key": "product",
+    "type": "product_reference",
+    "required": false
+   }
+  ],
+  "faq_item": [
+   {
+    "key": "question",
+    "type": "single_line_text_field",
+    "required": true
+   },
+   {
+    "key": "answer",
+    "type": "rich_text_field",
+    "required": true
+   }
+  ],
+  "product_block": [
+   {
+    "key": "heading",
+    "type": "single_line_text_field",
+    "required": false
+   },
+   {
+    "key": "text",
+    "type": "rich_text_field",
+    "required": false
+   },
+   {
+    "key": "image",
+    "type": "file_reference",
+    "required": false
+   },
+   {
+    "key": "image_mobile",
+    "type": "file_reference",
+    "required": false
+   },
+   {
+    "key": "layout",
+    "type": "single_line_text_field (choices: image-left, image-right, full)",
+    "required": true
+   }
+  ],
+  "video": [
+   {
+    "key": "url",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "thumbnail",
+    "type": "file_reference",
+    "required": false
+   },
+   {
+    "key": "title",
+    "type": "single_line_text_field",
+    "required": false
+   }
+  ]
+ }
+}

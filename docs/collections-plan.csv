@@ -1,0 +1,397 @@
+handle,title,products_count,template_hiện_tại,trong_new-menu,collection_type (đề xuất),parent_collection (đề xuất),filter_group (đề xuất),sort_order
+berkey-water-system,Berkey® Water System,31,Default collection,,brand,,,MANUAL
+72hours-1,72HOURS,16,by-brand,có,brand,by-brand,,MANUAL
+datrex,Datrex Emergency Rations,14,by-brand,có,brand,by-brand,,MANUAL
+lifestraw,LifeStraw,20,by-brand,có,brand,by-brand,,MANUAL
+mountain-house,Mountain House®,55,by-brand,có,brand,by-brand,,MANUAL
+mre-star,MRE Star (Meal Ready to Eat),11,by-brand,có,brand,by-brand,,MANUAL
+o-meals,OMeals,16,(mặc định),có,brand,by-brand,,MANUAL
+s-o-s,S.O.S Emergency Rations,26,by-brand,có,brand,by-brand,,MANUAL
+wise-food-storage,ReadyWise Food Storage,17,by-brand,có,brand,by-brand,,MANUAL
+by-brand,By Brand,166,by-brand,có,brand,food,,ALPHA_ASC
+berkey-water-filter-system,Berkey® Water Filter System,17,water,có,brand,water,,MANUAL
+camping,Camping,57,camping,có,category,,outdoor,MANUAL
+emergency-kits-supplies,Emergency Kits and Supplies,8,emergency-kits-supplies,có,category,,kits,BEST_SELLING
+first-aid,First Aid,259,first-aid,có,category,,first_aid,MANUAL
+food,Survival Food,86,food,có,category,,food_water,MANUAL
+packaging-1,Packaging,0,packaging,có,category,,packaging,BEST_SELLING
+ppe,PPE Personal Protection Equipment,95,ppe,có,category,,ppe,MANUAL
+safety-1,Safety Supplies,5,safety,có,category,,supplies,BEST_SELLING
+sale,Sale,65,(mặc định),có,category,,none,MANUAL
+puravai,Puravai,2,(mặc định),có,category,by-brand,food_water,MANUAL
+bird-feed,Bird Feed,7,(mặc định),có,category,camping,outdoor,MANUAL
+camping-cot,Camping Cot,9,(mặc định),có,category,camping,outdoor,MANUAL
+camping-shovel,Tactical Camping Shovel,24,(mặc định),có,category,camping,outdoor,MANUAL
+camping-toilet-from-72hours-ca,Camping Toilet,14,(mặc định),có,category,camping,outdoor,MANUAL
+fertilizers,Fertilizers,2,(mặc định),có,category,camping,outdoor,BEST_SELLING
+hiking-trekking,Hiking & Trekking,12,hiking-trekking,có,category,camping,outdoor,MANUAL
+utensils,Camping Utensils,13,(mặc định),có,category,camping,outdoor,BEST_SELLING
+auto-tools,Automotive Tools,23,car-emergency-kit,có,category,car-emergency-kit,kits,MANUAL
+automotive,Automotive,65,(mặc định),có,category,car-emergency-kit,kits,MANUAL
+booster-cable,Booster Cables,6,car-emergency-kit,có,category,car-emergency-kit,kits,MANUAL
+car-snow-shovel,Car Snow Shovel,13,car-emergency-kit,có,category,car-emergency-kit,kits,ALPHA_ASC
+csa-refill-kits,CSA Refill Kits,40,first-aid-kits-sub,có,category,csa-first-aid-kit,first_aid,MANUAL
+csa-type-1,CSA Type 1,8,first-aid-kits-sub,có,category,csa-first-aid-kit,first_aid,MANUAL
+csa-type-2,CSA Type 2,22,first-aid-kits-sub,có,category,csa-first-aid-kit,first_aid,MANUAL
+csa-type-3,CSA Type 3,21,first-aid-kits-sub,có,category,csa-first-aid-kit,first_aid,MANUAL
+car-emergency-kit,Car Emergency Kit,32,car-emergency-kit,có,category,emergency-kits-supplies,kits,MANUAL
+emergency-supplies,Emergency Supplies,69,emergency-supplies,có,category,emergency-kits-supplies,kits,BEST_SELLING
+shelter-supplies,Shelter Supplies,19,(mặc định),có,category,emergency-kits-supplies,kits,MANUAL
+survival-kits,Survival Kits,84,survival-kits,có,category,emergency-kits-supplies,kits,MANUAL
+cooking,Cooking,12,(mặc định),có,category,emergency-supplies,kits,MANUAL
+emergency-blanket,Emergency Blanket,12,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+fire-blanket,Fire Blankets,4,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+fire-starting-kit,Fire Starting Kit,14,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+flashlights-and-lighting,Flashlights and lighting,19,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+pet-emergency-supplies,Pet Emergency Supplies,19,(mặc định),có,category,emergency-supplies,kits,MANUAL
+radio-and-communication,Radio and Communication,2,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+rain-poncho,Rain Poncho,4,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+shelter,Shelter,22,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+shop-all-emergency-supplies,Shop All Emergency Supplies,65,emergency-supplies,có,category,emergency-supplies,kits,BEST_SELLING
+storage,Storage,38,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+toilet,Portable Toilets,12,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+wool-blanket,Wool Blanket,4,emergency-supplies,có,category,emergency-supplies,kits,MANUAL
+first-aid-equipment,First Aid Equipment,20,first-aid-equipment,có,category,first-aid,first_aid,MANUAL
+first-aid-kits,First Aid Kits by Ready First Aid,217,first-aid-kits,có,category,first-aid,first_aid,MANUAL
+first-aid-supplies,First Aid Supplies,231,first-aid-supplies,có,category,first-aid,first_aid,MANUAL
+provincial-first-aid-kits,Provincial First Aid Kits,0,provincial-first-aid-kits,có,category,first-aid,first_aid,BEST_SELLING
+blankets,Blankets,14,(mặc định),có,category,first-aid-equipment,first_aid,MANUAL
+cpr-masks-and-cpr-barrier-devices,CPR Masks and CPR Barrier Devices,3,Default collection,có,category,first-aid-equipment,first_aid,MANUAL
+immobilization-devices,Immobilization Devices,8,first-aid-equipment,có,category,first-aid-equipment,first_aid,MANUAL
+instrument,Instruments,14,first-aid-equipment,có,category,first-aid-equipment,first_aid,MANUAL
+splints,"Sam Splints, Foam Splints, Aluminum Splints, Wooden Splints.",16,first-aid-equipment,có,category,first-aid-equipment,first_aid,MANUAL
+tourniquet-1,Tourniquet,5,first-aid-equipment,có,category,first-aid-equipment,first_aid,BEST_SELLING
+csa-first-aid-kit,CSA Z1220 First Aid Kit,48,first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+federal-type-a-b-c-d-first-aid-kits-and-supplies,"Federal Type A,B,C,D First Aid Kits",44,first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+home-first-aid-kit,Home First Aid Kit,9,first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+molle-first-aid-kit,Molle Trauma Kit,6,first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+pet-emergency-kit,Pet First Aid Kit,2,first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+provincial-first-aid-kits-1,Provincial First Aid Kit,22,provin-first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+travel-first-aid-kits,Travel First Aid Kits,11,first-aid-kits-sub,có,category,first-aid-kits,first_aid,MANUAL
+adhesive-bandages,Adhesive Bandages,1,Default collection,có,category,first-aid-supplies,first_aid,MANUAL
+adhesive-medical-tapes,Adhesive Medical Tapes,10,first-aid-supplies,có,category,first-aid-supplies,first_aid,MANUAL
+antiseptics-ointments-medicated-wipes-sanitizing-products,Antiseptics,8,first-aid-supplies,có,category,first-aid-supplies,first_aid,MANUAL
+elastic-support-compression-bandage,Compression Bandage,9,first-aid-supplies,có,category,first-aid-supplies,first_aid,MANUAL
+empty-first-aid-storage-options,Empty First Aid Storage Options,14,first-aid-supplies,có,category,first-aid-supplies,first_aid,MANUAL
+first-aid-sundries,First Aid Sundries,12,(mặc định),có,category,first-aid-supplies,first_aid,MANUAL
+gauze-and-absorbent-dressings,Gauze And Absorbent Dressings,23,first-aid-supplies,có,category,first-aid-supplies,first_aid,MANUAL
+ice-packs,Instant Cold Pack,22,first-aid-supplies,có,category,first-aid-supplies,first_aid,MANUAL
+sanitation-and-hygiene,Sanitation and Hygiene,113,(mặc định),có,category,first-aid-supplies,first_aid,MANUAL
+sports-tape-and-athletic-tape,Athletic Tape,2,first-aid-supplies,có,category,first-aid-supplies,first_aid,BEST_SELLING
+triangular-bandages,Triangular Bandages,3,first-aid-supplies,có,category,first-aid-supplies,first_aid,ALPHA_ASC
+camping-food,Camping Food,12,food,có,category,food,food_water,MANUAL
+emergency-food-packages,Emergency Food Packages,112,food,có,category,food,food_water,MANUAL
+emergency-food-rations,Emergency Food Rations,24,food,có,category,food,food_water,MANUAL
+freeze-dried-food,Freeze Dried Food,86,food,có,category,food,food_water,MANUAL
+freeze-dried-fruits,Freeze Dried Fruits,21,food,có,category,food,food_water,MANUAL
+freeze-dried-meats,Freeze Dried Meats,8,food,có,category,food,food_water,MANUAL
+freeze-dried-vegetables,Freeze Dried Vegetables,16,food,có,category,food,food_water,MANUAL
+gluten-free,Gluten Free Emergency Ration,25,food,có,category,food,food_water,MANUAL
+mres,MREs - Meals Ready To Eat,32,food,có,category,food,food_water,MANUAL
+water,Water,19,water,có,category,food,food_water,MANUAL
+cleaning-gloves,Cleaning Gloves,17,gloves-generic,có,category,gloves,ppe,MANUAL
+food-service-gloves,Food Service Gloves,13,gloves-generic,có,category,gloves,ppe,MANUAL
+industrial-gloves,Industrial Gloves,8,gloves-generic,có,category,gloves,ppe,MANUAL
+laboratory-gloves,Laboratory Gloves,4,gloves-generic,có,category,gloves,ppe,BEST_SELLING
+mechanic-gloves,Mechanic Gloves,8,gloves-generic,có,category,gloves,ppe,MANUAL
+medical-gloves,Medical Gloves,6,gloves-generic,có,category,gloves,ppe,MANUAL
+nitrile-gloves,Nitrile Gloves Canada,10,gloves-nitrile,có,category,gloves,ppe,MANUAL
+surgical-gloves,Surgical Gloves,6,gloves-generic,có,category,gloves,ppe,BEST_SELLING
+backpack-1,Backpack,6,hiking-trekking,có,category,hiking-trekking,outdoor,BEST_SELLING
+molle-bag,Molle Pouch,13,hiking-trekking,có,category,hiking-trekking,outdoor,MANUAL
+food-grade-bucket,Food Grade Bucket,18,(mặc định),có,category,packaging-1,packaging,MANUAL
+gamma-seal-lids,Gamma Seal Lids / Ready Seal Lids,34,(mặc định),có,category,packaging-1,packaging,MANUAL
+mylar-bag-pouches,Mylar Foil Bags and O2 Absorbers,42,mylar-collection-theme,có,category,packaging-1,packaging,MANUAL
+disinfectant,Disinfectant,7,ppe,có,category,ppe,ppe,MANUAL
+eye-care,Eye Care,16,(mặc định),có,category,ppe,ppe,MANUAL
+face-mask,Face Mask,10,ppe,có,category,ppe,ppe,MANUAL
+face-shield,Face Shield,4,ppe,có,category,ppe,ppe,MANUAL
+gas-masks,Gas Masks,11,ppe,có,category,ppe,ppe,MANUAL
+gloves,Disposable Gloves,38,gloves-generic,có,category,ppe,ppe,MANUAL
+hand-sanitizer,Hygiene,7,ppe,có,category,ppe,ppe,MANUAL
+n95-mask,N95 Mask Canada,39,ppe,có,category,ppe,ppe,MANUAL
+pulse-oximeter,Oximeter,2,ppe,có,category,ppe,ppe,BEST_SELLING
+surgical-mask,Surgical Mask,8,ppe,có,category,ppe,ppe,MANUAL
+thermometer,Thermometer,5,ppe,có,category,ppe,ppe,MANUAL
+alberta-regulation-first-aid-kits,Alberta Regulation First Aid Kits,12,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+british-columbia-regulation-first-aid-kit,British Columbia WorkSafe BC Regulation First Aid Kits,60,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+manitoba-first-aid-kit-contents-requirements,Manitoba Regulation First Aid Kits,14,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+new-brunswick-regulation-first-aid-kits,New Brunswick Regulation First Aid Kits,46,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+newfoundland-and-labrador-regulation-first-aid-kits,Newfoundland and Labrador Regulation First Aid Kits,41,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+northwest-territories-first-aid-kit-contents-requirements,Northwest Territories First Aid Kits,45,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+nova-scotia-regulation-first-aid-kits-1,Nova Scotia Regulation First Aid Kits,41,(mặc định),có,category,provincial-first-aid-kits,first_aid,MANUAL
+ontario-regulation-first-aid-kit-requirements-1,Ontario Regulation First Aid Kits,14,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+prince-edward-island-first-aid-kit-contents-requirements,Prince Edward Island Regulation First Aid Kits,45,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+quebec-first-aid-kit-contents-requirements,Quebec Regulation First Aid Kits,10,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+saskatchewan-regulation-first-aid-kits,Saskatchewan Regulation First Aid Kits,46,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+yukon-and-nunavut-regulation-first-aid-kits,Yukon Regulation First Aid Kits,52,provin-first-aid-kits-sub,có,category,provincial-first-aid-kits,first_aid,MANUAL
+macks-ear-plugs,Mack's Ear Plugs,8,(mặc định),có,category,safety-1,supplies,BEST_SELLING
+pepper-spray,Pepper Spray,5,(mặc định),có,category,safety-1,supplies,BEST_SELLING
+safety-and-security-gear,Safety and Security Gear,40,(mặc định),có,category,safety-1,supplies,MANUAL
+slightly-defective-products,Open Box/ Slightly Defective / Early Expiry,2,(mặc định),có,category,sale,none,MANUAL
+deluxe-emergency-survival-kit,Deluxe Emergency Survival Kit,13,survival-kit-customize,có,category,survival-kits,kits,MANUAL
+emergency-kit,Emergency Survival Kits,78,emergency-kits,có,category,survival-kits,kits,MANUAL
+essential-emergency-survival-kit,Essential Emergency Survival Kit,13,survival-kit-customize,có,category,survival-kits,kits,MANUAL
+food-and-water-refill-kit,Food and Water Refill Kit,6,(mặc định),có,category,survival-kits,kits,MANUAL
+group-emergency-kits-5,Group Emergency Kit (5+),35,(mặc định),có,category,survival-kits,kits,MANUAL
+pet-emergency-preparedness,Pet Emergency Preparedness,29,(mặc định),có,category,survival-kits,kits,MANUAL
+school-survival-kits,School Emergency Kit,8,(mặc định),có,category,survival-kits,kits,MANUAL
+emergency-water-2,"Emergency Water Solutions: Rations, Filters & Storage",20,water,có,category,water,food_water,MANUAL
+emergency-water-filtration,Emergency Water Filtration,55,water,có,category,water,food_water,MANUAL
+water-storage,Water Storage,14,water,có,category,water,food_water,MANUAL
+1-person,1 Person,2,(mặc định),,category?,,,ALPHA_ASC
+10-can,#10 Can,48,(mặc định),,category?,,,MANUAL
+12-months,12 Month,22,(mặc định),,category?,,,MANUAL
+1month,1 Month,5,(mặc định),,category?,,,MANUAL
+3-month,3 Month,10,(mặc định),,category?,,,MANUAL
+4mil-nitrile-gloves,4 MIL Nitrile Gloves,9,gloves-nitrile,,category?,,,MANUAL
+5mil-nitrile-gloves,5 MIL Nitrile Gloves,2,gloves-nitrile,,category?,,,BEST_SELLING
+6mil-nitrile-gloves,6 MIL Nitrile Gloves,2,gloves-nitrile,,category?,,,BEST_SELLING
+6month,6 Month,16,(mặc định),,category?,,,MANUAL
+72hours-survival-canada,On Sale,7,(mặc định),,category?,,,ALPHA_ASC
+72hrs-emergency-food-supply-survival-food-kit,72HRS Emergency Food Supply Survival Food Kit,8,(mặc định),,category?,,,MANUAL
+8mil-nitrile-gloves,8 MIL Nitrile Gloves,6,gloves-nitrile,,category?,,,BEST_SELLING
+9month,9 Month,2,(mặc định),,category?,,,ALPHA_ASC
+accessories,Accessories,2,(mặc định),,category?,,,ALPHA_ASC
+alcohol-prep-pads,Alcohol Prep Pads,4,first-aid-supplies,,category?,,,MANUAL
+am-fm-radio,AM FM Radio,15,(mặc định),,category?,,,MANUAL
+auto-repair-tools,Auto Repair Tools,23,(mặc định),,category?,,,BEST_SELLING
+automotive-emergency-tools,Automotive Emergency Tools,62,(mặc định),,category?,,,MANUAL
+automotive-lights,Automotive Lights,7,(mặc định),,category?,,,MANUAL
+back-in-stock,Back In Stock,20,(mặc định),,category?,,,MANUAL
+backpack,Backpack kit,27,(mặc định),,category?,,,ALPHA_ASC
+backpack-deluxe-survival-kit,Backpack Deluxe Survival Kit,8,(mặc định),,category?,,,MANUAL
+backpack-essential-black,Backpack essential black,5,(mặc định),,category?,,,MANUAL
+backpack-essential-red,Backpack Essential Red,4,(mặc định),,category?,,,MANUAL
+backpack-red-deluxe,Backpack red deluxe,5,(mặc định),,category?,,,MANUAL
+backpack-tactical-deluxe,backpack deluxe tactical,5,(mặc định),,category?,,,MANUAL
+berkey-water-purification-system-accessories,Berkey® Parts and Accessories,20,(mặc định),,category?,,,MANUAL
+black-nitrile-gloves,Black Nitrile Gloves,8,gloves-nitrile,,category?,,,ALPHA_ASC
+blackfriday2025,Black Friday 2025,61,black-friday-2025,,category?,,,MANUAL
+blemished-berkey-water-systems,Blemished Berkey Water Systems,5,(mặc định),,category?,,,MANUAL
+blowout,Blowout-FAE,23,(mặc định),,category?,,,BEST_SELLING
+blue-can-emergency-water,Blue Can Emergency Water,1,(mặc định),,category?,,,BEST_SELLING
+blue-nitrile-gloves,Blue Nitrile Gloves,4,gloves-nitrile,,category?,,,MANUAL
+breakfast,Breakfast,40,(mặc định),,category?,,,MANUAL
+buy-in-bulk,Buy In Bulk,8,gloves-generic,,category?,,,MANUAL
+bzk,BZK,2,first-aid-supplies,,category?,,,MOST_RELEVANT
+cabinet-group-emergency-kits,Cabinet Group Emergency Kits,12,(mặc định),,category?,,,MANUAL
+camping-cot-for-discount-badge-only,Camping Cot (for discount badge only),4,(mặc định),,category?,,,BEST_SELLING
+chemical-resistant-gloves,Chemical Resistant Gloves,15,gloves-generic,,category?,,,MANUAL
+cold-weather,Cold Weather,18,(mặc định),,category?,,,MANUAL
+cold-weather-survival-clothing,Cold Weather Survival Gear,51,(mặc định),,category?,,,MANUAL
+compact-first-aid-kits,Compact First Aid Kits,5,(mặc định),,category?,,,MANUAL
+cookware,Cookware,31,(mặc định),,category?,,,MANUAL
+covid-help,Covid 19 Products,18,(mặc định),,category?,,,MANUAL
+damaged-box,Damaged Box,25,(mặc định),,category?,,,MANUAL
+deluxe,Deluxe,3,(mặc định),,category?,,,ALPHA_ASC
+deluxe-emergency-survival-kit-copy,Deluxe Emergency Survival Kit - Christmas,22,(mặc định),,category?,,,MANUAL
+deluxe-group-emergency-kit,Deluxe Group Emergency Kit,11,(mặc định),,category?,,,MANUAL
+deluxe-kits,Deluxe Emergency Kits,17,(mặc định),,category?,,,MANUAL
+diy-food-storage,DIY Food Storage,61,master,,category?,,,ALPHA_ASC
+double-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch-1,Double-Side Clear 5.0 Mil Mylar Bag (Stand-up Barrier Pouch),2,(mặc định),,category?,,,BEST_SELLING
+dust-mask,Respirator Masks,20,(mặc định),,category?,,,MANUAL
+emergency-food-ration,Emergency Food Ration,38,(mặc định),,category?,,,MANUAL
+emergency-food-storage,Emergency Food Storage,56,(mặc định),,category?,,,ALPHA_ASC
+emergency-kits,Emergency Kits,77,emergency-kits,,category?,,,MANUAL
+emergency-kits-and-supplies,EMERGENCY KITS AND SUPPLIES,192,survival-kits,,category?,,,MANUAL
+emergency-radio,Emergency Radio,14,(mặc định),,category?,,,MANUAL
+emergency-survival-kit-backpack-essential,Backpack Essential Emergency Survival Kit,9,(mặc định),,category?,,,MANUAL
+emergency-water,Emergency Water,9,water,,category?,,,MANUAL
+entrees,Entrees,126,(mặc định),,category?,,,MANUAL
+essential-group-survival-kit,Essential Group Emergency Kit,12,(mặc định),,category?,,,MANUAL
+extra-large-nitrile-gloves,Extra Large Nitrile Gloves,14,gloves-nitrile,,category?,,,MANUAL
+extra-large-vinyl-gloves,Extra Large Vinyl Gloves,2,gloves-vinyl,,category?,,,BEST_SELLING
+federal-first-aid-kits,Federal First Aid Kits,3,(mặc định),,category?,,,BEST_SELLING
+federal-marine-first-aid-kits,Federal Marine First Aid Kits,5,(mặc định),,category?,,,ALPHA_ASC
+fire-blankets-copy,Fire Blankets - REVIEW,4,fire-blankets,,category?,,,MANUAL
+fire-starting,Fire Starters,25,(mặc định),,category?,,,BEST_SELLING
+first-aid-room,First Aid Room,1,(mặc định),,category?,,,BEST_SELLING
+flashlight,Flashlight,30,(mặc định),,category?,,,MANUAL
+foldable-water-storage-container,Foldable Water Storage Container,7,(mặc định),,category?,,,BEST_SELLING
+folding-cot,Folding Cot,7,(mặc định),,category?,,,MANUAL
+food-and-water-refill-kits,Food and Water Refill Kits,6,(mặc định),,category?,,,MANUAL
+food-combo,Food Combo,74,(mặc định),,category?,,,ALPHA_ASC
+food-dehydrators-and-vacuum-sealers,Food Dehydrators and Vacuum Sealers,2,(mặc định),,category?,,,MANUAL
+food-group,Food Group,31,food-group,,category?,,,MANUAL
+food-packages,Breakfast & Entree Packages,36,(mặc định),,category?,,,MANUAL
+food-ration,Food Ration,34,(mặc định),,category?,,,ALPHA_ASC
+food-storage-1,Food Storage,19,(mặc định),,category?,,,MANUAL
+food-storage-deluxe,Food Storage Deluxe,1,(mặc định),,category?,,,MANUAL
+food-water,Food & Water,3,(mặc định),,category?,,,BEST_SELLING
+gamma-seal-lids-2-0-gallon-bucket,Gamma Seal Lids - (2.0 Gallon Bucket),1,(mặc định),,category?,,,ALPHA_ASC
+home-garden,Home,29,(mặc định),,category?,,,MANUAL
+hydrocolloid-roll,Hydrocolloid Dressings,1,first-aid-supplies,,category?,,,MOST_RELEVANT
+hygiene-productions,Hygiene Products,23,(mặc định),,category?,,,MANUAL
+isolation-gown,Isolation Gown,2,(mặc định),,category?,,,BEST_SELLING
+kn95-mask,KN95 Mask,6,ppe,,category?,,,MANUAL
+knives,Knives,11,(mặc định),,category?,,,MANUAL
+lanterns,Lanterns,4,(mặc định),,category?,,,MANUAL
+large-nitrile-gloves,Large Nitrile Gloves,17,gloves-nitrile,,category?,,,MANUAL
+large-vinyl-gloves,Large Vinyl Gloves,2,gloves-vinyl,,category?,,,BEST_SELLING
+light-and-radio,Light and Radio,33,(mặc định),,category?,,,MANUAL
+lightsticks,Light Sticks,5,(mặc định),,category?,,,BEST_SELLING
+macks-ear-plugs-ppe,Mack's Ear Plugs (PPE),8,ppe,,category?,,,BEST_SELLING
+masks,Masks,95,(mặc định),,category?,,,MANUAL
+medium-nitrile-gloves,Medium Nitrile Gloves,16,gloves-nitrile,,category?,,,MANUAL
+medium-vinyl-gloves,Medium Vinyl Gloves,2,gloves-vinyl,,category?,,,BEST_SELLING
+megaphone-and-siren,Megaphone and Siren,3,(mặc định),,category?,,,BEST_SELLING
+mini-first-aid-kit,Mini First Aid Kit,1,first-aid-kits-sub,,category?,,,MOST_RELEVANT
+mountain-house-10-can-breakfast-lunch-entree,Mountain House® #10 Can Breakfast and Entree Packages,12,(mặc định),,category?,,,MANUAL
+mountain-house-10-cans,Mountain House® #10 Cans,26,by-brand,,category?,,,MANUAL
+mountain-house-10-cans-lunch-dinner-entrees,Mountain House® #10 Can Entree Packages,25,by-brand,,category?,,,MANUAL
+mountain-house-72-hour-emergency-meal-kit,Mountain House 72-Hour Emergency Meal Kit,2,(mặc định),,category?,,,ALPHA_ASC
+mountain-house-72hour-emergency-meal-kit,72Hour Emergency Meal Kit,2,(mặc định),,category?,,,ALPHA_ASC
+mountain-house-beef-stew,Mountain House Beef Stew,6,(mặc định),,category?,,,BEST_SELLING
+mountain-house-chicken-teriyaki-with-rice,Mountain House Chicken Teriyaki With Rice,3,(mặc định),,category?,,,BEST_SELLING
+mountain-house-chili-mac-with-beef,Mountain House Chili Mac with Beef,6,(mặc định),,category?,,,BEST_SELLING
+mountain-house-granola-with-milk-and-bluberries,Mountain House Granola with Milk and Bluberries,3,(mặc định),,category?,,,BEST_SELLING
+mountain-house-lasagna-with-meat-sauce,Mountain House Lasagna with Meat Sauce,3,(mặc định),,category?,,,BEST_SELLING
+mountain-house-long-term-food-pouches,Mountain House® Pouch Packages,13,by-brand,,category?,,,MANUAL
+mountain-house-mac-cheese,Mountain House Mac n Cheese,3,(mặc định),,category?,,,BEST_SELLING
+mountain-house-pasta-primavera,Mountain House Pasta Primavera,3,(mặc định),,category?,,,BEST_SELLING
+mountain-house-pouches-1,Mountain House® Pouches,15,by-brand,,category?,,,MANUAL
+mountain-house-rice-and-chicken,Mountain House Rice and Chicken,3,(mặc định),,category?,,,BEST_SELLING
+mountain-house-scrambled-eggs-with-bacon,Mountain House Scrambled Eggs with Bacon,5,(mặc định),,category?,,,BEST_SELLING
+mountain-house-spaghetti-with-meat-sauce,Mountain House Spaghetti with Meat Sauce,3,(mặc định),,category?,,,BEST_SELLING
+multi-function-flashlight,Multi Function Flashlight,15,(mặc định),,category?,,,MANUAL
+n99-mask,N99 Mask,2,(mặc định),,category?,,,BEST_SELLING
+nova-scotia-regulation-first-aid-kits,Nova Scotia Regulation First Aid Kits,3,(mặc định),,category?,,,BEST_SELLING
+office-kit,5+ Person Essential Kit,12,(mặc định),,category?,,,MANUAL
+one-side-clear-5-0-mil-mylar-bag-stand-up-barrier-pouch,One-Side Clear 5.0 Mil Mylar Bag (Stand-up Barrier Pouch),16,(mặc định),,category?,,,MANUAL
+open-end-mylar-bag,Open End (Non-Ziplock) 5.0 Mil Mylar Bag (Barrier Pouch),20,(mặc định),,category?,,,MANUAL
+orange-industrial-nitrile-gloves,72 HRS BLANKETS,3,(mặc định),,category?,,,MANUAL
+orange-nitrile-gloves,Orange Nitrile Gloves,5,gloves-nitrile,,category?,,,BEST_SELLING
+oxygen-absorbers,Oxygen Absorbers,6,(mặc định),,category?,,,MANUAL
+packages-pouches,Pouches,74,(mặc định),,category?,,,ALPHA_ASC
+packaging,Packages,167,(mặc định),,category?,,,ALPHA_ASC
+packaging-buckets,Buckets,42,(mặc định),,category?,,,ALPHA_ASC
+pink-nitrile-gloves,Pink Nitrile Gloves,5,gloves-nitrile,,category?,,,BEST_SELLING
+pop-up-shelter,Pop Up Shelter,3,(mặc định),,category?,,,BEST_SELLING
+portable-toilet,Portable Toilet,14,(mặc định),,category?,,,MANUAL
+portable-toilet-1,Portable Toilet,8,(mặc định),,category?,,,ALPHA_ASC
+preparedness-seeds,Preparedness Seeds,6,(mặc định),,category?,,,MANUAL
+protection-gears,Protection Gear,42,(mặc định),,category?,,,MANUAL
+readywise-10-can,ReadyWise #10 Can,12,by-brand,,category?,,,MANUAL
+real-meal-emergency-survival-kit,Real Meal Emergency Survival Kit,8,(mặc định),,category?,,,MANUAL
+reclosable-ziplock-5-0-mil-mylar-bag-barrier-pouch,Reclosable (Ziplock) 5.0 Mil Mylar Bag (Barrier Pouch),2,(mặc định),,category?,,,BEST_SELLING
+redo-ineligible,Redo ineligible,49,(mặc định),,category?,,,MOST_RELEVANT
+regulation-first-aid-kits,Regulation First Aid Kits,32,(mặc định),,category?,,,BEST_SELLING
+roadside-emergency-kits,Roadside Emergency Kits,41,(mặc định),,category?,,,MANUAL
+ropes,Ropes,5,(mặc định),,category?,,,BEST_SELLING
+safety,Safety,50,(mặc định),,category?,,,MANUAL
+safety-first,Safety First,13,(mặc định),,category?,,,BEST_SELLING
+safety-gear,Safety Gear,23,(mặc định),,category?,,,MANUAL
+safety-tape,Safety Tape,7,(mặc định),,category?,,,BEST_SELLING
+sam-medical,SAM MEDICAL,10,(mặc định),,category?,,,MANUAL
+search-and-rescue,Search and Rescue,16,(mặc định),,category?,,,MANUAL
+shop-all-deluxe-survival-kit,Shop all Deluxe Survival Kit,18,(mặc định),,category?,,,MANUAL
+shop-all-emergency-survival-kits-copy,Emergency Kit,82,(mặc định),,category?,,,MANUAL
+shop-all-essential-emergency-survival-kit,Shop All Essential Emergency Survival Kit,18,(mặc định),,category?,,,MANUAL
+shop-all-food,Shop All Food,152,(mặc định),,category?,,,MANUAL
+sleeping-bags,Sleeping Bags,6,(mặc định),,category?,,,BEST_SELLING
+small-nitrile-gloves,Small Nitrile Gloves,17,gloves-nitrile,,category?,,,MANUAL
+small-vinyl-gloves,Small Vinyl Gloves,2,gloves-vinyl,,category?,,,BEST_SELLING
+special-discount,Special Discount,38,(mặc định),,category?,,,MANUAL
+splint,Splint,11,(mặc định),,category?,,,MANUAL
+stackable-shoe-boxes,Stackable Shoe Boxes,25,(mặc định),,category?,,,MANUAL
+standard,Standard,3,(mặc định),,category?,,,ALPHA_ASC
+survive-2-thrive,Survive 2 Thrive,1,(mặc định),,category?,,,BEST_SELLING
+tents,Emergency Tents,11,(mặc định),,category?,,,BEST_SELLING
+tick-kit,Tick Kit,1,first-aid-kits-sub,,category?,,,BEST_SELLING
+tick-kit-2,Tick Kit,1,survival-kit-customize-without-banner,,category?,,,BEST_SELLING
+toilet-deluxe-survival-kit,Toilet Deluxe Survival Kit,4,(mặc định),,category?,,,MANUAL
+toilet-essential-emergency-survival-kit,Toilet Essential Emergency Survival Kit,4,(mặc định),,category?,,,MANUAL
+tools,Tools,17,(mặc định),,category?,,,BEST_SELLING
+tools-and-knives,Tools and Knives,36,(mặc định),,category?,,,MANUAL
+tourniquet,Tourniquet,5,(mặc định),,category?,,,MANUAL
+vegetarian,Vegetarian,3,(mặc định),,category?,,,BEST_SELLING
+vinyl-gloves,Vinyl Glove,16,gloves-vinyl,,category?,,,MANUAL
+water-container,Water Container,2,(mặc định),,category?,,,ALPHA_ASC
+water-filter,Water Filter,2,(mặc định),,category?,,,ALPHA_ASC
+water-kit,Water Kit,8,(mặc định),,category?,,,ALPHA_ASC
+wcb-first-aid-kits,WCB First Aid Kits,18,(mặc định),,category?,,,BEST_SELLING
+weather-radio-noaa-radio,NOAA Weather Radio,13,(mặc định),,category?,,,MANUAL
+whistles,Whistles,4,(mặc định),,category?,,,BEST_SELLING
+winter-supplies,Winter Tools,25,(mặc định),,category?,,,MANUAL
+wise-freeze-dried-fruits,ReadyWise Freeze Dried Fruit,15,by-brand,,category?,,,MANUAL
+wise-freeze-dried-meat,ReadyWise Freeze Dried Meat,8,by-brand,,category?,,,MANUAL
+wise-freeze-dried-vegetables,ReadyWise Freeze Dried Vegetables,14,by-brand,,category?,,,MANUAL
+wise-grab-and-go-kits,ReadyWise Grab and Go Kits,12,by-brand,,category?,,,MANUAL
+wise-long-term-food-kits,ReadyWise Long Term Food Kits,17,by-brand,,category?,,,MANUAL
+wise-long-term-food-storage,Wise Food Packages,10,(mặc định),,category?,,,MANUAL
+xmre-meals-ready-to-eat,XMRE - Meals Ready to Eat,8,food,,category?,,,MANUAL
+ziplock-5-0-mil-mylar-bag-stand-up-barrier-pouch,Ziplock 5.0 Mil Mylar Bag (Stand-up & Non Stand-up Barrier Pouch),14,(mặc định),,category?,,,MANUAL
+covid-test-kit,COVID 19 Rapid Test Kit,3,(mặc định),,feed,,none,BEST_SELLING
+klaviyo-mylar,Mylar,45,(mặc định),,feed,,none,MANUAL
+test-collection,test-collection,1,adrelate-ajax,,feed,,none,BEST_SELLING
+all,All Products,1837,(mặc định),,promotion,,none,ALPHA_ASC
+automotive-sale,Automotive Sale,18,(mặc định),,promotion,,none,BEST_SELLING
+best-sellers,Best Sellers,30,(mặc định),,promotion,,none,MANUAL
+black-friday-2021,Black Friday 2021,1473,(mặc định),,promotion,,none,ALPHA_ASC
+black-friday-2024,Black Friday 2024,22,(mặc định),,promotion,,none,MANUAL
+blowout-sale,Blowout Sale,68,black-friday-deals,,promotion,,none,MANUAL
+blowout_sale,Blowout-NonFAE,128,(mặc định),,promotion,,none,BEST_SELLING
+boxing-day-2021,Boxing Day 2021,1572,(mặc định),,promotion,,none,ALPHA_ASC
+boxingdaysale,Boxing Day Sale,1494,(mặc định),,promotion,,none,BEST_SELLING
+canada-day-2021,Canada Day 2021,1006,(mặc định),,promotion,,none,ALPHA_ASC
+canada-day-2026,canada day 2026,1743,(mặc định),,promotion,,none,MOST_RELEVANT
+earthquake-kits,Earthquake Kits,33,(mặc định),,promotion,,none,MANUAL
+emergency-supplies-sale,Emergency Supplies,64,(mặc định),,promotion,,none,BEST_SELLING
+featured,Featured,401,(mặc định),,promotion,,none,MANUAL
+featured-collection,Featured Collection,8,(mặc định),,promotion,,none,ALPHA_ASC
+featured-collection-1,Featured Collection,0,master,,promotion,,none,BEST_SELLING
+featured-products,Emergency Survival Kits,12,(mặc định),,promotion,,none,MANUAL
+first-aid-kit-clearance,FIRST AID KIT CLEARANCE,46,Default collection,,promotion,,none,MANUAL
+free-gift,Free-gift,5,(mặc định),,promotion,,none,MANUAL
+frontpage,Frontpage,62,(mặc định),,promotion,,none,MANUAL
+gift-card,GIFT CARD,1,(mặc định),,promotion,,none,BEST_SELLING
+ppe-sale,PPE,83,(mặc định),,promotion,,none,MANUAL
+ready-to-ship,Emergency Items Ready to Ship,62,ready-to-ship,,promotion,,none,MANUAL
+sale-of-the-week,Sales of the Week,0,(mặc định),,promotion,,none,MANUAL
+top-sellers-buckets,Top Sellers- Buckets,4,(mặc định),,promotion,,none,MANUAL
+top-sellers-by-brand,Top Sellers- By Brand,6,(mặc định),,promotion,,none,MANUAL
+top-sellers-by-type,Top Sellers- By Type,6,(mặc định),,promotion,,none,MANUAL
+top-sellers-diy-food-storage,Top Sellers- DIY Food Storage,16,(mặc định),,promotion,,none,MANUAL
+top-sellers-first-aid-kits,Top Sellers- First Aid Kits,25,(mặc định),,promotion,,none,ALPHA_ASC
+top-sellers-first-aid-kits-temp,Top Sellers - First Aid Kits Temp,18,(mặc định),,promotion,,none,ALPHA_ASC
+top-sellers-food,Top Sellers - Food,5,(mặc định),,promotion,,none,MANUAL
+top-sellers-mylar-foil-bags-and-o2-absorbers,Top Sellers - Mylar Foil Bags and O2 Absorbers,5,(mặc định),,promotion,,none,BEST_SELLING
+top-sellers-regulation-first-aid-kits,Top Sellers - Regulation First Aid Kits,25,(mặc định),,promotion,,none,BEST_SELLING
+top-sellers-water,Top Sellers- Water,13,(mặc định),,promotion,,none,MANUAL
+10-years,10 Years,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+2-person,2 Person,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+25-years,25 Years,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+3-person,3 Person,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+4-person,4 person,0,(mặc định),,xoá? (0 SP),,,MANUAL
+5-person,5 Person,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+5-years,5 Years,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+6-person,6 Person,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+72hrs-survival-canada,72HRS Survival Canada,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+aeds-defibrillators,AEDS - Defibrillators,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+anti-animal-sprays,Anti-Animal Sprays,0,(mặc định),,xoá? (0 SP),,,BEST_SELLING
+corporate-branding,Corporate Branding,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+duffle-bag,Duffle Bag,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+duffle-bag-on-wheels,Duffle Bag On Wheels,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+emergency-preparedness,Emergency Preparedness,0,master,,xoá? (0 SP),,,BEST_SELLING
+fruits,Fruits,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+grab-and-go,Grab And Go,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+group,Group,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+home,Home,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+home-kits,Home Kits,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+long-term-food-supply,Long Term Food Supply,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+marine,Marine,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+nuvona-non-gmo-vegetarian,Nuvona Non GMO Vegetarian,0,(mặc định),,xoá? (0 SP),,,PRICE_ASC
+nuvona-premium-gmo-free-emergency-food,Nuvona Non GMO Family And Group Plans,0,(mặc định),,xoá? (0 SP),,,PRICE_ASC
+office,Office,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+organic-food-supply,Organic Food Supply,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+outdoors,Outdoors,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+portable-generators,Portable Generators,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+portable-solar-generators-and-home-battery-systems,Portable Solar Generators and Home Battery Systems,0,(mặc định),,xoá? (0 SP),,,BEST_SELLING
+product-line,Food Product Lines,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+publications,Publications,0,(mặc định),,xoá? (0 SP),,,MANUAL
+resources,Resources,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+snacks,Snacks,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+vegetables,Vegetables,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+water-purification-system,Desalinators,0,(mặc định),,xoá? (0 SP),,,ALPHA_ASC
+wise-gluten-free,Wise Gluten Free,0,(mặc định),,xoá? (0 SP),,,MANUAL

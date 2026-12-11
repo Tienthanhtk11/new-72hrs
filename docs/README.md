@@ -1,0 +1,102 @@
+# 72hours.ca — Bộ tài liệu thiết kế website mới
+
+**Kết luận:** Bộ tài liệu này chuẩn bị cho việc code lại storefront 72hours.ca trên một bản Expanse sạch (cùng theme đang dùng). Design làm sau. Dữ liệu vẫn nằm trong Shopify.
+
+Ba thay đổi lớn:
+1. Mọi sản phẩm dùng **một bộ custom field có validation**.
+2. **Filter, search và breadcrumb đọc từ metafield**, không đọc tag hay handle.
+3. **Biến thể theo chuẩn chung**, SP anh em gom bằng **Combined Listings**.
+
+Ngày: 2026-12-11. Nguồn: bản crawl 1840 SP / 2435 variant / 396 collection, code theme cũ trong `old-code/`, audit trong `audit/`. Chưa có gì thay đổi trên store.
+
+## 1. Thứ tự đọc
+
+| # | File | Nội dung | Ai cần đọc |
+|---|---|---|---|
+| 1 | [01-scope-and-principles.md](01-scope-and-principles.md) | Mục tiêu, ngoài phạm vi, nguyên tắc, giữ/bỏ, giả định | Tất cả |
+| 2 | [02-data-model.md](02-data-model.md) | Schema thống nhất: 37 product + 3 variant + 13 collection metafield, 5 metaobject, field bắt buộc theo dòng SP, chuẩn option, Combined Listings, quy trình tạo SP | Dev, người nhập liệu |
+| 3 | [03-catalog-and-navigation.md](03-catalog-and-navigation.md) | Cây danh mục, menu, smart collection, breadcrumb (Liquid mẫu), URL/redirect | Dev, SEO |
+| 4 | [04-filter-and-search.md](04-filter-and-search.md) | Component filter dùng chung, 20 filter Search & Discovery, sort, predictive search, synonym | Dev, marketing |
+| 5 | [05-theme-architecture.md](05-theme-architecture.md) | Expanse sạch, quy ước file, 7 product + 4 collection template, block/section cần làm, bảng code cũ làm lại/bỏ, ngân sách hiệu năng | Dev |
+| 6 | [06-features-spec.md](06-features-spec.md) | Đặc tả và tiêu chí nghiệm thu: PDP, giá sỉ, nhãn/lead time, Combined Listings, giỏ, Markets, B2B, SEO, analytics | Dev, QA, chủ store |
+| 7 | [07-apps-and-integrations.md](07-apps-and-integrations.md) | App: giữ/thay/bỏ, cách nối | Chủ store, dev |
+| 8 | [08-migration-plan.md](08-migration-plan.md) | 14 bước chuyển dữ liệu, script, QA, rollback, ngày publish | Dev, chủ store |
+| 9 | [09-dev-workflow.md](09-dev-workflow.md) | Repo, nhánh, Shopify CLI, CI, PR checklist | Dev |
+| 10 | [10-backlog.md](10-backlog.md) | Epic → việc, cỡ, phụ thuộc, đường găng | Dev, chủ store |
+
+File dữ liệu đi kèm:
+
+| File | Nội dung | Sinh bởi |
+|---|---|---|
+| [config/metafield-definitions.json](config/metafield-definitions.json) | Định nghĩa field máy đọc được, dùng cho script tạo definition | `audit/defs_spec.py` |
+| [option-value-mapping.csv](option-value-mapping.csv) | Option cũ → mới cho 2435/2435 variant | `audit/option_mapping.py` |
+| [product-families.csv](product-families.csv) | 94 nhóm SP anh em (393 SP) | `audit/option_mapping.py` |
+| [collections-plan.csv](collections-plan.csv) | 396 collection: loại, cha, filter group đề xuất | `audit/collections_plan.py` |
+| `audit/breadcrumb-proposal.csv` | Collection chính đề xuất cho 1840 SP | `audit/arch_data.py` |
+| `audit/architecture.md` | Bảng giữ/đổi/xoá cho toàn bộ metafield cũ | `audit/arch_data.py` |
+| [product-structure.md](product-structure.md) | Bản đặc tả trước (2026-12-11). **Đã gộp vào 02/03/04/05/08**, giữ lại để tham chiếu. | — |
+
+Sửa field: sửa `audit/defs_spec.py`, chạy lại nó và `audit/splice02.py` để cập nhật JSON và bảng trong 02.
+
+## 2. Quyết định đã chốt
+
+| Ngày | Quyết định | Nguồn |
+|---|---|---|
+| 2026-12-11 | Lấy dữ liệu qua Admin API chỉ đọc (app Dev Dashboard) | Thẻ quyết định trong thread |
+| 2026-12-11 | Phạm vi audit: SP có nhãn "Currently In Stock" | Thẻ quyết định |
+| 2026-12-11 | SP anh em (kit 1/2/3/4 người…) dùng **Combined Listings** | Thẻ quyết định |
+| 2026-12-11 | Theme mới dựng trên Expanse sạch. Design làm sau. Dữ liệu vẫn ở Shopify. Custom field thống nhất cho mọi SP. Filter/search đồng nhất. | Yêu cầu của chủ store |
+| 2026-12-11 | Breadcrumb không dùng tag. Dùng `custom.primary_collection` + `custom.parent_collection`. | Yêu cầu của chủ store |
+| đề xuất, chờ duyệt | Mọi đề xuất khác trong bộ tài liệu này | — |
+
+## 3. Giả định
+
+| # | Giả định | Ảnh hưởng nếu sai |
+|---|---|---|
+| A1 | Store dùng Shopify Plus (để có Combined Listings) | Đổi sang metaobject `product_group` |
+| A2 | Theme mới vẫn là Expanse | Viết lại [05](05-theme-architecture.md) |
+| A3 | `72hours.com` là store riêng cho Mỹ (theme cũ có hreflang trỏ sang và popup chuyển store) | [06](06-features-spec.md) §7 |
+| A4 | Tiếng Anh chính, có tiếng Pháp qua GTranslate | [04](04-filter-and-search.md), locale |
+
+## 4. Câu hỏi mở (cần chủ store trả lời)
+
+| # | Câu hỏi | Chặn việc |
+|---|---|---|
+| Q1 | Dùng Expanse bản nào? Kết quả tìm kiếm cho thấy 9.0.0 (2026-02), chưa kiểm chứng trên Theme Store. License hiện tại có nâng cấp miễn phí không? | E0.2 |
+| Q2 | Xác nhận store là Shopify Plus và cài được app Combined Listings | E3.3 |
+| Q3 | Mỹ: chỉ dùng store riêng `72hours.com`, hay có thêm Market US trong store `.ca`? (theme có 2 template `.context.usa`) | E8.3 |
+| Q4 | Giá sỉ được áp ở checkout bằng gì: app nào, Function nào, hay chỉ hiển thị? Ai ghi `pricing.bulk_discount`? | E3.1, E5.3 (đường găng) |
+| Q5 | Subscription giữ Seal hay Shopify Subscriptions? (cả hai đang có block trên `product.json`, thêm Bulk Subscription của Jasmine) | E3.1, E5.9 (đường găng) |
+| Q6 | Túi mylar "Bundle / Case": gộp thành 1 SP nhiều Pack Size, hay giữ SP riêng và gom bằng Combined Listing? | E3.4 |
+| Q7 | Cây danh mục: `food`/`camping` vừa cấp 1 vừa cấp 2; `packaging-1` và `provincial-first-aid-kits` có 0 SP; vị trí của "Brand"; có giữ Bird Feed/Fertilizer không | E2.4 |
+| Q8 | Tiếng Pháp có cần cho SEO không? Nếu có, nên chuyển từ GTranslate sang Shopify Translate & Adapt | E8.1 |
+| Q9 | Logic quà tặng (trong `checkout.liquid` cũ và JS giỏ) còn cần không? Checkout đã chuyển sang Checkout Extensibility chưa? | E6.6 |
+| Q10 | Kho có dùng line property "Ships in" và cart attribute "Shipping lead time" không? | E5.2 |
+| Q11 | Có cần sự kiện analytics riêng (chọn bậc giá sỉ, gửi báo giá, đổi SP trong combined listing) không? | E8.2 |
+| Q12 | Duyệt danh sách giá trị `custom.kit_line` / `kit_container` / `kit_use` | E2.5 |
+| Q13 | Base color cho 12 tên màu marketing (Carbon, Wildberry…) | E2.6 |
+| Q14 | Các app adrelate, `tc-72-hours-ca` (gullfoss), Trio Commerce: ai cung cấp, còn trả phí không, giữ hay bỏ? | E8.1 |
+
+## 5. Việc chưa kiểm chứng
+
+- Danh sách app đã cài trong Admin. Tôi chỉ thấy app có dấu vết trong code theme.
+- App gán template nào cho collection nào (lưu trong Admin, không có trong theme).
+- Giới hạn của Combined Listings và việc các app (review, subscription, giá sỉ) có tương thích không.
+- Điểm Lighthouse của theme cũ (chưa đo).
+- Version Expanse mới nhất và nội dung các release notes.
+- Search & Discovery có cho chọn metafield làm searchable field không, và giới hạn số filter hiện tại.
+
+## 6. Thuật ngữ
+
+| Thuật ngữ | Nghĩa |
+|---|---|
+| PDP / PLP | Trang sản phẩm / trang danh sách (collection) |
+| Metafield definition | Khai báo field: kiểu, validation, nơi hiện trong Admin. Field chưa có definition thì Admin không có ô nhập. |
+| Metaobject | Đối tượng có nhiều field (FAQ, thông số, thành phần), tham chiếu được từ metafield |
+| Category (taxonomy) | Danh mục chuẩn của Shopify (Standard Product Taxonomy). Nó mở ra các category metafield `shopify.*`. |
+| Dòng SP | Product type sau khi chuẩn hoá (17 giá trị), quyết định template và field bắt buộc |
+| Combined Listings | Tính năng Shopify Plus: gom nhiều SP thành 1 nhóm, hiện như option trên trang SP |
+| Search & Discovery | App của Shopify để cấu hình filter, synonym, boost, gợi ý SP |
+| Section / block / app block | Thành phần theme chỉnh được trong theme editor. App block do app cung cấp. |
+| `x-*` | Tiền tố cho file tự viết trong theme mới |
+| Dry-run | Chạy script chỉ để xem kết quả, không ghi lên store |
