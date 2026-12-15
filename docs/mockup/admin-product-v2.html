@@ -271,10 +271,10 @@ const TREE = {
 /* which filter attributes apply per product type */
 const FILTER_ATTRS = {
   "Disposable Gloves":[
-    {key:"custom.glove_material",name:"Material",type:"single_line_text_field",choices:["Nitrile","Vinyl","Latex"],req:true},
+    {key:"custom.glove_material",name:"Material (đề xuất mới)",type:"single_line_text_field",choices:["Nitrile","Vinyl","Latex"],req:true},
     {key:"custom.thickness_mil",name:"Thickness (mil)",type:"number_decimal",choices:["3","4","5","6","8"],req:true},
-    {key:"custom.use_case",name:"Use",type:"list.single_line_text_field",choices:["Medical","Food Service","Industrial","Mechanic","Cleaning","Laboratory"],multi:true,req:true},
-    {key:"custom.powder_free",name:"Powder free",type:"boolean",choices:["Yes","No"],req:false}
+    {key:"custom.kit_use",name:"Use",type:"list.single_line_text_field",choices:["Medical","Food Service","Industrial","Mechanic","Cleaning","Laboratory"],multi:true,req:true},
+    {key:"custom.powder_free",name:"Powder free (đề xuất mới)",type:"boolean",choices:["Yes","No"],req:false}
   ],
   "Emergency Kit":[
     {key:"custom.kit_line",name:"Kit line",type:"single_line_text_field",choices:["Essential","Deluxe","Tactical","Real Meal"],req:true},
@@ -298,7 +298,7 @@ const DEMO = [
   options:[{name:"Size",values:["Small","Medium","Large","X-Large"]},{name:"Pack Size",values:["Box of 100","Case of 1000"]}],
   base:{"Box of 100":{price:21.99,compare:24.99},"Case of 1000":{price:189.99,compare:219.90}},
   tiersByPack:{"Box of 100":[[1,21.99],[5,19.99],[10,17.99],[20,15.99]],"Case of 1000":[[1,189.99],[3,179.99],[5,169.99]]},
-  filters:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.use_case":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
+  filters:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.kit_use":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
   features:["6 mil thickness for puncture resistance","Textured fingertips for wet & oily grip","Powder free and latex free","Ambidextrous, 9.5\" length"],
   included:[],
   specs:[["Material","Nitrile"],["Thickness","6 mil"],["Length","9.5 in"],["Certifications","ASTM D6319, FDA 21 CFR 177"]],
@@ -477,7 +477,7 @@ function renderGroups(){
   h+=grp("variants",2,"Giá & biến thể",`${P.options.map(o=>o.name).join(" × ")||"1 variant"} · ${P.variants.length} variants · ${pr}`,vb);
 
   /* 3 bulk pricing */
-  let bb = `<div class="hint" style="margin-top:0;margin-bottom:10px">Mỗi variant có bảng bậc giá riêng. Chỉ nhập <b>số lượng tối thiểu</b> và <b>giá mỗi đơn vị</b>; khoảng số lượng và % tiết kiệm tự tính. ${fieldMeta("custom.bulk_tiers","list.metaobject_reference → bulk_tier")}</div>
+  let bb = `<div class="hint" style="margin-top:0;margin-bottom:10px">Mỗi variant có bảng bậc giá riêng. Chỉ nhập <b>số lượng tối thiểu</b> và <b>giá mỗi đơn vị</b>; khoảng số lượng và % tiết kiệm tự tính. ${fieldMeta("pricing.bulk_discount","json (per variant)")}</div>
   <div class="vn">% tiết kiệm = (giá gốc − giá bậc) ÷ giá gốc, làm tròn xuống. Giá gốc = giá gạch (compare-at) nếu đang sale, nếu không thì = giá variant. Checkout dùng cùng dữ liệu này qua Shopify Function nên giá luôn khớp.</div>
   <div class="f" style="margin-top:12px"><label>Áp dụng cho</label><select class="inp" id="bulkVar" style="max-width:360px">${P.variants.map((v,i)=>`<option value="${i}" ${i===(P._bulkVar||0)?"selected":""}>${esc(v.title)}</option>`).join("")}</select></div>`;
   const bv = P.variants[P._bulkVar||0];
@@ -495,7 +495,7 @@ function renderGroups(){
     <span style="flex:1"></span><span class="hint" style="margin:0">Giá gốc dùng để tính %: <b>${money(base)}</b>${bv.compare>bv.price?" (compare-at)":""}</span></div>
     ${tierErrors(bv).map(e=>`<div class="err-t">${esc(e)}</div>`).join("")}
     <div class="f" style="margin-top:12px"><label class="tg"><input type="checkbox" data-bind-bool="bulkHideQty" ${P.bulkHideQty?"checked":""}><i></i><span>Ẩn bảng giá sỉ trên storefront</span></label>
-    <div class="hint">${fieldMeta("custom.bulk_table_hidden","boolean")} Thay cho tag <b>bulk_qty_hide</b>. Bảng tự hiện khi có ≥ 2 bậc, không cần tag <b>bulkdisc</b> nữa.</div></div>`;
+    <div class="hint">${fieldMeta("custom.hide_bulk_qty","boolean")} Thay cho tag <b>bulk_qty_hide</b>. Bảng tự hiện khi có ≥ 2 bậc, không cần tag <b>bulkdisc</b> nữa.</div></div>`;
   }
   h+=grp("bulk",3,"Giá sỉ (Buy more, save more)",`${withTiers}/${P.variants.length} variants có bậc giá`,bb);
 
@@ -545,15 +545,15 @@ function renderGroups(){
   `);
 
   /* 7 shipping & visibility */
-  h+=grp("ship",7,"Tồn kho, giao hàng & hiển thị",`${P.leadTime?"Ships in "+esc(P.leadTime):"In stock label"} · ${P.availableUS?"CA + US":"CA only"}${P.badge?" · badge "+esc(P.badge):""}`,`
+  h+=grp("ship",7,"Tồn kho, giao hàng & hiển thị",`${P.leadTime?"Ships in "+esc(P.leadTime)+" days":"In stock label"} · ${P.availableUS?"CA + US":"CA only"}${P.badge?" · badge "+esc(P.badge):""}`,`
     <div class="row2">
-      <div class="f"><label>Lead time ${fieldMeta("custom.lead_time","single_line_text_field")}</label><input class="inp" data-bind="leadTime" value="${esc(P.leadTime)}" placeholder="Để trống = Currently In Stock">
+      <div class="f"><label>Lead time ${fieldMeta("custom.lead_time_days","number_integer")}</label><input class="inp" data-bind="leadTime" value="${esc(P.leadTime)}" type="number" min="0" placeholder="Số ngày · để trống = Currently In Stock">
         <div class="vn">Thay cho tag "Ships in…". Để trống và còn hàng thì hiện "Currently In Stock".</div></div>
       <div class="f"><label>Badge ${fieldMeta("custom.badge","single_line_text_field · choices")}</label><select class="inp" data-bind="badge">${["","Best Seller","New","Sale","Bulk Deal"].map(b=>`<option value="${b}" ${b===P.badge?"selected":""}>${b||"—"}</option>`).join("")}</select>
         <div class="vn">Thay cho tag Best_Seller / _label_.</div></div>
     </div>
     <div class="f"><label class="tg"><input type="checkbox" data-bind-bool="availableUS" ${P.availableUS?"checked":""}><i></i><span>Bán cho khách US</span></label><div class="hint">${fieldMeta("custom.available_in_us","boolean")} Thay cho tag available-in-us (550 SP).</div></div>
-    <div class="f"><label class="tg"><input type="checkbox" data-bind-bool="hideListing" ${P.hideListing?"checked":""}><i></i><span>Ẩn khỏi trang danh sách & search</span></label><div class="hint">${fieldMeta("custom.hide_from_listing","boolean")} Thay cho tag hideproduct / gift_products_hide.</div></div>
+    <div class="f"><label class="tg"><input type="checkbox" data-bind-bool="hideListing" ${P.hideListing?"checked":""}><i></i><span>Ẩn khỏi trang danh sách & search</span></label><div class="hint">${fieldMeta("custom.hide_in_listing","boolean")} Thay cho tag hideproduct / gift_products_hide.</div></div>
   `);
 
   /* 8 SEO */
@@ -620,7 +620,7 @@ function renderPreview(){
     <h2>${esc(title)}</h2>
     <p class="short">${esc(P.short)} ${src("custom.short_feature")}</p>
     <div class="price">${money(unit)}${compare>unit?`<s>${money(compare)}</s>`:""}</div>
-    ${lead?`<div class="stock lead">● Ships in ${esc(lead)} ${src("custom.lead_time")}</div>`:(v.qty>0?`<div class="stock">● Currently In Stock ${src("available && !lead_time")}</div>`:`<div class="stock lead">● Out of stock</div>`)}`;
+    ${lead?`<div class="stock lead">● Ships in ${esc(lead)} business days ${src("custom.lead_time_days")}</div>`:(v.qty>0?`<div class="stock">● Currently In Stock ${src("available && !lead_time")}</div>`:`<div class="stock lead">● Out of stock</div>`)}`;
   if(P.combined){
     h+=`<div class="opt"><div class="lab">${esc(P.combined.name)} ${src("combined listing")}</div><div class="pills">${P.combined.items.map(it=>`<span class="pill ${it[0]===pv.combined?"on":""}" data-comb="${esc(it[0])}">${esc(it[0])}</span>`).join("")}</div></div>`;
   }
@@ -628,7 +628,7 @@ function renderPreview(){
     h+=`<div class="opt"><div class="lab">${esc(o.name)}: <span style="font-weight:400">${esc(pv.sel[o.name])}</span></div><div class="pills">${o.values.map(val=>`<span class="pill ${val===pv.sel[o.name]?"on":""}" data-pvopt="${esc(o.name)}" data-val="${esc(val)}">${o.name==="Color"&&COLORS[val]?`<span class="sw" style="background:${COLORS[val]}"></span>`:""}${esc(val)}</span>`).join("")}</div></div>`;
   });
   if(showBulk){
-    h+=`<div class="bulk-h">Buy more, save more ${src("custom.bulk_tiers (theo variant)")}</div><div class="bulk"><table><thead><tr><th>Quantity</th><th>You save</th><th>Price each</th></tr></thead><tbody>
+    h+=`<div class="bulk-h">Buy more, save more ${src("pricing.bulk_discount (theo variant)")}</div><div class="bulk"><table><thead><tr><th>Quantity</th><th>You save</th><th>Price each</th></tr></thead><tbody>
     ${tiers.map((t,i)=>{const p=savePct(base,t.price);const last=i===tiers.length-1;return `<tr class="${i===ti?"on":""}" data-tierpick="${t.min}"><td><span class="rd"></span>${tierRange(tiers,i)}${last?'<span class="best">Best price</span>':""}</td><td>${p?`<span class="save">Save ${p}%</span>`:"–"}</td><td><b class="${last?"bestp":""}">${money(t.price)}</b></td></tr>`;}).join("")}
     </tbody></table></div>`;
     if(compare>price) h+=`<div style="font-size:12px;color:#6b6b6b;margin-top:-8px">% tính so với giá gốc ${money(compare)}</div>`;
