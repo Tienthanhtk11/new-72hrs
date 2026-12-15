@@ -489,12 +489,10 @@
    "owner": "PRODUCT",
    "namespace": "custom",
    "key": "breadcrumb_child",
-   "name": "Breadcrumb cấp 2 (con)",
+   "name": "Breadcrumb cấp 2 (không bắt buộc)",
    "type": "collection_reference",
    "validations": {},
-   "required_for": [
-    "all_active"
-   ],
+   "required_for": [],
    "used_for": "B",
    "filterable": false,
    "replaces": "như custom.breadcrumb_parent"
@@ -578,17 +576,16 @@
   {
    "owner": "PRODUCT",
    "namespace": "custom",
-   "key": "lead_time_days",
-   "name": "Thời gian giao (ngày)",
-   "type": "number_integer",
+   "key": "product_tags",
+   "name": "Tag - Message",
+   "type": "list.metaobject_reference",
    "validations": {
-    "min": 0,
-    "max": 60
+    "metaobject_definition": "product_tag"
    },
    "required_for": [],
-   "used_for": "T, F",
-   "filterable": true,
-   "replaces": "tag Ships in 2 weeks / Ships in 3-4 weeks"
+   "used_for": "T, BG",
+   "filterable": false,
+   "replaces": "theme.label, tag Best_Seller, _label_*, tag Ships in 2 weeks / Ships in 3-4 weeks"
   },
   {
    "owner": "PRODUCT",
@@ -601,26 +598,6 @@
    "used_for": "L, F",
    "filterable": true,
    "replaces": "tag available-in-us"
-  },
-  {
-   "owner": "PRODUCT",
-   "namespace": "custom",
-   "key": "badge",
-   "name": "Nhãn trên thẻ SP",
-   "type": "single_line_text_field",
-   "validations": {
-    "choices": [
-     "Best Seller",
-     "New",
-     "Sale",
-     "Bundle Deal",
-     "Made in Canada"
-    ]
-   },
-   "required_for": [],
-   "used_for": "BG",
-   "filterable": false,
-   "replaces": "theme.label, tag Best_Seller, _label_*"
   },
   {
    "owner": "PRODUCT",
@@ -911,6 +888,23 @@
     "key": "product",
     "type": "product_reference",
     "required": false
+   }
+  ],
+  "product_tag": [
+   {
+    "key": "tag",
+    "type": "single_line_text_field",
+    "required": true
+   },
+   {
+    "key": "message",
+    "type": "single_line_text_field",
+    "required": false
+   },
+   {
+    "key": "show_on",
+    "type": "single_line_text_field (choices: page, list, both)",
+    "required": true
    }
   ],
   "faq_item": [

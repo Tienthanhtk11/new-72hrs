@@ -15,7 +15,7 @@
 | P5 | Không có logic đọc tag hay handle. Grep `tags contains` và `handle ==` trong `x-*` = 0. |
 | P6 | Tab chi tiết (`x-product-details`) chỉ hiện tab có dữ liệu. Mở/đóng được bằng bàn phím. |
 | P7 | Có đúng 1 khối Product JSON-LD (§10). |
-| P8 | Breadcrumb SP luôn là `Home / Cha / Con / Tên SP` ([03](03-catalog-and-navigation.md) §5). Ví dụ: Home / Nitrile Gloves / Black Nitrile Gloves / Tên SP. Không phụ thuộc đường khách đi vào. |
+| P8 | Breadcrumb SP là `Home / Cấp 1 / Cấp 2 / Tên SP`, không chọn cấp 2 thì `Home / Cấp 1 / Tên SP` ([03](03-catalog-and-navigation.md) §5). Không phụ thuộc đường khách đi vào. |
 
 ## 2. Bán kèm và gợi ý
 
@@ -55,10 +55,10 @@
 
 | Tính năng | Nguồn | AC |
 |---|---|---|
-| Badge thẻ SP + PDP | `custom.badge`, `custom.condition`, `custom.certifications`, giảm giá (compare_at), hết hàng | Tối đa 2 badge trên thẻ, thứ tự: Sold out > Sale % > `custom.badge` > condition. Text từ locale. |
+| Tag trên thẻ SP | `custom.product_tags` (`show_on` = list hoặc both), `custom.condition`, `custom.certifications`, giảm giá (compare_at), hết hàng | Chỉ hiện Tag, không hiện Message. Tối đa 2 nhãn trên thẻ, thứ tự: Sold out > Sale % > `custom.product_tags` > condition. |
 | Shelf life / production date | `custom.shelf_life_years`, `custom.production_date`, `custom.best_before` | "N-Year Shelf Life · Made in <Tháng YYYY>". Có `best_before` thì ưu tiên. Có ở mọi template food/kit, không chỉ 3/8 như cũ. |
-| Lead time | `custom.lead_time_days`, tồn kho variant, theme setting (thông báo chung, bật/tắt) | Còn hàng, không có lead time → "In stock, ships in 1–2 business days" (text là setting). Có lead time → "Ships in N days". Hết hàng + cho bán tiếp → "Backorder, ships in N days". Hết hàng → "Sold out". Giống nhau ở PDP, thẻ SP, giỏ. |
-| Line property lead time | như trên | Khi thêm vào giỏ, ghi property "Ships in" để kho nhìn thấy, giống theme cũ. Cart attribute "Shipping lead time" giữ nếu kho còn dùng (Q10). |
+| Tag - Message trên PDP | `custom.product_tags` (`show_on` = page hoặc both), tồn kho variant | Hiện "Tag - Message", ví dụ "In stock - Shipping in 14 days". Message trống thì chỉ hiện Tag. Variant hết hàng: hiện "Out of stock", ẩn tag "In stock". |
+| Line property lead time | Message của tag "In stock" | Khi thêm vào giỏ, ghi property "Ships in" để kho nhìn thấy, giống theme cũ. Message trống thì không ghi. Cart attribute "Shipping lead time" giữ nếu kho còn dùng (Q10). |
 | Ẩn khỏi danh sách | `custom.hide_in_listing` | SP không hiện trong collection, search, gợi ý. Vào thẳng URL vẫn xem được. |
 
 ## 6. Giỏ hàng

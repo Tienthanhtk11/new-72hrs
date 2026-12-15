@@ -30,16 +30,15 @@
 | `custom.bag_style` | Kiểu túi | single_line_text_field | choices: Open End, Ziplock, Stand-up, One Side Clear, Double Sided Clear | — | F | ✓ | product type "… Mylar Bag" |
 | `custom.certifications` | Chứng nhận | list.single_line_text_field | choices: CSA Z1220-17, WorkSafeBC, US Coast Guard, ASTM F1989, FDA, Health Canada | — | F, BG | ✓ | tag Approved_by* |
 | `custom.breadcrumb_parent` | Breadcrumb cấp 1 (cha) | collection_reference |  | all_active | B |  | tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection |
-| `custom.breadcrumb_child` | Breadcrumb cấp 2 (con) | collection_reference |  | all_active | B |  | như custom.breadcrumb_parent |
+| `custom.breadcrumb_child` | Breadcrumb cấp 2 (không bắt buộc) | collection_reference |  | — | B |  | như custom.breadcrumb_parent |
 | `pricing.bulk_discount` | Bảng giá sỉ | json | schema xem 02 §3.1 | — | L, T |  | giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ |
 | `custom.option_display_text` | Chữ hiển thị của option trên site | json | schema xem 02 §5 | — | T |  | chữ nút trong metaobject choose_button, multiple_choice_button |
 | `custom.hide_bulk_qty` | Ẩn cột số lượng bảng sỉ | boolean |  | — | T |  | tag bulk_qty_hide |
 | `custom.additional_discount_text` | Dòng khuyến mãi thêm | rich_text_field |  | — | T |  | giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ |
 | `custom.hide_in_listing` | Ẩn khỏi danh sách | boolean |  | — | L |  | tag hideproduct |
 | `custom.is_gift` | Là quà tặng | boolean |  | — | L |  | tag gift_products_hide |
-| `custom.lead_time_days` | Thời gian giao (ngày) | number_integer | min 0, max 60 | — | T, F | ✓ | tag Ships in 2 weeks / Ships in 3-4 weeks |
+| `custom.product_tags` | Tag - Message | list.metaobject_reference | metaobject_definition product_tag | — | T, BG |  | theme.label, tag Best_Seller, _label_*, tag Ships in 2 weeks / Ships in 3-4 weeks |
 | `custom.available_in_us` | Bán sang Mỹ | boolean |  | — | L, F | ✓ | tag available-in-us |
-| `custom.badge` | Nhãn trên thẻ SP | single_line_text_field | choices: Best Seller, New, Sale, Bundle Deal, Made in Canada | — | BG |  | theme.label, tag Best_Seller, _label_* |
 | `custom.condition` | Tình trạng | single_line_text_field | choices: New, Open Box, Factory Blemished, Slightly Dented | — | BG, F | ✓ | tag blemishedberkey, "open box" trong title |
 | `custom.request_pricing` | Liên hệ báo giá | boolean |  | — | L |  | SP giá $0.00 đang bán được |
 
@@ -74,6 +73,7 @@
 |---|---|
 | `spec_item` | `label` · single_line_text_field · ✓; `value` · single_line_text_field · ✓; `unit` · single_line_text_field |
 | `included_item` | `qty` · number_integer · ✓; `name` · single_line_text_field · ✓; `product` · product_reference |
+| `product_tag` | `tag` · single_line_text_field · ✓; `message` · single_line_text_field; `show_on` · single_line_text_field (choices: page, list, both) · ✓ |
 | `faq_item` | `question` · single_line_text_field · ✓; `answer` · rich_text_field · ✓ |
 | `product_block` | `heading` · single_line_text_field; `text` · rich_text_field; `image` · file_reference; `image_mobile` · file_reference; `layout` · single_line_text_field (choices: image-left, image-right, full) · ✓ |
 | `video` | `url` · url · ✓; `thumbnail` · file_reference; `title` · single_line_text_field |

@@ -70,6 +70,8 @@ Dự phòng nếu còn chỗ: Bag Style (`custom.bag_style`), Certifications (`c
 
 Section `main-collection` có 1 setting dạng text cho mỗi nhóm `filter_group`, chứa danh sách param filter được hiện (ví dụ nhóm kits: `filter.p.m.custom.people_capacity, filter.p.m.custom.supply_days, …`). Collection không có `filter_group` thì hiện mọi filter có giá trị. Trang search hiện mọi filter có giá trị.
 
+Filter tự thêm (`filter.p.m.filter.*`, §3.5) luôn hiện, không cần khai trong setting này. Nếu không có luật này, filter mới sẽ bị ẩn ở mọi collection có `filter_group`.
+
 ### 3.3 Bộ filter theo nhóm
 
 | Nhóm (`filter_group`) | Filter (nhãn) | Nguồn | Kiểu hiển thị |
@@ -120,6 +122,35 @@ Section `main-collection` có 1 setting dạng text cho mỗi nhóm `filter_grou
 | `filter.v.option.size` (trộn "Pack of 10 at $3.25") | Giữ sau khi chuẩn hoá option (mục 5) |
 | `filter.v.option.pack` | → option Pack Size |
 | Trang water chỉ có Vendor | Thêm Loại, Hạn dùng, Dung tích |
+
+### 3.5 Filter tự thêm (key / value)
+
+Yêu cầu của chủ store 2026-12-16: người dùng tự thêm filter dạng key/value cho từng SP, ngoài các thuộc tính mặc định.
+
+**Cách lưu:** mỗi key là 1 product metafield, namespace `filter`, kiểu `list.single_line_text_field`. Ví dụ key "Cuff length", value "Short, Extended" thành `filter.cuff_length = ["Short", "Extended"]`. Không gom mọi cặp vào 1 field JSON, vì Shopify không filter được theo JSON.
+
+**Đường đi tới thanh lọc trên site:**
+
+| Bước | Ai làm | Khi nào |
+|---|---|---|
+| 1. Nhập key/value ở trang sửa SP | Team | mỗi SP |
+| 2. Tạo metafield definition nếu key chưa có | App admin, tự động | key mới |
+| 3. Thêm filter với nguồn là metafield đó trong Search & Discovery | Team, bấm tay | **1 lần cho mỗi key mới** |
+| 4. Hiện filter, value và số lượng SP | Theme đọc `collection.filters`, không sửa code | tự động |
+
+Với key đã có, value mới tự lên thanh lọc, không cần làm bước 3. Tài liệu Shopify chỉ mô tả cách thêm filter bằng tay trong app, không nhắc tới API để tự động bước 3.
+
+**Giới hạn của Shopify** ([tài liệu](https://help.shopify.com/en/manual/online-store/search-and-discovery/filters)):
+
+| Giới hạn | Ảnh hưởng |
+|---|---|
+| Tối đa 25 filter cho cả store | Bộ ở §3.1 dùng 20, còn 5 chỗ. Material và Powder free của găng tay (đề xuất) dùng thêm 2, còn khoảng 3 key tự thêm. Cần thêm thì bỏ bớt filter ít dùng. |
+| Mỗi filter hiện tối đa 100 value | Value phải chọn từ danh sách có sẵn khi có thể, tránh "Short" và "short" thành 2 value. |
+| Collection trên 5.000 SP không hiện filter | Cần chia nhỏ collection nếu vượt. |
+
+**Kiểm tra khi nhập:** key không trùng filter mặc định (Brand, Material…) hay key khác của SP, so sánh không phân biệt hoa thường. Ô key gợi ý các key đã có. Key mới hiện nhắc nhở làm bước 3.
+
+**Logic lọc** của Shopify: giữa các filter là AND, giữa các value trong 1 filter là OR.
 
 ---
 

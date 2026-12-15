@@ -3,7 +3,7 @@
 **Kết luận:**
 - Cây danh mục giữ theo menu `new-menu`: 7 nhóm cấp 1 và Sale.
 - Menu chỉ để hiển thị, logic không đọc menu. `custom.parent_collection` của collection chỉ dùng cho breadcrumb của trang collection.
-- Breadcrumb SP **cố định 2 cấp**: `Home / Cha / Con / Tên SP`. Hai cấp chọn trực tiếp trên SP bằng `custom.breadcrumb_parent` và `custom.breadcrumb_child` (chốt 2026-12-15).
+- Breadcrumb SP **tối đa 2 cấp collection**: `Home / Cấp 1 / Cấp 2 / Tên SP`. Chọn trực tiếp trên SP bằng `custom.breadcrumb_parent` và `custom.breadcrumb_child`. Không chọn cấp 2 thì hiện `Home / Cấp 1 / Tên SP` (chốt 2026-12-16).
 - Collection loại `category` dùng điều kiện smart theo Category/metafield, không theo tag.
 - Giữ nguyên handle collection và product hiện có. Handle nào đổi thì phải có redirect 301.
 
@@ -96,7 +96,7 @@ Collection loại `category` hiện chủ yếu là thủ công (249/396 MANUAL)
 
 ### 5.1 Quy tắc
 
-**Trang sản phẩm: cố định 2 cấp** (chốt 2026-12-15).
+**Trang sản phẩm: tối đa 2 cấp collection** (chốt 2026-12-16). Không chọn cấp 2 thì từ cấp 1 tới thẳng SP.
 
 `Home / breadcrumb_parent / breadcrumb_child / Tên SP`
 
@@ -105,10 +105,10 @@ Ví dụ: Home / Nitrile Gloves / Black Nitrile Gloves / Industrial Grade Nitril
 | Mục | Quy tắc |
 |---|---|
 | Nguồn | 2 product metafield `collection_reference`: `custom.breadcrumb_parent`, `custom.breadcrumb_child` |
-| Bắt buộc | Cả hai, với mọi SP active (trừ dòng `service`) |
+| Bắt buộc | Chỉ cấp 1 (`breadcrumb_parent`), với mọi SP active (trừ dòng `service`). Cấp 2 không bắt buộc. |
 | Kiểm tra | Cha khác con. Cả hai là collection đang publish, không phải loại `promotion` hay `feed`. Shopify không tự kiểm được, script audit báo lỗi. |
 | Nhãn | `custom.breadcrumb_label` của collection, trống thì dùng `title`. Ví dụ `nitrile-gloves` đang có title "Nitrile Gloves Canada", cần đặt nhãn "Nitrile Gloves". |
-| Thiếu dữ liệu | Bỏ qua cấp bị thiếu, không đoán từ URL hay từ danh sách collection. Script audit báo SP này. |
+| Thiếu dữ liệu | Bỏ qua cấp bị thiếu, không đoán từ URL hay từ danh sách collection. Script audit chỉ báo SP thiếu cấp 1. |
 
 SP không cần nằm trong collection cha/con thì breadcrumb mới hiện. Nhưng nên thêm SP vào collection con, để khách bấm vào thì thấy SP đó.
 

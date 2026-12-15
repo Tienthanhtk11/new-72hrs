@@ -8,7 +8,7 @@
 |---|---|---|
 | G1 | Một bộ field cho mọi sản phẩm, team tự quản lý trong Admin | 0 logic đọc tag; 100% field logic có definition và validation |
 | G2 | Filter và search giống nhau ở mọi trang collection và trang search | 1 component filter dùng chung; 0 handle viết cứng trong theme |
-| G3 | Breadcrumb cấu hình được trong Admin | breadcrumb SP cố định 2 cấp, lấy từ `custom.breadcrumb_parent` và `custom.breadcrumb_child` |
+| G3 | Breadcrumb cấu hình được trong Admin | breadcrumb SP tối đa 2 cấp collection, lấy từ `custom.breadcrumb_parent` và `custom.breadcrumb_child` |
 | G4 | Biến thể thống nhất | 2435/2435 variant theo chuẩn option (xem [02-data-model.md](02-data-model.md) §5) |
 | G5 | SP anh em (kit 1/2/3/4 người, màu, pack) gom bằng Shopify Combined Listings | 0 metafield/metaobject "choose button" tự chế |
 | G6 | Ít template, dễ bảo trì | 6 product template (đang dùng 29), 4 collection template (đang có 48 template gốc + 22 bản ghi đè `ca`) |

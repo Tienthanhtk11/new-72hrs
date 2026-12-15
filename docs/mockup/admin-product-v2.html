@@ -201,6 +201,20 @@ table.t{width:100%;border-collapse:collapse}
 .show-src .src{display:inline-block}
 .fl-tags{display:flex;flex-wrap:wrap;gap:6px}
 .fl-tags span{border:1px solid #ddd;border-radius:99px;padding:2px 10px;font-size:12px;color:#444}
+.seg{display:flex;background:#e3e3e3;border-radius:8px;padding:2px;margin-right:auto}
+.seg button{border:0;background:transparent;border-radius:6px;padding:4px 12px;cursor:pointer;font-weight:600}
+.seg button.on{background:#fff;box-shadow:var(--shadow)}
+.sf-list{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+.sf-fg{border-bottom:1px solid #e3e3e3;padding:12px 0}
+.sf-fg b{display:block;margin-bottom:6px}
+.sf-fg label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer;font-size:13px}
+.sf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sf-card .sf-img{margin-bottom:8px}
+.sf-card .t1{font-weight:600;font-size:13px;line-height:1.35;margin-bottom:4px}
+.sf-card.cur{outline:2px solid #005bd3;outline-offset:6px;border-radius:4px}
+.sf-tags{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.sf-tags span{background:#d73630;color:#fff;font-weight:700;font-size:11px;padding:3px 7px;border-radius:4px}
+@media (max-width:760px){.sf-list{grid-template-columns:1fr}.sf-cards{grid-template-columns:1fr 1fr}}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:8px 14px;border-radius:10px;z-index:60;display:none}
 @media (max-width:1100px){.nav{display:none}.grid{grid-template-columns:1fr}}
 @media (max-width:760px){.sf-grid{grid-template-columns:1fr}.row2,.row3{grid-template-columns:1fr}}
@@ -258,7 +272,8 @@ table.t{width:100%;border-collapse:collapse}
 <div class="ov" id="ov">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-h">
-      <span class="ttl">Storefront preview</span>
+      <span class="ttl" style="flex:none">Storefront preview</span>
+      <div class="seg"><button data-mode="pdp" class="on">Trang sản phẩm</button><button data-mode="list">Trang danh sách</button></div>
       <label class="tg"><input type="checkbox" id="tgSrc"><i></i><span>Hiện nguồn dữ liệu</span></label>
       <button class="x-btn" id="closePv" aria-label="Close">&times;</button>
     </div>
@@ -322,7 +337,7 @@ const DEMO = [
   included:[],
   specs:[["Material","Nitrile"],["Thickness","6 mil"],["Length","9.5 in"],["Certifications","ASTM D6319, FDA 21 CFR 177"]],
   faq:[["Are they food safe?","Yes, they meet FDA 21 CFR 177 for food contact."]],
-  leadTime:"", availableUS:true, hideListing:false, badge:"Best Seller", combined:null,
+  tags:[{t:"In stock",m:"Shipping in 14 days",on:"page"},{t:"Best Seller",m:"",on:"list"}], customFilters:[["Texture","Textured fingertips"]], availableUS:true, hideListing:false, combined:null,
   seoTitle:"Black Nitrile Gloves 6 mil | Industrial Grade | 72Hours Canada", seoDesc:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 1000. Bulk pricing available.",
   handle:"black-nitrile-gloves-6mil", labels:{"Pack Size":{"Case of 1000":"Case of 1000 (10 boxes)"}},
   collections:[["6 MIL Nitrile Gloves",1],["Industrial Gloves",1],["Buy In Bulk",0]]
@@ -342,7 +357,7 @@ const DEMO = [
   included:["2 × Food ration bar 2400 cal","12 × Water pouch 125 ml","1 × Crank radio / flashlight","2 × Emergency blanket","1 × Tube tent","1 × First aid kit (108 pcs)"],
   specs:[["People","2"],["Supply","3 days"],["Shelf life","5 years"],["Weight","11.2 lb"]],
   faq:[["How long does the food last?","Food and water rations have a 5-year shelf life."]],
-  leadTime:"", availableUS:true, hideListing:false, badge:"Sale",
+  tags:[{t:"In stock",m:"",on:"page"},{t:"Sale",m:"",on:"list"}], customFilters:[], availableUS:true, hideListing:false,
   combined:{name:"Number of People",items:[{v:"1 Person",label:"",price:189.99,handle:"1-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"2 Person",label:"",price:259.99,handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"3 Person",label:"",price:339.99,handle:"3-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"4 Person",label:"",price:409.99,handle:"4-person-72hrs-deluxe-backpack-emergency-survival-kit"}],current:"2 Person"},
   seoTitle:"2 Person Deluxe Emergency Survival Kit | 72HRS Canada", seoDesc:"Deluxe 72-hour emergency backpack kit for 2 people with food, water, radio, shelter and first aid. Ships from Canada.",
   handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit", labels:{},
@@ -358,7 +373,7 @@ const DEMO = [
   tiersByPack:{"*":[[1,27,53.99],[6,26.46,52.91],[16,25.93,51.85],[25,25.41,50.81],[51,24.9,49.79]]},
   filters:{}, features:["100% fibreglass cloth","Working temperature up to 550°C (1022°F)","Quick pull-down release"],
   included:[], specs:[["Size","1.8 m x 1.8 m"],["Standard","ASTM-F1989-2005"]], faq:[],
-  leadTime:"", availableUS:true, hideListing:false, badge:"",
+  tags:[{t:"In stock",m:"Ships in 1-2 business days",on:"both"}], customFilters:[["Material","Fibreglass"],["Certification","ASTM-F1989-2005"]], availableUS:true, hideListing:false,
   combined:{name:"Size",items:[
    {v:"1 m x 1 m",label:"Standard (1 m x 1 m)",price:8.99,handle:"fire-blanket-1-m-x-1-m-72hrs",title:"72HRS Fire Blanket, Standard, 1.0 m x 1.0 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,8.99,13.25],[4,8.64,12.74],[11,8.3,12.24]]},
    {v:"1.2 m x 1.2 m",label:"Large (1.2 m x 1.2 m)",price:21.99,handle:"fire-blanket-1-2-m-x-1-2-m-72hrs",title:"72HRS Fire Blanket, Large, 1.2 m x 1.2 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,21.99],[6,21.55],[16,21.12],[25,20.7],[51,20.29]]},
@@ -366,6 +381,16 @@ const DEMO = [
   seoTitle:"72HRS Fire Blanket XXL 1.8 m x 1.8 m | ASTM-F1989-2005", seoDesc:"XXL fibreglass fire blanket with quick pull-down release. Meets ASTM-F1989-2005 standards.",
   handle:"fire-blanket-1-8-m-x-1-8-m-72hrs", labels:{}, collections:[["Best Sellers",0],["Safety and Security Gear",0]]
  }
+];
+
+/* filter keys that already exist in the store (shared by every product) */
+const FILTER_KEYS = ["Material","Texture","Length","Certification","Cuff style"];
+const TAG_IDEAS = ["In stock","Pre-order","Backorder","Best Seller","New","Sale","Bulk Deal"];
+/* other products, only to make the collection page preview realistic */
+const OTHERS = [
+ {title:"Blue Nitrile Gloves 4 mil - Box of 100",price:18.99,f:{Brand:"72HRS",Material:"Nitrile","Thickness (mil)":"4",Use:["Medical","Food Service"],"Powder free":"Yes",Texture:"Smooth"},tags:["New"]},
+ {title:"Clear Vinyl Gloves 4 mil - Box of 100",price:12.99,f:{Brand:"72HRS",Material:"Vinyl","Thickness (mil)":"4",Use:["Food Service","Cleaning"],"Powder free":"Yes"},tags:[]},
+ {title:"Orange Nitrile Gloves 8 mil - Box of 100",price:29.99,f:{Brand:"Ready First Aid",Material:"Nitrile","Thickness (mil)":"8",Use:["Industrial","Mechanic"],"Powder free":"Yes",Texture:"Textured fingertips"},tags:["Sale"]}
 ];
 
 /* ---------- state ---------- */
@@ -381,7 +406,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";cl
 function load(id){
   P = JSON.parse(JSON.stringify(DEMO.find(d=>d.id===id)));
   P.variants = buildVariants();
-  pv = {sel:{},qty:1,combined:P.combined?P.combined.current:null};
+  pv = {sel:{},qty:1,combined:P.combined?P.combined.current:null,mode:"pdp",f:{}};
   render();
 }
 /* ---------- variants ---------- */
@@ -441,6 +466,15 @@ function grp(id,num,title,summary,body){
 }
 function fieldMeta(k,t){ return `<span class="meta">${esc(k)}</span>${t?`<span class="meta">${esc(t)}</span>`:""}`; }
 
+const filterName = f=>f.name.replace(/ \((đề xuất mới|newly proposed)\)$/,"");
+/* warning under a custom filter row: key used twice, or key not yet turned on */
+function filterMsg(i){
+  const low=x=>x.trim().toLowerCase(), k=low(P.customFilters[i][0]);
+  if(!k) return "";
+  const used=["brand",...(FILTER_ATTRS[P.type]||[]).map(f=>low(filterName(f))),...P.customFilters.slice(0,i).map(r=>low(r[0]))];
+  if(used.includes(k)) return `<div class="err-t" style="margin:-2px 0 8px">Key này đã có ở trên</div>`;
+  return FILTER_KEYS.some(x=>low(x)===k) ? "" : `<div class="hint" style="margin:-2px 0 8px"><span class="badge amber">Key mới</span> Cần bật 1 lần trong Search &amp; Discovery thì mới hiện trên site.</div>`;
+}
 function renderGroups(){
   const prices = P.variants.map(v=>v.price);
   const pr = prices.length? (Math.min(...prices)===Math.max(...prices)? money(prices[0]) : money(Math.min(...prices))+"–"+money(Math.max(...prices))) : "";
@@ -532,16 +566,16 @@ function renderGroups(){
 
   /* 4 navigation */
   const kids = TREE[P.bcParent]||[];
-  h+=grp("nav",4,"Breadcrumb & collection",`${esc(P.bcParent||"—")} / ${esc(P.bcChild||"—")}`,`
+  h+=grp("nav",4,"Breadcrumb & collection",`${esc([P.bcParent||"—",P.bcChild].filter(Boolean).join(" / "))}`,`
     <div class="row2">
-      <div class="f"><label>Collection cha <span class="req">*</span> ${fieldMeta("custom.breadcrumb_parent","collection_reference")}</label>
-        <select class="inp" id="bcParent"><option value="">Chọn collection cha</option>${Object.keys(TREE).map(k=>`<option ${k===P.bcParent?"selected":""}>${k}</option>`).join("")}</select></div>
-      <div class="f"><label>Collection con <span class="req">*</span> ${fieldMeta("custom.breadcrumb_child","collection_reference")}</label>
-        <select class="inp" id="bcChild" ${kids.length?"":"disabled"}><option value="">Chọn collection con</option>${kids.map(k=>`<option ${k===P.bcChild?"selected":""}>${k}</option>`).join("")}</select></div>
+      <div class="f"><label>Cấp 1 <span class="req">*</span> ${fieldMeta("custom.breadcrumb_parent","collection_reference")}</label>
+        <select class="inp" id="bcParent"><option value="">Chọn collection</option>${Object.keys(TREE).map(k=>`<option ${k===P.bcParent?"selected":""}>${k}</option>`).join("")}</select></div>
+      <div class="f"><label>Cấp 2 (không bắt buộc) ${fieldMeta("custom.breadcrumb_child","collection_reference")}</label>
+        <select class="inp" id="bcChild" ${kids.length?"":"disabled"}><option value="">Không chọn</option>${kids.map(k=>`<option ${k===P.bcChild?"selected":""}>${k}</option>`).join("")}</select></div>
     </div>
     <div class="lbl" style="margin-top:4px">Hiển thị trên site</div>
-    <div class="bc-prev"><a href="#">Home</a><span class="sep">/</span>${P.bcParent?`<a href="#">${esc(P.bcParent)}</a>`:'<span style="color:var(--red)">chưa chọn cha</span>'}<span class="sep">/</span>${P.bcChild?`<a href="#">${esc(P.bcChild)}</a>`:'<span style="color:var(--red)">chưa chọn con</span>'}<span class="sep">/</span><span class="cur">${esc(P.title)}</span></div>
-    <div class="vn">Cố định 2 cấp: Collection cha / Collection con / Tên sản phẩm. Ô "con" chỉ hiện các collection thuộc "cha" đã chọn. Không dùng tag (bc-*) như cũ.</div>
+    <div class="bc-prev"><a href="#">Home</a><span class="sep">/</span>${P.bcParent?`<a href="#">${esc(P.bcParent)}</a>`:'<span style="color:var(--red)">chưa chọn cha</span>'}${P.bcChild?`<span class="sep">/</span><a href="#">${esc(P.bcChild)}</a>`:""}<span class="sep">/</span><span class="cur">${esc(P.title)}</span></div>
+    <div class="vn">Tối đa 2 cấp collection. Không chọn cấp 2 thì breadcrumb đi từ cấp 1 thẳng tới sản phẩm. Ô cấp 2 chỉ hiện các collection thuộc cấp 1 đã chọn.</div>
   `);
 
   /* 5 content */
@@ -562,25 +596,31 @@ function renderGroups(){
   `);
 
   /* 6 filter attributes */
-  h+=grp("filter",6,"Thuộc tính lọc (Filter)",`${filledF}/${ff.length} đã điền · dùng cho Search & Discovery`,`
+  h+=grp("filter",6,"Thuộc tính lọc (Filter)",`${filledF+P.customFilters.filter(r=>r[0]&&r[1]).length+1} đã điền · dùng cho Search & Discovery`,`
     <div class="hint" style="margin-top:0;margin-bottom:10px">Các ô dưới đây đổi theo Product type (<b>${esc(P.type)}</b>). Filter trên site chỉ đọc từ đây và từ option, không đọc tag, tên hay mô tả.</div>
+    <div class="f"><label>Brand <span class="meta">vendor</span></label><input class="inp" data-bind="vendor" value="${esc(P.vendor)}"></div>
     ${ff.length?ff.map(f=>{
       const val=P.filters[f.key];
       if(f.multi){return `<div class="f"><label>${esc(f.name)} ${f.req?'<span class="req">*</span>':""} ${fieldMeta(f.key,f.type)}</label><div class="chips">${f.choices.map(c=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-fmulti="${f.key}" value="${esc(c)}" ${(val||[]).includes(c)?"checked":""}> ${esc(c)}</label>`).join("")}</div></div>`;}
       return `<div class="f"><label>${esc(f.name)} ${f.req?'<span class="req">*</span>':""} ${fieldMeta(f.key,f.type)}</label><select class="inp ${f.req&&!val?"err":""}" data-filter="${f.key}"><option value="">—</option>${f.choices.map(c=>`<option ${String(val)===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`;
-    }).join(""):`<div class="hint">Chưa định nghĩa thuộc tính lọc cho type này trong bản mock.</div>`}
+    }).join(""):""}
+    <div class="subhead">Filter tự thêm ${fieldMeta("filter.<key>","list.single_line_text_field")}</div>
+    ${P.customFilters.length?`<div class="li-row" style="color:#616161;font-size:12px"><span style="flex:1">Key</span><span style="flex:1.4">Value (nhiều giá trị cách nhau bằng dấu phẩy)</span><span style="width:28px"></span></div>`:""}
+    ${P.customFilters.map((r,i)=>`<div class="li-row"><input class="inp" style="flex:1" list="fKeys" aria-label="Key" data-cf="${i}:0" value="${esc(r[0])}" placeholder="Material"><input class="inp" style="flex:1.4" aria-label="Value" data-cf="${i}:1" value="${esc(r[1])}" placeholder="Nitrile"><button class="sp-ic" data-delcf="${i}" aria-label="Delete filter">🗑</button></div><div data-cfmsg="${i}">${filterMsg(i)}</div>`).join("")}
+    <datalist id="fKeys">${FILTER_KEYS.map(k=>`<option value="${k}">`).join("")}</datalist>
+    <button class="btn sm" id="addCf" style="margin-bottom:12px">+ Thêm filter</button>
     <div class="lbl" style="margin-top:6px">Sản phẩm sẽ xuất hiện trong các filter</div>
-    <div class="chips">${(FAMILY_FILTERS[P.type]||["Price","Availability"]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+    <div class="chips">${["Brand",...(FAMILY_FILTERS[P.type]||["Price","Availability"]),...P.customFilters.filter(r=>r[0]&&r[1]).map(r=>r[0])].map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
   `);
 
-  /* 7 shipping & visibility */
-  h+=grp("ship",7,"Tồn kho, giao hàng & hiển thị",`${P.leadTime?"Ships in "+esc(P.leadTime)+" days":"In stock label"} · ${P.availableUS?"CA + US":"CA only"}${P.badge?" · badge "+esc(P.badge):""}`,`
-    <div class="row2">
-      <div class="f"><label>Lead time ${fieldMeta("custom.lead_time_days","number_integer")}</label><input class="inp" data-bind="leadTime" value="${esc(P.leadTime)}" type="number" min="0" placeholder="Số ngày · để trống = Currently In Stock">
-        <div class="vn">Thay cho tag "Ships in…". Để trống và còn hàng thì hiện "Currently In Stock".</div></div>
-      <div class="f"><label>Badge ${fieldMeta("custom.badge","single_line_text_field · choices")}</label><select class="inp" data-bind="badge">${["","Best Seller","New","Sale","Bulk Deal"].map(b=>`<option value="${b}" ${b===P.badge?"selected":""}>${b||"—"}</option>`).join("")}</select>
-        <div class="vn">Thay cho tag Best_Seller / _label_.</div></div>
-    </div>
+  /* 7 stock, shipping & display tags */
+  h+=grp("ship",7,"Tồn kho, giao hàng & hiển thị",esc(P.tags.filter(x=>x.t).map(x=>x.t+(x.m?" - "+x.m:"")).join(" · ")),`
+    <div class="subhead">Tag - Message ${fieldMeta("custom.product_tags","list.metaobject_reference → product_tag")}</div>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>Tag</th><th>Message (có thể để trống)</th><th>Hiện ở</th><th></th></tr></thead><tbody>
+    ${P.tags.map((x,i)=>`<tr><td><input class="inp" list="tagIdeas" aria-label="Tag" data-tag="${i}:t" value="${esc(x.t)}" placeholder="In stock"></td><td><input class="inp" aria-label="Message" data-tag="${i}:m" value="${esc(x.m)}" placeholder="Shipping in 14 days"></td><td><select class="inp" aria-label="Show on" data-tag="${i}:on">${[["page","Trang sản phẩm"],["list","Trang danh sách"],["both","Cả hai"]].map(o=>`<option value="${o[0]}" ${o[0]===x.on?"selected":""}>${o[1]}</option>`).join("")}</select></td><td><button class="sp-ic" data-deltag="${i}" aria-label="Delete tag">🗑</button></td></tr>`).join("")}
+    </tbody></table></div><datalist id="tagIdeas">${TAG_IDEAS.map(k=>`<option value="${k}">`).join("")}</datalist>
+    <button class="btn sm" id="addTag" style="margin:8px 0">+ Thêm tag</button>
+    <div class="hint" style="margin-bottom:14px">Trang danh sách chỉ hiện Tag, không hiện Message. Variant hết hàng thì site hiện "Out of stock" thay cho tag "In stock".</div>
     <div class="f"><label class="tg"><input type="checkbox" data-bind-bool="availableUS" ${P.availableUS?"checked":""}><i></i><span>Bán cho khách US</span></label><div class="hint">${fieldMeta("custom.available_in_us","boolean")} Thay cho tag available-in-us (550 SP).</div></div>
     <div class="f"><label class="tg"><input type="checkbox" data-bind-bool="hideListing" ${P.hideListing?"checked":""}><i></i><span>Ẩn khỏi trang danh sách & search</span></label><div class="hint">${fieldMeta("custom.hide_in_listing","boolean")} Thay cho tag hideproduct / gift_products_hide.</div></div>
   `);
@@ -625,7 +665,28 @@ function render(){ renderHeader(); renderGroups(); renderSide(); if($("#ov").cla
 function currentVariant(){
   return P.variants.find(v=>opts().every((o,i)=>v.combo[i]===pv.sel[o.name])) || P.variants[0];
 }
+/* filters of the product being edited, in the shape the storefront sees them */
+function productFilters(){
+  const f={Brand:P.vendor};
+  (FILTER_ATTRS[P.type]||[]).forEach(a=>{f[filterName(a)]=P.filters[a.key];});
+  P.customFilters.forEach(r=>{const k=r[0].trim();if(k&&r[1].trim()){const same=Object.keys(f).find(x=>x.toLowerCase()===k.toLowerCase());if(!same)f[k]=r[1].split(",").map(x=>x.trim()).filter(Boolean);}});
+  return f;
+}
+function renderList(){
+  const arr=x=>[].concat(x==null?[]:x).filter(Boolean);
+  const items=[{title:P.title,price:Math.min(...P.variants.flatMap(v=>[v.price,...v.tiers.map(t=>t.price)])),f:productFilters(),tags:P.tags.filter(x=>x.t&&x.on!=="page").map(x=>x.t),cur:true,hide:P.hideListing},...OTHERS].filter(x=>!x.hide);
+  const keys=[...new Set(items.flatMap(x=>Object.keys(x.f)))].filter(k=>items.some(x=>arr(x.f[k]).length));
+  /* same rule as Shopify: AND between filters, OR between values of one filter */
+  const ok=(x,skip)=>Object.entries(pv.f).every(([k,vals])=>k===skip||!vals.length||vals.some(v=>arr(x.f[k]).includes(v)));
+  const shown=items.filter(x=>ok(x));
+  $("#sf").innerHTML=`<div class="sf-bc"><a href="#">Home</a> / ${esc(P.bcChild||P.bcParent||"Collection")}</div>
+  <div class="sf-list"><div><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Filter</b><button class="btn plain sm" id="clearF">Clear all</button></div>
+  ${keys.map(k=>`<div class="sf-fg"><b>${esc(k)}</b>${[...new Set([...items.flatMap(x=>arr(x.f[k])),...(pv.f[k]||[])])].map(v=>`<label><input type="checkbox" data-sff="${esc(k)}" value="${esc(v)}" ${(pv.f[k]||[]).includes(v)?"checked":""}>${esc(v)} <span style="color:#8a8a8a">(${items.filter(x=>ok(x,k)&&arr(x.f[k]).includes(v)).length})</span></label>`).join("")}</div>`).join("")}</div>
+  <div><div style="color:#6b6b6b;margin-bottom:12px">${shown.length} products</div><div class="sf-cards">${shown.map(x=>`<div class="sf-card ${x.cur?"cur":""}"><div class="sf-img"><div class="sf-tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>Image</div><div class="t1">${esc(x.title)}</div><b>From ${money(x.price)}</b></div>`).join("")}</div></div></div>`;
+}
 function renderPreview(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===pv.mode));
+  if(pv.mode==="list"){renderList();return;}
   opts().forEach(o=>{ if(!o.values.includes(pv.sel[o.name])) pv.sel[o.name]=o.values[0]; });
   const v = currentVariant();
   const it = P.combined ? P.combined.items.find(x=>x.v===pv.combined) : null;
@@ -639,15 +700,14 @@ function renderPreview(){
   const showBulk = tiers.length>1 && !P.bulkHideQty;
   const src = k=>`<span class="src">${k}</span>`;
   const title = other ? (it.title||P.title.replace(/^\d Person/,it.v)) : P.title;
-  const lead = P.leadTime;
-  let h = `<div class="sf-bc"><a href="#">Home</a> / <a href="#">${esc(P.bcParent||"?")}</a> / <a href="#">${esc(P.bcChild||"?")}</a> / ${esc(title)} ${src("breadcrumb_parent / breadcrumb_child")}</div>
-  <div class="sf-grid"><div><div class="sf-img">${P.badge?`<span class="sf-badge">${esc(P.badge)}</span>`:""}Product image</div>
-    <div class="fl-tags" style="margin-top:14px"><span style="border:0;padding-left:0;color:#6b6b6b">Khớp filter:</span>${Object.entries(P.filters).flatMap(([k,val])=>(Array.isArray(val)?val:[val]).filter(Boolean).map(x=>`<span>${esc(x)}</span>`)).join("")}${opts().map(o=>`<span>${esc(o.name)}: ${esc(pv.sel[o.name])}</span>`).join("")}</div></div>
+  let h = `<div class="sf-bc"><a href="#">Home</a> / <a href="#">${esc(P.bcParent||"?")}</a> / ${P.bcChild?`<a href="#">${esc(P.bcChild)}</a> / `:""}${esc(title)} ${src("breadcrumb_parent / breadcrumb_child")}</div>
+  <div class="sf-grid"><div><div class="sf-img">Product image</div>
+    <div class="fl-tags" style="margin-top:14px"><span style="border:0;padding-left:0;color:#6b6b6b">Khớp filter:</span>${Object.entries(productFilters()).flatMap(([k,val])=>(Array.isArray(val)?val:[val]).filter(Boolean).map(x=>`<span>${esc(x)}</span>`)).join("")}${opts().map(o=>`<span>${esc(o.name)}: ${esc(pv.sel[o.name])}</span>`).join("")}</div></div>
   <div>
     <h2>${esc(title)}</h2>
     <p class="short">${esc(P.short)} ${src("custom.short_feature")}</p>
     <div class="price">${money(unit)}${compare>unit?`<s>${money(compare)}</s>`:""}</div>
-    ${lead?`<div class="stock lead">● Ships in ${esc(lead)} business days ${src("custom.lead_time_days")}</div>`:(v.qty>0?`<div class="stock">● Currently In Stock ${src("available && !lead_time")}</div>`:`<div class="stock lead">● Out of stock</div>`)}`;
+    ${v.qty>0?"":`<div class="stock lead" style="display:flex">● Out of stock</div>`}${P.tags.filter(x=>x.t&&x.on!=="list"&&(v.qty>0||x.t.trim().toLowerCase()!=="in stock")).map(x=>`<div class="stock" style="display:flex">● ${esc(x.t)}${x.m?` <span style="font-weight:400">- ${esc(x.m)}</span>`:""} ${src("custom.product_tags")}</div>`).join("")}`;
   if(P.combined){
     h+=`<div class="opt"><div class="lab">${esc(P.combined.name)} ${src("combined listing")}</div><div class="pills">${P.combined.items.map(x=>`<span class="pill ${x.v===pv.combined?"on":""}" data-comb="${esc(x.v)}">${esc(x.label||x.v)}</span>`).join("")}</div></div>`;
   }
@@ -677,6 +737,12 @@ document.addEventListener("click",e=>{
   if(t.id==="expandAll"){Object.keys(openState).forEach(k=>openState[k]=true);renderGroups();return;}
   if(t.id==="collapseAll"){Object.keys(openState).forEach(k=>openState[k]=false);renderGroups();return;}
   if(t.id==="btnPreview"){renderPreview();$("#ov").classList.add("show");return;}
+  if(t.dataset.mode){pv.mode=t.dataset.mode;renderPreview();return;}
+  if(t.id==="clearF"){pv.f={};renderPreview();return;}
+  if(t.id==="addCf"){P.customFilters.push(["",""]);renderGroups();const a=document.querySelectorAll("[data-cf$=':0']");a[a.length-1].focus();return;}
+  if(t.dataset.delcf){P.customFilters.splice(+t.dataset.delcf,1);render();return;}
+  if(t.id==="addTag"){P.tags.push({t:"",m:"",on:"page"});renderGroups();const a=document.querySelectorAll("[data-tag$=':t']");a[a.length-1].focus();return;}
+  if(t.dataset.deltag){P.tags.splice(+t.dataset.deltag,1);render();return;}
   if(t.id==="closePv"||t.id==="ov"){$("#ov").classList.remove("show");return;}
   if(t.dataset.delopt!=null){P.options.splice(+t.dataset.delopt,1);P._openOpt=null;P._vopen=null;P.variants=buildVariants();render();return;}
   const oo=t.closest("[data-openopt]");if(oo){P._openOpt=+oo.dataset.openopt;P.options=opts();renderGroups();return;}
@@ -708,6 +774,9 @@ document.addEventListener("change",e=>{
   if(t.id==="bcChild"){P.bcChild=t.value;render();return;}
   if(t.id==="bulkVar"){P._bulkVar=+t.value;render();return;}
   if(t.dataset.optname!=null){const o=P.options[+t.dataset.optname],n=t.value.trim();if(P.options.some(x=>x!==o&&x.name===n)){toast("Option này đã có");t.value=o.name;return;}if(P.labels[o.name]){P.labels[n]=P.labels[o.name];delete P.labels[o.name];}o.name=n;return;}
+  if(t.dataset.cf){const [i,j]=t.dataset.cf.split(":").map(Number);P.customFilters[i][j]=t.value;document.querySelectorAll("[data-cfmsg]").forEach(d=>{d.innerHTML=filterMsg(+d.dataset.cfmsg);});return;}
+  if(t.dataset.tag){const [i,k]=t.dataset.tag.split(":");P.tags[+i][k]=t.value;return;}
+  if(t.dataset.sff){const k=t.dataset.sff,a=new Set(pv.f[k]||[]);t.checked?a.add(t.value):a.delete(t.value);pv.f[k]=[...a];renderPreview();return;}
   if(t.dataset.optval){const [oi,vi]=t.dataset.optval.split(":").map(Number);renameValue(oi,vi,t.value.trim());t.value=P.options[oi].values[vi];return;} /* no re-render: it would swallow a click on Done */
   if(t.dataset.optlabel){const [oi,vi]=t.dataset.optlabel.split(":").map(Number);const o=P.options[oi];(P.labels[o.name]=P.labels[o.name]||{})[o.values[vi]]=t.value.trim();return;}
   if(t.dataset.comblabel){P.combined.items[+t.dataset.comblabel].label=t.value.trim();return;}

@@ -14,7 +14,7 @@ Ngày: 2026-12-11. Nguồn: bản crawl 1840 SP / 2435 variant / 396 collection,
 | # | File | Nội dung | Ai cần đọc |
 |---|---|---|---|
 | 1 | [01-scope-and-principles.md](01-scope-and-principles.md) | Mục tiêu, ngoài phạm vi, nguyên tắc, giữ/bỏ, giả định | Tất cả |
-| 2 | [02-data-model.md](02-data-model.md) | Schema thống nhất: 39 product + 3 variant + 12 collection metafield, 5 metaobject, field bắt buộc theo dòng SP, chuẩn option, Combined Listings, quy trình tạo SP | Dev, người nhập liệu |
+| 2 | [02-data-model.md](02-data-model.md) | Schema thống nhất: 38 product + 3 variant + 12 collection metafield, 6 metaobject, field bắt buộc theo dòng SP, chuẩn option, Combined Listings, quy trình tạo SP | Dev, người nhập liệu |
 | 3 | [03-catalog-and-navigation.md](03-catalog-and-navigation.md) | Cây danh mục, menu, smart collection, breadcrumb (Liquid mẫu), URL/redirect | Dev, SEO |
 | 4 | [04-filter-and-search.md](04-filter-and-search.md) | Component filter dùng chung, 20 filter Search & Discovery, sort, predictive search, synonym | Dev, marketing |
 | 5 | [05-theme-architecture.md](05-theme-architecture.md) | Expanse sạch, quy ước file, 7 product + 4 collection template, block/section cần làm, bảng code cũ làm lại/bỏ, ngân sách hiệu năng | Dev |
@@ -52,6 +52,9 @@ Sửa field: sửa `audit/defs_spec.py`, chạy lại nó và `audit/splice02.py
 | 2026-12-15 | Giá sỉ: bậc và số lượng tính theo **từng variant**, không cộng dồn. % tiết kiệm = floor((giá gốc − giá bậc) / giá gốc × 100), giá gốc là compare-at nếu đang sale. Khoảng số lượng và "Best price" tự sinh. | Chủ store, do assistant của project chuyển lại |
 | 2026-12-16 | Bảng giá sỉ bỏ cột %, thay bằng Regular Price (gạch ngang) và Your Price. Phần tính % ở dòng trên không còn áp dụng. Tên cột là đề xuất, chưa chốt. | Chủ store, sau họp với quản lý |
 | 2026-12-16 | Trang sửa SP: ảnh ngay sau title, bỏ "Data check", thêm danh sách collection, option và variant theo giao diện Shopify, sửa được chữ hiển thị của option. | Chủ store, sau họp với quản lý |
+| 2026-12-16 | Breadcrumb SP tối đa 2 cấp collection, cấp 2 không bắt buộc. Thay dòng "cố định 2 cấp" ngày 2026-12-15. | Chủ store |
+| 2026-12-16 | Filter tự thêm dạng key/value, lưu thành metafield `filter.<key>` ([04](04-filter-and-search.md) §3.5). Cách lưu là đề xuất. | Chủ store (yêu cầu) |
+| 2026-12-16 | Tồn kho, giao hàng và nhãn trên danh sách SP gộp thành Tag - Message (`custom.product_tags`). Thay `custom.lead_time_days` và `custom.badge`. | Chủ store (yêu cầu) |
 | đề xuất, chờ duyệt | Mọi đề xuất khác trong bộ tài liệu này | — |
 
 ## 3. Giả định

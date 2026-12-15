@@ -90,8 +90,8 @@ Khác biệt giữa các collection (thẻ danh mục con, banner, FAQ, nội du
 |---|---|---|---|
 | (gốc) title, price, variant picker, quantity, buy buttons, description, share | Expanse | — | product |
 | `x-short-feature` | Đoạn tóm tắt dưới title | — | `custom.short_feature_title`, `custom.short_feature` |
-| `x-badges` | Nhãn: badge, condition, chứng nhận, shelf life | hiện loại nào | `custom.badge`, `custom.condition`, `custom.certifications`, `custom.shelf_life_years`, `custom.production_date` |
-| `x-lead-time` | "In stock – ships in 1–2 days" / "Ships in N days" / hết hàng | ngưỡng tồn kho, text mặc định (theme setting) | `custom.lead_time_days`, variant inventory, theme setting thông báo giao hàng |
+| `x-badges` | Nhãn: badge, condition, chứng nhận, shelf life | hiện loại nào | `custom.product_tags`, `custom.condition`, `custom.certifications`, `custom.shelf_life_years`, `custom.production_date` |
+| `x-lead-time` | Dòng "Tag - Message", hoặc "Out of stock" khi variant hết hàng | không | `custom.product_tags`, variant inventory |
 | `x-bulk-pricing` | Bảng giá sỉ, đồng bộ với ô số lượng, cột Regular Price (gạch ngang) và Your Price | ẩn cột qty | `pricing.bulk_discount`, `custom.hide_bulk_qty`, variant price |
 | `x-unit-price` | Đơn giá theo đơn vị | — | variant `custom.pack_quantity` hoặc unit price chuẩn của Shopify |
 | `x-key-features` | Danh sách key features | số dòng tối đa | `custom.key_features` |
@@ -122,7 +122,7 @@ Khác biệt giữa các collection (thẻ danh mục con, banner, FAQ, nội du
 | `x-collection-faq` | FAQ cuối trang + FAQPage JSON-LD | `custom.faq` |
 | `snippets/x-facets.liquid` | Filter + sort dùng chung ([04](04-filter-and-search.md) §2) | `collection.filters` / `search.filters` |
 | `snippets/x-product-grid.liquid` | Lưới SP | — |
-| `snippets/x-product-card.liquid` | Thẻ SP: ảnh, title, giá/khoảng giá sỉ, badge, rating, swatch (combined listing), lead time | `custom.badge`, `custom.lead_time_days`, `pricing.bulk_discount`, `custom.hide_in_listing`, Okendo |
+| `snippets/x-product-card.liquid` | Thẻ SP: ảnh, title, giá/khoảng giá sỉ, badge, rating, swatch (combined listing), lead time | `custom.product_tags`, `pricing.bulk_discount`, `custom.hide_in_listing`, Okendo |
 | `snippets/x-breadcrumbs.liquid` | Breadcrumb + JSON-LD ([03](03-catalog-and-navigation.md) §5) | `custom.breadcrumb_parent`, `custom.breadcrumb_child` (SP); `custom.parent_collection` (trang collection) |
 | `snippets/x-json-ld.liquid` | Product, Offer, AggregateRating (Okendo), Organization, WebSite | product, Okendo |
 | `x-request-pricing-form` | Form báo giá B2B (gộp `request-pricing` + `new-request-pricing`) | `form 'contact'` |
@@ -135,9 +135,9 @@ Khác biệt giữa các collection (thẻ danh mục con, banner, FAQ, nội du
 | Bảng giá sỉ | `snippets/qty-table.liquid`, `product-form-qbreaks.liquid`, `assets/qty-table.js` (40 KB), `snippets/qbreaks.liquid` (rỗng) | Làm lại | block `x-bulk-pricing` |
 | Khoảng giá từ bậc sỉ | `snippets/product-template.liquid` L296-387 (viết cứng product id `15420053291104`) | Làm lại | `x-product-card` + block price |
 | Line property `_bulk_original_price` | `product-form-qbreaks.liquid`, `snippets/cart-item.liquid:156-224` | **Chờ Q4**: cơ chế áp giá sỉ ở checkout | giữ nếu app/Function đang đọc nó |
-| Nhãn "Ships in" / lead time / thông báo giao hàng | `snippets/shipping-delay.liquid` (376 dòng, 7 kiểu), tag `Ships in …`, setting `shipping_notice_*`, SKU `72RP-013` viết cứng | Làm lại | `x-lead-time` + `custom.lead_time_days` + theme setting |
+| Nhãn "Ships in" / lead time / thông báo giao hàng | `snippets/shipping-delay.liquid` (376 dòng, 7 kiểu), tag `Ships in …`, setting `shipping_notice_*`, SKU `72RP-013` viết cứng | Làm lại | `x-lead-time` + `custom.product_tags` |
 | Badge shelf life / production date | `snippets/shelf-life-badge.liquid`, `production-date.liquid`; chỉ có ở 3/8 template | Làm lại | `x-badges` / `x-shelf-life` |
-| Badge thẻ SP | `snippets/product-grid-item.liquid:9-114` (tag `_label_*`, `Best_Seller`, `Approved_by` + ảnh CDN viết cứng, promo Mountain House viết cứng theo title) | Làm lại | `x-product-card` + `custom.badge`, `custom.certifications` |
+| Badge thẻ SP | `snippets/product-grid-item.liquid:9-114` (tag `_label_*`, `Best_Seller`, `Approved_by` + ảnh CDN viết cứng, promo Mountain House viết cứng theo title) | Làm lại | `x-product-card` + `custom.product_tags`, `custom.certifications` |
 | Choose button / peers / colour peers / kit form | `snippets/choose-button.liquid` (lỗi ghi đè biến `product`), `product-form-kits-*.liquid` (5 file), namespace `peers`, `my_fields.colour_variants` | **Bỏ** | Combined Listings |
 | Kit family picker | `sections/product-kit-family-picker.liquid` (1805 dòng) | Làm lại gọn | `x-kit-compare` |
 | Berkey add-on | `snippets/product-berkey-template.liquid` L835-1030 (handle + vị trí variant viết cứng) | Làm lại | `x-complementary` |

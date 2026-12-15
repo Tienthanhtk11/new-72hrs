@@ -40,7 +40,7 @@ D = [
  ('PRODUCT', 'custom.certifications', 'Chứng nhận', 'list.single_line_text_field', {'choices': ['CSA Z1220-17', 'WorkSafeBC', 'US Coast Guard', 'ASTM F1989', 'FDA', 'Health Canada']}, [], 'F, BG', True, 'tag Approved_by*'),
  # ---- product: navigation
  ('PRODUCT', 'custom.breadcrumb_parent', 'Breadcrumb cấp 1 (cha)', 'collection_reference', {}, ['all_active'], 'B', False, 'tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection'),
- ('PRODUCT', 'custom.breadcrumb_child', 'Breadcrumb cấp 2 (con)', 'collection_reference', {}, ['all_active'], 'B', False, 'như custom.breadcrumb_parent'),
+ ('PRODUCT', 'custom.breadcrumb_child', 'Breadcrumb cấp 2 (không bắt buộc)', 'collection_reference', {}, [], 'B', False, 'như custom.breadcrumb_parent'),
  # ---- product: pricing / flags / badges
  ('PRODUCT', 'pricing.bulk_discount', 'Bảng giá sỉ', 'json', {'schema': 'xem 02 §3.1'}, [], 'L, T', False, 'giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ'),
  ('PRODUCT', 'custom.option_display_text', 'Chữ hiển thị của option trên site', 'json', {'schema': 'xem 02 §5'}, [], 'T', False, 'chữ nút trong metaobject choose_button, multiple_choice_button'),
@@ -48,9 +48,8 @@ D = [
  ('PRODUCT', 'custom.additional_discount_text', 'Dòng khuyến mãi thêm', 'rich_text_field', {}, [], 'T', False, 'giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ'),
  ('PRODUCT', 'custom.hide_in_listing', 'Ẩn khỏi danh sách', 'boolean', {}, [], 'L', False, 'tag hideproduct'),
  ('PRODUCT', 'custom.is_gift', 'Là quà tặng', 'boolean', {}, [], 'L', False, 'tag gift_products_hide'),
- ('PRODUCT', 'custom.lead_time_days', 'Thời gian giao (ngày)', 'number_integer', {'min': 0, 'max': 60}, [], 'T, F', True, 'tag Ships in 2 weeks / Ships in 3-4 weeks'),
+ ('PRODUCT', 'custom.product_tags', 'Tag - Message', 'list.metaobject_reference', {'metaobject_definition': 'product_tag'}, [], 'T, BG', False, 'theme.label, tag Best_Seller, _label_*, tag Ships in 2 weeks / Ships in 3-4 weeks'),
  ('PRODUCT', 'custom.available_in_us', 'Bán sang Mỹ', 'boolean', {}, [], 'L, F', True, 'tag available-in-us'),
- ('PRODUCT', 'custom.badge', 'Nhãn trên thẻ SP', 'single_line_text_field', {'choices': ['Best Seller', 'New', 'Sale', 'Bundle Deal', 'Made in Canada']}, [], 'BG', False, 'theme.label, tag Best_Seller, _label_*'),
  ('PRODUCT', 'custom.condition', 'Tình trạng', 'single_line_text_field', {'choices': ['New', 'Open Box', 'Factory Blemished', 'Slightly Dented']}, [], 'BG, F', True, 'tag blemishedberkey, "open box" trong title'),
  ('PRODUCT', 'custom.request_pricing', 'Liên hệ báo giá', 'boolean', {}, [], 'L', False, 'SP giá $0.00 đang bán được'),
  # ---- variant
@@ -75,6 +74,7 @@ D = [
 MO = {
  'spec_item': [('label', 'single_line_text_field', True), ('value', 'single_line_text_field', True), ('unit', 'single_line_text_field', False)],
  'included_item': [('qty', 'number_integer', True), ('name', 'single_line_text_field', True), ('product', 'product_reference', False)],
+ 'product_tag': [('tag', 'single_line_text_field', True), ('message', 'single_line_text_field', False), ('show_on', 'single_line_text_field (choices: page, list, both)', True)],
  'faq_item': [('question', 'single_line_text_field', True), ('answer', 'rich_text_field', True)],
  'product_block': [('heading', 'single_line_text_field', False), ('text', 'rich_text_field', False), ('image', 'file_reference', False), ('image_mobile', 'file_reference', False), ('layout', 'single_line_text_field (choices: image-left, image-right, full)', True)],
  'video': [('url', 'url', True), ('thumbnail', 'file_reference', False), ('title', 'single_line_text_field', False)],
