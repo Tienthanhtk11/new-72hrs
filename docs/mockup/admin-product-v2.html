@@ -63,7 +63,7 @@ main{flex:1;min-width:0;padding:20px 24px 80px}
 /* fields */
 .f{margin-bottom:14px}
 .f:last-child{margin-bottom:0}
-.f label,.lbl{display:flex;align-items:center;gap:6px;font-weight:550;margin-bottom:4px}
+.f label,.lbl{flex-wrap:wrap;display:flex;align-items:center;gap:6px;font-weight:550;margin-bottom:4px}
 .req{color:var(--red)}
 .meta{font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#616161;background:#f1f1f1;border-radius:4px;padding:1px 5px;font-weight:400}
 .hint{color:var(--subtle);font-size:12px;margin-top:4px}
@@ -74,7 +74,7 @@ body.compact .meta,body.compact .vn{display:none}
 .inp.err{border-color:var(--red);background:#fff8f8}
 .err-t{color:var(--red);font-size:12px;margin-top:4px}
 textarea.inp{min-height:88px;resize:vertical}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .rte-bar{display:flex;gap:2px;border:1px solid #8a8a8a;border-bottom:0;border-radius:8px 8px 0 0;padding:4px;background:#f7f7f7}
 .rte-bar span{padding:2px 8px;border-radius:6px;color:#616161;font-weight:600}
@@ -462,9 +462,9 @@ function renderGroups(){
   P.variants.forEach((v,i)=>{
     const te=tierErrors(v);
     vb+=`<tr><td style="font-weight:550">${P.options[0]&&P.options[0].name==="Color"&&COLORS[v.combo[0]]?`<span class="sw" style="background:${COLORS[v.combo[0]]};margin-right:6px"></span>`:""}${esc(v.title)}</td>
-      <td><input class="inp" style="width:90px" data-v="${i}:price" value="${v.price.toFixed(2)}"></td>
-      <td><input class="inp" style="width:90px" data-v="${i}:compare" value="${v.compare?v.compare.toFixed(2):""}" placeholder="—"></td>
-      <td><input class="inp ${v.sku?"":"err"}" style="width:150px" data-v="${i}:sku" value="${esc(v.sku)}" placeholder="Bắt buộc"></td>
+      <td><input class="inp" style="width:78px" data-v="${i}:price" value="${v.price.toFixed(2)}"></td>
+      <td><input class="inp" style="width:78px" data-v="${i}:compare" value="${v.compare?v.compare.toFixed(2):""}" placeholder="—"></td>
+      <td><input class="inp ${v.sku?"":"err"}" style="width:130px" data-v="${i}:sku" value="${esc(v.sku)}" placeholder="Bắt buộc"></td>
       <td class="num">${v.qty}</td>
       <td>${v.tiers.length>1?`<span class="badge ${te.length?"red":"green"}">${v.tiers.length} bậc</span>`:`<span class="badge">—</span>`}</td></tr>`;
   });
