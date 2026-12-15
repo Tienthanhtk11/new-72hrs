@@ -55,6 +55,7 @@ Sửa field: sửa `audit/defs_spec.py`, chạy lại nó và `audit/splice02.py
 | 2026-12-16 | Breadcrumb SP tối đa 2 cấp collection, cấp 2 không bắt buộc. Thay dòng "cố định 2 cấp" ngày 2026-12-15. | Chủ store |
 | 2026-12-16 | Filter tự thêm dạng key/value, lưu thành metafield `filter.<key>` ([04](04-filter-and-search.md) §3.5). Cách lưu là đề xuất. | Chủ store (yêu cầu) |
 | 2026-12-16 | Tồn kho, giao hàng và nhãn trên danh sách SP gộp thành Tag - Message (`custom.product_tags`). Thay `custom.lead_time_days` và `custom.badge`. | Chủ store (yêu cầu) |
+| 2026-12-16 | Trang sửa SP trong Admin: giữ trang gốc của Shopify, thêm khối app "72hrs Tools" (Breadcrumb, Bulk pricing, Labels & shipping, Custom filters, và khối chữ hiển thị ở trang variant). Xem mock v4. Thứ tự Title, Description, Media theo trang gốc, thay yêu cầu "ảnh ngay sau title". Khối cao hơn 300px tự thu gọn ([giới hạn của Shopify](https://shopify.dev/docs/api/admin-extensions/2026-07/web-components/settings-and-templates/admin-block)). | Chủ store |
 | đề xuất, chờ duyệt | Mọi đề xuất khác trong bộ tài liệu này | — |
 
 ## 3. Giả định
