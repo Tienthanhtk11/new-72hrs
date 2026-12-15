@@ -260,7 +260,9 @@ const PRODUCT_TYPES = ["Disposable Gloves","Emergency Kit","First Aid Kit","Firs
 const TEMPLATES = ["product (default)","product.kit","product.food","product.first-aid","product.supplies","product.water","product.bulk"];
 /* fixed 2-level breadcrumb tree: parent -> children */
 const TREE = {
-  "Gloves":["Nitrile Gloves","Black Nitrile Gloves","Blue Nitrile Gloves","Orange Nitrile Gloves","Pink Nitrile Gloves","Vinyl Gloves","Medical Gloves","Food Service Gloves","Industrial Gloves","Mechanic Gloves"],
+  "Nitrile Gloves":["Black Nitrile Gloves","Blue Nitrile Gloves","Orange Nitrile Gloves","Pink Nitrile Gloves","4 MIL Nitrile Gloves","5 MIL Nitrile Gloves","6 MIL Nitrile Gloves","8 MIL Nitrile Gloves"],
+  "Vinyl Gloves":["Clear Vinyl Gloves","Blue Vinyl Gloves"],
+  "Gloves":["Medical Gloves","Food Service Gloves","Industrial Gloves","Mechanic Gloves","Cleaning Gloves","Laboratory Gloves","Chemical Resistant Gloves"],
   "Emergency Kits":["Deluxe Emergency Kits","Essential Emergency Kits","Tactical Kits","Car & Roadside Kits","Group Kits (5+)"],
   "First Aid":["CSA Z1220 First Aid Kits","Provincial Regulation Kits","First Aid Supplies","Refill Kits"],
   "Food & Water":["Freeze Dried Food","Emergency Food Rations","MREs","Water Storage","Water Filtration"],
@@ -294,7 +296,7 @@ const DEMO = [
   desc:"Industrial-grade black nitrile gloves for automotive, cleaning and food handling. 6 mil thickness gives extra puncture resistance while keeping dexterity.",
   type:"Disposable Gloves", vendor:"72HRS", template:"product.bulk",
   category:"Apparel & Accessories › Clothing Accessories › Gloves & Mittens › Disposable Gloves",
-  bcParent:"Gloves", bcChild:"Black Nitrile Gloves",
+  bcParent:"Nitrile Gloves", bcChild:"Black Nitrile Gloves",
   options:[{name:"Size",values:["Small","Medium","Large","X-Large"]},{name:"Pack Size",values:["Box of 100","Case of 1000"]}],
   base:{"Box of 100":{price:21.99,compare:24.99},"Case of 1000":{price:189.99,compare:219.90}},
   tiersByPack:{"Box of 100":[[1,21.99],[5,19.99],[10,17.99],[20,15.99]],"Case of 1000":[[1,189.99],[3,179.99],[5,169.99]]},
