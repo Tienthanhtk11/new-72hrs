@@ -23,6 +23,7 @@ Ngày: 2026-12-11. Nguồn: bản crawl 1840 SP / 2435 variant / 396 collection,
 | 8 | [08-migration-plan.md](08-migration-plan.md) | 14 bước chuyển dữ liệu, script, QA, rollback, ngày publish | Dev, chủ store |
 | 9 | [09-dev-workflow.md](09-dev-workflow.md) | Repo, nhánh, Shopify CLI, CI, PR checklist | Dev |
 | 10 | [10-backlog.md](10-backlog.md) | Epic → việc, cỡ, phụ thuộc, đường găng | Dev, chủ store |
+| 11 | [11-admin-app.md](11-admin-app.md) | Tuỳ biến trang Admin của Shopify: làm được gì, giới hạn, nguồn tài liệu |
 
 File dữ liệu đi kèm:
 

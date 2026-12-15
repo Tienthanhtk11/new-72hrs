@@ -242,7 +242,7 @@ table.t{width:100%;border-collapse:collapse}
 .mf-t{border:1px solid #8a8a8a;border-radius:8px;background:#fdfdfd;width:100%;text-align:left;padding:6px 10px;min-height:32px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mf-b{display:none;padding-top:8px}.mf-x.open .mf-b{display:block}
 .save{display:none;flex:1;max-width:560px;margin:0 auto;height:38px;border-radius:10px;background:#303030;border:1px solid #616161;align-items:center;gap:8px;padding:0 6px 0 12px;color:#fff;font-weight:600}
-.save span{flex:1}.save .btn{color:#303030}.dirty .save{display:flex}.dirty .search{display:none}
+.save span{flex:1}.save .btn{color:#303030}.dirty .save{display:flex}
 .sfbar{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fafafa;font-size:12px}
 .sfbar .g{padding:5px 0;border-bottom:1px solid #ebebeb}.sfbar .g:last-child{border-bottom:0}.sfbar .off{opacity:.5}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -254,21 +254,25 @@ table.t{width:100%;border-collapse:collapse}
 .tabs button.on{background:#fff;box-shadow:var(--shadow)}
 .nav .app{color:#303030}
 .num-in{width:90px!important}
-@media (max-width:760px){.mf,.two,.vg{grid-template-columns:minmax(0,1fr)}.nav-m{display:flex!important}}
+.topbar{background:transparent;color:var(--text);height:auto;min-height:38px;padding:0;margin-bottom:10px;max-width:1000px;margin-left:auto;margin-right:auto}
+.topbar .tb-right span:not(.demo-pill){color:var(--text)!important}.topbar .tb-right{margin-left:auto}
+.nav{top:0;height:100vh}.nav .store{display:flex;align-items:center;gap:8px;padding:4px 10px 10px}.nav .store b{flex:1}
+.nav .av{width:26px;height:26px;border-radius:8px;background:#36fba1;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.nav .search{background:#fff;border-color:#d4d4d4;color:#616161;margin:0 2px 10px;max-width:none;flex:none}
+.nav.fold{width:60px}.nav.fold .store b,.nav.fold .search,.nav.fold .sub,.nav.fold .hint{display:none}.nav.fold .store{flex-direction:column;padding:4px 0 10px}.nav.fold a{font-size:0;justify-content:center;gap:0;padding:8px 0}
+.more{position:relative}.more-m{display:none;position:absolute;right:0;top:34px;z-index:20;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.25);padding:6px;width:230px}
+.more.open .more-m{display:block}.more-m button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer}
+.more-m button:hover{background:#f1f1f1}.more-m .by{width:12px;height:12px;border-radius:3px;background:#8051ff}
+#act .modal{width:min(680px,100%)}#act .card{box-shadow:none;border:0;border-radius:0}#act .ab-more{display:none}#act .ab-body{max-height:none}#act .ab-body::after{display:none}
+.act-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+@media (max-width:760px){.ph{flex-wrap:wrap}.ph h1{flex-basis:70%}.ph #productPick{flex:1;min-width:0}main{padding:12px}.topbar{flex-wrap:wrap}.save{flex-basis:100%}.mf,.two,.vg{grid-template-columns:minmax(0,1fr)}.nav-m{display:flex!important}}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="brand"><div class="av">72</div>72hours.ca</div>
-  <div class="search">Search</div>
-  <div class="save" role="status"><span>Unsaved changes</span><button class="btn sm" id="discard">Discard</button><button class="btn sm" id="save">Save</button></div>
-  <div class="tb-right">
-    <span class="demo-pill">Demo data</span>
-    <label class="tg" title="Show metafield keys and notes"><input type="checkbox" id="tgMeta" checked><i></i><span style="color:#e3e3e3">Keys / notes</span></label>
-  </div>
-</div>
 <div class="shell">
   <nav class="nav">
+    <div class="store"><span class="av">72</span><b>72hours.ca</b><button class="sp-ic" id="navFold" aria-label="Collapse navigation" title="Collapse">⇤</button></div>
+    <div class="search">Search</div>
     <a href="#"><span class="ico"></span>Home</a>
     <a href="#"><span class="ico"></span>Orders</a>
     <a href="#" data-go="product" class="active"><span class="ico"></span>Products</a>
@@ -284,12 +288,20 @@ table.t{width:100%;border-collapse:collapse}
     <a href="#" data-go="home"><span class="ico" style="background:#8051ff"></span>72hrs Tools</a>
   </nav>
   <main>
+<div class="topbar">
+  <div class="save" role="status"><span>Unsaved changes</span><button class="btn sm" id="discard">Discard</button><button class="btn sm" id="save">Save</button></div>
+  <div class="tb-right">
+    <span class="demo-pill">Demo data</span>
+    <label class="tg" title="Show metafield keys and notes"><input type="checkbox" id="tgMeta" checked><i></i><span style="color:#e3e3e3">Keys / notes</span></label>
+  </div>
+</div>
     <div class="page">
       <div class="ph">
         <button class="back" title="Back">&#8592;</button>
         <h1 id="phTitle"></h1>
         <span class="badge" id="phStatus"></span>
         <select class="inp" id="productPick" style="width:auto;min-height:30px"></select>
+        <div class="more" id="moreAct"><button class="btn" id="moreBtn" aria-haspopup="true">More actions ▾</button><div class="more-m"><button data-act="bc"><span class="by"></span>Breadcrumb</button><button data-act="bulk"><span class="by"></span>Bulk pricing</button><button data-act="labels"><span class="by"></span>Labels &amp; shipping</button><button data-act="filters"><span class="by"></span>Custom filters</button></div></div>
         <button class="btn primary" id="btnPreview">Preview product</button>
       </div>
 
@@ -298,7 +310,7 @@ table.t{width:100%;border-collapse:collapse}
         <span class="i"><span class="pill3 m">Metafield</span> Custom field shown in Shopify's Metafields card</span>
         <span class="i"><span class="pill3 a">App block</span> Block from the 72hrs Tools app</span>
         <button class="btn plain sm" data-go="home">Open 72hrs Tools</button>
-        <span class="full">Shopify decides where app blocks go, normally at the bottom of the page. Staff add and pin each block once. A block taller than 300px is collapsed with a "Show more" button.</span>
+        <span class="full">Shopify decides where app blocks go, normally at the bottom of the page. Staff add and pin each block once. A block taller than 300px is collapsed with a "Show more" button. To edit without scrolling, use More actions.</span>
       </div>
       <div class="grid" id="viewProduct"><div id="groups" class="col"></div><div class="col" id="side"></div></div>
       <div id="viewVariant" hidden></div>
@@ -318,6 +330,7 @@ table.t{width:100%;border-collapse:collapse}
     <div class="sf" id="sf"></div>
   </div>
 </div>
+<div class="ov" id="act"><div class="modal" role="dialog" aria-modal="true" aria-label="72hrs Tools"><div id="actBody"></div><div class="act-f"><button class="btn" id="actNo">Cancel</button><button class="btn primary" id="actOk">Save</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -435,7 +448,7 @@ const OTHERS = [
 
 /* ---------- state ---------- */
 let P = null;                // current product (deep copy)
-let openState = {}, more = {}, view = "product", VI = 0, tab = "labels", bulk = {sel:{},pct:"",what:"price"};
+let act = null, openState = {}, more = {}, view = "product", VI = 0, tab = "labels", bulk = {sel:{},pct:"",what:"price"};
 const CACHE={}, SAVED={};
 let pv = {sel:{},qty:1,combined:null};
 
@@ -623,6 +636,8 @@ function filterBlock(){
     <div class="sfbar"><b>Filter bar on the site</b><div id="cfPrev">${fixed.map(([k,v])=>`<div class="g">${esc(k)}: ${esc([].concat(v).join(", "))}</div>`).join("")}${validCf().map(r=>`<div class="g ${on(r[0])?"":"off"}">${esc(r[0])}: ${esc(vals(r[1]).join(", "))}${on(r[0])?"":" (not on yet)"}</div>`).join("")}</div></div></div>`);
 }
 
+const BLOCKS={bc:bcBlock,bulk:bulkBlock,labels:labelBlock,filters:filterBlock};
+function closeAct(){act=null;$("#act").classList.remove("show");render();}
 /* ---------- product view ---------- */
 function renderGroups(){
   const one=!opts().length, v=P.variants[0];
@@ -636,7 +651,10 @@ function renderGroups(){
     +(P.combined?card("n","Combined listing",`<div class="hint" style="margin:0 0 8px">Shopify's Combined Listings app. Each row is a separate product. The button text is editable; the link stays the same.</div><div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(P.combined.name)}</th><th>Product</th></tr></thead><tbody>${P.combined.items.map((it,i)=>`<tr><td><input class="inp" style="width:190px" aria-label="Button text" data-comblabel="${i}" value="${esc(it.label||it.v)}"></td><td><a href="https://72hours.ca/products/${esc(it.handle)}" target="_blank" rel="noopener" style="display:block;max-width:300px;overflow:hidden;text-overflow:ellipsis">/products/${esc(it.handle)}</a></td></tr>`).join("")}</tbody></table></div>`):"")
     +card("n","Search engine listing",`<div style="color:#1a0dab;font-size:16px">${esc(P.seoTitle)}</div><div style="color:#006621;font-size:12px">https://72hours.ca/products/${esc(P.handle)}</div><div style="color:#545454;font-size:12px;margin-bottom:12px">${esc(P.seoDesc)}</div>
       <div class="f"><label>Page title</label><input class="inp" aria-label="Page title" data-bind="seoTitle" value="${esc(P.seoTitle)}"><div class="hint">${P.seoTitle.length}/70</div></div><div class="f"><label>Meta description</label><textarea class="inp" aria-label="Meta description" data-bind="seoDesc" style="min-height:60px">${esc(P.seoDesc)}</textarea><div class="hint">${P.seoDesc.length}/160</div></div>`)
-    +metafields()+bcBlock()+bulkBlock()+labelBlock()+filterBlock();
+    +metafields()+Object.keys(BLOCKS).filter(k=>k!==act).map(k=>BLOCKS[k]()).join("");
+  /* an open action shows the same form as a modal, so the page leaves it out to keep ids unique */
+  $("#actBody").innerHTML=act?BLOCKS[act]():"";
+  if(act) $("#actBody .meta:last-child").textContent="admin.product-details.action.render";
   fit(); bar();
 }
 function renderSide(){
@@ -691,7 +709,7 @@ function renderHeader(){
   const st=$("#phStatus"),home=view==="home";
   $("#phTitle").textContent=home?"72hrs Tools":view==="variant"?P.variants[VI].title:P.title;
   st.textContent=P.status; st.className="badge "+(P.status==="Active"?"green":P.status==="Draft"?"blue":""); st.hidden=home;
-  $("#productPick").hidden=$("#btnPreview").hidden=$("#legend").hidden=home; $("#productPick").value=P.id;
+  $("#moreAct").hidden=view!=="product"; $("#productPick").hidden=$("#btnPreview").hidden=$("#legend").hidden=home; $("#productPick").value=P.id;
   document.querySelector(".nav [data-go=product]").classList.toggle("active",!home); document.querySelector(".nav [data-go=home]").classList.toggle("active",home);
 }
 function render(){
@@ -780,6 +798,11 @@ document.addEventListener("click",e=>{
   if(t.closest(".back")){if(view!=="product")openView("product");return;}
   if(t.id==="save"){const bad=P.variants.filter(v=>tierErrors(v).length);if(!P.bcParent||bad.length){toast("Not saved: fix the Breadcrumb or Bulk pricing block first");return;}SAVED[P.id]=snap(P);bar();toast("Saved");return;}
   if(t.id==="discard"){P=CACHE[P.id]=link(JSON.parse(SAVED[P.id]));render();return;}
+  $("#moreAct").classList.toggle("open",t.id==="moreBtn"&&!$("#moreAct").classList.contains("open"));
+  const ab=t.closest("[data-act]");if(ab){if(dirty()){toast("Save or discard your changes first");return;}act=ab.dataset.act;renderGroups();$("#act").classList.add("show");return;}
+  if(t.id==="actOk"){$("#save").click();if(!dirty())closeAct();return;}
+  if(t.id==="actNo"){$("#discard").click();closeAct();return;}
+  if(t.id==="navFold"){$(".nav").classList.toggle("fold");return;}
   if(t.dataset.more){more[t.dataset.more]=!more[t.dataset.more];fit();return;}
   if(t.dataset.tab){tab=t.dataset.tab;renderHome();return;}
   if(t.id==="ntNew"){P._newTag=true;renderGroups();$("#ntT").focus();return;}
@@ -854,6 +877,7 @@ document.addEventListener("change",e=>{
   if(t.id==="pvQty"){pv.qty=Math.max(1,parseInt(t.value)||1);renderPreview();return;}
 });
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&act){$("#actNo").click();return;}
   if(e.key==="Escape"){$("#ov").classList.remove("show");return;}
   const t=e.target;
   if(e.key==="Enter" && t.dataset && t.dataset.addval!=null){
