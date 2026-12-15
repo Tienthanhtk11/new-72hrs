@@ -516,6 +516,20 @@
   {
    "owner": "PRODUCT",
    "namespace": "custom",
+   "key": "option_display_text",
+   "name": "Chữ hiển thị của option trên site",
+   "type": "json",
+   "validations": {
+    "schema": "xem 02 §5"
+   },
+   "required_for": [],
+   "used_for": "T",
+   "filterable": false,
+   "replaces": "chữ nút trong metaobject choose_button, multiple_choice_button"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
    "key": "hide_bulk_qty",
    "name": "Ẩn cột số lượng bảng sỉ",
    "type": "boolean",

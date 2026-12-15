@@ -1,6 +1,6 @@
 # 02 — Mô hình dữ liệu
 
-**Kết luận:** Mọi sản phẩm dùng chung một schema, gồm 38 product metafield, 3 variant metafield và 5 metaobject. Bộ này đi kèm 12 collection metafield. **Product type** là "dòng SP": nó quyết định template và các field bắt buộc. **Category** (Shopify taxonomy) là bắt buộc và quyết định filter chuẩn. Option variant theo 10 tên chuẩn, đã map 2435/2435 variant. SP anh em gom bằng **Combined Listings**.
+**Kết luận:** Mọi sản phẩm dùng chung một schema, gồm 39 product metafield, 3 variant metafield và 5 metaobject. Bộ này đi kèm 12 collection metafield. **Product type** là "dòng SP": nó quyết định template và các field bắt buộc. **Category** (Shopify taxonomy) là bắt buộc và quyết định filter chuẩn. Option variant theo 10 tên chuẩn, đã map 2435/2435 variant. SP anh em gom bằng **Combined Listings**.
 
 Nguồn máy đọc được: [`config/metafield-definitions.json`](config/metafield-definitions.json), sinh từ `audit/defs_spec.py`. Script tạo definition ([08](08-migration-plan.md)) đọc file này. Bảng ở §3 sinh từ cùng nguồn. Khi sửa field, sửa `defs_spec.py` rồi chạy lại.
 
@@ -123,6 +123,7 @@ Cột **Dùng cho**: F = filter, B = breadcrumb, T = template, BG = badge/nhãn,
 | `custom.breadcrumb_parent` | Breadcrumb cấp 1 (cha) | collection_reference |  | all_active | B |  | tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection |
 | `custom.breadcrumb_child` | Breadcrumb cấp 2 (con) | collection_reference |  | all_active | B |  | như custom.breadcrumb_parent |
 | `pricing.bulk_discount` | Bảng giá sỉ | json | schema xem 02 §3.1 | — | L, T |  | giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ |
+| `custom.option_display_text` | Chữ hiển thị của option trên site | json | schema xem 02 §5 | — | T |  | chữ nút trong metaobject choose_button, multiple_choice_button |
 | `custom.hide_bulk_qty` | Ẩn cột số lượng bảng sỉ | boolean |  | — | T |  | tag bulk_qty_hide |
 | `custom.additional_discount_text` | Dòng khuyến mãi thêm | rich_text_field |  | — | T |  | giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ |
 | `custom.hide_in_listing` | Ẩn khỏi danh sách | boolean |  | — | L |  | tag hideproduct |
@@ -190,30 +191,31 @@ Schema `pricing.bulk_discount`: giữ tên khoá cũ để không phá app/check
     "properties": {
       "qtyBreakpoint": { "type": "integer", "minimum": 1 },
       "priceAfterDiscount": { "type": "number", "minimum": 0 },
+      "bulkPrice": { "type": "number", "minimum": 0 },
       "variantId": { "type": "integer" }
     }
   }
 }
 ```
 
-Cách tính (chốt 2026-12-15):
+`priceAfterDiscount` là giá khách trả (cột **Your Price**). `bulkPrice` là giá trước giảm của bậc đó (cột **Regular Price**, gạch ngang), không bắt buộc. Khoá `bulkPrice` đã có sẵn trong dữ liệu của 25 SP.
+
+Cách tính (chốt 2026-12-15, sửa 2026-12-16: bỏ cột % tiết kiệm):
 
 | Mục | Quy tắc |
 |---|---|
 | Phạm vi bậc | Bậc theo **từng variant**. Bậc có `variantId` chỉ áp cho variant đó. Variant không có bậc riêng thì dùng các bậc không có `variantId`. |
 | Đếm số lượng | Đếm **riêng từng variant**, không cộng dồn giữa các variant. Ví dụ 5 hộp size M + 5 hộp size L là 2 lần mức "5", không phải mức "10". |
-| Giá gốc (base) | `compare_at_price` nếu lớn hơn giá variant (đang sale), ngược lại là giá variant |
-| % tiết kiệm | `floor((base − priceAfterDiscount) / base × 100)`. Kết quả 0 thì hiện "–". |
+| Cột Regular Price | Lấy từ `bulkPrice` của từng bậc. Không bậc nào có thì ẩn cả cột. |
 | Khoảng số lượng | Tự suy ra: từ `qtyBreakpoint` tới bậc kế tiếp trừ 1. Bậc cuối là `N+`. Không nhập tay. |
-| "Best price" | Tự gắn vào bậc cuối khi có từ 2 bậc trở lên. Không nhập tay. |
+| Bậc cuối | Giá hiện màu đỏ. |
 
-Tính bằng số nguyên cent để không sai do làm tròn. Trong Liquid: `base | minus: tier | times: 100 | divided_by: base`, vì phép chia số nguyên của Liquid tự làm tròn xuống.
-
-Ví dụ giá variant $57.99, không sale: bậc $51.99 → 10%, $43.99 → 24%, $35.99 → 37%.
+Ví dụ `fire-blanket-1-8-m-x-1-8-m-72hrs`: 1 - 5: ~~$53.99~~ $27.00; 6 - 15: ~~$52.91~~ $26.46; 51 +: ~~$49.79~~ $24.90.
 
 Quy tắc kiểm tra (Shopify không tự kiểm được, chạy trong script kiểm tra ở §7):
 - Bậc đầu có `qtyBreakpoint = 1` và giá bằng giá variant. Audit có 21 lỗi chỗ này.
 - Các bậc sau có giá giảm dần.
+- `bulkPrice`, nếu có, phải cao hơn `priceAfterDiscount` của cùng bậc.
 - Các quy tắc trên kiểm riêng cho từng variant.
 - SP có variant khác giá nhau: mỗi variant phải có bậc riêng (`variantId`). Bậc dùng chung chỉ hợp lệ khi các variant dùng nó có cùng giá.
 - `variantId` phải là variant còn tồn tại của SP.
@@ -252,6 +254,8 @@ Script kiểm tra ([08](08-migration-plan.md) §5) đọc bảng này. SP active
 ---
 
 ## 5. Variant và option (phủ 2435/2435 variant)
+
+**Chữ hiển thị trên site** (2026-12-16): giá trị option dùng cho filter, SKU và đơn hàng. Muốn nút trên trang SP hiện chữ khác thì điền `custom.option_display_text`, ví dụ `{"Pack Size": {"Case of 1000": "Case of 1000 (10 boxes)"}}`. Trống thì hiện giá trị option. Variant và link `?variant=…` không đổi. Với SP anh em (Combined Listings), chữ trên nút là giá trị option của SP cha, sửa được mà không đổi SP được link tới.
 
 ### 5.1 Option name được phép
 

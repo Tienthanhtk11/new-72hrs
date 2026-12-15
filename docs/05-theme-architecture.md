@@ -92,7 +92,7 @@ Khác biệt giữa các collection (thẻ danh mục con, banner, FAQ, nội du
 | `x-short-feature` | Đoạn tóm tắt dưới title | — | `custom.short_feature_title`, `custom.short_feature` |
 | `x-badges` | Nhãn: badge, condition, chứng nhận, shelf life | hiện loại nào | `custom.badge`, `custom.condition`, `custom.certifications`, `custom.shelf_life_years`, `custom.production_date` |
 | `x-lead-time` | "In stock – ships in 1–2 days" / "Ships in N days" / hết hàng | ngưỡng tồn kho, text mặc định (theme setting) | `custom.lead_time_days`, variant inventory, theme setting thông báo giao hàng |
-| `x-bulk-pricing` | Bảng giá sỉ, đồng bộ với ô số lượng, cột "You save" theo %, nhãn "Best price" ở bậc cuối | ẩn cột qty | `pricing.bulk_discount`, `custom.hide_bulk_qty`, variant price |
+| `x-bulk-pricing` | Bảng giá sỉ, đồng bộ với ô số lượng, cột Regular Price (gạch ngang) và Your Price | ẩn cột qty | `pricing.bulk_discount`, `custom.hide_bulk_qty`, variant price |
 | `x-unit-price` | Đơn giá theo đơn vị | — | variant `custom.pack_quantity` hoặc unit price chuẩn của Shopify |
 | `x-key-features` | Danh sách key features | số dòng tối đa | `custom.key_features` |
 | `x-promo-text` | Dòng khuyến mãi | — | `custom.additional_discount_text` |

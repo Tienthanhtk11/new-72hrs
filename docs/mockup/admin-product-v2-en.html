@@ -100,6 +100,33 @@ table.t{width:100%;border-collapse:collapse}
 .opt-row .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .opt-row select{max-width:220px}
 .add-val{border:1px dashed #b5b5b5;border-radius:8px;padding:3px 8px;min-width:150px;background:#fff}
+/* shopify-style option editor + variant table */
+.sp-box{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sp-opt{border-bottom:1px solid var(--border)}
+.sp-opt-c{display:flex;gap:12px;padding:12px;cursor:pointer;align-items:flex-start}
+.sp-opt-c:hover{background:#f7f7f7}
+.sp-opt-c b{display:block;font-weight:600;margin-bottom:6px}
+.sp-grip{color:#8a8a8a;flex:none;line-height:20px;cursor:grab}
+.sp-opt-e{padding:12px 12px 12px 36px}
+.sp-val{display:grid;grid-template-columns:14px 14px minmax(0,1fr) minmax(0,1fr) 28px;gap:8px;align-items:center;margin-bottom:8px}
+.sp-val.h{color:#616161;font-size:12px;margin-bottom:4px}
+.sp-ic{border:0;background:transparent;cursor:pointer;color:#616161;border-radius:6px;height:28px}
+.sp-ic:hover{background:#ebebeb}
+.sp-foot{display:flex;justify-content:space-between;margin-top:12px}
+.btn.danger{color:#8e0b21}.btn.dark{background:#303030;color:#fff}.btn.dark:hover{background:#1a1a1a}
+.sp-add{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#fff;padding:12px;cursor:pointer;font-weight:550;text-align:left}
+.sp-add:hover{background:#f7f7f7}
+.sp-bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}
+.sp-bar select{width:auto}
+.sp-th{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:linear-gradient(135deg,#ececec,#dcdcdc);flex:none}
+.sp-vn{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.sp-vn small{display:block;font-weight:400;color:#616161}
+.sp-kid td:first-child{padding-left:40px}
+.sp-det td{background:#f7f7f7;white-space:normal}
+.sp-tot{text-align:center;color:#616161;padding:10px;font-size:12px;border-top:1px solid var(--border)}
+.col-li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f1f1}
+.col-li:last-child{border-bottom:0}
+.col-li span:first-child{flex:1;min-width:0}
 /* list editor */
 .li-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
 .li-row .handle{color:#b5b5b5;cursor:grab}
@@ -109,12 +136,6 @@ table.t{width:100%;border-collapse:collapse}
 .bc-prev .sep{color:#b5b5b5}
 .bc-prev .cur{font-weight:600}
 /* side */
-.check li{list-style:none;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
-.check{padding:0;margin:0}
-.dot{width:16px;height:16px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;color:#fff;margin-top:1px}
-.dot.ok{background:#29845a}.dot.no{background:#e51c00}.dot.warn{background:#b28400}
-.progress{height:6px;border-radius:99px;background:#ebebeb;overflow:hidden;margin:6px 0 12px}
-.progress i{display:block;height:100%;background:#29845a}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .kv span:first-child{color:var(--muted)}
 /* toggle */
@@ -156,19 +177,14 @@ table.t{width:100%;border-collapse:collapse}
 .sf .pill{border:1px solid #c9c9c9;border-radius:6px;padding:7px 12px;cursor:pointer;background:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .sf .pill.on{border-color:#1c1c1c;box-shadow:0 0 0 1px #1c1c1c inset}
 .sf .pill.na{color:#aaa;text-decoration:line-through}
-.bulk{border:1px solid #e3e3e3;border-radius:10px;overflow:hidden;margin:16px 0}
-.bulk-h{font-weight:700;font-size:15px;margin:18px 0 8px}
+.bulk{border:1px solid #e3e3e3;margin:12px 0 16px}
+.bulk-h{font-weight:700;font-size:17px;margin:20px 0 10px;color:#d73630}
 .bulk table{width:100%;border-collapse:collapse;font-size:14px}
-.bulk th{background:#fafafa;color:#6b6b6b;font-weight:500;text-align:left;padding:10px 14px;border-bottom:1px solid #e3e3e3}
-.bulk th:nth-child(2),.bulk th:nth-child(3),.bulk td:nth-child(2),.bulk td:nth-child(3){text-align:right}
-.bulk td{padding:12px 14px;border-bottom:1px solid #eee;cursor:pointer}
+.bulk th{font-weight:500;font-size:15px;text-align:left;padding:13px 14px;border-bottom:1px solid #e3e3e3}
+.bulk td{padding:11px 14px;border-bottom:1px solid #e9e9e9;cursor:pointer}
 .bulk tr:last-child td{border-bottom:0}
-.bulk tr.on td{background:#f2f2f2}
-.bulk .rd{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #9a9a9a;vertical-align:-4px;margin-right:10px;position:relative}
-.bulk tr.on .rd{border-color:#1c1c1c}
-.bulk tr.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#1c1c1c}
-.save{color:#1a7f37;font-weight:700}
-.best{background:#fde8e7;color:#d73630;font-weight:700;font-size:12px;border-radius:99px;padding:2px 8px;margin-left:8px}
+.bulk tr.on td{background:#ededed;font-weight:600}
+.bulk .reg{text-decoration:line-through}
 .bestp{color:#d73630}
 .qty-row{display:flex;gap:10px;align-items:center;margin:12px 0}
 .qty{display:flex;border:1px solid #c9c9c9;border-radius:6px;overflow:hidden}
@@ -226,7 +242,7 @@ table.t{width:100%;border-collapse:collapse}
       <div class="grid">
         <div class="col">
           <div class="toolbar">
-            <span style="color:var(--muted)">Information is grouped into 9 sections, ordered by how often it is edited. Click a title to open or close it.</span>
+            <span style="color:var(--muted)">Information is grouped into 8 sections, ordered by how often it is edited. Click a title to open or close it.</span>
             <span class="sp"></span>
             <button class="btn sm" id="expandAll">Expand all</button>
             <button class="btn sm" id="collapseAll">Collapse all</button>
@@ -268,6 +284,7 @@ const TREE = {
   "Food & Water":["Freeze Dried Food","Emergency Food Rations","MREs","Water Storage","Water Filtration"],
   "PPE":["N95 Masks","KN95 Masks","Face Shields"],
   "Food Storage":["Mylar Bags","Oxygen Absorbers","Buckets & Lids"],
+  "Emergency Supplies":["Fire Blankets","Pet Emergency Supplies"],
   "Outdoor & Tools":["Camping","Lighting & Radio","Tools & Knives","Shelter"]
 };
 /* which filter attributes apply per product type */
@@ -299,7 +316,7 @@ const DEMO = [
   bcParent:"Nitrile Gloves", bcChild:"Black Nitrile Gloves",
   options:[{name:"Size",values:["Small","Medium","Large","X-Large"]},{name:"Pack Size",values:["Box of 100","Case of 1000"]}],
   base:{"Box of 100":{price:21.99,compare:24.99},"Case of 1000":{price:189.99,compare:219.90}},
-  tiersByPack:{"Box of 100":[[1,21.99],[5,19.99],[10,17.99],[20,15.99]],"Case of 1000":[[1,189.99],[3,179.99],[5,169.99]]},
+  tiersByPack:{"Box of 100":[[1,21.99,24.99],[5,19.99,23.99],[10,17.99,22.99],[20,15.99,21.99]],"Case of 1000":[[1,189.99,219.9],[3,179.99,209.99],[5,169.99,199.99]]},
   filters:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.kit_use":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
   features:["6 mil thickness for puncture resistance","Textured fingertips for wet & oily grip","Powder free and latex free","Ambidextrous, 9.5\" length"],
   included:[],
@@ -307,7 +324,8 @@ const DEMO = [
   faq:[["Are they food safe?","Yes, they meet FDA 21 CFR 177 for food contact."]],
   leadTime:"", availableUS:true, hideListing:false, badge:"Best Seller", combined:null,
   seoTitle:"Black Nitrile Gloves 6 mil | Industrial Grade | 72Hours Canada", seoDesc:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 1000. Bulk pricing available.",
-  colorOpt:"Black"
+  handle:"black-nitrile-gloves-6mil", labels:{"Pack Size":{"Case of 1000":"Case of 1000 (10 boxes)"}},
+  collections:[["6 MIL Nitrile Gloves",1],["Industrial Gloves",1],["Buy In Bulk",0]]
  },
  {
   id:"kit", status:"Active", title:"2 Person 72HRS Deluxe Backpack – Emergency Survival Kit",
@@ -318,22 +336,41 @@ const DEMO = [
   bcParent:"Emergency Kits", bcChild:"Deluxe Emergency Kits",
   options:[{name:"Color",values:["Red","Black"]}],
   base:{"*":{price:259.99,compare:324.99}},
-  tiersByPack:{"*":[[1,259.99],[5,239.99],[10,219.99]]},
+  tiersByPack:{"*":[[1,259.99,324.99],[5,239.99,299.99],[10,219.99,274.99]]},
   filters:{"custom.kit_line":"Deluxe","custom.people_capacity":"2","custom.supply_days":"3","custom.shelf_life_years":"5"},
   features:["3-day food & water for 2 people","Crank radio with NOAA weather band","Mylar emergency blankets & tube tent","108-piece first aid kit"],
   included:["2 × Food ration bar 2400 cal","12 × Water pouch 125 ml","1 × Crank radio / flashlight","2 × Emergency blanket","1 × Tube tent","1 × First aid kit (108 pcs)"],
   specs:[["People","2"],["Supply","3 days"],["Shelf life","5 years"],["Weight","11.2 lb"]],
   faq:[["How long does the food last?","Food and water rations have a 5-year shelf life."]],
   leadTime:"", availableUS:true, hideListing:false, badge:"Sale",
-  combined:{name:"Number of People",items:[["1 Person",189.99],["2 Person",259.99],["3 Person",339.99],["4 Person",409.99]],current:"2 Person"},
+  combined:{name:"Number of People",items:[{v:"1 Person",label:"",price:189.99,handle:"1-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"2 Person",label:"",price:259.99,handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"3 Person",label:"",price:339.99,handle:"3-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"4 Person",label:"",price:409.99,handle:"4-person-72hrs-deluxe-backpack-emergency-survival-kit"}],current:"2 Person"},
   seoTitle:"2 Person Deluxe Emergency Survival Kit | 72HRS Canada", seoDesc:"Deluxe 72-hour emergency backpack kit for 2 people with food, water, radio, shelter and first aid. Ships from Canada.",
-  colorOpt:null
+  handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit", labels:{},
+  collections:[["Best Sellers",0],["Earthquake Kits",1]]
+ },
+ {
+  id:"blanket", status:"Active", title:"72HRS Fire Blanket, XXL, 1.8 m x 1.8 m - Meets ASTM-F1989-2005 Standards",
+  short:"100% fibreglass fire blanket with quick pull-down release.",
+  desc:"Used to extinguish small fires, or to cover someone whose clothing is on fire. Simple and easy to use.",
+  type:"First Aid Supply", vendor:"72HRS", template:"product.supplies", category:"Uncategorized",
+  bcParent:"Emergency Supplies", bcChild:"Fire Blankets",
+  options:[], base:{"*":{price:27,compare:53.99}},
+  tiersByPack:{"*":[[1,27,53.99],[6,26.46,52.91],[16,25.93,51.85],[25,25.41,50.81],[51,24.9,49.79]]},
+  filters:{}, features:["100% fibreglass cloth","Working temperature up to 550°C (1022°F)","Quick pull-down release"],
+  included:[], specs:[["Size","1.8 m x 1.8 m"],["Standard","ASTM-F1989-2005"]], faq:[],
+  leadTime:"", availableUS:true, hideListing:false, badge:"",
+  combined:{name:"Size",items:[
+   {v:"1 m x 1 m",label:"Standard (1 m x 1 m)",price:8.99,handle:"fire-blanket-1-m-x-1-m-72hrs",title:"72HRS Fire Blanket, Standard, 1.0 m x 1.0 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,8.99,13.25],[4,8.64,12.74],[11,8.3,12.24]]},
+   {v:"1.2 m x 1.2 m",label:"Large (1.2 m x 1.2 m)",price:21.99,handle:"fire-blanket-1-2-m-x-1-2-m-72hrs",title:"72HRS Fire Blanket, Large, 1.2 m x 1.2 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,21.99],[6,21.55],[16,21.12],[25,20.7],[51,20.29]]},
+   {v:"1.8 m x 1.8 m",label:"XXL (1.8 m x 1.8 m)",price:27,handle:"fire-blanket-1-8-m-x-1-8-m-72hrs"}],current:"1.8 m x 1.8 m"},
+  seoTitle:"72HRS Fire Blanket XXL 1.8 m x 1.8 m | ASTM-F1989-2005", seoDesc:"XXL fibreglass fire blanket with quick pull-down release. Meets ASTM-F1989-2005 standards.",
+  handle:"fire-blanket-1-8-m-x-1-8-m-72hrs", labels:{}, collections:[["Best Sellers",0],["Safety and Security Gear",0]]
  }
 ];
 
 /* ---------- state ---------- */
 let P = null;                // current product (deep copy)
-let openState = {basic:true,variants:true,bulk:true,nav:true,content:false,filter:false,ship:false,seo:false,media:false};
+let openState = {basic:true,variants:true,bulk:true,nav:true,content:false,filter:false,ship:false,seo:false};
 let pv = {sel:{},qty:1,combined:null};
 
 const $ = s=>document.querySelector(s);
@@ -355,29 +392,33 @@ function packKey(combo){
   const i = P.options.findIndex(o=>o.name==="Pack Size");
   return i>=0 ? combo[i] : "*";
 }
+let nextVid = 40100000000001;
+const opts = ()=>P.options.filter(o=>o.values.length);
+const label = (o,v)=>((P.labels||{})[o]||{})[v]||v;
+const skuFor = c=>({gloves:"NG6-BLK",kit:"72DK-002",blanket:"EMS-036"}[P.id])+c.map(x=>"-"+x.replace(/[^A-Za-z0-9]/g,"").slice(0,3).toUpperCase()).join("");
 function buildVariants(){
-  const old = {};
-  (P.variants||[]).forEach(v=>old[v.title]=v);
-  const combos = P.options.length ? cartesian(P.options) : [[]];
-  return combos.map((c,idx)=>{
+  const old = P.variants||[];
+  return cartesian(opts()).map((c,idx)=>{
     const title = c.length?c.join(" / "):"Default Title";
-    if(old[title]) return old[title];
-    const pk = packKey(c);
-    const b = P.base[pk] || P.base["*"] || Object.values(P.base)[0] || {price:0,compare:0};
-    const t = (P.tiersByPack[pk] || P.tiersByPack["*"] || Object.values(P.tiersByPack)[0] || [[1,b.price]]).map(x=>({min:x[0],price:x[1]}));
-    const sku = (P.id==="gloves"?"NG6-BLK-":"72DK-002-")+c.map(x=>x.replace(/[^A-Za-z0-9]/g,"").slice(0,3).toUpperCase()).join("-");
-    return {title, combo:c, price:b.price, compare:b.compare, sku: (P.id==="gloves"&&idx===5)?"":sku, qty:[120,64,0,35,18,9,40,22][idx%8], tiers:t, open:false};
+    const same = old.find(v=>v.title===title);
+    if(same) return same;
+    /* option added or removed: keep the prices of the variant this one came from */
+    const from = old.find(v=>v.combo.every(x=>c.includes(x))||c.every(x=>v.combo.includes(x)));
+    const pk = packKey(c), b = from || P.base[pk] || Object.values(P.base)[0];
+    const tiers = from ? JSON.parse(JSON.stringify(from.tiers)) : (P.tiersByPack[pk]||Object.values(P.tiersByPack)[0]).map(x=>({min:x[0],price:x[1],regular:x[2]||0}));
+    return {id:nextVid++, title, combo:c, price:b.price, compare:b.compare, sku:(P.id==="gloves"&&idx===5)?"":skuFor(c), qty:P.id==="blanket"?899:[120,64,0,35,18,9,40,22][idx%8], tiers};
   });
 }
-function optionValueError(name,val){
-  if(/\$\s?\d/.test(val)) return "Option values must not contain a price";
-  if(/:$/.test(val.trim())) return "Remove the trailing ':'";
-  if(name==="Color" && !COLORS[val]) return "This color has no base color for filtering";
-  return "";
+/* renaming keeps the variant itself (id, link, price, stock) */
+function renameValue(oi,vi,val){
+  const o=P.options[oi], was=o.values[vi];
+  if(!val||val===was) return;
+  if(o.values.includes(val)){toast("This value already exists");return;}
+  o.values[vi]=val;
+  const l=(P.labels||{})[o.name]; if(l&&l[was]){l[val]=l[was];delete l[was];}
+  P.variants.forEach(v=>{if(v.combo[oi]===was){v.combo[oi]=val;v.title=v.combo.join(" / ");}});
 }
 /* ---------- bulk calc ---------- */
-function savePct(base,price){ if(!(base>price)) return 0; return Math.floor((base-price)/base*100); }
-function tierBase(v){ return (v.compare && v.compare>v.price) ? v.compare : v.price; }
 function tierErrors(v){
   const e=[];
   if(!v.tiers.length) return e;
@@ -387,30 +428,10 @@ function tierErrors(v){
     if(!(v.tiers[i].min>v.tiers[i-1].min)) e.push("Minimum quantity must increase (tier "+(i+1)+")");
     if(!(v.tiers[i].price<v.tiers[i-1].price)) e.push("Price must decrease (tier "+(i+1)+")");
   }
+  v.tiers.forEach((t,i)=>{if(t.regular&&!(t.regular>t.price)) e.push("Regular price must be higher than Your price (tier "+(i+1)+")");});
   return e;
 }
 function tierRange(t,i){ const n=t[i+1]; return n ? (n.min-1===t[i].min? String(t[i].min) : t[i].min+"–"+(n.min-1)) : t[i].min+"+"; }
-
-/* ---------- checks ---------- */
-function checks(){
-  const c=[];
-  const ff = FILTER_ATTRS[P.type]||[];
-  c.push({ok:!!P.title.trim(),t:"Title"});
-  c.push({ok:!!P.short.trim(),t:"Short feature",k:"custom.short_feature"});
-  c.push({ok:P.features.filter(x=>x.trim()).length>=3,t:"Key features (≥ 3 lines)",k:"custom.key_features"});
-  c.push({ok:!!P.bcParent && !!P.bcChild,t:"Breadcrumb has both levels"});
-  c.push({ok:!!P.category,t:"Category (taxonomy)"});
-  const missSku = P.variants.filter(v=>!v.sku).length;
-  c.push({ok:!missSku,t:missSku?missSku+" variant(s) missing SKU":"All SKUs filled in"});
-  const badVals = P.options.reduce((n,o)=>n+o.values.filter(v=>optionValueError(o.name,v)).length,0);
-  c.push({ok:!badVals,t:badVals?badVals+" non-standard option value(s)":"Options follow the standard"});
-  const badTier = P.variants.filter(v=>tierErrors(v).length).length;
-  c.push({ok:!badTier,t:badTier?badTier+" variant(s) with bulk pricing errors":"Bulk pricing is valid"});
-  const missF = ff.filter(f=>f.req && (P.filters[f.key]==null || P.filters[f.key]==="" || (Array.isArray(P.filters[f.key])&&!P.filters[f.key].length))).length;
-  c.push({ok:!missF,t:missF?missF+" required filter attribute(s) empty":"Filter attributes complete"});
-  c.push({ok:P.seoTitle.length>0 && P.seoTitle.length<=70,warn:P.seoTitle.length>70,t:"SEO title ("+P.seoTitle.length+"/70)"});
-  return c;
-}
 
 /* ---------- render: groups ---------- */
 function grp(id,num,title,summary,body){
@@ -431,9 +452,10 @@ function renderGroups(){
   /* 1 basic */
   h+=grp("basic",1,"Basic information",esc(P.title.slice(0,60)),`
     <div class="f"><label>Title <span class="req">*</span></label><input class="inp" data-bind="title" value="${esc(P.title)}"></div>
+    <div class="f"><label>Media</label><div class="media"><div>Main image</div><div>2</div><div>3</div><div>4</div><div>5</div><div class="add">+ Add</div></div></div>
     <div class="f"><label>Short feature <span class="req">*</span> ${fieldMeta("custom.short_feature","single_line_text_field")}</label>
       <input class="inp" data-bind="short" value="${esc(P.short)}" maxlength="140"><div class="hint">One sentence, max 140 characters. Shown right below the product name.</div>
-      <div class="vn">Replaces my_fields.brief_title + my_fields.overview_text (old).</div></div>
+      <div class="vn">Replaces my_fields.brief_title + my_fields.overview_text (old). Live examples: <a href="https://72hours.ca/products/mountain-house-beef-stroganoff-10-can" target="_blank" rel="noopener">Mountain House Beef Stroganoff</a>, <a href="https://72hours.ca/products/1-person-72hrs-deluxe-backpack-emergency-survival-kit" target="_blank" rel="noopener">1 Person Deluxe Backpack</a>.</div></div>
     <div class="f"><label>Description</label><div class="rte-bar"><span>B</span><span><i>I</i></span><span>U</span><span>≡</span><span>🔗</span></div>
       <textarea class="inp rte" data-bind="desc">${esc(P.desc)}</textarea>
       <div class="vn">The description is only an introduction. Specifications, included items and FAQ have their own fields in section 5, so they stay consistent.</div></div>
@@ -446,55 +468,62 @@ function renderGroups(){
   `);
 
   /* 2 variants */
-  let vb = `<div class="subhead">Options <span class="meta">max 3 · 10 standard names</span></div>`;
+  let vb = `<div class="subhead">Variants</div><div class="sp-box">`;
   P.options.forEach((o,oi)=>{
-    vb+=`<div class="opt-row"><div class="top">
-      <select class="inp" data-optname="${oi}">${OPTION_NAMES.map(n=>`<option ${n===o.name?"selected":""} ${P.options.some((x,xi)=>xi!==oi&&x.name===n)?"disabled":""}>${n}</option>`).join("")}</select>
-      <span style="flex:1"></span><button class="btn plain sm" data-delopt="${oi}">Remove option</button></div>
-      <div class="chips">${o.values.map((v,vi)=>{const e=optionValueError(o.name,v);return `<span class="chip ${e?"bad":""}" title="${esc(e)}">${o.name==="Color"&&COLORS[v]?`<span class="sw" style="background:${COLORS[v]}"></span>`:""}${esc(v)}<button data-delval="${oi}:${vi}" aria-label="remove">&times;</button></span>`}).join("")}
-      <input class="add-val" data-addval="${oi}" placeholder="Add value + Enter"></div>
-      ${o.values.map(v=>optionValueError(o.name,v)).filter(Boolean).map(e=>`<div class="err-t">${esc(e)}</div>`).join("")}
-    </div>`;
+    const sw=v=>o.name==="Color"&&COLORS[v]?`<span class="sw" style="background:${COLORS[v]}"></span>`:"";
+    if(P._openOpt!==oi){
+      vb+=`<div class="sp-opt sp-opt-c" data-openopt="${oi}" tabindex="0" role="button"><span class="sp-grip">⠿</span><div><b>${esc(o.name||"—")}</b><div class="chips">${o.values.map(v=>`<span class="chip">${sw(v)}${esc(v)}</span>`).join("")}</div></div></div>`;
+      return;
+    }
+    vb+=`<div class="sp-opt sp-opt-e"><div class="f"><label for="optName">Option name</label><input class="inp" id="optName" list="optNames" data-optname="${oi}" value="${esc(o.name)}" placeholder="Size"></div>
+      <div class="sp-val h"><span></span><span></span><span>Option values</span><span>Display text on site ${fieldMeta("custom.option_display_text")}</span><span></span></div>
+      ${o.values.map((v,vi)=>`<div class="sp-val"><span class="sp-grip">⠿</span><span>${sw(v)}</span><input class="inp" aria-label="Option value" data-optval="${oi}:${vi}" value="${esc(v)}"><input class="inp" aria-label="Display text" data-optlabel="${oi}:${vi}" value="${esc(((P.labels||{})[o.name]||{})[v]||"")}" placeholder="${esc(v)}"><button class="sp-ic" data-delval="${oi}:${vi}" aria-label="Delete ${esc(v)}">🗑</button></div>`).join("")}
+      <div class="sp-val"><span></span><span></span><input class="inp" data-addval="${oi}" aria-label="Add another value" placeholder="Add another value"><span></span><span></span></div>
+      <div class="sp-foot"><button class="btn sm danger" data-delopt="${oi}">Delete</button><button class="btn sm dark" id="optDone">Done</button></div></div>`;
   });
-  if(P.options.length<3) vb+=`<button class="btn sm" id="addOpt">+ Add option</button>`;
-  vb+=`<div class="subhead" style="margin-top:18px">Variants <span class="badge">${P.variants.length}</span></div>
-  <div class="tbl-wrap"><table class="t"><thead><tr><th>Variant</th><th>Price</th><th>Compare-at</th><th>SKU</th><th>Available</th><th>Bulk pricing</th></tr></thead><tbody>`;
-  P.variants.forEach((v,i)=>{
-    const te=tierErrors(v);
-    vb+=`<tr><td style="font-weight:550">${P.options[0]&&P.options[0].name==="Color"&&COLORS[v.combo[0]]?`<span class="sw" style="background:${COLORS[v.combo[0]]};margin-right:6px"></span>`:""}${esc(v.title)}</td>
-      <td><input class="inp" style="width:78px" data-v="${i}:price" value="${v.price.toFixed(2)}"></td>
-      <td><input class="inp" style="width:78px" data-v="${i}:compare" value="${v.compare?v.compare.toFixed(2):""}" placeholder="—"></td>
-      <td><input class="inp ${v.sku?"":"err"}" style="width:130px" data-v="${i}:sku" value="${esc(v.sku)}" placeholder="Required"></td>
-      <td class="num">${v.qty}</td>
-      <td>${v.tiers.length>1?`<span class="badge ${te.length?"red":"green"}">${v.tiers.length} tiers</span>`:`<span class="badge">—</span>`}</td></tr>`;
+  if(P.options.length<3) vb+=`<button class="sp-add" id="addOpt"><span>⊕</span>${P.options.length?"Add another option":"Add options like size or color"}</button>`;
+  vb+=`</div><datalist id="optNames">${OPTION_NAMES.map(n=>`<option value="${n}">`).join("")}</datalist>`;
+  const vrow=(v,i,kid)=>`<tr class="${kid?"sp-kid":""}"><td><button class="sp-vn" data-vopen="${i}"><span class="sp-th"></span><span>${esc(kid?v.combo.filter((x,k)=>k!==gi).join(" / "):v.title)}<small>${esc(v.sku||"SKU missing")}</small></span></button></td>
+      <td><input class="inp" style="width:110px" aria-label="Price" data-v="${i}:price" value="${v.price.toFixed(2)}"></td><td class="num">${v.qty}</td></tr>`+(P._vopen===i?`<tr class="sp-det"><td colspan="3"><div class="row2">
+      <div class="f"><label>Compare-at price</label><input class="inp" data-v="${i}:compare" value="${v.compare?v.compare.toFixed(2):""}" placeholder="0.00"></div>
+      <div class="f"><label>SKU</label><input class="inp" data-v="${i}:sku" value="${esc(v.sku)}"></div></div>
+      <div class="hint">Link stays the same when the display text changes: <span class="meta">/products/${esc(P.handle)}?variant=${v.id}</span></div></td></tr>`:"");
+  const os=opts(), gi=os.length>1?Math.min(P._group||0,os.length-1):-1;
+  const total=P.variants.reduce((n,v)=>n+v.qty,0);
+  vb+=`<div class="sp-box">${gi>=0?`<div class="sp-bar"><label for="grpBy">Group by</label><select class="inp" id="grpBy">${os.map((o,i)=>`<option value="${i}" ${i===gi?"selected":""}>${esc(o.name)}</option>`).join("")}</select></div>`:""}
+  <table class="t"><thead><tr><th>Variant</th><th>Price</th><th class="num" style="text-align:right">Available</th></tr></thead><tbody>`;
+  if(gi<0) vb+=P.variants.map((v,i)=>vrow(v,i,false)).join("");
+  else os[gi].values.forEach((val,k)=>{
+    const L=P.variants.map((v,i)=>[v,i]).filter(x=>x[0].combo[gi]===val), ps=L.map(x=>x[0].price), lo=Math.min(...ps), hi=Math.max(...ps);
+    const op=(P._gopen||{})[gi+":"+val];
+    vb+=`<tr><td><button class="sp-vn" data-gopen="${gi}:${k}" aria-expanded="${!!op}"><span class="sp-th"></span><span>${esc(val)}<small>${L.length} variants ${op?"▴":"▾"}</small></span></button></td>
+      <td><input class="inp" style="width:150px" aria-label="Price for all ${esc(val)}" data-gprice="${gi}:${k}" value="${lo===hi?lo.toFixed(2):""}" placeholder="${lo.toFixed(2)} – ${hi.toFixed(2)}"></td><td class="num">${L.reduce((n,x)=>n+x[0].qty,0)}</td></tr>`;
+    if(op) vb+=L.map(x=>vrow(x[0],x[1],true)).join("");
   });
-  vb+=`</tbody></table></div><div class="vn">Option values must not contain prices ("Pack of 10 at $3.25" is flagged in red). Try typing one in the "Add value" box.</div>`;
+  vb+=`</tbody></table><div class="sp-tot">Total inventory: ${total} available</div></div>`;
   if(P.combined){
-    vb+=`<div class="divider"></div><div class="subhead">Combined listing <span class="meta">Shopify Plus</span></div>
-    <div class="hint" style="margin-top:-4px;margin-bottom:8px">Each kit is a separate product (with its own SEO), shown on one page with the selector "${esc(P.combined.name)}".</div>
-    <div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(P.combined.name)}</th><th>Child product</th><th class="num">Price</th></tr></thead><tbody>
-    ${P.combined.items.map(it=>`<tr><td style="font-weight:550">${esc(it[0])}${it[0]===P.combined.current?' <span class="badge blue">editing</span>':""}</td><td><a href="#">${esc(it[0])} 72HRS Deluxe Backpack</a></td><td class="num">${money(it[1])}</td></tr>`).join("")}
+    vb+=`<div class="subhead">Combined listing <span class="meta">Shopify Plus</span></div>
+    <div class="hint" style="margin-top:-4px;margin-bottom:8px">Each row is a separate product, shown as one button on the product page. The button text is editable; the product link stays the same.</div>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(P.combined.name)}</th><th>Display text on site</th><th>Product link</th></tr></thead><tbody>
+    ${P.combined.items.map((it,i)=>`<tr><td style="font-weight:550">${esc(it.v)}${it.v===P.combined.current?' <span class="badge blue">editing</span>':""}</td><td><input class="inp" style="width:190px" aria-label="Display text" data-comblabel="${i}" value="${esc(it.label)}" placeholder="${esc(it.v)}"></td><td><a href="https://72hours.ca/products/${esc(it.handle)}" target="_blank" rel="noopener" title="/products/${esc(it.handle)}" style="display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis">/products/${esc(it.handle)}</a></td></tr>`).join("")}
     </tbody></table></div>`;
   }
   h+=grp("variants",2,"Pricing & variants",`${P.options.map(o=>o.name).join(" × ")||"1 variant"} · ${P.variants.length} variants · ${pr}`,vb);
 
   /* 3 bulk pricing */
-  let bb = `<div class="hint" style="margin-top:0;margin-bottom:10px">Each variant has its own price tiers. Enter only the <b>minimum quantity</b> and <b>price per unit</b>; the quantity ranges and % savings are calculated automatically. ${fieldMeta("pricing.bulk_discount","json (per variant)")}</div>
-  <div class="vn">% savings = (original price − tier price) ÷ original price, rounded down. Original price = the compare-at price when on sale, otherwise the variant price. Checkout uses the same data through a Shopify Function, so prices always match.</div>
+  let bb = `<div class="hint" style="margin-top:0;margin-bottom:10px">Each variant has its own price tiers. Enter the minimum quantity and the two prices for each tier; the quantity range is calculated automatically. If Regular price is blank on every tier, that column is hidden on the site. ${fieldMeta("pricing.bulk_discount","json")}</div>
   <div class="f" style="margin-top:12px"><label>Applies to</label><select class="inp" id="bulkVar" style="max-width:360px">${P.variants.map((v,i)=>`<option value="${i}" ${i===(P._bulkVar||0)?"selected":""}>${esc(v.title)}</option>`).join("")}</select></div>`;
   const bv = P.variants[P._bulkVar||0];
   if(bv){
-    const base = tierBase(bv);
-    bb+=`<div class="tbl-wrap"><table class="t"><thead><tr><th>Tier</th><th>Minimum quantity</th><th>Price per unit</th><th>Range (auto)</th><th class="num">Savings (auto)</th><th></th></tr></thead><tbody>
-    ${bv.tiers.map((t,i)=>`<tr><td>${i+1}</td>
-      <td><input class="inp" style="width:80px" data-tier="${i}:min" value="${t.min}" ${i===0?"disabled":""}></td>
-      <td><input class="inp" style="width:100px" data-tier="${i}:price" value="${t.price.toFixed(2)}"></td>
+    bb+=`<div class="tbl-wrap"><table class="t"><thead><tr><th>Minimum quantity</th><th>Shown on site</th><th>Regular price</th><th>Your price</th><th></th></tr></thead><tbody>
+    ${bv.tiers.map((t,i)=>`<tr>
+      <td><input class="inp" style="width:80px" aria-label="Minimum quantity" data-tier="${i}:min" value="${t.min}" ${i===0?"disabled":""}></td>
       <td>${tierRange(bv.tiers,i)}</td>
-      <td class="num">${savePct(base,t.price)?`<b style="color:var(--green)">${savePct(base,t.price)}%</b>`:"—"}${i===bv.tiers.length-1&&i>0?' <span class="badge red">Best price</span>':""}</td>
+      <td><input class="inp" style="width:100px" aria-label="Regular price" data-tier="${i}:regular" value="${t.regular?t.regular.toFixed(2):""}" placeholder="—"></td>
+      <td><input class="inp" style="width:100px" aria-label="Your price" data-tier="${i}:price" value="${t.price.toFixed(2)}"></td>
       <td>${i>0?`<button class="btn plain sm" data-deltier="${i}">Remove</button>`:""}</td></tr>`).join("")}
     </tbody></table></div>
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" id="addTier">+ Add tier</button><button class="btn sm" id="copyTiers">Copy tiers to variants with the same Pack Size</button>
-    <span style="flex:1"></span><span class="hint" style="margin:0">Original price used for %: <b>${money(base)}</b>${bv.compare>bv.price?" (compare-at)":""}</span></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" id="addTier">+ Add tier</button>${P.variants.length>1?`<button class="btn sm" id="copyTiers">Copy tiers to variants with the same Pack Size</button>`:""}</div>
     ${tierErrors(bv).map(e=>`<div class="err-t">${esc(e)}</div>`).join("")}
     <div class="f" style="margin-top:12px"><label class="tg"><input type="checkbox" data-bind-bool="bulkHideQty" ${P.bulkHideQty?"checked":""}><i></i><span>Hide the bulk pricing table on the storefront</span></label>
     <div class="hint">${fieldMeta("custom.hide_bulk_qty","boolean")} Replaces the tag <b>bulk_qty_hide</b>. The table appears automatically with 2 or more tiers; the tag <b>bulkdisc</b> is no longer needed.</div></div>`;
@@ -512,9 +541,7 @@ function renderGroups(){
     </div>
     <div class="lbl" style="margin-top:4px">Shown on the site</div>
     <div class="bc-prev"><a href="#">Home</a><span class="sep">/</span>${P.bcParent?`<a href="#">${esc(P.bcParent)}</a>`:'<span style="color:var(--red)">no parent selected</span>'}<span class="sep">/</span>${P.bcChild?`<a href="#">${esc(P.bcChild)}</a>`:'<span style="color:var(--red)">no child selected</span>'}<span class="sep">/</span><span class="cur">${esc(P.title)}</span></div>
-    <div class="vn">Fixed 2 levels: Parent collection / Child collection / Product name. The child box lists only collections under the selected parent. The old tags (bc-*) are no longer used. The product is added to both collections automatically.</div>
-    <div class="f" style="margin-top:12px"><label>Other collections</label><div class="chips"><span class="chip">${esc(P.bcChild||"")}</span>${P.id==="gloves"?'<span class="chip">6 MIL Nitrile Gloves</span><span class="chip">Industrial Gloves</span><span class="chip">Buy In Bulk</span>':'<span class="chip">Best Sellers</span><span class="chip">Earthquake Kits</span>'}</div>
-    <div class="hint">Automated (smart) collections are based on metafields, not tags.</div></div>
+    <div class="vn">Fixed 2 levels: Parent collection / Child collection / Product name. The child box lists only collections under the selected parent. The old tags (bc-*) are no longer used.</div>
   `);
 
   /* 5 content */
@@ -562,24 +589,21 @@ function renderGroups(){
   h+=grp("seo",8,"SEO",`${P.seoTitle.length}/70 title characters`,`
     <div class="f"><label>Page title</label><input class="inp ${P.seoTitle.length>70?"err":""}" data-bind="seoTitle" value="${esc(P.seoTitle)}"><div class="hint">${P.seoTitle.length}/70</div></div>
     <div class="f"><label>Meta description</label><textarea class="inp" data-bind="seoDesc" style="min-height:60px">${esc(P.seoDesc)}</textarea><div class="hint">${P.seoDesc.length}/160</div></div>
-    <div style="border:1px solid var(--border);border-radius:10px;padding:12px"><div style="color:#1a0dab;font-size:16px">${esc(P.seoTitle)}</div><div style="color:#006621;font-size:12px">https://72hours.ca/products/${esc(P.id==="gloves"?"black-nitrile-gloves-6mil":"2-person-72hrs-deluxe-backpack-emergency-survival-kit")}</div><div style="color:#545454;font-size:12px">${esc(P.seoDesc)}</div></div>
+    <div style="border:1px solid var(--border);border-radius:10px;padding:12px"><div style="color:#1a0dab;font-size:16px">${esc(P.seoTitle)}</div><div style="color:#006621;font-size:12px">https://72hours.ca/products/${esc(P.handle)}</div><div style="color:#545454;font-size:12px">${esc(P.seoDesc)}</div></div>
   `);
-
-  /* 9 media */
-  h+=grp("media",9,"Media","5 images · 0 missing alt",`<div class="media"><div>Main image</div><div>2</div><div>3</div><div>4</div><div>5</div><div class="add">+ Add</div></div><div class="hint">Alt text is required for every image.</div>`);
 
   $("#groups").innerHTML = h;
 }
 
 /* ---------- render: side ---------- */
 function renderSide(){
-  const c = checks(); const ok=c.filter(x=>x.ok).length;
+  const fixed=[P.bcParent,P.bcChild].filter(Boolean), cols=P.collections.filter(c=>!fixed.includes(c[0]));
+  const all=[...new Set([...Object.keys(TREE),...Object.values(TREE).flat(),"Best Sellers","Buy In Bulk","Safety and Security Gear"])].filter(x=>!fixed.includes(x)&&!cols.some(c=>c[0]===x));
   $("#side").innerHTML = `
   <div class="card"><div class="bd"><h3>Status</h3><select class="inp" data-bind="status">${["Active","Draft","Archived"].map(s=>`<option ${s===P.status?"selected":""}>${s}</option>`).join("")}</select></div></div>
-  <div class="card"><div class="bd"><h3>Data check</h3>
-    <div style="display:flex;justify-content:space-between"><span>${ok}/${c.length} checks passed</span><span class="badge ${ok===c.length?"green":"amber"}">${ok===c.length?"Ready":"Needs work"}</span></div>
-    <div class="progress"><i style="width:${Math.round(ok/c.length*100)}%"></i></div>
-    <ul class="check">${c.map(x=>`<li><span class="dot ${x.ok?"ok":(x.warn?"warn":"no")}">${x.ok?"✓":"!"}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>
+  <div class="card"><div class="bd"><h3>Collections <span class="badge">${fixed.length+cols.length}</span></h3>
+    <input class="inp" id="colAdd" list="colList" aria-label="Add to collection" placeholder="Search and add a collection"><datalist id="colList">${all.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+    <div style="margin-top:8px">${fixed.map(x=>`<div class="col-li"><span>${esc(x)}</span><span class="badge blue">Breadcrumb</span></div>`).join("")}${cols.map(c=>`<div class="col-li"><span>${esc(c[0])}</span>${c[1]?'<span class="badge">Automated</span>':`<button class="sp-ic" data-delcol="${esc(c[0])}" aria-label="Remove ${esc(c[0])}">&times;</button>`}</div>`).join("")}</div>
   </div></div>
   <div class="card"><div class="bd"><h3>Publishing</h3>
     <div class="kv"><span>Online Store</span><span class="badge green">Published</span></div>
@@ -599,41 +623,41 @@ function render(){ renderHeader(); renderGroups(); renderSide(); if($("#ov").cla
 
 /* ---------- preview ---------- */
 function currentVariant(){
-  return P.variants.find(v=>P.options.every((o,i)=>!pv.sel[o.name] || v.combo[i]===pv.sel[o.name])) || P.variants[0];
+  return P.variants.find(v=>opts().every((o,i)=>v.combo[i]===pv.sel[o.name])) || P.variants[0];
 }
 function renderPreview(){
-  P.options.forEach(o=>{ if(!o.values.includes(pv.sel[o.name])) pv.sel[o.name]=o.values[0]; });
-  let v = currentVariant();
-  const combinedPrice = P.combined ? (P.combined.items.find(x=>x[0]===pv.combined)||[0,v.price])[1] : null;
-  const scale = combinedPrice ? combinedPrice/v.price : 1;
-  const price = +(v.price*scale).toFixed(2), compare = v.compare? +(v.compare*scale).toFixed(2):0;
-  const tiers = v.tiers.map(t=>({min:t.min,price:+(t.price*scale).toFixed(2)}));
-  const base = (compare && compare>price)?compare:price;
+  opts().forEach(o=>{ if(!o.values.includes(pv.sel[o.name])) pv.sel[o.name]=o.values[0]; });
+  const v = currentVariant();
+  const it = P.combined ? P.combined.items.find(x=>x.v===pv.combined) : null;
+  const other = it && it.v!==P.combined.current;
+  const scale = other ? it.price/v.price : 1, r=n=>+((n||0)*scale).toFixed(2);
+  const tiers = other&&it.tiers ? it.tiers.map(x=>({min:x[0],price:x[1],regular:x[2]||0})) : v.tiers.map(t=>({min:t.min,price:r(t.price),regular:r(t.regular)}));
   let ti=0; tiers.forEach((t,i)=>{ if(pv.qty>=t.min) ti=i; });
-  const unit = tiers.length? tiers[ti].price : price;
+  const unit = tiers.length? tiers[ti].price : r(v.price);
+  const compare = tiers.length ? (tiers[ti].regular||(other&&it.tiers?0:r(v.compare))) : r(v.compare);
+  const hasReg = tiers.some(t=>t.regular);
   const showBulk = tiers.length>1 && !P.bulkHideQty;
   const src = k=>`<span class="src">${k}</span>`;
-  const title = P.combined ? P.title.replace(/^\d Person/,pv.combined.replace(" Person"," Person")) : P.title;
+  const title = other ? (it.title||P.title.replace(/^\d Person/,it.v)) : P.title;
   const lead = P.leadTime;
   let h = `<div class="sf-bc"><a href="#">Home</a> / <a href="#">${esc(P.bcParent||"?")}</a> / <a href="#">${esc(P.bcChild||"?")}</a> / ${esc(title)} ${src("breadcrumb_parent / breadcrumb_child")}</div>
   <div class="sf-grid"><div><div class="sf-img">${P.badge?`<span class="sf-badge">${esc(P.badge)}</span>`:""}Product image</div>
-    <div class="fl-tags" style="margin-top:14px"><span style="border:0;padding-left:0;color:#6b6b6b">Matches filters:</span>${Object.entries(P.filters).flatMap(([k,val])=>(Array.isArray(val)?val:[val]).filter(Boolean).map(x=>`<span>${esc(x)}</span>`)).join("")}${P.options.map(o=>`<span>${esc(o.name)}: ${esc(pv.sel[o.name])}</span>`).join("")}</div></div>
+    <div class="fl-tags" style="margin-top:14px"><span style="border:0;padding-left:0;color:#6b6b6b">Matches filters:</span>${Object.entries(P.filters).flatMap(([k,val])=>(Array.isArray(val)?val:[val]).filter(Boolean).map(x=>`<span>${esc(x)}</span>`)).join("")}${opts().map(o=>`<span>${esc(o.name)}: ${esc(pv.sel[o.name])}</span>`).join("")}</div></div>
   <div>
     <h2>${esc(title)}</h2>
     <p class="short">${esc(P.short)} ${src("custom.short_feature")}</p>
     <div class="price">${money(unit)}${compare>unit?`<s>${money(compare)}</s>`:""}</div>
     ${lead?`<div class="stock lead">● Ships in ${esc(lead)} business days ${src("custom.lead_time_days")}</div>`:(v.qty>0?`<div class="stock">● Currently In Stock ${src("available && !lead_time")}</div>`:`<div class="stock lead">● Out of stock</div>`)}`;
   if(P.combined){
-    h+=`<div class="opt"><div class="lab">${esc(P.combined.name)} ${src("combined listing")}</div><div class="pills">${P.combined.items.map(it=>`<span class="pill ${it[0]===pv.combined?"on":""}" data-comb="${esc(it[0])}">${esc(it[0])}</span>`).join("")}</div></div>`;
+    h+=`<div class="opt"><div class="lab">${esc(P.combined.name)} ${src("combined listing")}</div><div class="pills">${P.combined.items.map(x=>`<span class="pill ${x.v===pv.combined?"on":""}" data-comb="${esc(x.v)}">${esc(x.label||x.v)}</span>`).join("")}</div></div>`;
   }
-  P.options.forEach(o=>{
-    h+=`<div class="opt"><div class="lab">${esc(o.name)}: <span style="font-weight:400">${esc(pv.sel[o.name])}</span></div><div class="pills">${o.values.map(val=>`<span class="pill ${val===pv.sel[o.name]?"on":""}" data-pvopt="${esc(o.name)}" data-val="${esc(val)}">${o.name==="Color"&&COLORS[val]?`<span class="sw" style="background:${COLORS[val]}"></span>`:""}${esc(val)}</span>`).join("")}</div></div>`;
+  opts().forEach(o=>{
+    h+=`<div class="opt"><div class="lab">${esc(o.name)}: <span style="font-weight:400">${esc(label(o.name,pv.sel[o.name]))}</span></div><div class="pills">${o.values.map(val=>`<span class="pill ${val===pv.sel[o.name]?"on":""}" data-pvopt="${esc(o.name)}" data-val="${esc(val)}">${o.name==="Color"&&COLORS[val]?`<span class="sw" style="background:${COLORS[val]}"></span>`:""}${esc(label(o.name,val))}</span>`).join("")}</div></div>`;
   });
   if(showBulk){
-    h+=`<div class="bulk-h">Buy more, save more ${src("pricing.bulk_discount (per variant)")}</div><div class="bulk"><table><thead><tr><th>Quantity</th><th>You save</th><th>Price each</th></tr></thead><tbody>
-    ${tiers.map((t,i)=>{const p=savePct(base,t.price);const last=i===tiers.length-1;return `<tr class="${i===ti?"on":""}" data-tierpick="${t.min}"><td><span class="rd"></span>${tierRange(tiers,i)}${last?'<span class="best">Best price</span>':""}</td><td>${p?`<span class="save">Save ${p}%</span>`:"–"}</td><td><b class="${last?"bestp":""}">${money(t.price)}</b></td></tr>`;}).join("")}
+    h+=`<div class="bulk-h">Buy More, Save More ${src("pricing.bulk_discount")}</div><div class="bulk"><table><thead><tr><th>Quantity</th>${hasReg?"<th>Regular Price</th>":""}<th>Your Price</th></tr></thead><tbody>
+    ${tiers.map((t,i)=>`<tr class="${i===ti?"on":""}" data-tierpick="${t.min}"><td>${tierRange(tiers,i).replace("–"," - ").replace("+"," +")}</td>${hasReg?`<td>${t.regular?`<span class="reg">${money(t.regular)}</span>`:"–"}</td>`:""}<td class="${i===tiers.length-1?"bestp":""}">${money(t.price)}</td></tr>`).join("")}
     </tbody></table></div>`;
-    if(compare>price) h+=`<div style="font-size:12px;color:#6b6b6b;margin-top:-8px">% is based on the original price ${money(compare)}</div>`;
   }
   h+=`<div class="qty-row"><div class="qty"><button data-q="-1">−</button><input id="pvQty" value="${pv.qty}"><button data-q="1">+</button></div><button class="atc">Add to cart · ${money(unit*pv.qty)}</button></div>
     <div class="sf-sec"><h4>Key features ${src("custom.key_features")}</h4><ul>${P.features.filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
@@ -654,10 +678,15 @@ document.addEventListener("click",e=>{
   if(t.id==="collapseAll"){Object.keys(openState).forEach(k=>openState[k]=false);renderGroups();return;}
   if(t.id==="btnPreview"){renderPreview();$("#ov").classList.add("show");return;}
   if(t.id==="closePv"||t.id==="ov"){$("#ov").classList.remove("show");return;}
-  if(t.dataset.delopt!=null){P.options.splice(+t.dataset.delopt,1);P.variants=buildVariants();render();return;}
-  if(t.id==="addOpt"){const n=OPTION_NAMES.find(n=>!P.options.some(o=>o.name===n));P.options.push({name:n,values:["Default"]});P.variants=buildVariants();render();return;}
-  if(t.dataset.delval){const [oi,vi]=t.dataset.delval.split(":").map(Number);P.options[oi].values.splice(vi,1);if(!P.options[oi].values.length)P.options.splice(oi,1);P.variants=buildVariants();render();return;}
-  if(t.id==="addTier"){const v=P.variants[P._bulkVar||0];const last=v.tiers[v.tiers.length-1]||{min:0,price:v.price};v.tiers.push({min:last.min*2||2,price:+(last.price*0.92).toFixed(2)});render();return;}
+  if(t.dataset.delopt!=null){P.options.splice(+t.dataset.delopt,1);P._openOpt=null;P._vopen=null;P.variants=buildVariants();render();return;}
+  const oo=t.closest("[data-openopt]");if(oo){P._openOpt=+oo.dataset.openopt;P.options=opts();renderGroups();return;}
+  if(t.id==="optDone"){const a=$("[data-addval]");if(a&&a.value.trim())addValue(a);P.options=opts().filter(o=>o.name.trim());P._openOpt=null;P.variants=buildVariants();render();return;}
+  const vo=t.closest("[data-vopen]");if(vo){const i=+vo.dataset.vopen;P._vopen=P._vopen===i?null:i;renderGroups();return;}
+  const go=t.closest("[data-gopen]");if(go){const [g,k]=go.dataset.gopen.split(":").map(Number);const key=g+":"+opts()[g].values[k];P._gopen=P._gopen||{};P._gopen[key]=!P._gopen[key];renderGroups();return;}
+  if(t.dataset.delcol!=null){P.collections=P.collections.filter(c=>c[0]!==t.dataset.delcol);renderSide();return;}
+  if(t.id==="addOpt"||t.closest("#addOpt")){P.options=opts();P.options.push({name:"",values:[]});P._openOpt=P.options.length-1;renderGroups();$("#optName").focus();return;}
+  if(t.dataset.delval){const [oi,vi]=t.dataset.delval.split(":").map(Number);P.options[oi].values.splice(vi,1);if(!P.options[oi].values.length){P.options.splice(oi,1);P._openOpt=null;}P._vopen=null;P.variants=buildVariants();render();return;}
+  if(t.id==="addTier"){const v=P.variants[P._bulkVar||0];const last=v.tiers[v.tiers.length-1]||{min:0,price:v.price};v.tiers.push({min:last.min*2||2,price:+(last.price*0.92).toFixed(2),regular:last.regular?+(last.regular*0.98).toFixed(2):0});render();return;}
   if(t.dataset.deltier){P.variants[P._bulkVar||0].tiers.splice(+t.dataset.deltier,1);render();return;}
   if(t.id==="copyTiers"){const v=P.variants[P._bulkVar||0];const pk=packKey(v.combo);let n=0;P.variants.forEach(x=>{if(x!==v&&packKey(x.combo)===pk){x.tiers=JSON.parse(JSON.stringify(v.tiers));n++;}});render();toast("Copied to "+n+" variant(s)");return;}
   if(t.dataset.addlist){P[t.dataset.addlist].push("");render();return;}
@@ -678,13 +707,19 @@ document.addEventListener("change",e=>{
   if(t.id==="bcParent"){P.bcParent=t.value;P.bcChild="";render();return;}
   if(t.id==="bcChild"){P.bcChild=t.value;render();return;}
   if(t.id==="bulkVar"){P._bulkVar=+t.value;render();return;}
-  if(t.dataset.optname!=null){P.options[+t.dataset.optname].name=t.value;P.variants=buildVariants();render();return;}
+  if(t.dataset.optname!=null){const o=P.options[+t.dataset.optname],n=t.value.trim();if(P.options.some(x=>x!==o&&x.name===n)){toast("This option already exists");t.value=o.name;return;}if(P.labels[o.name]){P.labels[n]=P.labels[o.name];delete P.labels[o.name];}o.name=n;return;}
+  if(t.dataset.optval){const [oi,vi]=t.dataset.optval.split(":").map(Number);renameValue(oi,vi,t.value.trim());t.value=P.options[oi].values[vi];return;} /* no re-render: it would swallow a click on Done */
+  if(t.dataset.optlabel){const [oi,vi]=t.dataset.optlabel.split(":").map(Number);const o=P.options[oi];(P.labels[o.name]=P.labels[o.name]||{})[o.values[vi]]=t.value.trim();return;}
+  if(t.dataset.comblabel){P.combined.items[+t.dataset.comblabel].label=t.value.trim();return;}
+  if(t.id==="grpBy"){P._group=+t.value;P._vopen=null;renderGroups();return;}
+  if(t.dataset.gprice){const [g,k]=t.dataset.gprice.split(":").map(Number),n=parseFloat(t.value),val=opts()[g].values[k];if(n>=0)P.variants.forEach(v=>{if(v.combo[g]===val)v.price=n;});render();return;}
+  if(t.id==="colAdd"){const x=t.value.trim();if([...$("#colList").options].some(o=>o.value===x))P.collections.push([x,0]);renderSide();return;}
   if(t.dataset.bind){P[t.dataset.bind]=t.value;render();return;}
   if(t.dataset.bindBool){P[t.dataset.bindBool]=t.checked;render();return;}
   if(t.dataset.filter){P.filters[t.dataset.filter]=t.value;render();return;}
   if(t.dataset.fmulti){const k=t.dataset.fmulti;const a=new Set(P.filters[k]||[]);t.checked?a.add(t.value):a.delete(t.value);P.filters[k]=[...a];render();return;}
   if(t.dataset.v){const [i,f]=t.dataset.v.split(":");const v=P.variants[+i];if(f==="sku")v.sku=t.value.trim();else{const n=parseFloat(t.value);v[f]=isNaN(n)?0:n;}render();return;}
-  if(t.dataset.tier){const [i,f]=t.dataset.tier.split(":");const n=parseFloat(t.value);if(!isNaN(n))P.variants[P._bulkVar||0].tiers[+i][f]=f==="min"?Math.round(n):n;render();return;}
+  if(t.dataset.tier){const [i,f]=t.dataset.tier.split(":");const n=parseFloat(t.value),x=P.variants[P._bulkVar||0].tiers[+i];if(f==="regular")x.regular=n>0?n:0;else if(!isNaN(n))x[f]=f==="min"?Math.round(n):n;render();return;}
   if(t.dataset.list){const [k,i]=t.dataset.list.split(":");P[k][+i]=t.value;render();return;}
   if(t.dataset.spec){const [i,j]=t.dataset.spec.split(":").map(Number);P.specs[i][j]=t.value;render();return;}
   if(t.dataset.faq){const [i,j]=t.dataset.faq.split(":").map(Number);P.faq[i][j]=t.value;render();return;}
@@ -694,14 +729,16 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){$("#ov").classList.remove("show");return;}
   const t=e.target;
   if(e.key==="Enter" && t.dataset && t.dataset.addval!=null){
-    const val=t.value.trim(); if(!val) return;
-    const o=P.options[+t.dataset.addval];
-    if(o.values.includes(val)){toast("This value already exists");return;}
-    o.values.push(val);P.variants=buildVariants();render();
-    const nxt=document.querySelector(`[data-addval="${t.dataset.addval}"]`); if(nxt) nxt.focus();
-    const err=optionValueError(o.name,val); if(err) toast(err);
+    if(!t.value.trim()) return;
+    addValue(t); render(); const n=$("[data-addval]"); if(n) n.focus();
   }
+  if(e.key==="Enter" && t.dataset && t.dataset.openopt!=null) t.click();
 });
+function addValue(inp){
+  const o=P.options[+inp.dataset.addval], val=inp.value.trim();
+  if(o.values.includes(val)){toast("This value already exists");return;}
+  o.values.push(val); P.variants=buildVariants();
+}
 /* init */
 $("#productPick").innerHTML = DEMO.map(d=>`<option value="${d.id}">${esc(d.title.slice(0,38))}…</option>`).join("");
 load(DEMO[0].id);

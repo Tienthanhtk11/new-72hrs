@@ -43,6 +43,7 @@ D = [
  ('PRODUCT', 'custom.breadcrumb_child', 'Breadcrumb cấp 2 (con)', 'collection_reference', {}, ['all_active'], 'B', False, 'như custom.breadcrumb_parent'),
  # ---- product: pricing / flags / badges
  ('PRODUCT', 'pricing.bulk_discount', 'Bảng giá sỉ', 'json', {'schema': 'xem 02 §3.1'}, [], 'L, T', False, 'giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ'),
+ ('PRODUCT', 'custom.option_display_text', 'Chữ hiển thị của option trên site', 'json', {'schema': 'xem 02 §5'}, [], 'T', False, 'chữ nút trong metaobject choose_button, multiple_choice_button'),
  ('PRODUCT', 'custom.hide_bulk_qty', 'Ẩn cột số lượng bảng sỉ', 'boolean', {}, [], 'T', False, 'tag bulk_qty_hide'),
  ('PRODUCT', 'custom.additional_discount_text', 'Dòng khuyến mãi thêm', 'rich_text_field', {}, [], 'T', False, 'giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ'),
  ('PRODUCT', 'custom.hide_in_listing', 'Ẩn khỏi danh sách', 'boolean', {}, [], 'L', False, 'tag hideproduct'),
