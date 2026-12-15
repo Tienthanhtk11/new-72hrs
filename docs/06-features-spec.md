@@ -15,6 +15,7 @@
 | P5 | Không có logic đọc tag hay handle. Grep `tags contains` và `handle ==` trong `x-*` = 0. |
 | P6 | Tab chi tiết (`x-product-details`) chỉ hiện tab có dữ liệu. Mở/đóng được bằng bàn phím. |
 | P7 | Có đúng 1 khối Product JSON-LD (§10). |
+| P8 | Breadcrumb SP luôn là `Home / Cha / Con / Tên SP` ([03](03-catalog-and-navigation.md) §5). Ví dụ: Home / Nitrile Gloves / Black Nitrile Gloves / Tên SP. Không phụ thuộc đường khách đi vào. |
 
 ## 2. Bán kèm và gợi ý
 
@@ -37,16 +38,18 @@
 
 ## 4. Bảng giá sỉ
 
-**Nguồn:** `pricing.bulk_discount` (`qtyBreakpoint`, `priceAfterDiscount`, tuỳ chọn `variantId`), `custom.hide_bulk_qty`.
+**Nguồn:** `pricing.bulk_discount` (`qtyBreakpoint`, `priceAfterDiscount`, `variantId`), variant `price` và `compare_at_price`, `custom.hide_bulk_qty`. Cách tính ở [02](02-data-model.md) §3.1.
 
 | # | AC |
 |---|---|
-| B1 | Bảng có các cột: số lượng (ẩn được), giá/đơn vị, tiết kiệm %. Bậc ứng với số lượng đang chọn được đánh dấu. |
+| B1 | Tiêu đề "Buy more, save more". Các cột: Quantity (ẩn được), You save, Price each. Mỗi dòng có nút radio, bậc ứng với số lượng đang chọn được đánh dấu. |
 | B2 | Đổi số lượng thì bậc đánh dấu đổi theo. Bấm 1 bậc thì ô số lượng nhảy tới mức tối thiểu của bậc đó. |
-| B3 | Hiện "You save $X" đúng theo bậc. Tiền tệ lấy qua filter `money`, không ghép cứng ký tự `$`. |
+| B3 | "You save" hiện **%** so với giá gốc, làm tròn xuống. Giá gốc là compare-at nếu đang sale, nếu không là giá variant. Ví dụ $57.99 → $51.99 hiện 10%. Giá tiền lấy qua filter `money`, không ghép cứng ký tự `$`. |
 | B4 | Thẻ SP ở collection hiện "From $X" (giá bậc thấp nhất) khi có bảng sỉ. |
 | B5 | Giá thực tính ở giỏ/checkout khớp với bảng. **Phụ thuộc Q4**: phải biết app hay Function nào áp giá. Nếu là line property `_bulk_original_price` thì giữ nguyên tên property. |
 | B6 | Bảng sai quy tắc (bậc 1 khác giá variant, giá không giảm dần) thì vẫn hiện nhưng script audit báo lỗi ([02](02-data-model.md) §3.1). |
+| B7 | Đổi variant thì bảng đổi theo bậc của variant đó. Số lượng đếm riêng từng variant, ở PDP, giỏ và checkout đều vậy. |
+| B8 | Khoảng số lượng ("1–4", "5–9", "20+") và nhãn "Best price" ở bậc cuối tự sinh từ dữ liệu. |
 
 ## 5. Nhãn, tồn kho, lead time
 

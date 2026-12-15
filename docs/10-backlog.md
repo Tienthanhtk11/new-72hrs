@@ -28,7 +28,7 @@ Mã câu hỏi (Q…) xem [README](README.md) §4.
 |---|---|---|---|
 | E2.1 | `copy_fields.py`: key cũ → mới (M2) | M | E1.3 |
 | E2.2 | `tags_to_fields.py` (M3) | M | E1.3 |
-| E2.3 | Team chọn `primary_collection` cho 286 SP active (Sheet), rồi `set_primary_collection.py` (M4) | M (team) + S | E1.3 |
+| E2.3 | Team chọn cặp `breadcrumb_parent` / `breadcrumb_child` cho 309 SP active và duyệt 30 SP găng tay (`docs/breadcrumb-pairs.csv`), rồi `set_breadcrumb.py` (M4) | M (team) + S | E1.3 |
 | E2.4 | Team duyệt `collections-plan.csv` (183 dòng "category?", 36 collection rỗng), rồi `collections.py` (M5) | M (team) + S | E1.3 |
 | E2.5 | `classify.py` đề xuất Category + product type + field filter, team duyệt, `apply_classification.py` (M6) | L | E1.3, Q12 |
 | E2.6 | Team chọn base color cho 12 tên màu marketing (Q13) | S (team) | — |

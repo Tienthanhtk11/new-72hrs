@@ -14,8 +14,8 @@ Theme cũ vẫn đọc dữ liệu cũ nên vẫn chạy bình thường trong s
 |---|---|---|---|---|
 | M1 | Tạo metafield definitions + metaobject definitions từ `docs/config/metafield-definitions.json` | thêm definition | — | xoá definition mới (chưa có dữ liệu) |
 | M2 | Chép nội dung: `my_fields.*`, `Product.*`, `product.*`… → `custom.*` (bảng "Thay cho" ở [02](02-data-model.md) §3). Field cũ giữ nguyên. | ghi field mới | M1 | xoá giá trị field mới |
-| M3 | Tag logic → metafield: `bc-*` → `custom.primary_collection`; `bulk_qty_hide` → `custom.hide_bulk_qty`; `Ships in …` → `custom.lead_time_days`; `available-in-us` → `custom.available_in_us`; `hideproduct`, `gift_products_hide`, `Best_Seller`, `Approved_by*`, `blemishedberkey`, `adisc*`. Tag giữ nguyên. | ghi field mới | M1 | như M2 |
-| M4 | Điền `custom.primary_collection` theo `audit/breadcrumb-proposal.csv`. 286 SP active "CẦN CHỌN" do team chọn trong Sheet trước. | ghi | M1 + team duyệt | như M2 |
+| M3 | Tag logic → metafield: `bc-*` → `custom.breadcrumb_parent` + `custom.breadcrumb_child`; `bulk_qty_hide` → `custom.hide_bulk_qty`; `Ships in …` → `custom.lead_time_days`; `available-in-us` → `custom.available_in_us`; `hideproduct`, `gift_products_hide`, `Best_Seller`, `Approved_by*`, `blemishedberkey`, `adisc*`. Tag giữ nguyên. | ghi field mới | M1 | như M2 |
+| M4 | Điền `custom.breadcrumb_parent` và `custom.breadcrumb_child` theo `docs/breadcrumb-pairs.csv`. Trước đó team chọn cho 309 SP active "CẦN CHỌN" và duyệt 30 SP "DUYỆT" (găng tay). | ghi | M1 + team duyệt | như M2 |
 | M5 | Điền `custom.parent_collection`, `collection_type`, `filter_group` theo `docs/collections-plan.csv` (team duyệt 183 dòng "category?") | ghi | M1 | như M2 |
 | M6 | Gán Category + Product type chuẩn + metafield filter (people_capacity, supply_days, kit_line…). Script đề xuất từ title/mô tả, team duyệt trong Sheet. Làm SP active trước. | ghi | M1 | lưu giá trị cũ trong CSV để ghi lại |
 | M7 | Chuẩn hoá option theo `docs/option-value-mapping.csv`. **Thử trên bản sao SP trước** (§3). | ghi variant | M6, Q4 đã trả lời | CSV option cũ để ghi lại; không đổi variant ID nếu chỉ đổi tên |
@@ -36,7 +36,7 @@ Script nào cũng có `--dry-run` (mặc định), ghi CSV trước/sau và log 
 | `defs/create_definitions.py` | M1 | `docs/config/metafield-definitions.json` | `metafieldDefinitionCreate`, `metaobjectDefinitionCreate`, `standardMetafieldDefinitionEnable` |
 | `migrate/copy_fields.py` | M2 | bảng map key cũ → mới (sinh từ `audit/defs_spec.py` cột replaces + `audit/architecture.md`) | `productUpdate` / `metafieldsSet` (25 field mỗi call) |
 | `migrate/tags_to_fields.py` | M3 | quy tắc ở M3 | `metafieldsSet` |
-| `migrate/set_primary_collection.py` | M4 | `breadcrumb-proposal.csv` đã duyệt | `metafieldsSet` |
+| `migrate/set_breadcrumb.py` | M4 | `docs/breadcrumb-pairs.csv` đã duyệt | `metafieldsSet` |
 | `migrate/collections.py` | M5 | `collections-plan.csv` đã duyệt | `metafieldsSet` |
 | `migrate/classify.py` | M6: đề xuất (không ghi) | products.csv | — |
 | `migrate/apply_classification.py` | M6: ghi | CSV đã duyệt | `productUpdate` (category, productType), `metafieldsSet` |

@@ -14,7 +14,7 @@ Ngày: 2026-12-11. Nguồn: bản crawl 1840 SP / 2435 variant / 396 collection,
 | # | File | Nội dung | Ai cần đọc |
 |---|---|---|---|
 | 1 | [01-scope-and-principles.md](01-scope-and-principles.md) | Mục tiêu, ngoài phạm vi, nguyên tắc, giữ/bỏ, giả định | Tất cả |
-| 2 | [02-data-model.md](02-data-model.md) | Schema thống nhất: 37 product + 3 variant + 13 collection metafield, 5 metaobject, field bắt buộc theo dòng SP, chuẩn option, Combined Listings, quy trình tạo SP | Dev, người nhập liệu |
+| 2 | [02-data-model.md](02-data-model.md) | Schema thống nhất: 38 product + 3 variant + 12 collection metafield, 5 metaobject, field bắt buộc theo dòng SP, chuẩn option, Combined Listings, quy trình tạo SP | Dev, người nhập liệu |
 | 3 | [03-catalog-and-navigation.md](03-catalog-and-navigation.md) | Cây danh mục, menu, smart collection, breadcrumb (Liquid mẫu), URL/redirect | Dev, SEO |
 | 4 | [04-filter-and-search.md](04-filter-and-search.md) | Component filter dùng chung, 20 filter Search & Discovery, sort, predictive search, synonym | Dev, marketing |
 | 5 | [05-theme-architecture.md](05-theme-architecture.md) | Expanse sạch, quy ước file, 7 product + 4 collection template, block/section cần làm, bảng code cũ làm lại/bỏ, ngân sách hiệu năng | Dev |
@@ -32,7 +32,8 @@ File dữ liệu đi kèm:
 | [option-value-mapping.csv](option-value-mapping.csv) | Option cũ → mới cho 2435/2435 variant | `audit/option_mapping.py` |
 | [product-families.csv](product-families.csv) | 94 nhóm SP anh em (393 SP) | `audit/option_mapping.py` |
 | [collections-plan.csv](collections-plan.csv) | 396 collection: loại, cha, filter group đề xuất | `audit/collections_plan.py` |
-| `audit/breadcrumb-proposal.csv` | Collection chính đề xuất cho 1840 SP | `audit/arch_data.py` |
+| [breadcrumb-pairs.csv](breadcrumb-pairs.csv) | Cặp breadcrumb cha/con đề xuất cho 1840 SP | `audit/breadcrumb_pairs.py` (đọc `audit/breadcrumb-proposal.csv`) |
+| [mockup/admin-product-v2.html](mockup/admin-product-v2.html) | Mock trang SP trong Admin, bản 2 (bản 1: [admin-product-mock.html](mockup/admin-product-mock.html), còn dùng breadcrumb cũ) | — |
 | `audit/architecture.md` | Bảng giữ/đổi/xoá cho toàn bộ metafield cũ | `audit/arch_data.py` |
 | [product-structure.md](product-structure.md) | Bản đặc tả trước (2026-12-11). **Đã gộp vào 02/03/04/05/08**, giữ lại để tham chiếu. | — |
 
@@ -46,7 +47,9 @@ Sửa field: sửa `audit/defs_spec.py`, chạy lại nó và `audit/splice02.py
 | 2026-12-11 | Phạm vi audit: SP có nhãn "Currently In Stock" | Thẻ quyết định |
 | 2026-12-11 | SP anh em (kit 1/2/3/4 người…) dùng **Combined Listings** | Thẻ quyết định |
 | 2026-12-11 | Theme mới dựng trên Expanse sạch. Design làm sau. Dữ liệu vẫn ở Shopify. Custom field thống nhất cho mọi SP. Filter/search đồng nhất. | Yêu cầu của chủ store |
-| 2026-12-11 | Breadcrumb không dùng tag. Dùng `custom.primary_collection` + `custom.parent_collection`. | Yêu cầu của chủ store |
+| 2026-12-11 | Breadcrumb không dùng tag. (Cách lấy dữ liệu ban đầu, `primary_collection` + chuỗi cha, đã được thay ngày 2026-12-15.) | Yêu cầu của chủ store |
+| 2026-12-15 | Breadcrumb SP **cố định 2 cấp**: `Home / Cha / Con / Tên SP`, từ `custom.breadcrumb_parent` và `custom.breadcrumb_child`. Thay cho `custom.primary_collection` và chuỗi `custom.parent_collection`. | Chủ store, do assistant của project chuyển lại |
+| 2026-12-15 | Giá sỉ: bậc và số lượng tính theo **từng variant**, không cộng dồn. % tiết kiệm = floor((giá gốc − giá bậc) / giá gốc × 100), giá gốc là compare-at nếu đang sale. Khoảng số lượng và "Best price" tự sinh. | Chủ store, do assistant của project chuyển lại |
 | đề xuất, chờ duyệt | Mọi đề xuất khác trong bộ tài liệu này | — |
 
 ## 3. Giả định

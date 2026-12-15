@@ -92,7 +92,7 @@ Khác biệt giữa các collection (thẻ danh mục con, banner, FAQ, nội du
 | `x-short-feature` | Đoạn tóm tắt dưới title | — | `custom.short_feature_title`, `custom.short_feature` |
 | `x-badges` | Nhãn: badge, condition, chứng nhận, shelf life | hiện loại nào | `custom.badge`, `custom.condition`, `custom.certifications`, `custom.shelf_life_years`, `custom.production_date` |
 | `x-lead-time` | "In stock – ships in 1–2 days" / "Ships in N days" / hết hàng | ngưỡng tồn kho, text mặc định (theme setting) | `custom.lead_time_days`, variant inventory, theme setting thông báo giao hàng |
-| `x-bulk-pricing` | Bảng giá sỉ, đồng bộ với ô số lượng, "You save" | ẩn cột qty | `pricing.bulk_discount`, `custom.hide_bulk_qty`, variant price |
+| `x-bulk-pricing` | Bảng giá sỉ, đồng bộ với ô số lượng, cột "You save" theo %, nhãn "Best price" ở bậc cuối | ẩn cột qty | `pricing.bulk_discount`, `custom.hide_bulk_qty`, variant price |
 | `x-unit-price` | Đơn giá theo đơn vị | — | variant `custom.pack_quantity` hoặc unit price chuẩn của Shopify |
 | `x-key-features` | Danh sách key features | số dòng tối đa | `custom.key_features` |
 | `x-promo-text` | Dòng khuyến mãi | — | `custom.additional_discount_text` |
@@ -123,7 +123,7 @@ Khác biệt giữa các collection (thẻ danh mục con, banner, FAQ, nội du
 | `snippets/x-facets.liquid` | Filter + sort dùng chung ([04](04-filter-and-search.md) §2) | `collection.filters` / `search.filters` |
 | `snippets/x-product-grid.liquid` | Lưới SP | — |
 | `snippets/x-product-card.liquid` | Thẻ SP: ảnh, title, giá/khoảng giá sỉ, badge, rating, swatch (combined listing), lead time | `custom.badge`, `custom.lead_time_days`, `pricing.bulk_discount`, `custom.hide_in_listing`, Okendo |
-| `snippets/x-breadcrumbs.liquid` | Breadcrumb + JSON-LD ([03](03-catalog-and-navigation.md) §5) | `custom.primary_collection`, `custom.parent_collection` |
+| `snippets/x-breadcrumbs.liquid` | Breadcrumb + JSON-LD ([03](03-catalog-and-navigation.md) §5) | `custom.breadcrumb_parent`, `custom.breadcrumb_child` (SP); `custom.parent_collection` (trang collection) |
 | `snippets/x-json-ld.liquid` | Product, Offer, AggregateRating (Okendo), Organization, WebSite | product, Okendo |
 | `x-request-pricing-form` | Form báo giá B2B (gộp `request-pricing` + `new-request-pricing`) | `form 'contact'` |
 | `x-content-*` | Section nội dung chung cho landing: rich text, image-text, video-text, icon-text, logo list, testimonials, comparison table, FAQ. Ưu tiên section gốc của Expanse, chỉ làm mới khi thiếu. | setting |

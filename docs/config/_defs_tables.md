@@ -29,8 +29,9 @@
 | `custom.capacity` | Dung tích | single_line_text_field | choices: 1 oz, 2 oz, 4 oz, 8 oz, 12 oz, 1 Quart, 1/2 Gallon, 1 Gallon, 2 Gallon, 5 Gallon | packaging | F | ✓ | text title, peers.size |
 | `custom.bag_style` | Kiểu túi | single_line_text_field | choices: Open End, Ziplock, Stand-up, One Side Clear, Double Sided Clear | — | F | ✓ | product type "… Mylar Bag" |
 | `custom.certifications` | Chứng nhận | list.single_line_text_field | choices: CSA Z1220-17, WorkSafeBC, US Coast Guard, ASTM F1989, FDA, Health Canada | — | F, BG | ✓ | tag Approved_by* |
-| `custom.primary_collection` | Collection chính (breadcrumb) | collection_reference |  | all_active | B, canonical |  | tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection |
-| `pricing.bulk_discount` | Bảng giá sỉ | json | schema xem 02 §3.4 | — | L, T |  | giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ |
+| `custom.breadcrumb_parent` | Breadcrumb cấp 1 (cha) | collection_reference |  | all_active | B |  | tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection |
+| `custom.breadcrumb_child` | Breadcrumb cấp 2 (con) | collection_reference |  | all_active | B |  | như custom.breadcrumb_parent |
+| `pricing.bulk_discount` | Bảng giá sỉ | json | schema xem 02 §3.1 | — | L, T |  | giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ |
 | `custom.hide_bulk_qty` | Ẩn cột số lượng bảng sỉ | boolean |  | — | T |  | tag bulk_qty_hide |
 | `custom.additional_discount_text` | Dòng khuyến mãi thêm | rich_text_field |  | — | T |  | giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ |
 | `custom.hide_in_listing` | Ẩn khỏi danh sách | boolean |  | — | L |  | tag hideproduct |
@@ -53,9 +54,8 @@
 
 | namespace.key | Tên trong Admin | Type | Validation | Bắt buộc với | Dùng cho | Filter | Thay cho (key/tag cũ) |
 |---|---|---|---|---|---|---|---|
-| `custom.parent_collection` | Collection cha | collection_reference |  | — | B, menu con |  | Navigation.parent, cây menu new-menu |
+| `custom.parent_collection` | Collection cha | collection_reference |  | — | B (chỉ trang collection) |  | Navigation.parent, cây menu new-menu |
 | `custom.breadcrumb_label` | Tên ngắn trên breadcrumb | single_line_text_field | max 30 | — | B |  | — |
-| `custom.show_in_breadcrumb` | Hiện trên breadcrumb | boolean |  | — | B |  | — |
 | `custom.collection_type` | Loại collection | single_line_text_field | choices: category, promotion, brand, feed | — | B, sitemap, template |  | — |
 | `custom.filter_group` | Nhóm filter | single_line_text_field | choices: kits, food_water, first_aid, ppe, packaging, outdoor, supplies, none | — | F |  | filters.list, handle viết cứng trong collection-grid-filters.liquid |
 | `custom.show_subcollections` | Hiện collection con | boolean |  | — | T |  | displaysubcategories.yesorno, displaycategories.yesorno |

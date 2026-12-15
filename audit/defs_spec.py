@@ -39,9 +39,10 @@ D = [
  ('PRODUCT', 'custom.bag_style', 'Kiểu túi', 'single_line_text_field', {'choices': ['Open End', 'Ziplock', 'Stand-up', 'One Side Clear', 'Double Sided Clear']}, [], 'F', True, 'product type "… Mylar Bag"'),
  ('PRODUCT', 'custom.certifications', 'Chứng nhận', 'list.single_line_text_field', {'choices': ['CSA Z1220-17', 'WorkSafeBC', 'US Coast Guard', 'ASTM F1989', 'FDA', 'Health Canada']}, [], 'F, BG', True, 'tag Approved_by*'),
  # ---- product: navigation
- ('PRODUCT', 'custom.primary_collection', 'Collection chính (breadcrumb)', 'collection_reference', {}, ['all_active'], 'B, canonical', False, 'tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection'),
+ ('PRODUCT', 'custom.breadcrumb_parent', 'Breadcrumb cấp 1 (cha)', 'collection_reference', {}, ['all_active'], 'B', False, 'tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection'),
+ ('PRODUCT', 'custom.breadcrumb_child', 'Breadcrumb cấp 2 (con)', 'collection_reference', {}, ['all_active'], 'B', False, 'như custom.breadcrumb_parent'),
  # ---- product: pricing / flags / badges
- ('PRODUCT', 'pricing.bulk_discount', 'Bảng giá sỉ', 'json', {'schema': 'xem 02 §3.4'}, [], 'L, T', False, 'giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ'),
+ ('PRODUCT', 'pricing.bulk_discount', 'Bảng giá sỉ', 'json', {'schema': 'xem 02 §3.1'}, [], 'L, T', False, 'giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ'),
  ('PRODUCT', 'custom.hide_bulk_qty', 'Ẩn cột số lượng bảng sỉ', 'boolean', {}, [], 'T', False, 'tag bulk_qty_hide'),
  ('PRODUCT', 'custom.additional_discount_text', 'Dòng khuyến mãi thêm', 'rich_text_field', {}, [], 'T', False, 'giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ'),
  ('PRODUCT', 'custom.hide_in_listing', 'Ẩn khỏi danh sách', 'boolean', {}, [], 'L', False, 'tag hideproduct'),
@@ -56,9 +57,8 @@ D = [
  ('PRODUCTVARIANT', 'custom.filter_lifespan_gal', 'Tuổi thọ lõi lọc (gal)', 'number_integer', {'min': 1}, [], 'T', False, 'option Lifespan:'),
  ('PRODUCTVARIANT', 'custom.filtration_rate_gph', 'Tốc độ lọc (gal/h)', 'number_decimal', {'min': 0}, [], 'T', False, 'option Filtration Rate:'),
  # ---- collection
- ('COLLECTION', 'custom.parent_collection', 'Collection cha', 'collection_reference', {}, [], 'B, menu con', False, 'Navigation.parent, cây menu new-menu'),
+ ('COLLECTION', 'custom.parent_collection', 'Collection cha', 'collection_reference', {}, [], 'B (chỉ trang collection)', False, 'Navigation.parent, cây menu new-menu'),
  ('COLLECTION', 'custom.breadcrumb_label', 'Tên ngắn trên breadcrumb', 'single_line_text_field', {'max': 30}, [], 'B', False, '—'),
- ('COLLECTION', 'custom.show_in_breadcrumb', 'Hiện trên breadcrumb', 'boolean', {}, [], 'B', False, '—'),
  ('COLLECTION', 'custom.collection_type', 'Loại collection', 'single_line_text_field', {'choices': ['category', 'promotion', 'brand', 'feed']}, [], 'B, sitemap, template', False, '—'),
  ('COLLECTION', 'custom.filter_group', 'Nhóm filter', 'single_line_text_field', {'choices': ['kits', 'food_water', 'first_aid', 'ppe', 'packaging', 'outdoor', 'supplies', 'none']}, [], 'F', False, 'filters.list, handle viết cứng trong collection-grid-filters.liquid'),
  ('COLLECTION', 'custom.show_subcollections', 'Hiện collection con', 'boolean', {}, [], 'T', False, 'displaysubcategories.yesorno, displaycategories.yesorno'),

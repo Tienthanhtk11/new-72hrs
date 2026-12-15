@@ -1,4 +1,4 @@
-> **Lưu ý (2026-12-11, bản 2):** Nội dung file này đã được gộp và cập nhật vào bộ tài liệu mới: [02-data-model.md](02-data-model.md) (field, option, Combined Listings), [03](03-catalog-and-navigation.md) (breadcrumb), [04](04-filter-and-search.md) (filter), [05](05-theme-architecture.md) (template), [08](08-migration-plan.md) (chuyển đổi). Khi hai nơi khác nhau thì theo bộ mới. Ví dụ: `custom.product_group` và `custom.additional_discount` không còn dùng.
+> **Lưu ý (2026-12-11, bản 2):** Nội dung file này đã được gộp và cập nhật vào bộ tài liệu mới: [02-data-model.md](02-data-model.md) (field, option, Combined Listings), [03](03-catalog-and-navigation.md) (breadcrumb), [04](04-filter-and-search.md) (filter), [05](05-theme-architecture.md) (template), [08](08-migration-plan.md) (chuyển đổi). Khi hai nơi khác nhau thì theo bộ mới. Ví dụ: `custom.product_group`, `custom.additional_discount` và `custom.primary_collection` không còn dùng.
 
 # 72hours.ca — Cấu trúc sản phẩm mới
 

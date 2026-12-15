@@ -474,16 +474,30 @@
   {
    "owner": "PRODUCT",
    "namespace": "custom",
-   "key": "primary_collection",
-   "name": "Collection chính (breadcrumb)",
+   "key": "breadcrumb_parent",
+   "name": "Breadcrumb cấp 1 (cha)",
    "type": "collection_reference",
    "validations": {},
    "required_for": [
     "all_active"
    ],
-   "used_for": "B, canonical",
+   "used_for": "B",
    "filterable": false,
    "replaces": "tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection"
+  },
+  {
+   "owner": "PRODUCT",
+   "namespace": "custom",
+   "key": "breadcrumb_child",
+   "name": "Breadcrumb cấp 2 (con)",
+   "type": "collection_reference",
+   "validations": {},
+   "required_for": [
+    "all_active"
+   ],
+   "used_for": "B",
+   "filterable": false,
+   "replaces": "như custom.breadcrumb_parent"
   },
   {
    "owner": "PRODUCT",
@@ -492,7 +506,7 @@
    "name": "Bảng giá sỉ",
    "type": "json",
    "validations": {
-    "schema": "xem 02 §3.4"
+    "schema": "xem 02 §3.1"
    },
    "required_for": [],
    "used_for": "L, T",
@@ -675,7 +689,7 @@
    "type": "collection_reference",
    "validations": {},
    "required_for": [],
-   "used_for": "B, menu con",
+   "used_for": "B (chỉ trang collection)",
    "filterable": false,
    "replaces": "Navigation.parent, cây menu new-menu"
   },
@@ -688,18 +702,6 @@
    "validations": {
     "max": 30
    },
-   "required_for": [],
-   "used_for": "B",
-   "filterable": false,
-   "replaces": "—"
-  },
-  {
-   "owner": "COLLECTION",
-   "namespace": "custom",
-   "key": "show_in_breadcrumb",
-   "name": "Hiện trên breadcrumb",
-   "type": "boolean",
-   "validations": {},
    "required_for": [],
    "used_for": "B",
    "filterable": false,

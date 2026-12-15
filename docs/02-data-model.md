@@ -1,6 +1,6 @@
 # 02 — Mô hình dữ liệu
 
-**Kết luận:** Mọi sản phẩm dùng chung một schema, gồm 37 product metafield, 3 variant metafield và 5 metaobject. Bộ này đi kèm 13 collection metafield. **Product type** là "dòng SP": nó quyết định template và các field bắt buộc. **Category** (Shopify taxonomy) là bắt buộc và quyết định filter chuẩn. Option variant theo 10 tên chuẩn, đã map 2435/2435 variant. SP anh em gom bằng **Combined Listings**.
+**Kết luận:** Mọi sản phẩm dùng chung một schema, gồm 38 product metafield, 3 variant metafield và 5 metaobject. Bộ này đi kèm 12 collection metafield. **Product type** là "dòng SP": nó quyết định template và các field bắt buộc. **Category** (Shopify taxonomy) là bắt buộc và quyết định filter chuẩn. Option variant theo 10 tên chuẩn, đã map 2435/2435 variant. SP anh em gom bằng **Combined Listings**.
 
 Nguồn máy đọc được: [`config/metafield-definitions.json`](config/metafield-definitions.json), sinh từ `audit/defs_spec.py`. Script tạo definition ([08](08-migration-plan.md)) đọc file này. Bảng ở §3 sinh từ cùng nguồn. Khi sửa field, sửa `defs_spec.py` rồi chạy lại.
 
@@ -120,8 +120,9 @@ Cột **Dùng cho**: F = filter, B = breadcrumb, T = template, BG = badge/nhãn,
 | `custom.capacity` | Dung tích | single_line_text_field | choices: 1 oz, 2 oz, 4 oz, 8 oz, 12 oz, 1 Quart, 1/2 Gallon, 1 Gallon, 2 Gallon, 5 Gallon | packaging | F | ✓ | text title, peers.size |
 | `custom.bag_style` | Kiểu túi | single_line_text_field | choices: Open End, Ziplock, Stand-up, One Side Clear, Double Sided Clear | — | F | ✓ | product type "… Mylar Bag" |
 | `custom.certifications` | Chứng nhận | list.single_line_text_field | choices: CSA Z1220-17, WorkSafeBC, US Coast Guard, ASTM F1989, FDA, Health Canada | — | F, BG | ✓ | tag Approved_by* |
-| `custom.primary_collection` | Collection chính (breadcrumb) | collection_reference |  | all_active | B, canonical |  | tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection |
-| `pricing.bulk_discount` | Bảng giá sỉ | json | schema xem 02 §3.4 | — | L, T |  | giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ |
+| `custom.breadcrumb_parent` | Breadcrumb cấp 1 (cha) | collection_reference |  | all_active | B |  | tag bc-*, custom.default_breadcrumb_collection, custom.custom_breadcrumb_collection |
+| `custom.breadcrumb_child` | Breadcrumb cấp 2 (con) | collection_reference |  | all_active | B |  | như custom.breadcrumb_parent |
+| `pricing.bulk_discount` | Bảng giá sỉ | json | schema xem 02 §3.1 | — | L, T |  | giữ key; tag bulkdisc, gridisc, buy_more, bmsm bỏ |
 | `custom.hide_bulk_qty` | Ẩn cột số lượng bảng sỉ | boolean |  | — | T |  | tag bulk_qty_hide |
 | `custom.additional_discount_text` | Dòng khuyến mãi thêm | rich_text_field |  | — | T |  | giữ key; tag adisc* (chỉ là class CSS trên thẻ SP) bỏ |
 | `custom.hide_in_listing` | Ẩn khỏi danh sách | boolean |  | — | L |  | tag hideproduct |
@@ -144,9 +145,8 @@ Cột **Dùng cho**: F = filter, B = breadcrumb, T = template, BG = badge/nhãn,
 
 | namespace.key | Tên trong Admin | Type | Validation | Bắt buộc với | Dùng cho | Filter | Thay cho (key/tag cũ) |
 |---|---|---|---|---|---|---|---|
-| `custom.parent_collection` | Collection cha | collection_reference |  | — | B, menu con |  | Navigation.parent, cây menu new-menu |
+| `custom.parent_collection` | Collection cha | collection_reference |  | — | B (chỉ trang collection) |  | Navigation.parent, cây menu new-menu |
 | `custom.breadcrumb_label` | Tên ngắn trên breadcrumb | single_line_text_field | max 30 | — | B |  | — |
-| `custom.show_in_breadcrumb` | Hiện trên breadcrumb | boolean |  | — | B |  | — |
 | `custom.collection_type` | Loại collection | single_line_text_field | choices: category, promotion, brand, feed | — | B, sitemap, template |  | — |
 | `custom.filter_group` | Nhóm filter | single_line_text_field | choices: kits, food_water, first_aid, ppe, packaging, outdoor, supplies, none | — | F |  | filters.list, handle viết cứng trong collection-grid-filters.liquid |
 | `custom.show_subcollections` | Hiện collection con | boolean |  | — | T |  | displaysubcategories.yesorno, displaycategories.yesorno |
@@ -172,6 +172,7 @@ Ghi chú:
 - `custom.csa_type`, `custom.province`, `custom.workplace_size` chỉ bắt buộc với SP `fa_kit` theo luật tỉnh/CSA. Script kiểm tra đọc Category để biết SP nào thuộc diện này.
 - `custom.bag_style` bắt buộc với túi mylar (Category "Food Storage Bags"), không bắt buộc với xô và nắp.
 - Ngưỡng free ship và thông báo giao hàng chung là **theme setting** (theo market), không phải metafield. Theme cũ viết cứng "$99.99" ở 3 file.
+- Không còn `custom.primary_collection` và `custom.show_in_breadcrumb` (có trong bản trước 2026-12-15): breadcrumb SP dùng `custom.breadcrumb_parent` + `custom.breadcrumb_child`.
 - Không còn `custom.product_group`: SP anh em dùng Combined Listings (§6).
 - Không còn `custom.related_products` / `custom.buy_it_with`: "mua kèm" dùng **complementary products** của Search & Discovery (metafield chuẩn `shopify--discovery--product_recommendation.complementary_products`, theme gọi Recommendations API với `intent=complementary`).
 
@@ -195,10 +196,27 @@ Schema `pricing.bulk_discount`: giữ tên khoá cũ để không phá app/check
 }
 ```
 
+Cách tính (chốt 2026-12-15):
+
+| Mục | Quy tắc |
+|---|---|
+| Phạm vi bậc | Bậc theo **từng variant**. Bậc có `variantId` chỉ áp cho variant đó. Variant không có bậc riêng thì dùng các bậc không có `variantId`. |
+| Đếm số lượng | Đếm **riêng từng variant**, không cộng dồn giữa các variant. Ví dụ 5 hộp size M + 5 hộp size L là 2 lần mức "5", không phải mức "10". |
+| Giá gốc (base) | `compare_at_price` nếu lớn hơn giá variant (đang sale), ngược lại là giá variant |
+| % tiết kiệm | `floor((base − priceAfterDiscount) / base × 100)`. Kết quả 0 thì hiện "–". |
+| Khoảng số lượng | Tự suy ra: từ `qtyBreakpoint` tới bậc kế tiếp trừ 1. Bậc cuối là `N+`. Không nhập tay. |
+| "Best price" | Tự gắn vào bậc cuối khi có từ 2 bậc trở lên. Không nhập tay. |
+
+Tính bằng số nguyên cent để không sai do làm tròn. Trong Liquid: `base | minus: tier | times: 100 | divided_by: base`, vì phép chia số nguyên của Liquid tự làm tròn xuống.
+
+Ví dụ giá variant $57.99, không sale: bậc $51.99 → 10%, $43.99 → 24%, $35.99 → 37%.
+
 Quy tắc kiểm tra (Shopify không tự kiểm được, chạy trong script kiểm tra ở §7):
 - Bậc đầu có `qtyBreakpoint = 1` và giá bằng giá variant. Audit có 21 lỗi chỗ này.
 - Các bậc sau có giá giảm dần.
-- SP nhiều variant mà giá sỉ khác nhau theo variant: thêm `variantId` vào từng bậc.
+- Các quy tắc trên kiểm riêng cho từng variant.
+- SP có variant khác giá nhau: mỗi variant phải có bậc riêng (`variantId`). Bậc dùng chung chỉ hợp lệ khi các variant dùng nó có cùng giá.
+- `variantId` phải là variant còn tồn tại của SP.
 
 
 ### 3.2 Category metafield dùng làm filter
@@ -225,7 +243,8 @@ Script kiểm tra ([08](08-migration-plan.md) §5) đọc bảng này. SP active
 | `custom.servings` |  |  | ✓ |  |  |  |  |  |  |  |  |  |
 | `custom.thickness_mil` |  |  |  |  |  |  |  |  | ✓ | ✓ |  |  |
 | `custom.capacity` |  |  |  |  |  |  |  |  |  | ✓ |  |  |
-| `custom.primary_collection` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
+| `custom.breadcrumb_parent` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
+| `custom.breadcrumb_child` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 | Category (Shopify) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | SKU mọi variant | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 | ≥ 1 ảnh có alt | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
@@ -342,13 +361,13 @@ Còn cần người chọn tay: base color cho 12 tên màu marketing (Adventure
 4. Tạo **option** theo §5.1. Option Color chọn từ danh sách màu chuẩn (linked). Không ghi giá vào option. SP 1 variant thì không tạo option.
 5. Điền **SKU**, giá, tồn kho cho từng variant. Gán ảnh cho variant màu.
 6. Điền metafield bắt buộc theo dòng SP (§4): kit thì people_capacity, supply_days, kit_line; food thì servings, shelf_life_years…
-7. Chọn **Collection chính (breadcrumb)**.
+7. Chọn **Breadcrumb cấp 1 (cha)** và **Breadcrumb cấp 2 (con)**.
 8. Nếu có SP anh em: thêm vào combined listing của SP cha (§6).
-9. Nếu bán sỉ: điền `pricing.bulk_discount`, bậc 1 bằng giá variant.
+9. Nếu bán sỉ: điền `pricing.bulk_discount` cho từng variant, bậc 1 bằng giá variant.
 10. Kiểm tra SEO title/description khớp số liệu, ảnh có alt.
 
 **Checklist tự động** (chạy lại script audit mỗi tuần hoặc trước khi publish). SP bị đánh lỗi khi:
-- Thiếu Category, Product type, primary_collection, SKU, ảnh hoặc alt.
+- Thiếu Category, Product type, breadcrumb_parent, breadcrumb_child, SKU, ảnh hoặc alt.
 - Option name ngoài danh sách §5.1, hoặc option value chứa `$`.
 - Số người/số ngày/pack trong title khác metafield hoặc SEO.
 - Bậc 1 giá sỉ khác giá variant, hoặc giá sỉ không giảm dần.

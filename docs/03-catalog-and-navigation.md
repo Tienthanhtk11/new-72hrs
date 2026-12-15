@@ -2,14 +2,14 @@
 
 **Kết luận:**
 - Cây danh mục giữ theo menu `new-menu`: 7 nhóm cấp 1 và Sale.
-- Quan hệ cha–con lưu ở `custom.parent_collection` của collection. Menu chỉ để hiển thị, logic không đọc menu.
-- Breadcrumb đọc `custom.primary_collection` của SP rồi đi ngược lên collection cha.
+- Menu chỉ để hiển thị, logic không đọc menu. `custom.parent_collection` của collection chỉ dùng cho breadcrumb của trang collection.
+- Breadcrumb SP **cố định 2 cấp**: `Home / Cha / Con / Tên SP`. Hai cấp chọn trực tiếp trên SP bằng `custom.breadcrumb_parent` và `custom.breadcrumb_child` (chốt 2026-12-15).
 - Collection loại `category` dùng điều kiện smart theo Category/metafield, không theo tag.
 - Giữ nguyên handle collection và product hiện có. Handle nào đổi thì phải có redirect 301.
 
 File đi kèm:
 - [`collections-plan.csv`](collections-plan.csv): 396 collection, mỗi dòng có loại, cha và filter group đề xuất. Sinh bằng `audit/collections_plan.py`.
-- `audit/breadcrumb-proposal.csv`: collection chính đề xuất cho 1840 SP.
+- [`breadcrumb-pairs.csv`](breadcrumb-pairs.csv): cặp cha/con đề xuất cho 1840 SP. Sinh bằng `audit/breadcrumb_pairs.py` từ `audit/breadcrumb-proposal.csv`.
 
 ## 1. Hiện trạng
 
@@ -59,7 +59,7 @@ Vấn đề cần chủ store chọn (Q7 trong [README](README.md)):
 | `customer-service` | Footer / trang help | Admin |
 
 Quy tắc:
-- Menu chỉ để hiển thị. Theme không suy ra cha–con từ menu. Cha–con đọc từ `custom.parent_collection`.
+- Menu chỉ để hiển thị. Theme không suy ra breadcrumb từ menu.
 - Mega menu: hình và SP nổi bật lấy từ setting của block trong section header, không viết cứng handle. Code cũ có `disable_first_aid_featured_link` truyền cứng (`sections/header.liquid:171`), badge "BEST PRICE" theo tên link `buy-in-bulk`, cột riêng cho `nitrile-gloves`/`vinyl-gloves`. Ảnh tile được tìm bằng cách lặp qua toàn bộ `collections`, rất chậm.
 - Thẻ/pill danh mục con trên trang collection: đọc `custom.subcollections` (list collection) của collection, không đọc menu theo tên, không viết cứng handle.
 - 47 menu còn lại: rà xem cái nào còn được section nào dùng. Menu không ai dùng thì xoá sau khi theme mới lên.
@@ -84,7 +84,7 @@ Collection loại `category` dùng điều kiện theo dữ liệu, không theo 
 - `Metafield custom.kit_line = Deluxe`, `custom.csa_type = Type 2 Basic`, `custom.province contains BC`… cho nhóm con.
 - Không dùng `Tag equals …` và `Product type equals …`.
 
-Collection `promotion` (sale, black-friday…) và `feed` (klaviyo, google…) có thể là manual. Hai loại này không được chọn làm `primary_collection`.
+Collection `promotion` (sale, black-friday…) và `feed` (klaviyo, google…) có thể là manual. Hai loại này không được chọn làm breadcrumb cha hoặc con.
 
 ---
 
@@ -94,16 +94,25 @@ Collection loại `category` hiện chủ yếu là thủ công (249/396 MANUAL)
 
 ## 5. Breadcrumb
 
-### 5.1 Thứ tự xác định
+### 5.1 Quy tắc
 
-**Trang sản phẩm:**
-1. `product.metafields.custom.primary_collection`.
-2. Nếu trống: collection trong URL (`/collections/x/products/y`), với điều kiện collection đó là loại `category`.
-3. Nếu vẫn trống: `Home > Tên SP`. Script kiểm tra báo SP này thiếu primary_collection.
+**Trang sản phẩm: cố định 2 cấp** (chốt 2026-12-15).
 
-**Từ collection đã chọn, đi ngược lên cha:** lần theo `custom.parent_collection` tối đa 5 cấp. Bỏ qua collection có `show_in_breadcrumb = false`. Nhãn hiển thị = `breadcrumb_label`, nếu trống thì dùng `title`.
+`Home / breadcrumb_parent / breadcrumb_child / Tên SP`
 
-**Trang collection:** chuỗi cha của chính collection đó.
+Ví dụ: Home / Nitrile Gloves / Black Nitrile Gloves / Industrial Grade Nitrile Gloves…
+
+| Mục | Quy tắc |
+|---|---|
+| Nguồn | 2 product metafield `collection_reference`: `custom.breadcrumb_parent`, `custom.breadcrumb_child` |
+| Bắt buộc | Cả hai, với mọi SP active (trừ dòng `service`) |
+| Kiểm tra | Cha khác con. Cả hai là collection đang publish, không phải loại `promotion` hay `feed`. Shopify không tự kiểm được, script audit báo lỗi. |
+| Nhãn | `custom.breadcrumb_label` của collection, trống thì dùng `title`. Ví dụ `nitrile-gloves` đang có title "Nitrile Gloves Canada", cần đặt nhãn "Nitrile Gloves". |
+| Thiếu dữ liệu | Bỏ qua cấp bị thiếu, không đoán từ URL hay từ danh sách collection. Script audit báo SP này. |
+
+SP không cần nằm trong collection cha/con thì breadcrumb mới hiện. Nhưng nên thêm SP vào collection con, để khách bấm vào thì thấy SP đó.
+
+**Trang collection** (đề xuất, chưa chốt): `Home / custom.parent_collection / Tên collection`, 1 cấp cha. Collection không có cha thì chỉ `Home / Tên collection`.
 
 **Không bao giờ dùng tag.** Không còn bảng map `bc-*` (11 cặp) và vòng lặp "collection cuối cùng của SP" trong `snippets/breadcrumbs.liquid`.
 
@@ -112,40 +121,24 @@ Collection loại `category` hiện chủ yếu là thủ công (249/396 MANUAL)
 ```liquid
 {%- liquid
   if template.name == 'product'
-    assign leaf = product.metafields.custom.primary_collection.value
-    if leaf == blank and collection and collection.metafields.custom.collection_type == 'category'
-      assign leaf = collection
-    endif
+    assign c1 = product.metafields.custom.breadcrumb_parent.value
+    assign c2 = product.metafields.custom.breadcrumb_child.value
+    assign current = product.title
+    assign current_url = product.url
   elsif template.name == 'collection'
-    assign leaf = collection
+    assign c1 = collection.metafields.custom.parent_collection.value
+    assign c2 = nil
+    assign current = collection.metafields.custom.breadcrumb_label | default: collection.title
+    assign current_url = collection.url
   endif
-
-  # đi ngược lên cha, tối đa 5 cấp; ghép handle từ gốc xuống
-  assign trail = ''
-  assign node = leaf
-  for i in (1..5)
-    if node == blank
-      break
-    endif
-    if node.metafields.custom.show_in_breadcrumb != false
-      assign trail = node.handle | append: ',' | append: trail
-    endif
-    assign node = node.metafields.custom.parent_collection.value
-  endfor
-  assign handles = trail | split: ','
+  assign pos = 1
 -%}
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="{{ routes.root_url }}">Home</a>
-  {%- for h in handles -%}
-    {%- assign c = collections[h] -%}
-    {%- if template.name == 'collection' and forloop.last -%}
-      <span aria-current="page">{{ c.metafields.custom.breadcrumb_label | default: c.title }}</span>
-    {%- else -%}
-      <a href="{{ c.url }}">{{ c.metafields.custom.breadcrumb_label | default: c.title }}</a>
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if template.name == 'product' -%}<span aria-current="page">{{ product.title }}</span>{%- endif -%}
+  {%- if c1 != blank %} / <a href="{{ c1.url }}">{{ c1.metafields.custom.breadcrumb_label | default: c1.title | escape }}</a>{% endif -%}
+  {%- if c2 != blank %} / <a href="{{ c2.url }}">{{ c2.metafields.custom.breadcrumb_label | default: c2.title | escape }}</a>{% endif %}
+  / <span aria-current="page">{{ current | escape }}</span>
 </nav>
 
 <script type="application/ld+json">
@@ -154,16 +147,14 @@ Collection loại `category` hiện chủ yếu là thủ công (249/396 MANUAL)
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} }
-    {%- for h in handles -%}
-      {%- assign c = collections[h] -%},
-      { "@type": "ListItem", "position": {{ forloop.index | plus: 1 }},
-        "name": {{ c.metafields.custom.breadcrumb_label | default: c.title | json }},
-        "item": {{ shop.url | append: c.url | json }} }
-    {%- endfor -%}
-    {%- if template.name == 'product' -%},
-      { "@type": "ListItem", "position": {{ handles.size | plus: 2 }},
-        "name": {{ product.title | json }}, "item": {{ shop.url | append: product.url | json }} }
+    {%- if c1 != blank -%}{%- assign pos = pos | plus: 1 -%},
+    { "@type": "ListItem", "position": {{ pos }}, "name": {{ c1.metafields.custom.breadcrumb_label | default: c1.title | json }}, "item": {{ shop.url | append: c1.url | json }} }
     {%- endif -%}
+    {%- if c2 != blank -%}{%- assign pos = pos | plus: 1 -%},
+    { "@type": "ListItem", "position": {{ pos }}, "name": {{ c2.metafields.custom.breadcrumb_label | default: c2.title | json }}, "item": {{ shop.url | append: c2.url | json }} }
+    {%- endif -%}
+    {%- assign pos = pos | plus: 1 -%},
+    { "@type": "ListItem", "position": {{ pos }}, "name": {{ current | json }}, "item": {{ shop.url | append: current_url | json }} }
   ]
 }
 </script>
@@ -171,22 +162,22 @@ Collection loại `category` hiện chủ yếu là thủ công (249/396 MANUAL)
 
 ### 5.3 Team cấu hình trong Admin
 
-- **Sản phẩm:** mở SP → Metafields → "Collection chính (breadcrumb)" → chọn collection từ danh sách. Không cần gõ tay, không cần tag.
-- **Collection:** mở collection → Metafields → "Collection cha", "Tên ngắn trên breadcrumb", "Hiện trên breadcrumb".
-- **Đổi cấu trúc danh mục:** chỉ cần đổi "Collection cha" của collection đó. Mọi SP bên dưới tự cập nhật.
-- **Sửa hàng loạt:** dùng bulk editor của Admin (cột metafield) hoặc import CSV qua script.
+- **Sản phẩm:** mở SP → Metafields → chọn "Breadcrumb cấp 1 (cha)" và "Breadcrumb cấp 2 (con)" từ danh sách collection. Không gõ tay, không cần tag.
+- **Collection:** "Tên ngắn trên breadcrumb" nếu title quá dài, "Collection cha" cho breadcrumb của trang collection.
+- **Đổi cấu trúc danh mục:** phải cập nhật lại cặp cha/con trên từng SP liên quan. SP không tự đổi theo collection như thiết kế trước. Dùng bulk editor của Admin hoặc import CSV qua script.
 
-### 5.4 Hiện trạng và dữ liệu đề xuất sẵn (`audit/breadcrumb-proposal.csv`)
+### 5.4 Dữ liệu đề xuất sẵn ([`breadcrumb-pairs.csv`](breadcrumb-pairs.csv))
 
-| Cách chọn primary_collection | ACTIVE | DRAFT | ARCHIVED | UNLISTED |
+Cách ghép: lấy 2 cấp cuối của chuỗi đề xuất cũ làm cha/con. Riêng găng tay dùng luật theo title: nitrile có màu → `nitrile-gloves` / `{màu}-nitrile-gloves`; nitrile không rõ màu → `gloves` / `nitrile-gloves`; vinyl → `gloves` / `vinyl-gloves`.
+
+| Cột "cách chọn" | ACTIVE | DRAFT | ARCHIVED | UNLISTED |
 |---|---|---|---|---|
-| Theo tag `bc-*` hiện tại | 73 | 5 | 0 | 0 |
-| Tự động (1 collection trong menu, hoặc collection sâu nhất) | 340 | 504 | 240 | 0 |
-| **Cần chọn tay** (nhiều collection cùng cấp hoặc không có trong menu) | **286** | 279 | 109 | 4 |
+| Theo tag `bc-*` hiện tại | 68 | 5 | 0 | 0 |
+| auto (từ chuỗi đề xuất cũ) | 292 | 448 | 226 | 0 |
+| DUYỆT (luật găng tay) | 30 | 25 | 25 | 0 |
+| **CẦN CHỌN** (nhiều collection cùng cấp, hoặc thiếu cha/con) | **309** | 310 | 98 | 4 |
 
-`custom.parent_collection` cho 132 collection lấy trực tiếp từ cây `new-menu` (3 cấp).
-
----
+Dòng `auto` cũng nên được xem lướt trước khi ghi lên store. Bản crawl không có menu `new-menu-gloves` (menu header đang chạy), nên luật găng tay dựa trên ảnh menu ngày 2026-12-15 và các collection có thật.
 
 ---
 
