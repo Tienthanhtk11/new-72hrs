@@ -35,6 +35,31 @@ Với SP có nhiều variant, giá, tồn kho và shipping sửa theo từng var
 
 Khả thi với app do Shopify host: trang nhiều màn hình, đọc và ghi dữ liệu SP qua GraphQL, chọn SP/variant/collection bằng picker gốc, có Table, Select, Text field, Checkbox, Grid, Image, Drop zone, Modal. Trong trang này app tự quyết thứ tự các phần, nên đặt được ảnh ngay sau title. Không có webhook và tác vụ chạy nền.
 
+### Giới hạn 64 KB có đủ không
+
+Giới hạn tính **sau khi nén** (Brotli mức 11), cho từng extension, và `shopify app deploy` từ chối nếu vượt. Ảnh và file tĩnh tính riêng: tối đa 1 MB mỗi file, 50 MB tổng.
+
+Đo ngày 2026-12-16 trên phần JavaScript của mock v5: 70.281 byte chưa nén, **19.021 byte sau nén, bằng 29% giới hạn**. Số này đã gồm dữ liệu demo và phần xem trước site. Chưa gồm thư viện Preact, code gọi API và xử lý lỗi của app thật, nên phải đo lại ở bản thử.
+
+Nếu gần chạm giới hạn: chuyển phần ít dùng sang khối hoặc popup (extension riêng, có giới hạn riêng), hoặc mở form gốc của Shopify. Cách cuối là chuyển sang App Home dạng iframe, không giới hạn nhưng phải tự host và viết lại giao diện. Một app chỉ có 1 trang App Home.
+
+### Tận dụng phần có sẵn của Shopify
+
+| Phần | Dùng của Shopify | App phải tự làm |
+|---|---|---|
+| Type, Vendor, Tags, Status | Field gốc | Ô nhập |
+| Category và thuộc tính (color, size, material, age group…) | Category metafield chuẩn, tuỳ theo category | Ô chọn |
+| Color | Option nối với category metafield color: đổi tên màu 1 nơi thì mọi SP đổi theo, theme hiện được swatch | Không |
+| Chọn SP, variant, collection | Resource picker | Không |
+| Tải lên và chọn ảnh | Cửa sổ chọn file của Shopify (`pick:shopify/File`) | Lưu ảnh đã chọn vào SP |
+| Description có định dạng | Mở form SP gốc (intent `edit:shopify/Product`). Component của app không có trình soạn thảo rich text. | Nút mở form |
+| Tạo, sửa collection, metaobject, metafield definition | Admin intents | Nút mở form |
+| Breadcrumb, giá sỉ, Tag - Message, filter tự thêm, banner | Lưu bằng metafield, metaobject | Giao diện nhập |
+
+**Banner dài cho SP:** metaobject `product_banner` (ảnh desktop, ảnh mobile, tiêu đề, link, ngày bắt đầu, ngày kết thúc), SP trỏ tới bằng `custom.product_banner`. Một banner dùng chung được cho nhiều SP. Theme cần 1 section mới, trống thì ẩn.
+
+**Cần kiểm tra:** tài liệu Shopify mâu thuẫn về việc dùng thuộc tính của category làm filter trong Search & Discovery. Trang Product category ghi không hỗ trợ, trang hướng dẫn category metafield lại có ví dụ filter Color. Phải thử trong app.
+
 ## 3. Giao diện Admin mới
 
 Từ 2026-09-15 Shopify triển khai dần giao diện Admin mới: ô tìm kiếm, thông báo và chọn store chuyển sang menu bên trái, menu thu gọn được; màu, chữ, khoảng cách và icon thay đổi. UI extension tự nhận giao diện mới, không phải sửa code.
@@ -55,6 +80,10 @@ Mock v4 đã theo khung này. Màu và khoảng cách chính xác chưa so đư�
 - [Admin UI extensions](https://shopify.dev/docs/api/admin-extensions/latest)
 - [App Home](https://shopify.dev/docs/apps/build/app-home)
 - [App Home UI extension](https://shopify.dev/docs/api/app-home-ui-extension/latest)
+- [Cách tính dung lượng extension](https://shopify.dev/docs/apps/build/app-extensions/optimize-bundle-size)
+- [Intents trong App Home](https://shopify.dev/docs/api/app-home-ui-extension/latest/target-apis/utility-apis/intents-api)
+- [Product category](https://help.shopify.com/en/manual/products/details/product-category)
+- [Dùng category metafield](https://help.shopify.com/en/manual/custom-data/metafields/category-metafields/using-category-metafields)
 - [IP allowlist](https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist)
 - [Giao diện Admin mới](https://shopify.dev/changelog/posts/prepare-your-app-for-the-shopify-admins-new-look)
 - [Ghim metafield](https://help.shopify.com/en/manual/custom-data/metafields/pinning-metafield-definitions)
