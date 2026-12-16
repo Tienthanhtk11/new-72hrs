@@ -25,9 +25,15 @@ Khối và popup đọc, ghi dữ liệu thẳng qua GraphQL Admin API, không c
 | Khối cao hơn 300px tự thu gọn, có nút "Show more" | Khối giá sỉ bị thu gọn. Popup ở More actions là đường vòng. |
 | Nhân viên phải tự thêm và ghim khối | Làm 1 lần khi triển khai. Tài liệu minh hoạ khối nằm cuối trang. |
 | App Home dạng UI extension: gói code tối đa 64 KB | Đủ cho các trang quản lý đơn giản. Nếu vượt thì dùng App Home dạng iframe, phải có server. |
-| Custom app cần IP allowlist từ 2027-01-01 | Cần kiểm tra cách áp dụng khi làm app. |
+| Custom app cài ngoài tổ chức của mình cần IP allowlist | App chỉ có extension, không có server: chọn chặn mọi địa chỉ là đạt yêu cầu. Request từ extension không bị chặn. |
+| Trang App Home: không thấy tài liệu nêu component Tabs, Save bar, hay kéo thả để sắp xếp | Dùng điều hướng nhiều trang, nút Save trong trang, nút lên/xuống. |
+| Mỗi bản API được hỗ trợ tối thiểu 12 tháng | Cập nhật app ít nhất mỗi năm 1 lần. |
 
 Với SP có nhiều variant, giá, tồn kho và shipping sửa theo từng variant.
+
+### Trang sửa SP riêng trong app
+
+Khả thi với app do Shopify host: trang nhiều màn hình, đọc và ghi dữ liệu SP qua GraphQL, chọn SP/variant/collection bằng picker gốc, có Table, Select, Text field, Checkbox, Grid, Image, Drop zone, Modal. Trong trang này app tự quyết thứ tự các phần, nên đặt được ảnh ngay sau title. Không có webhook và tác vụ chạy nền.
 
 ## 3. Giao diện Admin mới
 
@@ -48,6 +54,8 @@ Mock v4 đã theo khung này. Màu và khoảng cách chính xác chưa so đư�
 - [Admin block và giới hạn 300px](https://shopify.dev/docs/api/admin-extensions/2026-07/web-components/settings-and-templates/admin-block)
 - [Admin UI extensions](https://shopify.dev/docs/api/admin-extensions/latest)
 - [App Home](https://shopify.dev/docs/apps/build/app-home)
+- [App Home UI extension](https://shopify.dev/docs/api/app-home-ui-extension/latest)
+- [IP allowlist](https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist)
 - [Giao diện Admin mới](https://shopify.dev/changelog/posts/prepare-your-app-for-the-shopify-admins-new-look)
 - [Ghim metafield](https://help.shopify.com/en/manual/custom-data/metafields/pinning-metafield-definitions)
 - [Variant](https://help.shopify.com/en/manual/products/variants/add-variants)
