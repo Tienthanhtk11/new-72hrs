@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72hrs Product Editor (mock v5) · 72hours.ca</title>
+<style>
+:root{
+  --bg:#f1f1f1;--card:#fff;--text:#303030;--muted:#616161;--subtle:#8a8a8a;--border:#e3e3e3;--border2:#d4d4d4;
+  --primary:#303030;--blue:#005bd3;--green:#047b5d;--green-bg:#cdfee1;--red:#c70a24;--red-bg:#fee9e8;--amber:#8a6116;--amber-bg:#fff1e3;
+  --shadow:0 1px 0 0 rgba(26,26,26,.07),0 1px 0 0 rgba(204,204,204,.5) inset,0 -1px 0 0 rgba(0,0,0,.17) inset,-1px 0 0 0 rgba(0,0,0,.13) inset,1px 0 0 0 rgba(0,0,0,.13) inset;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;height:56px;background:#1a1a1a;display:flex;align-items:center;gap:12px;padding:0 16px;color:#e3e3e3}
+.brand{display:flex;align-items:center;gap:8px;font-weight:650;color:#fff;min-width:220px}
+.brand .av{width:28px;height:28px;border-radius:8px;background:#36fba1;color:#1a1a1a;display:grid;place-items:center;font-weight:700;font-size:12px}
+.search{flex:1;max-width:560px;margin:0 auto;height:34px;border-radius:10px;background:#303030;border:1px solid #4a4a4a;display:flex;align-items:center;padding:0 12px;color:#b5b5b5}
+.demo-pill{background:#ffd79d;color:#4f2f00;border-radius:999px;padding:2px 10px;font-weight:600;font-size:12px}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-btn{background:#303030;border:1px solid #4a4a4a;border-radius:8px;color:#e3e3e3;padding:5px 10px;cursor:pointer}
+/* layout */
+.shell{display:flex}
+.nav{width:240px;flex:none;padding:12px 8px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:#ebebeb}
+.nav a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;color:#303030;font-weight:550}
+.nav a.active{background:#fafafa;box-shadow:var(--shadow)}
+.nav .sub{padding-left:38px;font-weight:450;color:#616161}
+.nav .ico{width:16px;height:16px;border-radius:4px;background:#cfcfcf;flex:none}
+main{flex:1;min-width:0;padding:20px 24px 80px}
+.page{max-width:1000px;margin:0 auto}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ph .back{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;cursor:pointer;background:transparent;border:0;font-size:18px}
+.ph h1{font-size:20px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:550;background:#e3e3e3;color:#303030}
+.badge.green{background:var(--green-bg);color:#014b40}.badge.red{background:var(--red-bg);color:#8e0b21}.badge.amber{background:var(--amber-bg);color:#5e4200}.badge.blue{background:#eaf4ff;color:#00527c}
+.btn{white-space:nowrap;border:0;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;background:#fff;box-shadow:var(--shadow)}
+.btn:hover{background:#f7f7f7}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 -1px 0 1px rgba(0,0,0,.8) inset,0 0 0 1px #303030 inset,0 .5px 0 1.5px rgba(255,255,255,.25) inset}
+.btn.primary:hover{background:#1a1a1a}
+.btn.plain{background:transparent;box-shadow:none;color:var(--blue);padding:4px 6px}
+.btn.sm{padding:3px 8px;font-size:12px}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card .bd{padding:16px}
+.card h3{margin:0 0 10px;font-size:13px;font-weight:650}
+/* collapsible groups */
+.grp-h{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;user-select:none}
+.grp-h:hover{background:#fafafa}
+.grp-h .chev{width:20px;height:20px;display:grid;place-items:center;transition:transform .15s;color:#616161}
+.grp.open .grp-h .chev{transform:rotate(90deg)}
+.grp-h .ttl{font-weight:650;font-size:14px}
+.grp-h .sum{color:var(--muted);font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-h .num{width:22px;height:22px;border-radius:6px;background:#f1f1f1;display:grid;place-items:center;font-weight:650;font-size:12px;color:#616161;flex:none}
+.grp-b{display:none;border-top:1px solid var(--border);padding:16px}
+.grp.open .grp-b{display:block}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.toolbar .sp{flex:1}
+/* fields */
+.f{margin-bottom:14px}
+.f:last-child{margin-bottom:0}
+.f label,.lbl{flex-wrap:wrap;display:flex;align-items:center;gap:6px;font-weight:550;margin-bottom:4px}
+.req{color:var(--red)}
+.meta{font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#616161;background:#f1f1f1;border-radius:4px;padding:1px 5px;font-weight:400}
+.hint{color:var(--subtle);font-size:12px;margin-top:4px}
+.vn{color:#6b5a00;background:#fffbe6;border-radius:6px;padding:6px 8px;font-size:12px;margin-top:6px}
+body.compact .meta,body.compact .vn{display:none}
+.inp,select.inp,textarea.inp{width:100%;border:1px solid #8a8a8a;border-radius:8px;padding:6px 10px;background:#fdfdfd;min-height:32px}
+.inp:focus{outline:2px solid #005bd3;outline-offset:1px;border-color:transparent}
+.inp.err{border-color:var(--red);background:#fff8f8}
+.err-t{color:var(--red);font-size:12px;margin-top:4px}
+textarea.inp{min-height:88px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.rte-bar{display:flex;gap:2px;border:1px solid #8a8a8a;border-bottom:0;border-radius:8px 8px 0 0;padding:4px;background:#f7f7f7}
+.rte-bar span{padding:2px 8px;border-radius:6px;color:#616161;font-weight:600}
+.rte{border-radius:0 0 8px 8px!important}
+.subhead{font-weight:650;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.subhead:first-child{margin-top:0}
+.divider{height:1px;background:var(--border);margin:16px -16px}
+/* tables */
+table.t{width:100%;border-collapse:collapse}
+.t th{font-weight:550;color:#616161;text-align:left;padding:8px;border-bottom:1px solid var(--border);font-size:12px;white-space:nowrap}
+.t td{white-space:nowrap;padding:6px 8px;border-bottom:1px solid #ebebeb;vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.t .inp{min-height:28px;padding:3px 8px}
+.t td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{border:1px solid var(--border);border-radius:10px;overflow:auto}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f1f1f1;border-radius:8px;padding:3px 8px;font-weight:500}
+.chip.bad{background:var(--red-bg);color:#8e0b21}
+.chip button{border:0;background:transparent;cursor:pointer;color:#8a8a8a;padding:0;font-size:14px;line-height:1}
+.sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:inline-block}
+.opt-row{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}
+.opt-row .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.opt-row select{max-width:220px}
+.add-val{border:1px dashed #b5b5b5;border-radius:8px;padding:3px 8px;min-width:150px;background:#fff}
+/* shopify-style option editor + variant table */
+.sp-box{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sp-opt{border-bottom:1px solid var(--border)}
+.sp-opt-c{display:flex;gap:12px;padding:12px;cursor:pointer;align-items:flex-start}
+.sp-opt-c:hover{background:#f7f7f7}
+.sp-opt-c b{display:block;font-weight:600;margin-bottom:6px}
+.sp-grip{color:#8a8a8a;flex:none;line-height:20px;cursor:grab}
+.sp-opt-e{padding:12px 12px 12px 36px}
+.sp-val{display:grid;grid-template-columns:14px 14px minmax(0,1fr) minmax(0,1fr) 28px;gap:8px;align-items:center;margin-bottom:8px}
+.sp-val.h{color:#616161;font-size:12px;margin-bottom:4px}
+.sp-ic{border:0;background:transparent;cursor:pointer;color:#616161;border-radius:6px;height:28px}
+.sp-ic:hover{background:#ebebeb}
+.sp-foot{display:flex;justify-content:space-between;margin-top:12px}
+.btn.danger{color:#8e0b21}.btn.dark{background:#303030;color:#fff}.btn.dark:hover{background:#1a1a1a}
+.sp-add{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#fff;padding:12px;cursor:pointer;font-weight:550;text-align:left}
+.sp-add:hover{background:#f7f7f7}
+.sp-bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}
+.sp-bar select{width:auto}
+.sp-th{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:linear-gradient(135deg,#ececec,#dcdcdc);flex:none}
+.sp-vn{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.sp-vn small{display:block;font-weight:400;color:#616161}
+.sp-kid td:first-child{padding-left:40px}
+.sp-det td{background:#f7f7f7;white-space:normal}
+.sp-tot{text-align:center;color:#616161;padding:10px;font-size:12px;border-top:1px solid var(--border)}
+.col-li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f1f1}
+.col-li:last-child{border-bottom:0}
+.col-li span:first-child{flex:1;min-width:0}
+/* list editor */
+.li-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.li-row .handle{color:#b5b5b5;cursor:grab}
+.li-row .x{border:0;background:transparent;cursor:pointer;color:#8a8a8a;font-size:16px}
+/* breadcrumb */
+.bc-prev{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f7f7f7;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px}
+.bc-prev .sep{color:#b5b5b5}
+.bc-prev .cur{font-weight:600}
+/* side */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.kv span:first-child{color:var(--muted)}
+/* toggle */
+.tg{display:flex;align-items:center;gap:8px;cursor:pointer}
+.tg input{display:none}
+.tg i{width:32px;height:18px;border-radius:99px;background:#b5b5b5;position:relative;flex:none;transition:.15s}
+.tg i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+.tg input:checked+i{background:#303030}
+.tg input:checked+i::after{left:16px}
+/* media */
+.media{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.media div{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#ececec,#dcdcdc);display:grid;place-items:center;color:#8a8a8a;font-size:11px;border:1px solid var(--border)}
+.media div:first-child{grid-column:span 2;grid-row:span 2}
+.media .add{border:1px dashed #b5b5b5;background:#fff}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:32px 16px}
+.ov.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:min(1080px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.modal-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:#f7f7f7}
+.modal-h .ttl{font-weight:650;flex:1}
+.x-btn{border:0;background:transparent;font-size:20px;cursor:pointer;color:#616161;width:30px;height:30px;border-radius:8px}
+.x-btn:hover{background:#ebebeb}
+/* storefront preview */
+.sf{font-family:Helvetica,Arial,sans-serif;color:#1c1c1c;padding:20px 28px 32px}
+.sf-bc{font-size:13px;color:#6b6b6b;margin-bottom:16px}
+.sf-bc a{color:#6b6b6b;text-decoration:underline}
+.sf-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:32px}
+.sf-img{aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,#f3f3f3,#e2e2e2);display:grid;place-items:center;color:#9a9a9a;position:relative}
+.sf-badge{position:absolute;top:12px;left:12px;background:#d73630;color:#fff;font-weight:700;font-size:12px;padding:3px 8px;border-radius:4px}
+.sf h2{font-size:24px;margin:0 0 6px;line-height:1.2}
+.sf .short{color:#444;margin:0 0 12px}
+.sf .price{font-size:22px;font-weight:700;margin:6px 0 2px}
+.sf .price s{color:#8a8a8a;font-weight:400;font-size:16px;margin-left:8px}
+.sf .stock{display:inline-flex;align-items:center;gap:6px;color:#1a7f37;font-weight:600;font-size:13px;margin:6px 0 14px}
+.sf .stock.lead{color:#9a6700}
+.sf .opt{margin:12px 0}
+.sf .opt .lab{font-weight:700;font-size:13px;margin-bottom:6px}
+.sf .pills{display:flex;flex-wrap:wrap;gap:8px}
+.sf .pill{border:1px solid #c9c9c9;border-radius:6px;padding:7px 12px;cursor:pointer;background:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.sf .pill.on{border-color:#1c1c1c;box-shadow:0 0 0 1px #1c1c1c inset}
+.sf .pill.na{color:#aaa;text-decoration:line-through}
+.bulk{border:1px solid #e3e3e3;margin:12px 0 16px}
+.bulk-h{font-weight:700;font-size:17px;margin:20px 0 10px;color:#d73630}
+.bulk table{width:100%;border-collapse:collapse;font-size:14px}
+.bulk th{font-weight:500;font-size:15px;text-align:left;padding:13px 14px;border-bottom:1px solid #e3e3e3}
+.bulk td{padding:11px 14px;border-bottom:1px solid #e9e9e9;cursor:pointer}
+.bulk tr:last-child td{border-bottom:0}
+.bulk tr.on td{background:#ededed;font-weight:600}
+.bulk .reg{text-decoration:line-through}
+.bestp{color:#d73630}
+.qty-row{display:flex;gap:10px;align-items:center;margin:12px 0}
+.qty{display:flex;border:1px solid #c9c9c9;border-radius:6px;overflow:hidden}
+.qty button{border:0;background:#fff;width:34px;cursor:pointer;font-size:16px}
+.qty input{width:50px;border:0;text-align:center;font-weight:600}
+.atc{flex:1;background:#d73630;color:#fff;border:0;border-radius:6px;padding:12px;font-weight:700;cursor:pointer;font-size:14px}
+.sf-sec{border-top:1px solid #eee;padding:14px 0}
+.sf-sec h4{margin:0 0 8px;font-size:15px}
+.sf-sec ul{margin:0;padding-left:18px}
+.sf-spec{width:100%;border-collapse:collapse;font-size:13px}
+.sf-spec td{border-bottom:1px solid #eee;padding:6px 0}
+.sf-spec td:first-child{color:#6b6b6b;width:45%}
+.src{display:none;font:10px/1.2 ui-monospace,Menlo,monospace;color:#005bd3;background:#eaf4ff;border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:middle;font-weight:400}
+.show-src .src{display:inline-block}
+.fl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.fl-tags span{border:1px solid #ddd;border-radius:99px;padding:2px 10px;font-size:12px;color:#444}
+.seg{display:flex;background:#e3e3e3;border-radius:8px;padding:2px;margin-right:auto}
+.seg button{border:0;background:transparent;border-radius:6px;padding:4px 12px;cursor:pointer;font-weight:600}
+.seg button.on{background:#fff;box-shadow:var(--shadow)}
+.sf-list{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+.sf-fg{border-bottom:1px solid #e3e3e3;padding:12px 0}
+.sf-fg b{display:block;margin-bottom:6px}
+.sf-fg label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer;font-size:13px}
+.sf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sf-card .sf-img{margin-bottom:8px}
+.sf-card .t1{font-weight:600;font-size:13px;line-height:1.35;margin-bottom:4px}
+.sf-card.cur{outline:2px solid #005bd3;outline-offset:6px;border-radius:4px}
+.sf-tags{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.sf-tags span{background:#d73630;color:#fff;font-weight:700;font-size:11px;padding:3px 7px;border-radius:4px}
+@media (max-width:760px){.sf-list{grid-template-columns:1fr}.sf-cards{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:8px 14px;border-radius:10px;z-index:60;display:none}
+@media (max-width:1100px){.nav{display:none}.grid{grid-template-columns:1fr}}
+@media (max-width:760px){.sf-grid{grid-template-columns:1fr}.row2,.row3{grid-template-columns:1fr}}
+/* v4: native page + app blocks */
+.pill3{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill3.n{background:#e3e3e3;color:#4a4a4a}.pill3.m{background:#e0f0ff;color:#00527c}.pill3.a{background:#eadcff;color:#4b1d95}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ch h3{margin:0;flex:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:16px;font-size:12px;color:#4a4a4a}
+.legend span.i{display:inline-flex;gap:6px;align-items:center}
+.legend .full{flex-basis:100%}
+.ab{border-left:3px solid #8051ff}
+.ab .by{font-size:11px;color:#616161;display:flex;align-items:center;gap:5px}
+.ab .by::before{content:"";width:12px;height:12px;border-radius:3px;background:#8051ff}
+.ab-body{overflow:hidden;max-height:600px;position:relative}
+.ab-body.clip{max-height:300px}
+.ab-body.clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.ab-more{display:none;width:100%;border:0;border-top:1px solid var(--border);background:#fff;padding:9px;cursor:pointer;font-weight:600}
+.ab-more.on{display:block}
+.ab-more:hover{background:#f7f7f7}
+.mf{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-bottom:1px solid #f1f1f1;align-items:start}
+.mf:last-child{border-bottom:0}
+.mf>.l{font-weight:550;padding-top:6px}.mf>.l .meta{display:inline-block;margin-top:2px;overflow-wrap:anywhere}
+.mf-t{border:1px solid #8a8a8a;border-radius:8px;background:#fdfdfd;width:100%;text-align:left;padding:6px 10px;min-height:32px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-b{display:none;padding-top:8px}.mf-x.open .mf-b{display:block}
+.save{display:none;flex:1;max-width:560px;margin:0 auto;height:38px;border-radius:10px;background:#303030;border:1px solid #616161;align-items:center;gap:8px;padding:0 6px 0 12px;color:#fff;font-weight:600}
+.save span{flex:1}.save .btn{color:#303030}.dirty .save{display:flex}
+.sfbar{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fafafa;font-size:12px}
+.sfbar .g{padding:5px 0;border-bottom:1px solid #ebebeb}.sfbar .g:last-child{border-bottom:0}.sfbar .off{opacity:.5}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.vg{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.vlist button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:8px 16px;cursor:pointer}
+.vlist button.on{background:#ebebeb;font-weight:600}
+.tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer}
+.tabs button.on{background:#fff;box-shadow:var(--shadow)}
+.nav .app{color:#303030}
+.num-in{width:90px!important}
+.topbar{background:transparent;color:var(--text);height:auto;min-height:38px;padding:0;margin-bottom:10px;max-width:1000px;margin-left:auto;margin-right:auto}
+.topbar .tb-right span:not(.demo-pill){color:var(--text)!important}.topbar .tb-right{margin-left:auto}
+.nav{top:0;height:100vh}.nav .store{display:flex;align-items:center;gap:8px;padding:4px 10px 10px}.nav .store b{flex:1}
+.nav .av{width:26px;height:26px;border-radius:8px;background:#36fba1;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.nav .search{background:#fff;border-color:#d4d4d4;color:#616161;margin:0 2px 10px;max-width:none;flex:none}
+.nav.fold{width:60px}.nav.fold .store b,.nav.fold .search,.nav.fold .sub,.nav.fold .hint{display:none}.nav.fold .store{flex-direction:column;padding:4px 0 10px}.nav.fold a{font-size:0;justify-content:center;gap:0;padding:8px 0}
+.more{position:relative}.more-m{display:none;position:absolute;right:0;top:34px;z-index:20;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.25);padding:6px;width:230px}
+.more.open .more-m{display:block}.more-m button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer}
+.more-m button:hover{background:#f1f1f1}.more-m .by{width:12px;height:12px;border-radius:3px;background:#8051ff}
+#act .modal{width:min(680px,100%)}#act .card{box-shadow:none;border:0;border-radius:0}#act .ab-more{display:none}#act .ab-body{max-height:none}#act .ab-body::after{display:none}
+.act-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+@media (max-width:760px){.ph{flex-wrap:wrap}.ph h1{flex-basis:70%}.ph #productPick{flex:1;min-width:0}main{padding:12px}.topbar{flex-wrap:wrap}.save{flex-basis:100%}.mf,.two,.vg{grid-template-columns:minmax(0,1fr)}.nav-m{display:flex!important}}
+/* v5: one app page */
+.pill3.n{background:#e3e3e3;color:#4a4a4a}.pill3.a,.pill3.m{background:#eadcff;color:#4b1d95}
+.cbtn{border:0;background:transparent;cursor:pointer;font-size:13px;width:22px;height:22px;border-radius:6px;color:#4a4a4a;transition:transform .15s;flex:none}
+.cbtn:hover{background:#f1f1f1}.card.cl .cbtn{transform:rotate(-90deg)}.card.cl .cb{display:none}.card.cl .ch{margin-bottom:0}
+.ch h3{cursor:default}.card[data-card] .ch h3{cursor:pointer}
+.sec-t{font-size:12px;font-weight:650;color:#616161;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px;display:flex;gap:8px;align-items:center}
+.sec-t:first-child{margin-top:0}
+.catf{display:flex;flex-wrap:wrap;gap:6px}.catf .chip{background:#f1f1f1}
+.bn-prev{border-radius:10px;min-height:86px;display:flex;flex-direction:column;justify-content:center;padding:14px 18px;color:#fff;margin-bottom:10px;position:relative;overflow:hidden}
+.bn-prev b{font-size:17px}.bn-prev small{opacity:.9}
+.bn-prev .dev{position:absolute;top:8px;right:10px;font-size:10px;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:99px}
+.bn-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.sf-banner{grid-column:1/-1;border-radius:6px;min-height:120px;display:flex;flex-direction:column;justify-content:center;padding:20px 28px;color:#fff;margin:18px 0 6px}
+.sf-banner b{font-size:22px}
+.plist td{vertical-align:middle}.plist .sf-img{width:44px;height:44px;aspect-ratio:auto;font-size:9px;border-radius:8px}
+.media div.sel{outline:2px solid #005bd3}
+.ex-link{display:block;font-size:12px;margin-top:4px;color:#005bd3;overflow-wrap:anywhere}
+.tools-bar{display:flex;gap:6px;margin:-6px 0 12px;flex-wrap:wrap}
+@media (max-width:760px){.bn-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav">
+    <div class="store"><span class="av">72</span><b>72hours.ca</b><button class="sp-ic" id="navFold" aria-label="Collapse navigation" title="Collapse">⇤</button></div>
+    <div class="search">Search</div>
+    <a href="#"><span class="ico"></span>Home</a>
+    <a href="#"><span class="ico"></span>Orders</a>
+    <a href="#"><span class="ico"></span>Products</a>
+    <a href="#" class="sub">Collections</a>
+    <a href="#" class="sub">Inventory</a>
+    <a href="#"><span class="ico"></span>Customers</a>
+    <a href="#"><span class="ico"></span>Content</a>
+    <a href="#" class="sub">Metaobjects</a>
+    <a href="#"><span class="ico"></span>Analytics</a>
+    <a href="#"><span class="ico"></span>Marketing</a>
+    <a href="#"><span class="ico"></span>Discounts</a>
+    <div class="hint" style="padding:14px 10px 2px">Apps</div>
+    <a href="#" data-go="home" data-tabgo="products" class="app"><span class="ico" style="background:#8051ff"></span>72hrs Tools</a>
+    <a href="#" class="sub" data-go="home" data-tabgo="products">Products</a>
+    <a href="#" class="sub" data-go="home" data-tabgo="labels">Libraries</a>
+    <a href="#" class="sub" data-go="home" data-tabgo="bulk">Bulk edit</a>
+  </nav>
+  <main>
+<div class="topbar">
+  <div class="save" role="status"><span>Unsaved changes</span><button class="btn sm" id="discard">Discard</button><button class="btn sm" id="save">Save</button></div>
+  <div class="tb-right">
+    <span class="demo-pill">Demo data</span>
+    <label class="tg" title="Show metafield keys and notes"><input type="checkbox" id="tgMeta" checked><i></i><span style="color:#e3e3e3">Keys / notes</span></label>
+  </div>
+</div>
+    <div class="page">
+      <div class="ph">
+        <button class="back" title="Back">&#8592;</button>
+        <h1 id="phTitle"></h1>
+        <span class="badge" id="phStatus"></span>
+        <select class="inp" id="productPick" style="width:auto;min-height:30px"></select>
+        <button class="btn" id="btnNative" title="Admin intent: opens Shopify's own product editor">Open in Shopify admin</button>
+        <button class="btn primary" id="btnPreview">Preview product</button>
+      </div>
+
+      <div class="legend" id="legend">
+        <span class="i"><b>72hrs Product Editor</b> · one page inside Shopify admin (App Home, hosted by Shopify)</span>
+        <span class="i"><span class="pill3 n">Shopify data</span> Standard product fields, saved through the Admin API</span>
+        <span class="i"><span class="pill3 a">72hrs field</span> Our metafields and metaobjects</span>
+        <span class="full">Every form uses Shopify's own Polaris components (text field, select, checkbox, drop zone, resource picker), so it looks and works like the rest of the admin. We choose the order of the cards. Click a card title to fold it.</span>
+        <span class="full tools-bar" style="margin:0"><button class="btn sm" id="foldAll">Collapse all</button><button class="btn sm" id="openAll">Expand all</button></span>
+      </div>
+      <div class="grid" id="viewProduct"><div id="groups" class="col"></div><div class="col" id="side"></div></div>
+      <div id="viewVariant" hidden></div>
+      <div id="viewHome" hidden></div>
+    </div>
+  </main>
+</div>
+
+<div class="ov" id="ov">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-h">
+      <span class="ttl" style="flex:none">Storefront preview</span>
+      <div class="seg"><button data-mode="pdp" class="on">Product page</button><button data-mode="list">Collection page</button></div>
+      <label class="tg"><input type="checkbox" id="tgSrc"><i></i><span>Show data sources</span></label>
+      <button class="x-btn" id="closePv" aria-label="Close">&times;</button>
+    </div>
+    <div class="sf" id="sf"></div>
+  </div>
+</div>
+<div class="ov" id="act"><div class="modal" role="dialog" aria-modal="true" aria-label="72hrs Tools"><div id="actBody"></div><div class="act-f"><button class="btn" id="actNo">Cancel</button><button class="btn primary" id="actOk">Save</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- reference data ---------- */
+const OPTION_NAMES = ["Size","Color","Pack Size","Number of People","Capacity","Age Group","Material","Style","Filter Elements","Denominations"];
+const COLORS = {Black:"#1c1c1c",Blue:"#2d6cdf",Orange:"#f26b1d",Pink:"#f08bb4",Red:"#d73630",Clear:"#e9eef2"};
+const PRODUCT_TYPES = ["Disposable Gloves","Emergency Kit","First Aid Kit","First Aid Supply","Emergency Food","Water Storage & Filtration","Food Storage Packaging","Mask & Respirator","Camping & Outdoor","Tools & Lighting"];
+const TEMPLATES = ["product (default)","product.kit","product.food","product.first-aid","product.supplies","product.water","product.bulk"];
+/* fixed 2-level breadcrumb tree: parent -> children */
+const TREE = {
+  "Nitrile Gloves":["Black Nitrile Gloves","Blue Nitrile Gloves","Orange Nitrile Gloves","Pink Nitrile Gloves","4 MIL Nitrile Gloves","5 MIL Nitrile Gloves","6 MIL Nitrile Gloves","8 MIL Nitrile Gloves"],
+  "Vinyl Gloves":["Small Vinyl Gloves","Medium Vinyl Gloves","Large Vinyl Gloves","Extra Large Vinyl Gloves"],
+  "Gloves":["Medical Gloves","Food Service Gloves","Industrial Gloves","Mechanic Gloves","Cleaning Gloves","Laboratory Gloves","Chemical Resistant Gloves"],
+  "Emergency Kits":["Deluxe Emergency Kits","Essential Emergency Kits","Tactical Kits","Car & Roadside Kits","Group Kits (5+)"],
+  "First Aid":["CSA Z1220 First Aid Kits","Provincial Regulation Kits","First Aid Supplies","Refill Kits"],
+  "Food & Water":["Freeze Dried Food","Emergency Food Rations","MREs","Water Storage","Water Filtration"],
+  "PPE":["N95 Masks","KN95 Masks","Face Shields"],
+  "Food Storage":["Mylar Bags","Oxygen Absorbers","Buckets & Lids"],
+  "Emergency Supplies":["Fire Blankets","Pet Emergency Supplies"],
+  "Outdoor & Tools":["Camping","Lighting & Radio","Tools & Knives","Shelter"]
+};
+/* which filter attributes apply per product type */
+const FILTER_ATTRS = {
+  "Disposable Gloves":[
+    {key:"custom.glove_material",name:"Material (newly proposed)",type:"single_line_text_field",choices:["Nitrile","Vinyl","Latex"],req:true},
+    {key:"custom.thickness_mil",name:"Thickness (mil)",type:"number_decimal",choices:["3","4","5","6","8"],req:true},
+    {key:"custom.kit_use",name:"Use",type:"list.single_line_text_field",choices:["Medical","Food Service","Industrial","Mechanic","Cleaning","Laboratory"],multi:true,req:true},
+    {key:"custom.powder_free",name:"Powder free (newly proposed)",type:"boolean",choices:["Yes","No"],req:false}
+  ],
+  "Emergency Kit":[
+    {key:"custom.kit_line",name:"Kit line",type:"single_line_text_field",choices:["Essential","Deluxe","Tactical","Real Meal"],req:true},
+    {key:"custom.people_capacity",name:"Number of people",type:"number_integer",choices:["1","2","3","4","5+"],req:true},
+    {key:"custom.supply_days",name:"Supply (days)",type:"number_integer",choices:["3","5","7","14"],req:true},
+    {key:"custom.shelf_life_years",name:"Shelf life (years)",type:"number_integer",choices:["3","5","10","25"],req:false}
+  ]
+};
+const FAMILY_FILTERS = {"Disposable Gloves":["Color (option)","Size (option)","Pack Size (option)","Material","Thickness","Use","Price","Availability"],
+  "Emergency Kit":["Kit line","Number of people","Supply (days)","Color (option)","Shelf life","Price","Availability"]};
+
+/* ---------- demo products ---------- */
+const DEMO = [
+ {
+  id:"gloves", status:"Active", title:"Black Nitrile Gloves 6 mil – Industrial Grade (Box of 100)",
+  short:"Heavy-duty 6 mil black nitrile, textured grip, powder & latex free.",
+  desc:"Industrial-grade black nitrile gloves for automotive, cleaning and food handling. 6 mil thickness gives extra puncture resistance while keeping dexterity.",
+  type:"Disposable Gloves", vendor:"72HRS", template:"product.bulk",
+  category:"Disposable Gloves",
+  bcParent:"Nitrile Gloves", bcChild:"Black Nitrile Gloves",
+  options:[{name:"Size",values:["Small","Medium","Large","X-Large"]},{name:"Pack Size",values:["Box of 100","Case of 1000"]}],
+  base:{"Box of 100":{price:21.99,compare:24.99},"Case of 1000":{price:189.99,compare:219.90}},
+  tiersByPack:{"Box of 100":[[1,21.99,24.99],[5,19.99,23.99],[10,17.99,22.99],[20,15.99,21.99]],"Case of 1000":[[1,189.99,219.9],[3,179.99,209.99],[5,169.99,199.99]]},
+  filters:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.kit_use":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
+  features:["6 mil thickness for puncture resistance","Textured fingertips for wet & oily grip","Powder free and latex free","Ambidextrous, 9.5\" length"],
+  included:[],
+  specs:[["Material","Nitrile"],["Thickness","6 mil"],["Length","9.5 in"],["Certifications","ASTM D6319, FDA 21 CFR 177"]],
+  faq:[["Are they food safe?","Yes, they meet FDA 21 CFR 177 for food contact."]],
+  tags:[{t:"In stock",m:"Shipping in 14 days",on:"page"},{t:"Best Seller",m:"",on:"list"}], customFilters:[["Texture","Textured fingertips"]], availableUS:true, hideListing:false, combined:null,
+  seoTitle:"Black Nitrile Gloves 6 mil | Industrial Grade | 72Hours Canada", seoDesc:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 1000. Bulk pricing available.",
+  handle:"black-nitrile-gloves-6mil", labels:{"Pack Size":{"Case of 1000":"Case of 1000 (10 boxes)"}}, banner:"b1",
+  collections:[["6 MIL Nitrile Gloves",1],["Industrial Gloves",1],["Buy In Bulk",0]]
+ },
+ {
+  id:"kit", status:"Active", title:"2 Person 72HRS Deluxe Backpack – Emergency Survival Kit",
+  short:"Everything two people need for 72 hours: food, water, shelter, light and first aid.",
+  desc:"Our best-selling deluxe kit packed in a durable backpack. Includes 3-day food and water rations, emergency radio, first aid, shelter and sanitation supplies.",
+  type:"Emergency Kit", vendor:"72HRS", template:"product.kit",
+  category:"Emergency Kit",
+  bcParent:"Emergency Kits", bcChild:"Deluxe Emergency Kits",
+  options:[{name:"Color",values:["Red","Black"]}],
+  base:{"*":{price:259.99,compare:324.99}},
+  tiersByPack:{"*":[[1,259.99,324.99],[5,239.99,299.99],[10,219.99,274.99]]},
+  filters:{"custom.kit_line":"Deluxe","custom.people_capacity":"2","custom.supply_days":"3","custom.shelf_life_years":"5"},
+  features:["3-day food & water for 2 people","Crank radio with NOAA weather band","Mylar emergency blankets & tube tent","108-piece first aid kit"],
+  included:["2 × Food ration bar 2400 cal","12 × Water pouch 125 ml","1 × Crank radio / flashlight","2 × Emergency blanket","1 × Tube tent","1 × First aid kit (108 pcs)"],
+  specs:[["People","2"],["Supply","3 days"],["Shelf life","5 years"],["Weight","11.2 lb"]],
+  faq:[["How long does the food last?","Food and water rations have a 5-year shelf life."]],
+  tags:[{t:"In stock",m:"",on:"page"},{t:"Sale",m:"",on:"list"}], customFilters:[], availableUS:true, hideListing:false,
+  combined:{name:"Number of People",items:[{v:"1 Person",label:"",price:189.99,handle:"1-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"2 Person",label:"",price:259.99,handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"3 Person",label:"",price:339.99,handle:"3-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"4 Person",label:"",price:409.99,handle:"4-person-72hrs-deluxe-backpack-emergency-survival-kit"}],current:"2 Person"},
+  seoTitle:"2 Person Deluxe Emergency Survival Kit | 72HRS Canada", seoDesc:"Deluxe 72-hour emergency backpack kit for 2 people with food, water, radio, shelter and first aid. Ships from Canada.",
+  handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit", labels:{}, banner:"b3",
+  collections:[["Best Sellers",0],["Earthquake Kits",1]]
+ },
+ {
+  id:"blanket", status:"Active", title:"72HRS Fire Blanket, XXL, 1.8 m x 1.8 m - Meets ASTM-F1989-2005 Standards",
+  short:"100% fibreglass fire blanket with quick pull-down release.",
+  desc:"Used to extinguish small fires, or to cover someone whose clothing is on fire. Simple and easy to use.",
+  type:"First Aid Supply", vendor:"72HRS", template:"product.supplies", category:"Uncategorized",
+  bcParent:"Emergency Supplies", bcChild:"Fire Blankets",
+  options:[], base:{"*":{price:27,compare:53.99}},
+  tiersByPack:{"*":[[1,27,53.99],[6,26.46,52.91],[16,25.93,51.85],[25,25.41,50.81],[51,24.9,49.79]]},
+  filters:{}, features:["100% fibreglass cloth","Working temperature up to 550°C (1022°F)","Quick pull-down release"],
+  included:[], specs:[["Size","1.8 m x 1.8 m"],["Standard","ASTM-F1989-2005"]], faq:[],
+  tags:[{t:"In stock",m:"Ships in 1-2 business days",on:"both"}], customFilters:[["Certification","ASTM-F1989-2005"]], availableUS:true, hideListing:false,
+  combined:{name:"Size",items:[
+   {v:"1 m x 1 m",label:"Standard (1 m x 1 m)",price:8.99,handle:"fire-blanket-1-m-x-1-m-72hrs",title:"72HRS Fire Blanket, Standard, 1.0 m x 1.0 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,8.99,13.25],[4,8.64,12.74],[11,8.3,12.24]]},
+   {v:"1.2 m x 1.2 m",label:"Large (1.2 m x 1.2 m)",price:21.99,handle:"fire-blanket-1-2-m-x-1-2-m-72hrs",title:"72HRS Fire Blanket, Large, 1.2 m x 1.2 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,21.99],[6,21.55],[16,21.12],[25,20.7],[51,20.29]]},
+   {v:"1.8 m x 1.8 m",label:"XXL (1.8 m x 1.8 m)",price:27,handle:"fire-blanket-1-8-m-x-1-8-m-72hrs"}],current:"1.8 m x 1.8 m"},
+  seoTitle:"72HRS Fire Blanket XXL 1.8 m x 1.8 m | ASTM-F1989-2005", seoDesc:"XXL fibreglass fire blanket with quick pull-down release. Meets ASTM-F1989-2005 standards.",
+  handle:"fire-blanket-1-8-m-x-1-8-m-72hrs", labels:{}, banner:"", collections:[["Best Sellers",0],["Safety and Security Gear",0]]
+ }
+];
+
+/* 72hrs Tools data, shared by every product */
+const SLOTS=25, PLANNED=22; /* Shopify's limit per store; filters already in the plan */
+const FKEYS=[{k:"Texture",on:true},{k:"Certification",on:true}];
+const LIB=[{t:"In stock",m:"Shipping in 14 days",on:"page"},{t:"In stock",m:"Ships in 1-2 business days",on:"both"},{t:"In stock",m:"",on:"page"},{t:"Pre-order",m:"Ships in 3-4 weeks",on:"both"},{t:"Best Seller",m:"",on:"list"},{t:"New",m:"",on:"list"},{t:"Sale",m:"",on:"list"},{t:"Bulk Deal",m:"",on:"both"}];
+const SHOW={page:"Product page",list:"Collection page",both:"Both"};
+/* metaobject "product_banner", shared: editing one changes it on every product that uses it */
+const TODAY="2026-12-16";
+const BANNERS=[
+ {id:"b1",name:"Gloves – bulk deal (winter)",color:"linear-gradient(90deg,#123a5c,#2d6cdf)",head:"Stock up and save up to 30%",sub:"Bulk pricing on every box and case",link:"/collections/buy-in-bulk",alt:"Stacked boxes of nitrile gloves",start:"2026-12-01",end:"2027-01-31"},
+ {id:"b2",name:"Free shipping over $99",color:"linear-gradient(90deg,#7a1e12,#d73630)",head:"Free shipping on orders over $99",sub:"Canada-wide, ships from Ontario",link:"/pages/shipping",alt:"Delivery truck",start:"",end:""},
+ {id:"b3",name:"Boxing Day 2026",color:"linear-gradient(90deg,#2b2b2b,#6b6b6b)",head:"Boxing Day: kits from $149",sub:"Dec 26 – Dec 31 only",link:"/collections/emergency-kits",alt:"Emergency kits",start:"2026-12-26",end:"2026-12-31"}];
+const bnState=b=>!b?"":b.end&&b.end<TODAY?"Expired":b.start&&b.start>TODAY?"Scheduled":"Live";
+const CAT_ATTRS={"Disposable Gloves":[["Color","from the Color option"],["Size","from the Size option"],["Glove material","Nitrile"],["Powder free","Yes"]],
+ "Emergency Kit":[["Color","from the Color option"],["Number of people","2"]],
+ "Uncategorized":[]};
+/* other products, only to make the collection page preview realistic */
+const OTHERS = [
+ {title:"Blue Nitrile Gloves 4 mil - Box of 100",price:18.99,f:{Brand:"72HRS",Material:"Nitrile","Thickness (mil)":"4",Use:["Medical","Food Service"],"Powder free":"Yes",Texture:"Smooth"},tags:["New"]},
+ {title:"Clear Vinyl Gloves 4 mil - Box of 100",price:12.99,f:{Brand:"72HRS",Material:"Vinyl","Thickness (mil)":"4",Use:["Food Service","Cleaning"],"Powder free":"Yes"},tags:[]},
+ {title:"Orange Nitrile Gloves 8 mil - Box of 100",price:29.99,f:{Brand:"Ready First Aid",Material:"Nitrile","Thickness (mil)":"8",Use:["Industrial","Mechanic"],"Powder free":"Yes",Texture:"Textured fingertips"},tags:["Sale"]}
+];
+
+/* ---------- state ---------- */
+let P = null;                // current product (deep copy)
+let act = null, openState = {}, more = {}, view = "home", VI = 0, tab = "products", bulk = {sel:{},pct:"",what:"price"};
+const CACHE={}, SAVED={};
+let pv = {sel:{},qty:1,combined:null};
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n=>"$"+Number(n).toFixed(2);
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display="none",1800);}
+
+const low=x=>String(x||"").trim().toLowerCase();
+const snap=p=>JSON.stringify(p,(k,v)=>k[0]==="_"?undefined:v);
+/* labels are shared objects: editing one in the library changes it on every product */
+const link=p=>{p.tags=p.tags.map(x=>LIB.find(l=>l.t===x.t&&l.m===x.m&&l.on===x.on)||(LIB.push(x),x));return p;};
+function fresh(id){
+  if(CACHE[id]) return CACHE[id];
+  const was=P; P=JSON.parse(JSON.stringify(DEMO.find(d=>d.id===id))); P.variants=buildVariants(); link(P);
+  CACHE[id]=P; SAVED[id]=snap(P); P=was; return CACHE[id];
+}
+function load(id){
+  P=fresh(id);
+  pv={sel:{},qty:1,combined:P.combined?P.combined.current:null,mode:"pdp",f:{}};
+  render();
+}
+const dirty=()=>snap(P)!==SAVED[P.id];
+const bar=()=>document.body.classList.toggle("dirty",dirty());
+function openView(v){
+  if(v==="home"&&dirty()){toast("Save or discard your changes first");return;}
+  view=v; render(); scrollTo(0,0);
+}
+/* ---------- variants ---------- */
+function cartesian(opts){
+  return opts.reduce((acc,o)=>{const out=[];acc.forEach(a=>o.values.forEach(v=>out.push(a.concat([v]))));return out;},[[]]);
+}
+function packKey(combo){
+  const i = P.options.findIndex(o=>o.name==="Pack Size");
+  return i>=0 ? combo[i] : "*";
+}
+let nextVid = 40100000000001;
+const opts = ()=>P.options.filter(o=>o.values.length);
+const label = (o,v)=>((P.labels||{})[o]||{})[v]||v;
+const skuFor = c=>({gloves:"NG6-BLK",kit:"72DK-002",blanket:"EMS-036"}[P.id])+c.map(x=>"-"+x.replace(/[^A-Za-z0-9]/g,"").slice(0,3).toUpperCase()).join("");
+function buildVariants(){
+  const old = P.variants||[];
+  return cartesian(opts()).map((c,idx)=>{
+    const title = c.length?c.join(" / "):"Default Title";
+    const same = old.find(v=>v.title===title);
+    if(same) return same;
+    /* option added or removed: keep the prices of the variant this one came from */
+    const from = old.find(v=>v.combo.every(x=>c.includes(x))||c.every(x=>v.combo.includes(x)));
+    const pk = packKey(c), b = from || P.base[pk] || Object.values(P.base)[0];
+    const tiers = from ? JSON.parse(JSON.stringify(from.tiers)) : (P.tiersByPack[pk]||Object.values(P.tiersByPack)[0]).map(x=>({min:x[0],price:x[1],regular:x[2]||0}));
+    return {id:nextVid++, title, combo:c, price:b.price, compare:b.compare, sku:(P.id==="gloves"&&idx===5)?"":skuFor(c), qty:P.id==="blanket"?899:[120,64,0,35,18,9,40,22][idx%8], tiers};
+  });
+}
+/* renaming keeps the variant itself (id, link, price, stock) */
+function renameValue(oi,vi,val){
+  const o=P.options[oi], was=o.values[vi];
+  if(!val||val===was) return;
+  if(o.values.includes(val)){toast("This value already exists");return;}
+  o.values[vi]=val;
+  const l=(P.labels||{})[o.name]; if(l&&l[was]){l[val]=l[was];delete l[was];}
+  P.variants.forEach(v=>{if(v.combo[oi]===was){v.combo[oi]=val;v.title=v.combo.join(" / ");}});
+}
+/* ---------- bulk calc ---------- */
+function tierErrors(v){
+  const e=[];
+  if(!v.tiers.length) return e;
+  if(v.tiers[0].min!==1) e.push("The first tier must start at 1");
+  if(Math.abs(v.tiers[0].price - v.price)>0.001) e.push("Tier 1 price ("+money(v.tiers[0].price)+") must equal the variant price ("+money(v.price)+")");
+  for(let i=1;i<v.tiers.length;i++){
+    if(!(v.tiers[i].min>v.tiers[i-1].min)) e.push("Minimum quantity must increase (tier "+(i+1)+")");
+    if(!(v.tiers[i].price<v.tiers[i-1].price)) e.push("Price must decrease (tier "+(i+1)+")");
+  }
+  v.tiers.forEach((t,i)=>{if(t.regular&&!(t.regular>t.price)) e.push("Regular price must be higher than Your price (tier "+(i+1)+")");});
+  return e;
+}
+function tierRange(t,i){ const n=t[i+1]; return n ? (n.min-1===t[i].min? String(t[i].min) : t[i].min+"–"+(n.min-1)) : t[i].min+"+"; }
+
+/* ---------- cards ---------- */
+const PILL={n:"Shopify data",m:"72hrs field",a:"72hrs field"};
+const closed={};
+const card=(kind,title,body,id)=>`<section class="card ${id&&closed[id]?"cl":""}" ${id?`data-card="${id}"`:""}><div class="bd"><div class="ch">${id?`<button class="cbtn" data-coll="${id}" aria-label="Fold ${title}" aria-expanded="${!closed[id]}">▾</button>`:""}<h3 ${id?`data-coll="${id}"`:""}>${title}</h3><span class="pill3 ${kind}">${PILL[kind]}</span></div><div class="cb">${body}</div></div></section>`;
+const block=(id,title,target,body)=>card("a",title,body,id);
+const PB="admin.product-details.block.render", VB="admin.product-variant-details.block.render";
+function fit(){ return;
+  document.querySelectorAll(".ab").forEach(b=>{
+    const id=b.dataset.block,body=b.querySelector(".ab-body"),tall=body.firstElementChild.offsetHeight>300,btn=b.querySelector(".ab-more");
+    body.classList.toggle("clip",tall&&!more[id]); btn.classList.toggle("on",tall); btn.textContent=more[id]?"Show less":"Show more";
+  });
+}
+function fieldMeta(k,t){ return `<span class="meta">${esc(k)}</span>${t?`<span class="meta">${esc(t)}</span>`:""}`; }
+const filterName = f=>f.name.replace(/ \((đề xuất mới|newly proposed)\)$/,"");
+const RESERVED=["brand","price","availability","color","size","pack size",...Object.values(FILTER_ATTRS).flat().map(f=>low(filterName(f)))];
+const slug=k=>"filter."+low(k).replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+const usesKey=(p,k)=>p.customFilters.some(r=>low(r[0])===low(k));
+const ALL=()=>DEMO.map(d=>fresh(d.id));
+function filterMsg(i){
+  const k=low(P.customFilters[i][0]); if(!k) return "";
+  if(RESERVED.includes(k)) return `<div class="err-t" style="margin:-2px 0 8px">A default filter already has this name; use the field in the Metafields card</div>`;
+  if(P.customFilters.slice(0,i).some(r=>low(r[0])===k)) return `<div class="err-t" style="margin:-2px 0 8px">This key is already used above</div>`;
+  const f=FKEYS.find(x=>low(x.k)===k);
+  return f&&f.on?"":`<div class="hint" style="margin:-2px 0 8px"><span class="badge amber">New key</span> Must be turned on once in Search &amp; Discovery before it shows on the site.</div>`;
+}
+/* custom filters that are valid: not a reserved name, not repeated */
+const validCf=()=>P.customFilters.filter((r,i,a)=>low(r[0])&&r[1].trim()&&!RESERVED.includes(low(r[0]))&&a.findIndex(x=>low(x[0])===low(r[0]))===i);
+const vals=x=>x.split(",").map(v=>v.trim()).filter(Boolean);
+
+const priceCard=(v,i)=>card("n","Price",`<div class="row2"><div class="f"><label>Price</label><input class="inp" aria-label="Price" data-v="${i}:price" value="${v.price.toFixed(2)}"></div><div class="f"><label>Compare-at price</label><input class="inp" data-v="${i}:compare" value="${v.compare?v.compare.toFixed(2):""}" placeholder="0.00"></div></div>`);
+const invCard=(v,i)=>card("n","Inventory",`<div class="row2"><div class="f"><label>SKU</label><input class="inp" data-v="${i}:sku" value="${esc(v.sku)}"></div><div class="f"><label>Available</label><input class="inp" data-v="${i}:qty" value="${v.qty}"></div></div>`);
+const shipCard=()=>card("n","Shipping",`<label class="tg"><input type="checkbox" checked disabled><i></i><span>Physical product</span></label>`);
+
+function optionEditor(){
+  let vb=`<div class="sp-box">`;
+  P.options.forEach((o,oi)=>{
+    const sw=v=>o.name==="Color"&&COLORS[v]?`<span class="sw" style="background:${COLORS[v]}"></span>`:"";
+    if(P._openOpt!==oi){
+      vb+=`<div class="sp-opt sp-opt-c" data-openopt="${oi}" tabindex="0" role="button"><span class="sp-grip">⠿</span><div><b>${esc(o.name||"—")}</b><div class="chips">${o.values.map(v=>`<span class="chip">${sw(v)}${esc(v)}</span>`).join("")}</div></div></div>`;
+      return;
+    }
+    vb+=`<div class="sp-opt sp-opt-e"><div class="f"><label for="optName">Option name</label><input class="inp" id="optName" list="optNames" data-optname="${oi}" value="${esc(o.name)}" placeholder="Size"></div><div class="lbl">Option values</div>
+      ${o.values.map((v,vi)=>`<div class="li-row"><span class="sp-grip">⠿</span>${sw(v)}<input class="inp" aria-label="Option value" data-optval="${oi}:${vi}" value="${esc(v)}"><button class="sp-ic" data-delval="${oi}:${vi}" aria-label="Delete ${esc(v)}">🗑</button></div>`).join("")}
+      <div class="li-row" style="padding:0 34px 0 18px"><input class="inp" data-addval="${oi}" aria-label="Add another value" placeholder="Add another value"></div>
+      <div class="sp-foot"><button class="btn sm danger" data-delopt="${oi}">Delete</button><button class="btn sm dark" id="optDone">Done</button></div></div>`;
+  });
+  if(P.options.length<3) vb+=`<button class="sp-add" id="addOpt"><span>⊕</span>${P.options.length?"Add another option":"Add options like size or color"}</button>`;
+  vb+=`</div><datalist id="optNames">${OPTION_NAMES.map(n=>`<option value="${n}">`).join("")}</datalist>`;
+  const os=opts(); if(!os.length) return vb;
+  const gi=os.length>1?Math.min(P._group||0,os.length-1):-1;
+  const vrow=(v,i,kid)=>`<tr class="${kid?"sp-kid":""}"><td><button class="sp-vn" data-vopen="${i}"><span class="sp-th"></span><span>${esc(kid?v.combo.filter((x,k)=>k!==gi).join(" / "):v.title)}<small>${esc(v.sku||"SKU missing")}</small></span></button></td><td><input class="inp" style="width:110px" aria-label="Price" data-v="${i}:price" value="${v.price.toFixed(2)}"></td><td class="num">${v.qty}</td></tr>`;
+  vb+=`<div class="sp-box" style="margin-bottom:0">${gi>=0?`<div class="sp-bar"><label for="grpBy">Group by</label><select class="inp" id="grpBy">${os.map((o,i)=>`<option value="${i}" ${i===gi?"selected":""}>${esc(o.name)}</option>`).join("")}</select></div>`:""}<table class="t"><thead><tr><th>Variant</th><th>Price</th><th style="text-align:right">Available</th></tr></thead><tbody>`;
+  if(gi<0) vb+=P.variants.map((v,i)=>vrow(v,i,false)).join("");
+  else os[gi].values.forEach((val,k)=>{
+    const L=P.variants.map((v,i)=>[v,i]).filter(x=>x[0].combo[gi]===val),ps=L.map(x=>x[0].price),lo=Math.min(...ps),hi=Math.max(...ps),op=(P._gopen||{})[gi+":"+val];
+    vb+=`<tr><td><button class="sp-vn" data-gopen="${gi}:${k}" aria-expanded="${!!op}"><span class="sp-th"></span><span>${esc(val)}<small>${L.length} variants ${op?"▴":"▾"}</small></span></button></td><td><input class="inp" style="width:150px" aria-label="Price for all ${esc(val)}" data-gprice="${gi}:${k}" value="${lo===hi?lo.toFixed(2):""}" placeholder="${lo.toFixed(2)} – ${hi.toFixed(2)}"></td><td class="num">${L.reduce((n,x)=>n+x[0].qty,0)}</td></tr>`;
+    if(op) vb+=L.map(x=>vrow(x[0],x[1],true)).join("");
+  });
+  return vb+`</tbody></table><div class="sp-tot">Total inventory: ${P.variants.reduce((n,v)=>n+v.qty,0)} available</div></div>`;
+}
+
+/* ---------- 72hrs fields, as cards of the editor ---------- */
+const listEd=(key,arr)=>arr.map((x,i)=>`<div class="li-row"><input class="inp" aria-label="${key}" data-list="${key}:${i}" value="${esc(x)}"><button class="x" data-dellist="${key}:${i}" aria-label="Remove">&times;</button></div>`).join("")+`<button class="btn sm" data-addlist="${key}">Add item</button>`;
+const tgl=(k,key,name)=>`<label class="tg" style="padding:4px 0"><input type="checkbox" data-bind-bool="${k}" ${P[k]?"checked":""}><i></i><span>${name}</span></label> ${fieldMeta(key)}<br>`;
+const CATS={"Disposable Gloves":"Apparel & Accessories › Clothing Accessories › Gloves & Mittens › Disposable Gloves","Emergency Kit":"Business & Industrial › Emergency Preparedness › Emergency Kits","Fire Blanket":"Business & Industrial › Work Safety › Fire Safety › Fire Blankets","Uncategorized":"Uncategorized"};
+function shortCard(){
+  return card("a","Short feature",`<input class="inp" aria-label="Short feature" data-bind="short" value="${esc(P.short)}" maxlength="140"><div class="hint">Optional · ${P.short.length}/140 · ${fieldMeta("custom.short_feature")}</div>
+   <div class="hint">One sentence under the product title, above the price. It tells the shopper in a glance what makes this product different. Replaces the old fields <span class="meta">my_fields.brief_title</span> + <span class="meta">my_fields.overview_text</span>, used today on 79 of 699 active products, for example:
+   <a class="ex-link" href="https://72hours.ca/products/1-person-72hrs-deluxe-backpack-emergency-survival-kit" target="_blank" rel="noopener">72hours.ca/products/1-person-72hrs-deluxe-backpack-emergency-survival-kit</a>
+   <a class="ex-link" href="https://72hours.ca/products/mountain-house-beef-stroganoff-10-can" target="_blank" rel="noopener">72hours.ca/products/mountain-house-beef-stroganoff-10-can</a></div>`,"short");
+}
+function mediaCard(){
+  return card("n","Media",`<div class="media"><div class="sel">Main image</div><div>2</div><div>3</div><div>4</div><div>5</div><div class="add">+ Add</div></div>
+   <div class="hint">Drop zone + drag to reorder. Crop, alt text and video use Shopify's own media editor (button "Edit media").</div><button class="btn sm" style="margin-top:6px" id="btnMedia">Edit media</button>`,"media");
+}
+function descCard(){
+  return card("n","Description",`<div class="rte-bar"><span>B</span><span><i>I</i></span><span>U</span><span>≡</span><span>🔗</span></div><textarea class="inp rte" aria-label="Description" data-bind="desc">${esc(P.desc)}</textarea>`,"desc");
+}
+function contentCard(){
+  const exp=(id,name,key,sum,body)=>`<div class="mf"><div class="l">${name}<br>${fieldMeta(key)}</div><div><div class="mf-x ${openState[id]?"open":""}"><button class="mf-t" data-toggle="${id}">${esc(sum)||"—"}</button><div class="mf-b">${body}</div></div></div></div>`;
+  return card("a","Product details (tabs on the site)",
+    exp("features","Key features","custom.key_features",P.features.join(" · "),listEd("features",P.features))
+   +exp("included","What's included","custom.whats_included",P.included.join(" · "),listEd("included",P.included))
+   +exp("specs","Specifications","custom.specifications",P.specs.map(x=>x.join(": ")).join(" · "),P.specs.map((x,i)=>`<div class="li-row"><input class="inp" aria-label="Label" data-spec="${i}:0" value="${esc(x[0])}"><input class="inp" aria-label="Value" data-spec="${i}:1" value="${esc(x[1])}"><button class="x" data-delspec="${i}" aria-label="Remove">&times;</button></div>`).join("")+`<button class="btn sm" id="addSpec">Add item</button>`)
+   +exp("faq","FAQ","custom.faq",P.faq.map(x=>x[0]).join(" · "),P.faq.map((q,i)=>`<div class="opt-row"><input class="inp" aria-label="Question" data-faq="${i}:0" value="${esc(q[0])}" style="margin-bottom:6px"><textarea class="inp" aria-label="Answer" data-faq="${i}:1" style="min-height:50px">${esc(q[1])}</textarea></div>`).join("")+`<button class="btn sm" id="addFaq">Add item</button>`),"content");
+}
+function attrCard(){
+  const ca=CAT_ATTRS[P.category]||[];
+  const fa=(FILTER_ATTRS[P.type]||[]).filter(f=>!/Material|Powder/.test(f.name));
+  const fb=filterBlock().replace(/^[\s\S]*?<div class="cb">/,"").replace(/<\/div><\/div><\/section>$/,"");
+  return card("n","Category &amp; filters",`<div class="sec-t">Category <span class="pill3 n">Shopify data</span></div>
+    <select class="inp" aria-label="Category" data-bind="category">${Object.keys(CATS).map(k=>`<option value="${k}" ${k===P.category?"selected":""}>${esc(CATS[k])}</option>`).join("")}</select>
+    <div class="hint">Shopify's standard taxonomy. The category gives ready-made fields (category metafields) that Search &amp; Discovery can use as filters with no setup:</div>
+    <div class="catf" style="margin-top:6px">${ca.map(x=>`<span class="chip">${esc(x[0])}: <b>${esc(x[1])}</b></span>`).join("")||'<span class="hint">No standard fields for this category</span>'}</div>
+    <div class="hint">The Color option is linked to Shopify's "Color pattern" entries, so the site gets real swatches and one shared Color filter.</div>
+    ${fa.length?`<div class="sec-t">72hrs attributes <span class="pill3 a">72hrs field</span></div>`+fa.map(f=>{const val=P.filters[f.key];return `<div class="f"><label>${esc(filterName(f))} ${fieldMeta(f.key)}</label>${f.multi?`<div class="chips">${f.choices.map(c=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-fmulti="${f.key}" value="${esc(c)}" ${(val||[]).includes(c)?"checked":""}> ${esc(c)}</label>`).join("")}</div>`:`<select class="inp" aria-label="${esc(filterName(f))}" data-filter="${f.key}"><option value="">—</option>${f.choices.map(c=>`<option ${String(val)===c?"selected":""}>${esc(c)}</option>`).join("")}</select>`}</div>`;}).join(""):""}
+    <div class="sec-t">Custom filters <span class="pill3 a">72hrs field</span></div>${fb}`,"attrs");
+}
+function bannerCard(){
+  const b=BANNERS.find(x=>x.id===P.banner), n=b?used(p=>p.banner===b.id):0, st=bnState(b);
+  return card("a","Product banner",`<div class="f"><label for="bnPick">Banner ${fieldMeta("custom.product_banner","metaobject_reference")}</label><select class="inp" id="bnPick"><option value="">No banner</option>${BANNERS.map(x=>`<option value="${x.id}" ${x.id===P.banner?"selected":""}>${esc(x.name)} (${bnState(x)})</option>`).join("")}</select></div>
+   ${b?`<div class="bn-prev" style="background:${b.color}"><span class="dev">Desktop 2400×500 · Mobile 900×600</span><b>${esc(b.head)}</b><small>${esc(b.sub)}</small></div>
+   <div class="row2"><div class="f"><label>Headline (optional)</label><input class="inp" data-bn="head" value="${esc(b.head)}"></div><div class="f"><label>Sub text (optional)</label><input class="inp" data-bn="sub" value="${esc(b.sub)}"></div></div>
+   <div class="row2"><div class="f"><label>Link</label><input class="inp" data-bn="link" value="${esc(b.link)}"></div><div class="f"><label>Image alt text</label><input class="inp" data-bn="alt" value="${esc(b.alt)}"></div></div>
+   <div class="row2"><div class="f"><label>Start date (optional)</label><input class="inp" type="date" data-bn="start" value="${esc(b.start)}"></div><div class="f"><label>End date (optional)</label><input class="inp" type="date" data-bn="end" value="${esc(b.end)}"></div></div>
+   <div class="hint"><span class="badge ${st==="Live"?"green":st==="Scheduled"?"blue":"red"}">${st}</span> Shared banner: used by ${n} product(s). Editing it here changes it everywhere. Outside its dates the site hides it.</div>`:""}
+   <button class="btn sm" id="bnNew" style="margin-top:8px">+ New banner</button>`,"banner");
+}
+function visCard(){
+  return card("a","Visibility",tgl("availableUS","custom.available_in_us","Sell to US customers")+tgl("hideListing","custom.hide_in_listing","Hide from collection pages &amp; search")+tgl("bulkHideQty","custom.hide_bulk_qty","Hide bulk pricing table"),"vis");
+}
+function closeAct(){}
+/* ---------- the editor page, in our own order ---------- */
+function renderGroups(){
+  const one=!opts().length, v=P.variants[0];
+  $("#groups").innerHTML=card("n","Title",`<input class="inp" aria-label="Title" data-bind="title" value="${esc(P.title)}"><div class="hint">${P.title.length}/255</div>`)
+    +mediaCard()+shortCard()+descCard()
+    +card("n","Options &amp; variants",optionEditor()+(one?`<div class="row2" style="margin-top:10px"><div class="f"><label>Price</label><input class="inp" aria-label="Price" data-v="0:price" value="${v.price.toFixed(2)}"></div><div class="f"><label>Compare-at price</label><input class="inp" data-v="0:compare" value="${v.compare?v.compare.toFixed(2):""}" placeholder="0.00"></div></div><div class="row2"><div class="f"><label>SKU</label><input class="inp" data-v="0:sku" value="${esc(v.sku)}"></div><div class="f"><label>Available</label><input class="inp" data-v="0:qty" value="${v.qty}"></div></div>`:`<div class="hint">Option names come from our list of 10 standard names. Click a variant to edit price, compare-at, SKU, stock and its display text on the site.</div>`),"variants")
+    +bulkBlock()
+    +(P.combined?card("n","Combined listing",`<div class="hint" style="margin:0 0 8px">Shopify's Combined Listings. Each row is its own product. The button text is editable; the link stays the same.</div><div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(P.combined.name)}</th><th>Product</th></tr></thead><tbody>${P.combined.items.map((it,i)=>`<tr><td><input class="inp" style="width:190px" aria-label="Button text" data-comblabel="${i}" value="${esc(it.label||it.v)}"></td><td><a href="https://72hours.ca/products/${esc(it.handle)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">/products/${esc(it.handle)}</a></td></tr>`).join("")}</tbody></table></div>`,"combined"):"")
+    +attrCard()+labelBlock()+bannerCard()+contentCard()
+    +card("n","Search engine listing",`<div style="color:#1a0dab;font-size:16px">${esc(P.seoTitle)}</div><div style="color:#006621;font-size:12px">https://72hours.ca/products/${esc(P.handle)}</div><div style="color:#545454;font-size:12px;margin-bottom:12px">${esc(P.seoDesc)}</div>
+      <div class="f"><label>Page title</label><input class="inp" aria-label="Page title" data-bind="seoTitle" value="${esc(P.seoTitle)}"><div class="hint">${P.seoTitle.length}/70</div></div><div class="f"><label>Meta description</label><textarea class="inp" aria-label="Meta description" data-bind="seoDesc" style="min-height:60px">${esc(P.seoDesc)}</textarea><div class="hint">${P.seoDesc.length}/160</div></div>`,"seo");
+  bar();
+}
+function renderSide(){
+  const fixed=[P.bcParent,P.bcChild].filter(Boolean),cols=P.collections.filter(c=>!fixed.includes(c[0]));
+  const all=[...new Set([...Object.keys(TREE),...Object.values(TREE).flat(),"Best Sellers","Buy In Bulk","Safety and Security Gear"])].filter(x=>!fixed.includes(x)&&!cols.some(c=>c[0]===x));
+  $("#side").innerHTML=card("n","Status",`<select class="inp" aria-label="Status" data-bind="status">${["Active","Draft","Archived"].map(x=>`<option ${x===P.status?"selected":""}>${x}</option>`).join("")}</select><div class="kv" style="margin-top:8px"><span>Online Store</span><span class="badge green">Published</span></div><div class="kv"><span>Markets</span><span>${P.availableUS?"Canada, United States":"Canada"}</span></div>`)
+   +bcBlock()
+   +card("n","Organization",`<div class="f"><label>Type</label><select class="inp" aria-label="Type" data-bind="type">${PRODUCT_TYPES.map(x=>`<option ${x===P.type?"selected":""}>${x}</option>`).join("")}</select></div>
+     <div class="f"><label>Vendor (Brand filter)</label><input class="inp" aria-label="Vendor" data-bind="vendor" value="${esc(P.vendor)}"></div>
+     <div class="f"><label>Collections <span class="badge">${fixed.length+cols.length}</span></label><input class="inp" id="colAdd" list="colList" aria-label="Add to collection" placeholder="Search collections"><datalist id="colList">${all.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+     <div style="margin-top:6px">${[...fixed.map(x=>[x,0]),...cols].map(c=>`<div class="col-li"><span>${esc(c[0])}</span>${fixed.includes(c[0])?'<span class="badge blue">Breadcrumb</span>':c[1]?'<span class="badge">Automated</span>':`<button class="sp-ic" data-delcol="${esc(c[0])}" aria-label="Remove ${esc(c[0])}">&times;</button>`}</div>`).join("")}</div></div>
+     <div class="f"><label>Tags (internal only)</label><div class="chips"><span class="chip">winter-promo</span><span class="chip">klaviyo-flow-b</span></div><div class="hint">Not used for breadcrumb, filters or labels.</div></div>`,"org")
+   +visCard()
+   +card("n","Theme template",`<select class="inp" aria-label="Theme template" data-bind="template">${TEMPLATES.map(x=>`<option ${x===P.template?"selected":""}>${x}</option>`).join("")}</select>`,"tpl");
+}
+/* ---------- app blocks ---------- */
+function bcBlock(){
+  const kids=TREE[P.bcParent]||[];
+  return block("bc","Breadcrumb",PB,`<div class="hint" style="margin:0 0 8px">Level 2 only lists children of Level 1. ${fieldMeta("custom.breadcrumb_parent / _child")}</div><div class="row2"><div class="f"><label for="bcParent">Level 1 <span class="req">*</span></label><select class="inp ${P.bcParent?"":"err"}" id="bcParent"><option value="">Select a collection</option>${Object.keys(TREE).map(k=>`<option ${k===P.bcParent?"selected":""}>${k}</option>`).join("")}</select></div>
+    <div class="f"><label for="bcChild">Level 2 (optional)</label><select class="inp" id="bcChild" ${kids.length?"":"disabled"}><option value="">None</option>${kids.map(k=>`<option ${k===P.bcChild?"selected":""}>${k}</option>`).join("")}</select></div></div>
+    <div class="lbl">Shown on the site</div><div class="bc-prev"><a href="#">Home</a><span class="sep">/</span>${P.bcParent?`<a href="#">${esc(P.bcParent)}</a>`:'<span style="color:var(--red)">level 1 not selected</span>'}${P.bcChild?`<span class="sep">/</span><a href="#">${esc(P.bcChild)}</a>`:""}<span class="sep">/</span><span class="cur">${esc(P.title)}</span></div>`);
+}
+function bulkBlock(){
+  const i=Math.min(P._bulkVar||0,P.variants.length-1),v=P.variants[i];
+  return block("bulk","Bulk pricing",PB,`${P.variants.length>1?`<div class="f"><label for="bulkVar">Variant</label><select class="inp" id="bulkVar">${P.variants.map((x,k)=>`<option value="${k}" ${k===i?"selected":""}>${esc(x.title)}</option>`).join("")}</select></div>`:""}
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>From quantity</th><th>Quantity</th><th>Regular Price</th><th>Your Price</th><th></th></tr></thead><tbody>
+    ${v.tiers.map((t,k)=>`<tr><td><input class="inp" style="width:70px" aria-label="Minimum quantity" data-tier="${k}:min" value="${t.min}" ${k?"":"disabled"}></td><td>${tierRange(v.tiers,k)}</td><td><input class="inp num-in" aria-label="Regular price" data-tier="${k}:regular" value="${t.regular?t.regular.toFixed(2):""}" placeholder="—" style="text-decoration:line-through"></td><td><input class="inp num-in" aria-label="Your price" data-tier="${k}:price" value="${t.price.toFixed(2)}" ${k===v.tiers.length-1?'style="color:#d73630"':""}></td><td>${k?`<button class="sp-ic" data-deltier="${k}" aria-label="Remove tier">🗑</button>`:""}</td></tr>`).join("")}</tbody></table></div>
+    ${tierErrors(v).map(e=>`<div class="err-t">${esc(e)}</div>`).join("")}
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" id="addTier">+ Add tier</button>${P.variants.length>1?`<button class="btn sm" id="copyTiers">Copy to variants with the same Pack Size</button>`:""}</div>
+    <div class="hint">If no tier has a Regular Price, the site hides that column.</div>`);
+}
+function labelBlock(){
+  const free=LIB.map((l,i)=>[l,i]).filter(x=>!P.tags.includes(x[0]));
+  return block("labels","Labels &amp; shipping",PB,`<div class="tbl-wrap"><table class="t"><thead><tr><th>Tag</th><th>Message</th><th>Show on</th><th></th></tr></thead><tbody>
+    ${P.tags.map((x,i)=>`<tr><td style="font-weight:600">${esc(x.t)}</td><td>${esc(x.m)||"—"}</td><td>${SHOW[x.on]}</td><td style="text-align:right"><button class="sp-ic" data-deltag="${i}" aria-label="Remove label">&times;</button></td></tr>`).join("")||`<tr><td colspan="4">—</td></tr>`}</tbody></table></div>
+    ${P._newTag?`<div class="li-row" style="margin-top:8px;flex-wrap:wrap"><input class="inp" style="flex:1;min-width:110px" id="ntT" aria-label="Tag" placeholder="Tag *"><input class="inp" style="flex:1.5;min-width:140px" id="ntM" aria-label="Message" placeholder="Message (optional)"><select class="inp" style="width:auto" id="ntO" aria-label="Show on">${Object.entries(SHOW).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select><button class="btn sm dark" id="ntOk">Add</button></div>`
+    :`<div class="li-row" style="margin-top:8px"><select class="inp" id="tagAdd" aria-label="Add label"><option value="">Add a label from the library</option>${free.map(x=>`<option value="${x[1]}">${esc(x[0].t+(x[0].m?" - "+x[0].m:""))} (${SHOW[x[0].on]})</option>`).join("")}</select><button class="btn sm" id="ntNew">+ New label</button></div>`}
+    <div class="hint">The collection page shows only the tag. When a variant is sold out, the site shows "Out of stock" instead of "In stock".</div>`);
+}
+function filterBlock(){
+  const on=k=>(FKEYS.find(x=>low(x.k)===low(k))||{}).on;
+  const fixed=Object.entries(productFilters(true)).filter(([k,v])=>[].concat(v||[]).length&&!P.customFilters.some(r=>low(r[0])===low(k)));
+  return block("filters","Custom filters",PB,`<div class="two"><div>
+    ${P.customFilters.map((r,i)=>`<div class="li-row"><input class="inp" style="flex:1" list="fKeys" aria-label="Key" data-cf="${i}:0" value="${esc(r[0])}" placeholder="Key"><input class="inp" style="flex:1.3" aria-label="Value" data-cf="${i}:1" value="${esc(r[1])}" placeholder="Value"><button class="sp-ic" data-delcf="${i}" aria-label="Delete filter">🗑</button></div><div data-cfmsg="${i}">${filterMsg(i)}</div>`).join("")}
+    <datalist id="fKeys">${FKEYS.map(x=>`<option value="${esc(x.k)}">`).join("")}</datalist><button class="btn sm" id="addCf">+ Add filter</button>
+    <div class="hint">Separate several values with commas.</div></div>
+    <div class="sfbar"><b>Filter bar on the site</b><div id="cfPrev">${fixed.map(([k,v])=>`<div class="g">${esc(k)}: ${esc([].concat(v).join(", "))}</div>`).join("")}${validCf().map(r=>`<div class="g ${on(r[0])?"":"off"}">${esc(r[0])}: ${esc(vals(r[1]).join(", "))}${on(r[0])?"":" (not on yet)"}</div>`).join("")}</div></div></div>`);
+}
+
+/* ---------- variant view ---------- */
+function renderVariant(){
+  VI=Math.min(VI,P.variants.length-1); const v=P.variants[VI];
+  $("#viewVariant").innerHTML=`<div class="vg"><section class="card vlist"><div class="bd" style="padding-bottom:8px"><div class="ch" style="margin:0"><h3>Variants</h3><span class="pill3 n">Shopify data</span></div></div>${P.variants.map((x,i)=>`<button data-vopen="${i}" class="${i===VI?"on":""}">${esc(x.title)}</button>`).join("")}</section>
+  <div class="col">${card("n","Options",opts().map((o,oi)=>`<div class="f"><label>${esc(o.name)}</label><input class="inp" aria-label="${esc(o.name)}" value="${esc(v.combo[oi])}" disabled></div>`).join(""))}
+   <button class="btn sm" data-backp style="margin-bottom:4px">← Back to product</button>${priceCard(v,VI)}${invCard(v,VI)}${shipCard()}
+   ${block("text","Display text on site",VB,opts().map((o,oi)=>{const vi=o.values.indexOf(v.combo[oi]);return `<div class="f"><label>${esc(o.name)}: ${esc(v.combo[oi])}</label><input class="inp" aria-label="Display text ${esc(o.name)}" data-optlabel="${oi}:${vi}" value="${esc(((P.labels||{})[o.name]||{})[v.combo[oi]]||"")}" placeholder="${esc(v.combo[oi])}"></div>`;}).join("")+`<div class="hint">Applies to every variant with the same value. If blank, the site shows the original value. The link stays the same: <span class="meta">/products/${esc(P.handle)}?variant=${v.id}</span></div>`)}
+  </div></div>`;
+  fit(); bar();
+}
+/* ---------- App Home ---------- */
+const used=f=>ALL().filter(f).length;
+/* scaled copy of a variant's tiers; tier 1 of Your Price is also the variant price */
+function scaled(v){
+  const k=1+(parseFloat(bulk.pct)||0)/100,r=n=>+(n*k).toFixed(2),c=JSON.parse(JSON.stringify(v));
+  c.tiers.forEach(t=>{if(bulk.what!=="regular")t.price=r(t.price);if(bulk.what!=="price"&&t.regular)t.regular=r(t.regular);});
+  if(bulk.what!=="regular"&&c.tiers.length) c.price=c.tiers[0].price;
+  return c;
+}
+const picked=()=>ALL().flatMap(p=>p.variants.filter(v=>bulk.sel[v.id]).map(v=>[p,v]));
+function renderHome(){
+  const T3={products:"Products",labels:"Label library",banners:"Banners",keys:"Filter keys",bulk:"Bulk edit prices"};
+  let b="";
+  if(tab==="products") b=`<section class="card"><div class="bd"><div class="ch"><h3>Products</h3><input class="inp" style="max-width:260px" placeholder="Search products" aria-label="Search products"></div><div class="tbl-wrap"><table class="t plist"><thead><tr><th></th><th>Product</th><th>Status</th><th>Breadcrumb</th><th>Variants</th><th></th></tr></thead><tbody>${ALL().map(p=>`<tr><td><div class="sf-img">img</div></td><td style="white-space:normal;font-weight:600">${esc(p.title)}</td><td><span class="badge ${p.status==="Active"?"green":""}">${p.status}</span></td><td>${esc([p.bcParent,p.bcChild].filter(Boolean).join(" / ")||"—")}</td><td>${p.variants.length}</td><td><button class="btn sm primary" data-edit="${p.id}">Edit</button></td></tr>`).join("")}</tbody></table></div><div class="hint">Staff open a product here, or from Shopify's own product page through "More actions › Edit in 72hrs".</div></div></section>`;
+  if(tab==="banners") b=`<section class="card"><div class="bd"><h3>Banners</h3><div class="hint" style="margin:0 0 10px">Metaobject "Product banner". Each product picks one. Editing a banner changes it on every product that uses it.</div><div class="tbl-wrap"><table class="t"><thead><tr><th></th><th>Name</th><th>Dates</th><th>Status</th><th>Products</th></tr></thead><tbody>${BANNERS.map(x=>`<tr><td><div style="width:90px;height:28px;border-radius:6px;background:${x.color}"></div></td><td style="font-weight:600">${esc(x.name)}</td><td>${esc(x.start||"—")} → ${esc(x.end||"—")}</td><td><span class="badge ${bnState(x)==="Live"?"green":bnState(x)==="Scheduled"?"blue":"red"}">${bnState(x)}</span></td><td>${used(p=>p.banner===x.id)}</td></tr>`).join("")}</tbody></table></div></div></section>`;
+  if(tab==="labels") b=`<section class="card"><div class="bd"><h3>${T3.labels}</h3><div class="hint" style="margin:0 0 10px">Editing a label here changes it on every product that uses it.</div><div class="tbl-wrap"><table class="t"><thead><tr><th>Tag</th><th>Message (optional)</th><th>Show on</th><th>Products</th><th></th></tr></thead><tbody>${LIB.map((l,i)=>{const n=used(p=>p.tags.includes(l));return `<tr><td><input class="inp" aria-label="Tag" data-lib="${i}:t" value="${esc(l.t)}"></td><td><input class="inp" aria-label="Message" data-lib="${i}:m" value="${esc(l.m)}"></td><td><select class="inp" aria-label="Show on" data-lib="${i}:on">${Object.entries(SHOW).map(o=>`<option value="${o[0]}" ${o[0]===l.on?"selected":""}>${o[1]}</option>`).join("")}</select></td><td>${n}</td><td>${n?"":`<button class="sp-ic" data-dellib="${i}" aria-label="Delete label">🗑</button>`}</td></tr>`;}).join("")}</tbody></table></div><button class="btn sm" id="addLib" style="margin-top:8px">+ New label</button></div></section>`;
+  if(tab==="keys"){const n=PLANNED+FKEYS.filter(x=>x.on).length; b=`<section class="card"><div class="bd"><div class="ch"><h3>Filter keys</h3><span class="badge ${n>=SLOTS?"red":n>=SLOTS-1?"amber":"green"}" id="slots">${n}/${SLOTS} filter</span></div>
+    <div class="hint" style="margin:0 0 10px">Shopify allows up to 25 filters per store. The planned set uses 22. For a new key, the app creates the metafield; then open Search &amp; Discovery, click Add filter, pick that metafield, and tick it here.</div>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>Key</th><th>Metafield</th><th>On in Search &amp; Discovery</th><th>Products</th><th></th></tr></thead><tbody>${FKEYS.map((x,i)=>{const c=used(p=>usesKey(p,x.k));return `<tr><td style="font-weight:600">${esc(x.k)}</td><td><span class="meta">${esc(slug(x.k))}</span></td><td><label class="tg"><input type="checkbox" data-keyon="${i}" ${x.on?"checked":""}><i></i><span>${x.on?"On":"Off"}</span></label></td><td>${c}</td><td>${c||x.on?"":`<button class="sp-ic" data-delkey="${i}" aria-label="Delete key">🗑</button>`}</td></tr>`;}).join("")}</tbody></table></div>
+    <div class="li-row" style="margin-top:8px;max-width:360px"><input class="inp" id="newKey" aria-label="New key" placeholder="Key name, e.g. Cuff length"><button class="btn sm" id="addKey">Add</button></div></div></section>`;}
+  if(tab==="bulk"){const pk=picked(),pct=parseFloat(bulk.pct)||0,bad=pk.flatMap(([p,v])=>tierErrors(scaled(v)).map(e=>v.title+": "+e));
+    const f=(v,k)=>v.tiers.map(t=>t[k]?money(t[k]):"—").join(" · ");
+    b=`<section class="card"><div class="bd"><h3>${T3.bulk}</h3><div class="li-row" style="flex-wrap:wrap;margin-bottom:12px"><select class="inp" style="width:auto" id="bkWhat" aria-label="Price column">${[["price","Your Price"],["regular","Regular Price"],["both","Both"]].map(o=>`<option value="${o[0]}" ${o[0]===bulk.what?"selected":""}>${o[1]}</option>`).join("")}</select><input class="inp num-in" id="bkPct" aria-label="Percent" placeholder="-5" value="${esc(bulk.pct)}"><span>%</span><button class="btn primary" id="bkApply" ${pk.length&&pct&&!bad.length?"":"disabled style='opacity:.4'"}>Apply to ${pk.length} variant(s)</button></div>
+    ${[...new Set(bad)].slice(0,5).map(e=>`<div class="err-t">${esc(e)}</div>`).join("")}
+    <div class="tbl-wrap"><table class="t"><thead><tr><th></th><th>Variant</th><th>Regular Price</th><th>Your Price</th></tr></thead><tbody>${ALL().map(p=>`<tr><td><input type="checkbox" aria-label="Select product" data-bkp="${p.id}" ${p.variants.every(v=>bulk.sel[v.id])?"checked":""}></td><td colspan="3" style="font-weight:600;white-space:normal">${esc(p.title)}</td></tr>`+p.variants.map(v=>{const c=bulk.sel[v.id]&&pct?scaled(v):null,cell=k=>f(v,k)+(c&&f(c,k)!==f(v,k)?`<br><b style="color:var(--green)">${f(c,k)}</b>`:"");return `<tr><td><input type="checkbox" aria-label="Select ${esc(v.title)}" data-bkv="${v.id}" ${bulk.sel[v.id]?"checked":""}></td><td>${esc(v.title)}</td><td>${cell("regular")}</td><td>${cell("price")}</td></tr>`;}).join("")).join("")}</tbody></table></div>
+    <div class="hint">Tier 1 of Your Price is also the variant's selling price, so it changes too.</div></div></section>`;}
+  $("#viewHome").innerHTML=`<div class="tabs">${Object.entries(T3).map(x=>`<button data-tab="${x[0]}" class="${x[0]===tab?"on":""}">${x[1]}</button>`).join("")}</div>${b}`;
+}
+function renderHeader(){
+  const st=$("#phStatus"),home=view==="home";
+  $("#phTitle").textContent=home?"72hrs Tools":view==="variant"?P.variants[VI].title:P.title;
+  st.textContent=P.status; st.className="badge "+(P.status==="Active"?"green":P.status==="Draft"?"blue":""); st.hidden=home;
+  $("#productPick").hidden=$("#btnPreview").hidden=$("#legend").hidden=$("#btnNative").hidden=home; $("#productPick").value=P.id;
+  document.querySelectorAll(".nav [data-tabgo]").forEach(a=>a.classList.toggle("active",home&&(a.classList.contains("app")?false:(a.dataset.tabgo==="labels"?["labels","banners","keys"].includes(tab):a.dataset.tabgo===tab))||(!home&&a.dataset.tabgo==="products"&&a.classList.contains("sub"))));
+}
+function render(){
+  if(view==="variant"){ if(!opts().length) view="product"; else VI=Math.min(VI,P.variants.length-1); }
+  ["product","variant","home"].forEach(v=>$("#view"+v[0].toUpperCase()+v.slice(1)).hidden=v!==view);
+  renderHeader();
+  if(view==="home") renderHome(); else if(view==="variant") renderVariant(); else {renderGroups(); renderSide();}
+  bar();
+  if($("#ov").classList.contains("show")) renderPreview();
+}
+
+/* ---------- preview ---------- */
+function currentVariant(){
+  return P.variants.find(v=>opts().every((o,i)=>v.combo[i]===pv.sel[o.name])) || P.variants[0];
+}
+/* filters of the product being edited, in the shape the storefront sees them */
+function productFilters(fixedOnly){
+  const f={Brand:P.vendor};
+  (FILTER_ATTRS[P.type]||[]).forEach(a=>{f[filterName(a)]=P.filters[a.key];});
+  if(!fixedOnly) validCf().forEach(r=>{const k=FKEYS.find(x=>x.on&&low(x.k)===low(r[0]));if(k)f[k.k]=vals(r[1]);});
+  return f;
+}
+function renderList(){
+  const arr=x=>[].concat(x==null?[]:x).filter(Boolean);
+  const items=[{title:P.title,price:Math.min(...P.variants.flatMap(v=>[v.price,...v.tiers.map(t=>t.price)])),f:productFilters(),tags:P.tags.filter(x=>x.t&&x.on!=="page").map(x=>x.t),cur:true,hide:P.hideListing},...OTHERS].filter(x=>!x.hide);
+  const keys=[...new Set(items.flatMap(x=>Object.keys(x.f)))].filter(k=>items.some(x=>arr(x.f[k]).length)&&(FKEYS.find(x=>low(x.k)===low(k))||{on:true}).on);
+  /* same rule as Shopify: AND between filters, OR between values of one filter */
+  const ok=(x,skip)=>Object.entries(pv.f).every(([k,vals])=>k===skip||!vals.length||vals.some(v=>arr(x.f[k]).includes(v)));
+  const shown=items.filter(x=>ok(x));
+  $("#sf").innerHTML=`<div class="sf-bc"><a href="#">Home</a> / ${esc(P.bcChild||P.bcParent||"Collection")}</div>
+  <div class="sf-list"><div><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Filter</b><button class="btn plain sm" id="clearF">Clear all</button></div>
+  ${keys.map(k=>`<div class="sf-fg"><b>${esc(k)}</b>${[...new Set([...items.flatMap(x=>arr(x.f[k])),...(pv.f[k]||[])])].map(v=>`<label><input type="checkbox" data-sff="${esc(k)}" value="${esc(v)}" ${(pv.f[k]||[]).includes(v)?"checked":""}>${esc(v)} <span style="color:#8a8a8a">(${items.filter(x=>ok(x,k)&&arr(x.f[k]).includes(v)).length})</span></label>`).join("")}</div>`).join("")}</div>
+  <div><div style="color:#6b6b6b;margin-bottom:12px">${shown.length} products</div><div class="sf-cards">${shown.map(x=>`<div class="sf-card ${x.cur?"cur":""}"><div class="sf-img"><div class="sf-tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>Image</div><div class="t1">${esc(x.title)}</div><b>From ${money(x.price)}</b></div>`).join("")}</div></div></div>`;
+}
+function renderPreview(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===pv.mode));
+  if(pv.mode==="list"){renderList();return;}
+  opts().forEach(o=>{ if(!o.values.includes(pv.sel[o.name])) pv.sel[o.name]=o.values[0]; });
+  const v = currentVariant();
+  const it = P.combined ? P.combined.items.find(x=>x.v===pv.combined) : null;
+  const other = it && it.v!==P.combined.current;
+  const scale = other ? it.price/v.price : 1, r=n=>+((n||0)*scale).toFixed(2);
+  const tiers = other&&it.tiers ? it.tiers.map(x=>({min:x[0],price:x[1],regular:x[2]||0})) : v.tiers.map(t=>({min:t.min,price:r(t.price),regular:r(t.regular)}));
+  let ti=0; tiers.forEach((t,i)=>{ if(pv.qty>=t.min) ti=i; });
+  const unit = tiers.length? tiers[ti].price : r(v.price);
+  const compare = tiers.length ? (tiers[ti].regular||(other&&it.tiers?0:r(v.compare))) : r(v.compare);
+  const hasReg = tiers.some(t=>t.regular);
+  const showBulk = tiers.length>1 && !P.bulkHideQty;
+  const src = k=>`<span class="src">${k}</span>`;
+  const title = other ? (it.title||P.title.replace(/^\d Person/,it.v)) : P.title;
+  let h = `<div class="sf-bc"><a href="#">Home</a> / <a href="#">${esc(P.bcParent||"?")}</a> / ${P.bcChild?`<a href="#">${esc(P.bcChild)}</a> / `:""}${esc(title)} ${src("breadcrumb_parent / breadcrumb_child")}</div>
+  <div class="sf-grid"><div><div class="sf-img">Product image</div>
+    <div class="fl-tags" style="margin-top:14px"><span style="border:0;padding-left:0;color:#6b6b6b">Matches filters:</span>${Object.entries(productFilters()).flatMap(([k,val])=>(Array.isArray(val)?val:[val]).filter(Boolean).map(x=>`<span>${esc(x)}</span>`)).join("")}${opts().map(o=>`<span>${esc(o.name)}: ${esc(pv.sel[o.name])}</span>`).join("")}</div></div>
+  <div>
+    <h2>${esc(title)}</h2>
+    <p class="short">${esc(P.short)} ${src("custom.short_feature")}</p>
+    <div class="price">${money(unit)}${compare>unit?`<s>${money(compare)}</s>`:""}</div>
+    ${v.qty>0?"":`<div class="stock lead" style="display:flex">● Out of stock</div>`}${P.tags.filter(x=>x.t&&x.on!=="list"&&(v.qty>0||x.t.trim().toLowerCase()!=="in stock")).map(x=>`<div class="stock" style="display:flex">● ${esc(x.t)}${x.m?` <span style="font-weight:400">- ${esc(x.m)}</span>`:""} ${src("custom.product_tags")}</div>`).join("")}`;
+  if(P.combined){
+    h+=`<div class="opt"><div class="lab">${esc(P.combined.name)} ${src("combined listing")}</div><div class="pills">${P.combined.items.map(x=>`<span class="pill ${x.v===pv.combined?"on":""}" data-comb="${esc(x.v)}">${esc(x.label||x.v)}</span>`).join("")}</div></div>`;
+  }
+  opts().forEach(o=>{
+    h+=`<div class="opt"><div class="lab">${esc(o.name)}: <span style="font-weight:400">${esc(label(o.name,pv.sel[o.name]))}</span></div><div class="pills">${o.values.map(val=>`<span class="pill ${val===pv.sel[o.name]?"on":""}" data-pvopt="${esc(o.name)}" data-val="${esc(val)}">${o.name==="Color"&&COLORS[val]?`<span class="sw" style="background:${COLORS[val]}"></span>`:""}${esc(label(o.name,val))}</span>`).join("")}</div></div>`;
+  });
+  if(showBulk){
+    h+=`<div class="bulk-h">Buy More, Save More ${src("pricing.bulk_discount")}</div><div class="bulk"><table><thead><tr><th>Quantity</th>${hasReg?"<th>Regular Price</th>":""}<th>Your Price</th></tr></thead><tbody>
+    ${tiers.map((t,i)=>`<tr class="${i===ti?"on":""}" data-tierpick="${t.min}"><td>${tierRange(tiers,i).replace("–"," - ").replace("+"," +")}</td>${hasReg?`<td>${t.regular?`<span class="reg">${money(t.regular)}</span>`:"–"}</td>`:""}<td class="${i===tiers.length-1?"bestp":""}">${money(t.price)}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  }
+  h+=`<div class="qty-row"><div class="qty"><button data-q="-1">−</button><input id="pvQty" value="${pv.qty}"><button data-q="1">+</button></div><button class="atc">Add to cart · ${money(unit*pv.qty)}</button></div>
+    <div class="sf-sec"><h4>Key features ${src("custom.key_features")}</h4><ul>${P.features.filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+    ${P.included.length?`<div class="sf-sec"><h4>What's included ${src("custom.whats_included")}</h4><ul>${P.included.filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
+    <div class="sf-sec"><h4>Specifications ${src("custom.specifications")}</h4><table class="sf-spec">${P.specs.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table></div>
+    <div class="sf-sec"><h4>Description</h4><div style="color:#444">${esc(P.desc)}</div></div>
+    ${P.faq.length?`<div class="sf-sec"><h4>FAQ ${src("custom.faq")}</h4>${P.faq.map(q=>`<p style="margin:0 0 6px"><b>${esc(q[0])}</b><br>${esc(q[1])}</p>`).join("")}</div>`:""}
+  </div></div>`;
+  const bn=BANNERS.find(x=>x.id===P.banner);
+  if(bn&&bnState(bn)==="Live") h=h.replace(/<\/div><\/div>$/,`</div><div class="sf-banner" style="background:${bn.color}"><b>${esc(bn.head)}</b><span>${esc(bn.sub)}</span> ${src("custom.product_banner")}</div></div>`);
+  $("#sf").innerHTML = h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const tg=t.closest("[data-toggle]");
+  if(tg){const id=tg.dataset.toggle;openState[id]=!openState[id];tg.parentElement.classList.toggle("open",openState[id]);return;}
+  const cl=t.closest("[data-coll]");if(cl){const id=cl.dataset.coll;closed[id]=!closed[id];const c=cl.closest(".card");c.classList.toggle("cl",closed[id]);return;}
+  if(t.id==="foldAll"||t.id==="openAll"){document.querySelectorAll("[data-card]").forEach(c=>{closed[c.dataset.card]=t.id==="foldAll";c.classList.toggle("cl",t.id==="foldAll");});return;}
+  const nav=t.closest("[data-go]");if(nav){e.preventDefault();if(nav.dataset.tabgo&&!dirty())tab=nav.dataset.tabgo;openView(nav.dataset.go);return;}
+  const ed=t.closest("[data-edit]");if(ed){view="product";load(ed.dataset.edit);scrollTo(0,0);return;}
+  if(t.closest("[data-backp]")){view="product";render();return;}
+  if(t.id==="btnNative"||t.id==="btnMedia"){toast("Opens Shopify's own product editor (admin intent)");return;}
+  if(t.id==="bnNew"){const id="b"+(BANNERS.length+1);BANNERS.push({id,name:"New banner "+(BANNERS.length+1),color:"linear-gradient(90deg,#0b5b46,#2fa37c)",head:"New headline",sub:"",link:"/",alt:"",start:"",end:""});P.banner=id;renderGroups();return;}
+  if(t.closest(".back")){if(view==="variant")openView("product");else openView("home");return;}
+  if(t.id==="save"){const bad=P.variants.filter(v=>tierErrors(v).length);if(!P.bcParent||bad.length){toast("Not saved: fix Breadcrumb or Bulk pricing first");return;}SAVED[P.id]=snap(P);bar();toast("Saved");return;}
+  if(t.id==="discard"){P=CACHE[P.id]=link(JSON.parse(SAVED[P.id]));render();return;}
+  if(t.id==="navFold"){$(".nav").classList.toggle("fold");return;}
+  if(t.dataset.more){more[t.dataset.more]=!more[t.dataset.more];fit();return;}
+  if(t.dataset.tab){tab=t.dataset.tab;render();return;}
+  if(t.id==="ntNew"){P._newTag=true;renderGroups();$("#ntT").focus();return;}
+  if(t.id==="ntOk"){const n={t:$("#ntT").value.trim(),m:$("#ntM").value.trim(),on:$("#ntO").value};if(!n.t){$("#ntT").classList.add("err");return;}let l=LIB.find(x=>x.t===n.t&&x.m===n.m&&x.on===n.on);if(!l)LIB.push(l=n);if(!P.tags.includes(l))P.tags.push(l);P._newTag=false;renderGroups();return;}
+  if(t.id==="addLib"){LIB.push({t:"",m:"",on:"both"});renderHome();const a=document.querySelectorAll("[data-lib$=':t']");a[a.length-1].focus();return;}
+  if(t.dataset.dellib){LIB.splice(+t.dataset.dellib,1);renderHome();return;}
+  if(t.id==="addKey"){const k=$("#newKey").value.trim();if(!slug(k).slice(7))return;if(RESERVED.includes(low(k))||FKEYS.some(x=>slug(x.k)===slug(k))){toast("This key already exists");return;}FKEYS.push({k,on:false});renderHome();return;}
+  if(t.dataset.delkey){FKEYS.splice(+t.dataset.delkey,1);renderHome();return;}
+  if(t.id==="bkApply"){const L=picked();L.forEach(([p,v])=>{const c=scaled(v);v.price=c.price;v.tiers=c.tiers;SAVED[p.id]=snap(p);});bulk.sel={};bulk.pct="";renderHome();toast("Updated "+L.length+" variant(s)");return;}
+  if(t.id==="btnPreview"){renderPreview();$("#ov").classList.add("show");return;}
+  if(t.dataset.mode){pv.mode=t.dataset.mode;renderPreview();return;}
+  if(t.id==="clearF"){pv.f={};renderPreview();return;}
+  if(t.id==="addCf"){P.customFilters.push(["",""]);renderGroups();const a=document.querySelectorAll("[data-cf$=':0']");a[a.length-1].focus();return;}
+  if(t.dataset.delcf){P.customFilters.splice(+t.dataset.delcf,1);render();return;}
+  if(t.dataset.deltag){P.tags.splice(+t.dataset.deltag,1);render();return;}
+  if(t.id==="closePv"||t.id==="ov"){$("#ov").classList.remove("show");return;}
+  if(t.dataset.delopt!=null){P.options.splice(+t.dataset.delopt,1);P._openOpt=null;P._vopen=null;P.variants=buildVariants();render();return;}
+  const oo=t.closest("[data-openopt]");if(oo){P._openOpt=+oo.dataset.openopt;P.options=opts();renderGroups();return;}
+  if(t.id==="optDone"){const a=$("[data-addval]");if(a&&a.value.trim())addValue(a);P.options=opts().filter(o=>o.name.trim());P._openOpt=null;P.variants=buildVariants();render();return;}
+  const vo=t.closest("[data-vopen]");if(vo){VI=+vo.dataset.vopen;view="variant";render();scrollTo(0,0);return;}
+  const go=t.closest("[data-gopen]");if(go){const [g,k]=go.dataset.gopen.split(":").map(Number);const key=g+":"+opts()[g].values[k];P._gopen=P._gopen||{};P._gopen[key]=!P._gopen[key];renderGroups();return;}
+  if(t.dataset.delcol!=null){P.collections=P.collections.filter(c=>c[0]!==t.dataset.delcol);renderSide();return;}
+  if(t.id==="addOpt"||t.closest("#addOpt")){P.options=opts();P.options.push({name:"",values:[]});P._openOpt=P.options.length-1;renderGroups();$("#optName").focus();return;}
+  if(t.dataset.delval){const [oi,vi]=t.dataset.delval.split(":").map(Number);P.options[oi].values.splice(vi,1);if(!P.options[oi].values.length){P.options.splice(oi,1);P._openOpt=null;}P._vopen=null;P.variants=buildVariants();render();return;}
+  if(t.id==="addTier"){const v=P.variants[P._bulkVar||0];const last=v.tiers[v.tiers.length-1]||{min:0,price:v.price};v.tiers.push({min:last.min*2||2,price:+(last.price*0.92).toFixed(2),regular:last.regular?+(last.regular*0.98).toFixed(2):0});render();return;}
+  if(t.dataset.deltier){P.variants[P._bulkVar||0].tiers.splice(+t.dataset.deltier,1);render();return;}
+  if(t.id==="copyTiers"){const v=P.variants[P._bulkVar||0];const pk=packKey(v.combo);let n=0;P.variants.forEach(x=>{if(x!==v&&packKey(x.combo)===pk){x.tiers=JSON.parse(JSON.stringify(v.tiers));n++;}});render();toast("Copied to "+n+" variant(s)");return;}
+  if(t.dataset.addlist){P[t.dataset.addlist].push("");render();return;}
+  if(t.dataset.dellist){const [k,i]=t.dataset.dellist.split(":");P[k].splice(+i,1);render();return;}
+  if(t.id==="addSpec"){P.specs.push(["",""]);render();return;}
+  if(t.dataset.delspec!=null){P.specs.splice(+t.dataset.delspec,1);render();return;}
+  if(t.id==="addFaq"){P.faq.push(["",""]);render();return;}
+  const pill=t.closest("[data-pvopt]");if(pill){pv.sel[pill.dataset.pvopt]=pill.dataset.val;renderPreview();return;}
+  const cb=t.closest("[data-comb]");if(cb){pv.combined=cb.dataset.comb;renderPreview();return;}
+  const tp=t.closest("[data-tierpick]");if(tp){pv.qty=+tp.dataset.tierpick;renderPreview();return;}
+  if(t.dataset.q){pv.qty=Math.max(1,pv.qty+(+t.dataset.q));renderPreview();return;}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="productPick"){if(dirty()){toast("Save or discard your changes first");t.value=P.id;return;}view="product";load(t.value);return;}
+  if(t.id==="bnPick"){P.banner=t.value;renderGroups();return;}
+  if(t.dataset.bn){const b=BANNERS.find(x=>x.id===P.banner);const keep=ALL().filter(p=>p!==P&&snap(p)===SAVED[p.id]);b[t.dataset.bn]=t.value.trim();keep.forEach(p=>SAVED[p.id]=snap(p));renderGroups();return;}
+  if(t.id==="tagAdd"){P.tags.push(LIB[+t.value]);renderGroups();return;}
+  if(t.dataset.lib){const [i,k]=t.dataset.lib.split(":");if(k==="t"&&!t.value.trim()){t.classList.add("err");return;}const keep=ALL().filter(p=>snap(p)===SAVED[p.id]);LIB[+i][k]=k==="on"?t.value:t.value.trim();keep.forEach(p=>SAVED[p.id]=snap(p));t.classList.remove("err");return;}
+  if(t.dataset.keyon){const x=FKEYS[+t.dataset.keyon];if(t.checked&&PLANNED+FKEYS.filter(y=>y.on).length>=SLOTS){toast("All 25 filters are used; turn one off first");t.checked=false;return;}x.on=t.checked;renderHome();return;}
+  if(t.id==="bkWhat"){bulk.what=t.value;renderHome();return;}
+  if(t.id==="bkPct"){bulk.pct=t.value;renderHome();return;}
+  if(t.dataset.bkv){bulk.sel[t.dataset.bkv]=t.checked;renderHome();return;}
+  if(t.dataset.bkp){fresh(t.dataset.bkp).variants.forEach(v=>bulk.sel[v.id]=t.checked);renderHome();return;}
+  if(t.id==="tgMeta"){document.body.classList.toggle("compact",!t.checked);return;}
+  if(t.id==="tgSrc"){$("#sf").classList.toggle("show-src",t.checked);return;}
+  if(t.id==="bcParent"){P.bcParent=t.value;P.bcChild="";render();return;}
+  if(t.id==="bcChild"){P.bcChild=t.value;render();return;}
+  if(t.id==="bulkVar"){P._bulkVar=+t.value;render();return;}
+  if(t.dataset.optname!=null){const o=P.options[+t.dataset.optname],n=t.value.trim();if(P.options.some(x=>x!==o&&x.name===n)){toast("This option already exists");t.value=o.name;return;}if(P.labels[o.name]){P.labels[n]=P.labels[o.name];delete P.labels[o.name];}o.name=n;return;}
+  if(t.dataset.cf){const [i,j]=t.dataset.cf.split(":").map(Number);P.customFilters[i][j]=t.value;const k=t.value.trim();if(j===0&&slug(k).slice(7)&&!RESERVED.includes(low(k))&&!FKEYS.some(x=>slug(x.k)===slug(k)))FKEYS.push({k,on:false});document.querySelectorAll("[data-cfmsg]").forEach(d=>{d.innerHTML=filterMsg(+d.dataset.cfmsg);});const h=document.createElement("div");h.innerHTML=filterBlock();$("#cfPrev").innerHTML=h.querySelector("#cfPrev").innerHTML;fit();return;}
+
+  if(t.dataset.sff){const k=t.dataset.sff,a=new Set(pv.f[k]||[]);t.checked?a.add(t.value):a.delete(t.value);pv.f[k]=[...a];renderPreview();return;}
+  if(t.dataset.optval){const [oi,vi]=t.dataset.optval.split(":").map(Number);renameValue(oi,vi,t.value.trim());t.value=P.options[oi].values[vi];return;} /* no re-render: it would swallow a click on Done */
+  if(t.dataset.optlabel){const [oi,vi]=t.dataset.optlabel.split(":").map(Number);const o=P.options[oi];(P.labels[o.name]=P.labels[o.name]||{})[o.values[vi]]=t.value.trim();return;}
+  if(t.dataset.comblabel){P.combined.items[+t.dataset.comblabel].label=t.value.trim();return;}
+  if(t.id==="grpBy"){P._group=+t.value;P._vopen=null;renderGroups();return;}
+  if(t.dataset.gprice){const [g,k]=t.dataset.gprice.split(":").map(Number),n=parseFloat(t.value),val=opts()[g].values[k];if(n>=0)P.variants.forEach(v=>{if(v.combo[g]===val)v.price=n;});render();return;}
+  if(t.id==="colAdd"){const x=t.value.trim();if([...$("#colList").options].some(o=>o.value===x))P.collections.push([x,0]);renderSide();return;}
+  if(t.dataset.bind){P[t.dataset.bind]=t.value;render();return;}
+  if(t.dataset.bindBool){P[t.dataset.bindBool]=t.checked;render();return;}
+  if(t.dataset.filter){P.filters[t.dataset.filter]=t.value;render();return;}
+  if(t.dataset.fmulti){const k=t.dataset.fmulti;const a=new Set(P.filters[k]||[]);t.checked?a.add(t.value):a.delete(t.value);P.filters[k]=[...a];render();return;}
+  if(t.dataset.v){const [i,f]=t.dataset.v.split(":");const v=P.variants[+i];if(f==="sku")v.sku=t.value.trim();else if(f==="qty")v.qty=Math.max(0,parseInt(t.value)||0);else{const n=parseFloat(t.value);v[f]=isNaN(n)?0:n;}render();return;}
+  if(t.dataset.tier){const [i,f]=t.dataset.tier.split(":");const n=parseFloat(t.value),x=P.variants[P._bulkVar||0].tiers[+i];if(f==="regular")x.regular=n>0?n:0;else if(!isNaN(n))x[f]=f==="min"?Math.round(n):n;render();return;}
+  if(t.dataset.list){const [k,i]=t.dataset.list.split(":");P[k][+i]=t.value;render();return;}
+  if(t.dataset.spec){const [i,j]=t.dataset.spec.split(":").map(Number);P.specs[i][j]=t.value;render();return;}
+  if(t.dataset.faq){const [i,j]=t.dataset.faq.split(":").map(Number);P.faq[i][j]=t.value;render();return;}
+  if(t.id==="pvQty"){pv.qty=Math.max(1,parseInt(t.value)||1);renderPreview();return;}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){$("#ov").classList.remove("show");return;}
+  const t=e.target;
+  if(e.key==="Enter" && t.dataset && t.dataset.addval!=null){
+    if(!t.value.trim()) return;
+    addValue(t); render(); const n=$("[data-addval]"); if(n) n.focus();
+  }
+  if(e.key==="Enter" && t.dataset && t.dataset.openopt!=null) t.click();
+});
+function addValue(inp){
+  const o=P.options[+inp.dataset.addval], val=inp.value.trim();
+  if(o.values.includes(val)){toast("This value already exists");return;}
+  o.values.push(val); P.variants=buildVariants();
+}
+/* save bar follows every edit, also the ones that do not re-render */
+["click","change"].forEach(n=>document.addEventListener(n,()=>setTimeout(bar,0)));
+/* init */
+$("#productPick").innerHTML = DEMO.map(d=>`<option value="${d.id}">${esc(d.title.slice(0,38))}…</option>`).join("");
+load(DEMO[0].id);
+</script>
+</body>
+</html>
