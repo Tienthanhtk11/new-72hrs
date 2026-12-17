@@ -72,6 +72,12 @@ h1{font-size:clamp(18px,2vw,23px);line-height:1.28;letter-spacing:-.65px;font-we
 .vx-opt:hover{box-shadow:0 0 0 1px #bfc3c8}.vx-opt:focus-visible{outline:2px solid #005bd3}
 .vx-opt span{background:#f1f1f1;border-radius:99px;display:inline-flex;flex-wrap:wrap;font-weight:450}
 .vx-opt em{font-style:normal;padding:3px 10px;position:relative}.vx-opt em+em:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:#dedede}
+.vx-opts h2{font-size:15px;font-weight:640;margin-right:4px}.vx-opts>s-button{margin-left:auto}
+.ox{margin:0 1px 12px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e3;padding:16px 18px}
+.ox-o{border-bottom:1px solid #ebebeb;padding-bottom:14px;margin-bottom:14px}.ox-o>label,.ox-o>div>label{display:block;font-size:13px;color:#4a4a4a;margin-bottom:5px}
+.ox-v{display:flex;gap:8px;margin-bottom:8px;align-items:center}.ox-v .vx-in{flex:1}.ox-v button,.ox-b button{all:unset;cursor:pointer;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:550}
+.ox-v button:hover,.ox-b button:hover{background:#f1f1f1}.ox-v button:focus-visible,.ox-b button:focus-visible{outline:2px solid #005bd3}.ox-b{display:flex;justify-content:space-between;gap:8px}.ox .del{color:#b42318}
+.vx-in select.wide{width:100%;flex:1;border:0;padding:0}
 .vx-card{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e3;display:grid;grid-template-columns:230px minmax(0,1fr)}
 .vx-card.one{grid-template-columns:minmax(0,1fr)}
 .vx-list{border-right:1px solid #ebebeb;padding:16px 12px}
@@ -593,7 +599,7 @@ products.forEach(initFields);
 const saved=new Map(products.map(p=>[p.id,JSON.stringify(p)]));
 let shared={labels:clone(LIB),banners:clone(BANNERS),keys:clone(FKEYS).map(k=>({...k,confirmed:k.on}))};
 let sharedSaved=JSON.stringify(shared);
-let current="blanket",view="editor",panel="pricing",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false;
+let current="blanket",view="editor",panel="pricing",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false,optEdit=false,optError='';
 {const id=location.hash.slice(1);if(products.some(x=>x.id===id)){current=id;panel="pricing";}}
 const p=()=>products.find(p=>p.id===current);
 const isDirty=()=>view==="editor"?JSON.stringify(p())!==saved.get(current):JSON.stringify(shared)!==sharedSaved;
@@ -685,14 +691,14 @@ function editorMain(){
  field('shortTitle','Feature heading (optional)',pr.shortTitle,'text','maxLength="80"')+
  field('short','Short feature',pr.short,'area','maxLength="300" rows="2"')+
  grid('1fr auto',heading('Description')+small('Edit in Shopify ↗','native-description'))+text(pr.desc.slice(0,320)+(pr.desc.length>320?'…':'')||'No description yet'),false)
- +section('summary-fields','Product attributes',specEditor(pr)+row(btn('All metafields','panel','data-view="meta"')+btn('Edit content','panel','data-view="content"')),false)
- +variantMatrix(pr)+seoEditor(pr);
+ +variantEditor(pr)+section('summary-fields','Product attributes',specEditor(pr)+row(btn('All metafields','panel','data-view="meta"')+btn('Edit content','panel','data-view="content"')),false)
+ +seoEditor(pr);
  if(panel==='filters')return section('discovery','Product filters',attributesEditor(),false);
  if(panel==='story')return section('story','Visual story',storyEditor(),false)+section('campaign','Campaign banner',campaignEditor());
  if(panel==='content')return shortcuts({seo:'SEO','legacy-content':'Additional content',features:'Features',specs:'Specifications',included:'What’s included',faq:'FAQ',downloads:'Downloads & video',promo:'Promotions'})+seoEditor(pr)+detailsEditor();
  return shortcuts({variants:'Sizes & stock','bulk-pricing':'Volume pricing',options:'Options',combined:'Combined listing',labels:'Labels & shipping'})+variantEditor(pr)
  +bulkSection(pr)
- +section('options','Options & display text',optionsEditor(),false)
+ +optionsSection()
  +section('combined','Combined listing',(pr.combined?pr.combined.items.map((it,i)=>field(`combined.items.${i}.label`,it.v,it.label||it.v)+note('/products/'+it.handle)).join(''):'')+btn('Manage in Shopify ↗','native-combined'))
  +section('labels','Labels & shipping',labelsEditor()+field('legacyDays','Legacy lead time (days, v1 reference only)',pr.legacyDays,'number','min=0')+note('Use the label message for the current shipping promise.'),false);
 }
@@ -709,7 +715,7 @@ function editorAside(){
  (multi?row(pr.options.map(o=>badge(o.values.length+' '+o.name)).join('')):''),
  false,small('Edit','panel','data-view="pricing" accessibilityLabel="Edit price and inventory"'));
  const variants=sideCard('pick','All variants',pr.variants.map((v,i)=>grid('1fr auto',btn(titleOf(v),'pick',`data-i="${i}" variant="${i===vi?'secondary':'tertiary'}"`)+text(cash(v.price)))).join(''),false);
- return (panel==='pricing'?'':panel==='filters'?sideCard('filters-summary','Filter preview',`<s-stack id="filter-preview" gap="small">${filterPreview(pr)}</s-stack>`,false):summary)
+ return (panel==='pricing'||panel==='overview'?'':panel==='filters'?sideCard('filters-summary','Filter preview',`<s-stack id="filter-preview" gap="small">${filterPreview(pr)}</s-stack>`,false):summary)
 
  +sideCard('status','Publishing',select('status','Product status',pr.status,['Active','Draft','Unlisted','Archived'])+
  (panel==='admin'?'':row(Object.entries(pr.channels).slice(0,3).map(([k,v])=>check('channels.'+segment(k),k,v)).join('')))+
@@ -758,22 +764,6 @@ function metadata(pr){
   return [stack(text(nameOf(d.key)+(requiredFor(d,pr.type)?' *':''))+(showKeys?note(d.namespace+'.'+d.key+' · '+d.type):'')),esc(summary||'—'),small(panels[dest],'jump',`data-view="${dest}" data-pathname="${path}"`)];
  }));
  return section('meta','Product metafields · 38',check('showKeys','Show namespace, key and type',showKeys)+note('Proposed schema · * required for active products in this family. Select a field destination to edit.')+list('PRODUCT'),false)+section('vmeta','Variant metafields · 3',select('selectedVariant','Variant',vi,pr.variants.map((v,i)=>[String(i),titleOf(v)]))+list('PRODUCTVARIANT'),false);
-}
-function editOptions(pr){
- dialog('Edit product options',note('Up to three options. Separate values with commas. Removing a value removes its combinations from this draft. New combinations need their own SKU.')+
- [0,1,2].map(i=>pair(`<s-select label="Option ${i+1}" id="op${i}">${['',...OPTION_NAMES].map(n=>`<s-option value="${n||'__none__'}" ${(pr.options[i]?.name||'')===n?'selected':''}>${n||'None'}</s-option>`).join('')}</s-select>`+
- `<s-text-field id="vals${i}" label="Values" value="${esc(pr.options[i]?.values.join(', ')||'')}"></s-text-field>`)).join(''),()=>{
-  const opts=[0,1,2].map(i=>({name:read('op'+i),values:read('vals'+i).split(',').map(x=>x.trim()).filter(Boolean)})).filter(o=>OPTION_NAMES.includes(o.name));
-  if(new Set(opts.map(o=>o.name)).size!==opts.length||opts.some(o=>!o.values.length||new Set(o.values.map(norm)).size!==o.values.length))throw Error('Use distinct options and unique, non-empty values.');
-  if(opts.reduce((n,o)=>n*o.values.length,1)>250)throw Error('This demo previews up to 250 combinations.');
-  const combos=opts.reduce((rows,o)=>rows.flatMap(r=>o.values.map(x=>[...r,x])),[[]]);
-  const stamp=Date.now();
-  pr.variants=combos.map((combo,i)=>{
-   const old=pr.options.length===opts.length&&pr.variants.find(v=>opts.every((o,j)=>v.combo[pr.options.findIndex(x=>x.name===o.name)]===combo[j]));
-   return old?{...old,combo}:{...clone(pr.variants[0]),combo,id:'demo-'+stamp+'-'+i,sku:'',barcode:'',qty:0,tiers:[],image:'',pack_quantity:1};
-  });
-  pr.options=opts;vi=0;groupBy='';
- });
 }
 function optionsEditor(){const pr=p();return stack(pr.options.length?pr.options.map((o,oi)=>section('option-'+oi,o.name,table(['Option value','Button text on site'],o.values.map((val,i)=>[esc(val)+(o.name==='Color'?select('colorBase.'+segment(val),'Base color',pr.colorBase[val]||'',[['','Select color'],...baseColors]):''),field(`labels.${segment(o.name)}.${segment(val)}`,'Display text',pr.labels[o.name]?.[val]||'','text',`placeholder="${esc(val)}"`)])),false)).join(''):text('Single variant — no option picker shown to shoppers.'))+note('Display text is shared by variants with the same option value. Add/remove options and rename source values through Shopify’s product form; reload from Shopify in the real app.')+btn('Manage option values','option-edit');}
 function pricingEmptyMessage(){return p().id==='kit'?'No tiers. Add tiers to try volume pricing.':'No bulk pricing.';}
@@ -863,28 +853,46 @@ function vxDetail(pr){
  `<button class="vx-more" data-action="native-inventory">Tax, customs and stock by location: open in Shopify ↗</button>`;
 }
 const bulkSection=pr=>section('bulk-pricing','Volume pricing'+(pr.variants.length>1?' · '+titleOf(pr.variants[vi]):''),bulkEditor(pr.variants[vi]),false);
-const refreshBulk=()=>{document.querySelector('#group-bulk-pricing').outerHTML=bulkSection(p());};
+const refreshBulk=()=>{const e=document.querySelector('#group-bulk-pricing');if(e)e.outerHTML=bulkSection(p());};
+const optionsSection=()=>section('options','Options & display text',optionsEditor(),false);
+function refreshVariants(){document.querySelector('#group-variants').outerHTML=variantEditor(p());refreshBulk();const e=document.querySelector('#group-options');if(e)e.outerHTML=optionsSection();updateSave();}
+/* Options editor, in place like Shopify's. o.from / v.from point at the old option/value, so a rename keeps every price, stock and SKU. */
+const optionDraft=pr=>pr.options.map((o,from)=>({name:o.name,from,values:o.values.map((v,from)=>({v,from}))}));
+function applyOptions(pr,opts){
+ optError='';
+ if(opts.some(o=>new Set(o.values.map(x=>norm(x.v))).size!==o.values.length))optError='This value is already there.';
+ else if(opts.some(o=>o.values.some(x=>!x.v.trim())))optError='Enter a value, or use Remove.';
+ else if(opts.reduce((n,o)=>n*o.values.length,1)>250)optError='This demo shows up to 250 variants.';
+ if(optError){refreshVariants();return false;}
+ const old=pr.variants,oldOpts=pr.options,keep=old[vi]?.id,used=new Set(),stamp=Date.now();
+ const combos=opts.reduce((rows,o)=>rows.flatMap(row=>o.values.map((x,i)=>[...row,{...x,i}])),[[]]);
+ const same=(v,c,strict)=>opts.every((o,j)=>o.from==null?!strict||c[j].i===0:c[j].from==null?!strict:v.combo[o.from]===oldOpts[o.from].values[c[j].from]);
+ pr.variants=combos.map((c,i)=>{
+  const hit=old.find(v=>!used.has(v)&&same(v,c,true)),combo=c.map(x=>x.v);
+  if(hit){used.add(hit);return {...hit,combo};}
+  return {...clone(old.find(v=>same(v,c,false))||old[0]),combo,id:'demo-'+stamp+'-'+i,sku:'',barcode:'',qty:0,tiers:[],image:''};
+ });
+ const labels={};
+ opts.forEach(o=>{const src=o.from==null?{}:pr.labels[oldOpts[o.from].name]||{};labels[o.name]={};
+  o.values.forEach(x=>{const was=o.from==null||x.from==null?null:oldOpts[o.from].values[x.from];if(was&&src[was])labels[o.name][x.v]=src[was];if(was&&pr.colorBase[was])pr.colorBase[x.v]=pr.colorBase[was];});});
+ pr.labels=labels;pr.options=opts.map(o=>({name:o.name,values:o.values.map(x=>x.v)}));
+ vi=Math.max(0,pr.variants.findIndex(v=>v.id===keep));refreshVariants();return true;
+}
+function optionPanel(pr){
+ const names=i=>[...new Set([pr.options[i].name,...OPTION_NAMES])].filter(n=>!pr.options.some((o,j)=>j!==i&&o.name===n));
+ return `<div class="ox" id="option-panel">${pr.options.map((o,i)=>`<div class="ox-o"><label for="ox-name-${i}">Option name</label><div class="vx-in" style="margin-bottom:12px"><select class="wide" id="ox-name-${i}" data-opt="${i}">${names(i).map(n=>`<option${n===o.name?' selected':''}>${esc(n)}</option>`).join('')}</select></div><div><label>Option values</label>${o.values.map((v,j)=>`<div class="ox-v"><div class="vx-in"><input data-opt="${i}" data-val="${j}" aria-label="${esc(o.name)} value ${j+1}" value="${esc(v)}"></div><button type="button" class="del" data-action="opt-val-remove" data-i="${i}" data-val="${j}" aria-label="Remove ${esc(v)}" ${o.values.length<2?'hidden':''}>Remove</button></div>`).join('')}<div class="ox-v"><div class="vx-in"><input data-opt="${i}" data-val="new" aria-label="Add another ${esc(o.name)} value" placeholder="Add another value"></div></div></div><div class="ox-b"><button type="button" class="del" data-action="opt-remove" data-i="${i}">Delete ${esc(o.name)}</button></div></div>`).join('')}
+ ${optError?`<p class="vx-err" role="alert">${esc(optError)}</p>`:''}<div class="ox-b">${pr.options.length<3?`<button type="button" data-action="opt-add">+ Add another option</button>`:'<span></span>'}<button type="button" data-action="option-edit">Done</button></div></div>`;
+}
 const vxTable=pr=>table(['Variant','Price','In stock'],pr.variants.map((v,i)=>[esc(titleOf(v)),field(`variants.${i}.price`,'Price, '+titleOf(v),v.price,'money',hiddenLabel),field(`variants.${i}.qty`,'In stock, '+titleOf(v),v.qty,'number',hiddenLabel+' step="1"')]));
 function variantEditor(pr){
  const multi=pr.variants.length>1;
- const opts=pr.options.length?pr.options.map((o,i)=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name==='Size'?'Choose Size':o.name==='Color'?'Choose Color':o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join(''):`<button class="vx-opt" data-action="option-edit" style="padding:6px 14px">+ Add options like size or color</button>`;
- return `<section class="vx" id="group-variants"><div class="vx-opts">${opts}</div><div class="vx-card ${multi&&!variantTable?'':'one'}">${multi&&variantTable?`<div class="vx-det"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('One by one','vview')}</div>${vxTable(pr)}</div></div></section>`:`${multi?`<div class="vx-list"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('Table','vview')}</div><div id="vx-rows">${vxRows(pr)}</div></div>`:''}<div class="vx-det" id="vx-det">${vxDetail(pr)}</div></div></section>`}`;
+ const opts=`<h2>Variants</h2>`+pr.options.map(o=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name==='Size'?'Choose Size':o.name==='Color'?'Choose Color':o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join('')+(pr.options.length?btn(optEdit?'Done':'Edit options','option-edit'):btn('+ Add options like size or color','opt-add'));
+ return `<section class="vx" id="group-variants"><div class="vx-opts">${opts}</div>${optEdit&&pr.options.length?optionPanel(pr):''}<div class="vx-card ${multi&&!variantTable?'':'one'}">${multi&&variantTable?`<div class="vx-det"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('One by one','vview')}</div>${vxTable(pr)}</div></div></section>`:`${multi?`<div class="vx-list"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('Table','vview')}</div><div id="vx-rows">${vxRows(pr)}</div></div>`:''}<div class="vx-det" id="vx-det">${vxDetail(pr)}</div></div></section>`}`;
 }
 function vxLive(t){const m=/^variants\.(\d+)\.(\w+)$/.exec(t.dataset.path||'');if(!m)return;const pr=p(),i=+m[1],k=m[2],v=pr.variants[i];
  if(vxOk[k]){const ok=vxOk[k](t.value.trim());document.getElementById('vx-box-'+k)?.classList.toggle('bad',!ok);const e=document.getElementById('vx-err-'+k);if(e)e.hidden=ok;}
  const sub=document.getElementById('vx-sub-'+i);if(sub){sub.innerHTML=vxSub(v);sub.className=+v.qty>0?'':'out';}
  if(k==='price'&&v.tiers.length){v.tiers[0].price=t.value.trim();updateSave();if(i===vi)refreshBulk();}}
-function variantMatrix(pr){
- const group=pr.options.findIndex(o=>o.name===groupBy);
- const groups=group<0?['']:pr.options[group].values;
- return section('matrix','Variants ('+pr.variants.length+')',
- (pr.options.length?select('groupBy','Group by',group<0?'':groupBy,[['','None'],...pr.options.map(o=>o.name)]):'')+
- groups.map(g=>{
-  const vs=pr.variants.map((v,i)=>[v,i]).filter(([v])=>!g||v.combo[group]===g);
-  return (g?heading(g+' · '+vs.reduce((sum,[v])=>sum+Number(v.qty),0)+' in stock'):'')+
-  table(['Variant','Price','Compare-at','SKU','Qty','Status','Pack'],vs.map(([v,i])=>[small(titleOf(v),'pick',`data-i="${i}"`),cash(v.price),v.compare===''?'—':cash(v.compare),esc(v.sku||'Missing'),esc(v.qty),badge(+v.qty>0?'Available':v.cont?'Backorder':'Sold out'),esc(v.pack_quantity)]));
- }).join('')+btn('Edit options','option-edit'),false);
-}
 function storyEditor(){
  return check('mobileStory','Show mobile images',mobileStory)+note('Appears below the description. Use a single tall poster or arrange images and text in order.')+p().story.map((b,i)=>{
  const id='story-'+i;
@@ -943,6 +951,12 @@ function updateField(t,commit){const path=t.dataset.path,value=controlValue(t);
 }
 document.addEventListener('input',e=>{const t=source(e);if(t){updateField(t,false);vxLive(t);}});
 document.addEventListener('change',e=>{const t=source(e);if(t){updateField(t,true);vxLive(t);}});
+document.addEventListener('change',e=>{
+ const t=e.target;if(!t.dataset||t.dataset.opt==null)return;
+ const d=optionDraft(p()),o=d[+t.dataset.opt],value=t.value.trim();
+ if(t.dataset.val==null)o.name=value;else if(t.dataset.val==='new'){if(!value)return;o.values.push({v:value});}else o.values[+t.dataset.val].v=value;
+ if(applyOptions(p(),d)&&t.dataset.val==='new')document.querySelector(`[data-opt="${t.dataset.opt}"][data-val="new"]`).focus();
+});
 document.addEventListener('click',e=>{
  const t=e.composedPath().find(t=>t instanceof HTMLElement&&t.dataset?.action);if(!t||t.disabled)return;
  const a=t.dataset.action,i=+t.dataset.i,pr=p();if(t.localName==='a')e.preventDefault();
@@ -958,13 +972,13 @@ document.addEventListener('click',e=>{
  }
  if(a==='panel'||a==='pick'){if(a==='pick')vi=i;panel=t.dataset.view||'pricing';notice='';render();if(a==='pick')document.querySelector('#group-variants')?.scrollIntoView({block:'start'});else window.scrollTo(0,0);return;}
  if(a==='fold'){const id=t.dataset.id;folded.has(id)?folded.delete(id):folded.add(id);if(folded.has(id)){render();return;}const s=document.querySelector('#section-'+id);if(s)s.hidden=folded.has(id);t.textContent=folded.has(id)?(id==='media'?'Manage media':'Edit'):'Done';t.setAttribute('accessibilityLabel',t.textContent+' '+t.dataset.title);return;}
- if(a==='edit'){window.scrollTo(0,0);if(isDirty()){msg('Save or discard library changes first.','warning');return;}current=t.dataset.id;vi=0;panel='overview';view='editor';notice='';render();return;}
+ if(a==='edit'){window.scrollTo(0,0);if(isDirty()){msg('Save or discard library changes first.','warning');return;}current=t.dataset.id;vi=0;optEdit=false;optError='';panel='overview';view='editor';notice='';render();return;}
  if(a==='save'){
   if(view==='editor'){const err=errors(pr);if(err.length){msg(err.join(' '),'critical');return;}pr.customFilters.forEach(([k])=>{if(!shared.keys.some(f=>key(f.k)===key(k)))shared.keys.push({k,confirmed:false});});saved.set(current,JSON.stringify(pr));sharedSaved=JSON.stringify(shared);}
   else{if(shared.labels.some(l=>!l.t.trim())){msg('Every shared label needs a Tag.','critical');return;}products.forEach(pr=>{const clean=JSON.stringify(pr)===saved.get(pr.id);pr.tags=pr.tags.map(t=>t.ref!=null?{...shared.labels[t.ref],ref:t.ref}:t);if(clean)saved.set(pr.id,JSON.stringify(pr));});sharedSaved=JSON.stringify(shared);}
   render();msg('Saved in this demo until reload.','success');return;
  }
- if(a==='discard'){vi=0;groupBy='';if(view==='editor')products[products.findIndex(x=>x.id===current)]=JSON.parse(saved.get(current));else shared=JSON.parse(sharedSaved);notice='';render();return;}
+ if(a==='discard'){vi=0;optEdit=false;optError='';groupBy='';if(view==='editor')products[products.findIndex(x=>x.id===current)]=JSON.parse(saved.get(current));else shared=JSON.parse(sharedSaved);notice='';render();return;}
  if(a==='preview'||a==='preview-product'){if(a==='preview'){previewVariant=vi;previewQty=1;}preview();return;}if(a==='preview-list'){previewList();return;}if(a==='preview-tier'){previewQty=+pr.variants[previewVariant].tiers[i].min;preview();return;}
  if(a==='new-product'){dialog('Create product — Shopify handoff',`<s-text-field id="newTitle" label="Demo product title" required></s-text-field>`,()=>{if(!read('newTitle').trim())throw Error('Enter a title.');const n=clone(DEMO[2]);n.variants=[clone(products[2].variants[0])];n.type='Tools & Gear';n.template='product';n.shortTitle='';n.condition='New';n.downloads=[];n.video='';n.promo='';n.hideQty=false;n.requestQuote=false;n.isGift=false;n.id='demo-new-'+Date.now();n.title=read('newTitle').trim();n.status='Draft';n.short='';n.desc='';n.media=[];n.story=[];n.tags=[];n.customFilters=[];n.bcParent='';n.bcChild='';n.combined=null;n.banner='';n.collections=[];n.variants=[{...n.variants[0],combo:[],id:n.id+'-v1',sku:'',price:0,compare:'',qty:0,tiers:[]}];n.features=[];n.specs=[];n.faq=[];n.seoTitle=n.title.slice(0,60);n.seoDesc='';n.handle=key(n.title).replace(/_/g,'-');n.attrs={};initFields(n);products.push(n);saved.set(n.id,JSON.stringify(n));current=n.id;vi=0;panel='overview';view='editor';});return;}
  if(a==='collection-remove')pr.collections.splice(i,1);
@@ -972,7 +986,10 @@ document.addEventListener('click',e=>{
   const choices=[...new Set(['Best Sellers','Sale','Ready to Ship',...Object.keys(TREE),...Object.values(TREE).flat()])].filter(x=>!pr.collections.some(([n])=>n===x));
   dialog('Select collection',`<s-select id="collectionPicker" label="Demo collection">${choices.map(c=>`<s-option value="${esc(c)}">${esc(c)}</s-option>`).join('')}</s-select>`,()=>pr.collections.push([read('collectionPicker')||choices[0],0]));return;
  }
- if(a==='option-edit'){editOptions(pr);return;}
+ if(a==='option-edit'){optEdit=t.closest('#group-options')?true:!optEdit;optError='';refreshVariants();document.querySelector('#group-variants').scrollIntoView({block:'nearest'});return;}
+ if(a==='opt-add'){const d=optionDraft(pr),name=OPTION_NAMES.find(n=>!pr.options.some(o=>o.name===n));optEdit=true;if(applyOptions(pr,[...d,{name,values:[{v:{Size:'Medium',Color:'Black'}[name]||'Value 1'}]}]))document.querySelector(`#ox-name-${d.length}`).focus();return;}
+ if(a==='opt-remove'){const d=optionDraft(pr);d.splice(i,1);applyOptions(pr,d);return;}
+ if(a==='opt-val-remove'){const d=optionDraft(pr);d[i].values.splice(+t.dataset.val,1);applyOptions(pr,d);return;}
  if(a==='vpick'){vi=i;document.querySelectorAll('#vx-rows .vx-row').forEach(r=>r.setAttribute('aria-current',String(+r.dataset.i===vi)));document.querySelector('#vx-det').innerHTML=vxDetail(pr);refreshBulk();return;}
  if(a==='vview'){variantTable=!variantTable;document.querySelector('#group-variants').outerHTML=variantEditor(pr);return;}
  if(a==='vimg'){const v=pr.variants[vi],names=pr.media.map(m=>m.name),k=names.indexOf(v.image);v.image=names[(k+1)%names.length]||'';updateSave();document.querySelector('#vx-det').innerHTML=vxDetail(pr);const r=document.querySelector(`#vx-rows [data-i="${vi}"] img`);if(r)r.src=vxPic(pr,v);return;}
