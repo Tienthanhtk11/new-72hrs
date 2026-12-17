@@ -74,7 +74,7 @@ On the gloves, Choose Button points to an entry titled "Choose Size" that links 
 - When variant prices differ, the block says the tiers use percentages only, with the same % for each variant.
 - A variant-level field, `app--351608602625--bulk-pricing.bulk_pricing_table`, is defined but was empty on the gloves.
 
-**Decision, 17 December 2026:** bulk prices stay per product, as in the store today. All sizes share one tier table. This replaces the part of the 15 December 2026 decision that set tiers per variant. The other part, counting quantity per variant without adding sizes together, was not discussed again.
+**Decision, 17 December 2026:** bulk prices stay per product, as in the store today. All sizes share one tier table. This replaces the part of the 15 December 2026 decision that set tiers per variant. Quantity is still counted separately for each size, as decided on 15 December 2026 and confirmed on 17 December 2026: 6 boxes of Small and 5 of Medium do not reach the 11+ tier.
 
 **Likely data error to check.** The Fire Blanket holds one list of fixed bulk prices starting at $53.99, the XX Large price, while the other sizes sell for $13.25 to $35.99. Its Trio block is off. Which of the two the storefront uses was not checked.
 
