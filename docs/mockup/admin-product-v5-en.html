@@ -371,7 +371,7 @@ function initFields(pr){
  pr.colorBase=Object.fromEntries((pr.options.find(o=>o.name==='Color')?.values||[]).map(x=>[x,x]));
  pr.videoTitle='';pr.thumbnail='';
  pr.legacyDays='';pr.dietary='';pr.insights=gloves?['9,105','5.4%','$61,900']:['—','—','—'];
- pr.variants.forEach((v,i)=>Object.assign(v,{barcode:kit&&!i?'0628451200017':'',tracked:true,taxable:true,physical:true,hs:'',cost:'',unitPrice:'',taxCode:'',length:'',width:'',height:'',package:'Store default',google:{age:'',condition:'',gender:'',mpn:''},weight:'',unit:'kg',origin:'',cont:false,image:pr.media[i]?.name||''}));
+ pr.variants.forEach((v,i)=>Object.assign(v,{barcode:kit&&!i?'0628451200017':'',tracked:true,taxable:true,physical:true,hs:'',cost:'',unitPrice:'',taxCode:'',length:'',width:'',height:'',package:'Store default',google:{age:'',condition:'',gender:'',mpn:''},weight:'',unit:'kg',origin:'',cont:false,image:''}));
 }
 
 const storySizes={
@@ -583,11 +583,18 @@ products.forEach(initFields);
  kit.included=[[1,'3600 Calorie Emergency Food Ration'],[12,'125 ml Emergency Water Ration'],[10,'Water purification tablets'],[1,'Emergency sleeping bag'],[1,'Hooded rain poncho'],[1,'Tube tent'],[1,'Roll of duct tape'],[1,'CRUSADER ONE radio'],[1,'Hand-crank flashlight'],[1,'Three-wick emergency candle'],[40,'Waterproof matches'],[1,'108-piece first aid kit'],[1,'Emergency whistle'],[1,'Dust mask'],[1,'Work gloves'],[1,'Multi-tool'],[1,'Utility cord'],[1,'Tissue pack'],[1,'Deluxe backpack'],[2,'Clear reclosable bags']].map(([qty,name])=>({qty,name,product:''}));
  kit.banner='';kit.short='Three days of emergency supplies for two people in one backpack.';
 }
+{
+ const b=products.find(x=>x.id==='blanket'),base=b.variants[0];
+ Object.assign(b,{title:'72HRS Fire Blanket, Meets ASTM-F1989-2005 Standards',options:[{name:'Size',values:['Medium','Large','X Large','XX Large']}],combined:null,handle:'fire-blanket-72hrs',
+  seoTitle:'72HRS Fire Blanket | Meets ASTM-F1989-2005',seoDesc:'Fibreglass fire blanket with quick pull-down release, in four sizes. Meets ASTM-F1989-2005 standards.',specs:b.specs.filter(x=>x.label!=='Size')});
+ b.variants=[['Medium',13.25,120,0.5],['Large',21.99,85,0.8],['X Large',35.99,0,1.2],['XX Large',53.99,40,1.6]].map(([size,price,qty,weight],i)=>({...clone(base),id:'demo-blanket-'+i,combo:[size],price,compare:'',qty,weight,sku:'DEMO-FB-'+(i+1),barcode:'00000000000'+(i+1),cont:i===3,tiers:[],image:''}));
+}
 
 const saved=new Map(products.map(p=>[p.id,JSON.stringify(p)]));
 let shared={labels:clone(LIB),banners:clone(BANNERS),keys:clone(FKEYS).map(k=>({...k,confirmed:k.on}))};
 let sharedSaved=JSON.stringify(shared);
-let current="kit",view="editor",panel="overview",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set();
+let current="kit",view="editor",panel="overview",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false;
+{const id=location.hash.slice(1);if(products.some(x=>x.id===id)){current=id;panel="pricing";}}
 const p=()=>products.find(p=>p.id===current);
 const isDirty=()=>view==="editor"?JSON.stringify(p())!==saved.get(current):JSON.stringify(shared)!==sharedSaved;
 const titleOf=v=>v.combo.join(" / ")||"Default Title";
@@ -601,7 +608,7 @@ const range=(ts,i)=>i===ts.length-1?`${ts[i].min}+`:`${ts[i].min}–${ts[i+1].mi
 function tierErrors(v){const e=[];if(!v.tiers.length)return e;if(v.tiers.length<2)e.push("Use at least two tiers, or remove bulk pricing.");if(+v.tiers[0].min!==1||+v.tiers[0].price!==+v.price)e.push(`${titleOf(v)}: tier 1 must start at 1 and match the variant price.`);v.tiers.forEach((t,i)=>{if(!Number.isInteger(+t.min)||+t.min<1||!Number.isFinite(+t.price)||+t.price<0)e.push("Tier quantities must be positive integers and prices must be non-negative.");if(i&&(+t.min<=+v.tiers[i-1].min||+t.price>=+v.tiers[i-1].price))e.push("Minimum quantities must increase and prices must decrease.");if(t.regular!==""&&(!Number.isFinite(+t.regular)||+t.regular<=+t.price))e.push("Regular Price must be higher than Your Price.");});return [...new Set(e)];}
 function errors(pr){const e=[];if(!pr.title.trim())e.push("Enter a product title.");if(pr.status==="Active"&&!['Service','Gift Card'].includes(pr.type)){if(!pr.bcParent)e.push("Select breadcrumb level 1.");if(!pr.category||pr.category==="Uncategorized")e.push("Select a category.");if(!pr.short.trim())e.push("Enter a short feature.");if(!pr.features.some(x=>x.trim()))e.push("Add at least one key feature.");if(!pr.media.length||pr.media.some(x=>!x.alt.trim()))e.push("Add a product image with alt text for each image.");}
  if(pr.short.length>300)e.push("Short feature must be 300 characters or fewer.");if(pr.seoTitle.length>60)e.push("SEO title must be 60 characters or fewer.");
- pr.variants.forEach(v=>{if(!v.sku.trim()&&pr.type!=="Service")e.push("Every variant needs a SKU.");if(!Number.isFinite(+v.price)||+v.price<0)e.push("Variant price must be non-negative.");if(!Number.isInteger(+v.qty)||v.qty==='')e.push('Enter an inventory quantity.');
+ pr.variants.forEach(v=>{if(!v.sku.trim()&&pr.type!=="Service")e.push("Every variant needs a SKU.");if(!Number.isFinite(+v.price)||+v.price<0)e.push("Variant price must be non-negative.");if(!Number.isInteger(+v.qty)||v.qty==='')e.push('Enter an inventory quantity.');if(!vxOk.compare(v.compare))e.push('Price before sale must be a price or empty.');
  if(!Number.isInteger(+v.pack_quantity)||+v.pack_quantity<1)e.push('Pack quantity must be a positive integer.');
  if(v.weight!==''&&(!Number.isFinite(+v.weight)||+v.weight<0))e.push('Check shipping weight.');
  if(+v.price===0&&!pr.requestQuote&&!pr.isGift&&pr.type!=="Service")e.push("A zero-price product needs an explicit quote or gift workflow.");e.push(...tierErrors(v));});
@@ -684,7 +691,7 @@ function editorMain(){
  if(panel==='story')return section('story','Visual story',storyEditor(),false)+section('campaign','Campaign banner',campaignEditor());
  if(panel==='content')return shortcuts({seo:'SEO','legacy-content':'Additional content',features:'Features',specs:'Specifications',included:'What’s included',faq:'FAQ',downloads:'Downloads & video',promo:'Promotions'})+seoEditor(pr)+detailsEditor();
  return shortcuts({variants:'Sizes & stock','bulk-pricing':'Volume pricing',options:'Options',combined:'Combined listing',labels:'Labels & shipping'})+variantEditor(pr)
- +section('bulk-pricing','Volume pricing',bulkEditor(v),false)
+ +bulkSection(pr)
  +section('options','Options & display text',optionsEditor(),false)
  +section('combined','Combined listing',(pr.combined?pr.combined.items.map((it,i)=>field(`combined.items.${i}.label`,it.v,it.label||it.v)+note('/products/'+it.handle)).join(''):'')+btn('Manage in Shopify ↗','native-combined'))
  +section('labels','Labels & shipping',labelsEditor()+field('legacyDays','Legacy lead time (days, v1 reference only)',pr.legacyDays,'number','min=0')+note('Use the label message for the current shipping promise.'),false);
@@ -855,14 +862,18 @@ function vxDetail(pr){
  `</div><label class="vx-sw"><input type="checkbox" role="switch" data-path="${P}cont" ${v.cont?'checked':''}>Keep selling when out of stock</label>`+
  `<button class="vx-more" data-action="native-inventory">Tax, customs and stock by location: open in Shopify ↗</button>`;
 }
+const bulkSection=pr=>section('bulk-pricing','Volume pricing'+(pr.variants.length>1?' · '+titleOf(pr.variants[vi]):''),bulkEditor(pr.variants[vi]),false);
+const refreshBulk=()=>{document.querySelector('#group-bulk-pricing').outerHTML=bulkSection(p());};
+const vxTable=pr=>table(['Variant','Price','In stock'],pr.variants.map((v,i)=>[esc(titleOf(v)),field(`variants.${i}.price`,'Price, '+titleOf(v),v.price,'money',hiddenLabel),field(`variants.${i}.qty`,'In stock, '+titleOf(v),v.qty,'number',hiddenLabel+' step="1"')]));
 function variantEditor(pr){
  const multi=pr.variants.length>1;
  const opts=pr.options.length?pr.options.map((o,i)=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name==='Size'?'Choose Size':o.name==='Color'?'Choose Color':o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join(''):`<strong style="font-size:15px">Price and stock</strong>`;
- return `<section class="vx" id="group-variants"><div class="vx-opts">${opts}</div><div class="vx-card ${multi?'':'one'}">${multi?`<div class="vx-list"><div class="vx-count"><span>${pr.variants.length} variants</span></div><div id="vx-rows">${vxRows(pr)}</div></div>`:''}<div class="vx-det" id="vx-det">${vxDetail(pr)}</div></div></section>`;
+ return `<section class="vx" id="group-variants"><div class="vx-opts">${opts}</div><div class="vx-card ${multi&&!variantTable?'':'one'}">${multi&&variantTable?`<div class="vx-det"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('One by one','vview')}</div>${vxTable(pr)}</div></div></section>`:`${multi?`<div class="vx-list"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('Table','vview')}</div><div id="vx-rows">${vxRows(pr)}</div></div>`:''}<div class="vx-det" id="vx-det">${vxDetail(pr)}</div></div></section>`}`;
 }
 function vxLive(t){const m=/^variants\.(\d+)\.(\w+)$/.exec(t.dataset.path||'');if(!m)return;const pr=p(),i=+m[1],k=m[2],v=pr.variants[i];
  if(vxOk[k]){const ok=vxOk[k](t.value.trim());document.getElementById('vx-box-'+k)?.classList.toggle('bad',!ok);const e=document.getElementById('vx-err-'+k);if(e)e.hidden=ok;}
- const sub=document.getElementById('vx-sub-'+i);if(sub){sub.innerHTML=vxSub(v);sub.className=+v.qty>0?'':'out';}}
+ const sub=document.getElementById('vx-sub-'+i);if(sub){sub.innerHTML=vxSub(v);sub.className=+v.qty>0?'':'out';}
+ if(k==='price'&&v.tiers.length){v.tiers[0].price=t.value.trim();updateSave();if(i===vi)refreshBulk();}}
 function variantMatrix(pr){
  const group=pr.options.findIndex(o=>o.name===groupBy);
  const groups=group<0?['']:pr.options[group].values;
@@ -955,14 +966,15 @@ document.addEventListener('click',e=>{
  }
  if(a==='discard'){vi=0;groupBy='';if(view==='editor')products[products.findIndex(x=>x.id===current)]=JSON.parse(saved.get(current));else shared=JSON.parse(sharedSaved);notice='';render();return;}
  if(a==='preview'||a==='preview-product'){if(a==='preview'){previewVariant=vi;previewQty=1;}preview();return;}if(a==='preview-list'){previewList();return;}if(a==='preview-tier'){previewQty=+pr.variants[previewVariant].tiers[i].min;preview();return;}
- if(a==='new-product'){dialog('Create product — Shopify handoff',`<s-text-field id="newTitle" label="Demo product title" required></s-text-field>`,()=>{if(!read('newTitle').trim())throw Error('Enter a title.');const n=clone(DEMO[2]);n.variants=[clone(products[2].variants[0])];n.type='Tools & Gear';n.template='product';n.shortTitle='';n.condition='New';n.downloads=[];n.video='';n.promo='';n.hideQty=false;n.requestQuote=false;n.isGift=false;n.id='demo-new-'+Date.now();n.title=read('newTitle').trim();n.status='Draft';n.short='';n.desc='';n.media=[];n.story=[];n.tags=[];n.customFilters=[];n.bcParent='';n.bcChild='';n.combined=null;n.banner='';n.collections=[];n.variants=[{...n.variants[0],id:n.id+'-v1',sku:'',price:0,compare:'',qty:0,tiers:[]}];n.features=[];n.specs=[];n.faq=[];n.seoTitle=n.title.slice(0,60);n.seoDesc='';n.handle=key(n.title).replace(/_/g,'-');n.attrs={};initFields(n);products.push(n);saved.set(n.id,JSON.stringify(n));current=n.id;vi=0;panel='overview';view='editor';});return;}
+ if(a==='new-product'){dialog('Create product — Shopify handoff',`<s-text-field id="newTitle" label="Demo product title" required></s-text-field>`,()=>{if(!read('newTitle').trim())throw Error('Enter a title.');const n=clone(DEMO[2]);n.variants=[clone(products[2].variants[0])];n.type='Tools & Gear';n.template='product';n.shortTitle='';n.condition='New';n.downloads=[];n.video='';n.promo='';n.hideQty=false;n.requestQuote=false;n.isGift=false;n.id='demo-new-'+Date.now();n.title=read('newTitle').trim();n.status='Draft';n.short='';n.desc='';n.media=[];n.story=[];n.tags=[];n.customFilters=[];n.bcParent='';n.bcChild='';n.combined=null;n.banner='';n.collections=[];n.variants=[{...n.variants[0],combo:[],id:n.id+'-v1',sku:'',price:0,compare:'',qty:0,tiers:[]}];n.features=[];n.specs=[];n.faq=[];n.seoTitle=n.title.slice(0,60);n.seoDesc='';n.handle=key(n.title).replace(/_/g,'-');n.attrs={};initFields(n);products.push(n);saved.set(n.id,JSON.stringify(n));current=n.id;vi=0;panel='overview';view='editor';});return;}
  if(a==='collection-remove')pr.collections.splice(i,1);
  if(a==='collection-add'){
   const choices=[...new Set(['Best Sellers','Sale','Ready to Ship',...Object.keys(TREE),...Object.values(TREE).flat()])].filter(x=>!pr.collections.some(([n])=>n===x));
   dialog('Select collection',`<s-select id="collectionPicker" label="Demo collection">${choices.map(c=>`<s-option value="${esc(c)}">${esc(c)}</s-option>`).join('')}</s-select>`,()=>pr.collections.push([read('collectionPicker')||choices[0],0]));return;
  }
  if(a==='option-edit'){editOptions(pr);return;}
- if(a==='vpick'){vi=i;document.querySelectorAll('#vx-rows .vx-row').forEach(r=>r.setAttribute('aria-current',String(+r.dataset.i===vi)));document.querySelector('#vx-det').innerHTML=vxDetail(pr);return;}
+ if(a==='vpick'){vi=i;document.querySelectorAll('#vx-rows .vx-row').forEach(r=>r.setAttribute('aria-current',String(+r.dataset.i===vi)));document.querySelector('#vx-det').innerHTML=vxDetail(pr);refreshBulk();return;}
+ if(a==='vview'){variantTable=!variantTable;document.querySelector('#group-variants').outerHTML=variantEditor(pr);return;}
  if(a==='vimg'){const v=pr.variants[vi],names=pr.media.map(m=>m.name),k=names.indexOf(v.image);v.image=names[(k+1)%names.length]||'';updateSave();document.querySelector('#vx-det').innerHTML=vxDetail(pr);const r=document.querySelector(`#vx-rows [data-i="${vi}"] img`);if(r)r.src=vxPic(pr,v);return;}
  if(a==='media-remove')pr.variants.forEach(v=>{if(v.image===pr.media[i].name)v.image='';});
  if(a==='media-add'){
