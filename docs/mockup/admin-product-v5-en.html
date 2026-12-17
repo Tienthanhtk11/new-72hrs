@@ -68,16 +68,24 @@ h1{font-size:clamp(18px,2vw,23px);line-height:1.28;letter-spacing:-.65px;font-we
 /* Variants & pricing: size picker like v7 */
 .vx{background:#f3f4f6;border-radius:18px;border:1px solid #e6e8eb}
 .vx-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px 12px}
-.vx-opt{all:unset;cursor:pointer;background:#fff;border-radius:99px;box-shadow:0 0 0 1px #e3e3e3;padding:4px 5px 4px 14px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:620;font-size:14px}
+.vx-opt{all:unset;cursor:pointer;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #e3e3e3;padding:4px 5px 4px 14px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:620;font-size:14px}
 .vx-opt:hover{box-shadow:0 0 0 1px #bfc3c8}.vx-opt:focus-visible{outline:2px solid #005bd3}
-.vx-opt span{background:#f1f1f1;border-radius:99px;display:inline-flex;flex-wrap:wrap;font-weight:450}
+.vx-opt span{background:#f1f1f1;border-radius:14px;display:inline-flex;flex-wrap:wrap;font-weight:450}
 .vx-opt em{font-style:normal;padding:3px 10px;position:relative}.vx-opt em+em:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:#dedede}
 .vx-opts h2{font-size:15px;font-weight:640;margin-right:4px}.vx-opts>s-button{margin-left:auto}
 .ox{margin:0 1px 12px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e3;padding:16px 18px}
-.ox-o{border-bottom:1px solid #ebebeb;padding-bottom:14px;margin-bottom:14px}.ox-o>label,.ox-o>div>label{display:block;font-size:13px;color:#4a4a4a;margin-bottom:5px}
-.ox-v{display:flex;gap:8px;margin-bottom:8px;align-items:center}.ox-v .vx-in{flex:1}.ox-v button,.ox-b button{all:unset;cursor:pointer;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:550}
-.ox-v button:hover,.ox-b button:hover{background:#f1f1f1}.ox-v button:focus-visible,.ox-b button:focus-visible{outline:2px solid #005bd3}.ox-b{display:flex;justify-content:space-between;gap:8px}.ox .del{color:#b42318}
-.vx-in select.wide{width:100%;flex:1;border:0;padding:0}
+.ox-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px 22px;border-bottom:1px solid #ebebeb;padding-bottom:10px;margin-bottom:10px}.ox-o{min-width:0}
+.ox-h{display:flex;justify-content:space-between;align-items:center;min-height:30px;font-size:13px;color:#4a4a4a;margin-top:6px}.ox-o .ox-h:first-child{margin-top:0}
+.ox-vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px 20px}
+.ox-v{display:flex;gap:1px;align-items:center;min-width:0}.ox-v .vx-in{flex:1;min-width:0;margin-right:3px}.ox button{all:unset;cursor:pointer;padding:8px 6px;border-radius:9px;font-size:13px;font-weight:550}
+.ox button:hover{background:#f1f1f1}.ox button:focus-visible{outline:2px solid #005bd3}.ox button:disabled{opacity:.25;cursor:default;background:none}.ox button[hidden]{display:none}.ox-b{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px}.ox .del{color:#b42318}
+/* Case picker */
+.cs{background:#fff;border:1px solid #e6e8eb;border-radius:18px;padding:16px 18px}.cs h2{font-size:16px;font-weight:650}.cs p{margin:3px 0 0;color:var(--muted);font-size:13px}.cs h3{font-size:13px;font-weight:620;margin:14px 0 7px}
+.cs-row{display:flex;flex-wrap:wrap;gap:7px}.cs-row button{all:unset;cursor:pointer;font-size:13px;padding:5px 6px 5px 11px;border-radius:9px;box-shadow:0 0 0 1px #d9dce0;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.cs-row small{background:#f1f2f4;border-radius:6px;padding:1px 6px;font-size:12px;color:#4a4a4a}.cs-row button:hover{background:#f6f6f7}.cs-row button:focus-visible{outline:2px solid #005bd3;outline-offset:2px}
+.cs-row button[aria-pressed=true]{background:#1a1a1a;color:#fff;box-shadow:none}.cs-row button[aria-pressed=true] small{background:#3d3d3d;color:#fff}
+.cs p.cs-note{margin-top:14px;padding:10px 13px;background:#f3f6fb;border-radius:10px;color:#202329}
+@media(max-width:760px){.ox-cols{grid-template-columns:minmax(0,1fr)}.ox button{padding:9px}.cs-row{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;margin-right:-18px}.cs-row button{flex:none}}
 .vx-card{background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e3;display:grid;grid-template-columns:230px minmax(0,1fr)}
 .vx-card.one{grid-template-columns:minmax(0,1fr)}
 .vx-list{border-right:1px solid #ebebeb;padding:16px 12px}
@@ -153,67 +161,54 @@ const FAMILY_FILTERS = {"Disposable Gloves":["Color (option)","Size (option)","P
   "Emergency Kit":["Kit line","Number of people","Supply (days)","Color (option)","Shelf life","Price","Availability"]};
 
 /* ---------- demo products ---------- */
-const DEMO = [
- {
-  id:"gloves", status:"Active", title:"Black Nitrile Gloves 6 mil – Industrial Grade (Box of 100)",
-  short:"Heavy-duty 6 mil black nitrile, textured grip, powder & latex free.",
-  desc:"Industrial-grade black nitrile gloves for automotive, cleaning and food handling. 6 mil thickness gives extra puncture resistance while keeping dexterity.",
-  type:"Disposable Gloves", vendor:"72HRS", template:"product.bulk",
-  category:"Disposable Gloves",
-  bcParent:"Nitrile Gloves", bcChild:"Black Nitrile Gloves",
-  options:[{name:"Size",values:["Small","Medium","Large","X-Large"]},{name:"Pack Size",values:["Box of 100","Case of 1000"]}],
-  base:{"Box of 100":{price:21.99,compare:24.99},"Case of 1000":{price:189.99,compare:219.90}},
-  tiersByPack:{"Box of 100":[[1,21.99,24.99],[5,19.99,23.99],[10,17.99,22.99],[20,15.99,21.99]],"Case of 1000":[[1,189.99,219.9],[3,179.99,209.99],[5,169.99,199.99]]},
-  filters:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.kit_use":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
-  features:["6 mil thickness for puncture resistance","Textured fingertips for wet & oily grip","Powder free and latex free","Ambidextrous, 9.5\" length"],
-  included:[],
-  specs:[["Material","Nitrile"],["Thickness","6 mil"],["Length","9.5 in"],["Certifications","ASTM D6319, FDA 21 CFR 177"]],
-  faq:[["Are they food safe?","Yes, they meet FDA 21 CFR 177 for food contact."]],
-  tags:[{t:"In stock",m:"Shipping in 14 days",on:"page"},{t:"Best Seller",m:"",on:"list"}], customFilters:[["Texture","Textured fingertips"]], availableUS:true, hideListing:false, combined:null,
-  seoTitle:"Black Nitrile Gloves 6 mil | Industrial Grade | 72Hours Canada", seoDesc:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 1000. Bulk pricing available.",
-  handle:"black-nitrile-gloves-6mil", labels:{"Pack Size":{"Case of 1000":"Case of 1000 (10 boxes)"}}, banner:"b1",
-  collections:[["6 MIL Nitrile Gloves",1],["Industrial Gloves",1],["Buy In Bulk",0]]
- },
- {
-  id:"kit", status:"Active", title:"2 Person 72HRS Deluxe Backpack – Emergency Survival Kit",
-  short:"Everything two people need for 72 hours: food, water, shelter, light and first aid.",
-  desc:"Our best-selling deluxe kit packed in a durable backpack. Includes 3-day food and water rations, emergency radio, first aid, shelter and sanitation supplies.",
-  type:"Emergency Kit", vendor:"72HRS", template:"product.kit",
-  category:"Emergency Kit",
-  bcParent:"Emergency Kits", bcChild:"Deluxe Emergency Kits",
-  options:[{name:"Color",values:["Red","Black"]}],
-  base:{"*":{price:259.99,compare:324.99}},
-  tiersByPack:{"*":[[1,259.99,324.99],[5,239.99,299.99],[10,219.99,274.99]]},
-  filters:{"custom.kit_line":"Deluxe","custom.people_capacity":"2","custom.supply_days":"3","custom.shelf_life_years":"5"},
-  features:["3-day food & water for 2 people","Crank radio with NOAA weather band","Mylar emergency blankets & tube tent","108-piece first aid kit"],
-  included:["2 × Food ration bar 2400 cal","12 × Water pouch 125 ml","1 × Crank radio / flashlight","2 × Emergency blanket","1 × Tube tent","1 × First aid kit (108 pcs)"],
-  specs:[["People","2"],["Supply","3 days"],["Shelf life","5 years"],["Weight","11.2 lb"]],
-  faq:[["How long does the food last?","Food and water rations have a 5-year shelf life."]],
-  tags:[{t:"In stock",m:"",on:"page"},{t:"Sale",m:"",on:"list"}], customFilters:[], availableUS:true, hideListing:false,
-  combined:{name:"Number of People",items:[{v:"1 Person",label:"",price:189.99,handle:"1-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"2 Person",label:"",price:259.99,handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"3 Person",label:"",price:339.99,handle:"3-person-72hrs-deluxe-backpack-emergency-survival-kit"},{v:"4 Person",label:"",price:409.99,handle:"4-person-72hrs-deluxe-backpack-emergency-survival-kit"}],current:"2 Person"},
-  seoTitle:"2 Person Deluxe Emergency Survival Kit | 72HRS Canada", seoDesc:"Deluxe 72-hour emergency backpack kit for 2 people with food, water, radio, shelter and first aid. Ships from Canada.",
-  handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit", labels:{}, banner:"b3",
-  collections:[["Best Sellers",0],["Earthquake Kits",1]]
- },
- {
-  id:"blanket", status:"Active", title:"72HRS Fire Blanket, XXL, 1.8 m x 1.8 m - Meets ASTM-F1989-2005 Standards",
-  short:"100% fibreglass fire blanket with quick pull-down release.",
-  desc:"Used to extinguish small fires, or to cover someone whose clothing is on fire. Simple and easy to use.",
-  type:"First Aid Supply", vendor:"72HRS", template:"product.supplies", category:"Uncategorized",
+const DEMO = {
+  id:"demo", status:"Active", title:"Demo product",
+  short:"Sample text. One demo product, used to try every option setup on the store.",
+  desc:"Sample description for the demo product.",
+  type:"Tools & Gear", vendor:"72HRS", category:"Fire Blanket",
   bcParent:"Emergency Supplies", bcChild:"Fire Blankets",
-  options:[], base:{"*":{price:27,compare:53.99}},
-  tiersByPack:{"*":[[1,27,53.99],[6,26.46,52.91],[16,25.93,51.85],[25,25.41,50.81],[51,24.9,49.79]]},
-  filters:{}, features:["100% fibreglass cloth","Working temperature up to 550°C (1022°F)","Quick pull-down release"],
-  included:[], specs:[["Size","1.8 m x 1.8 m"],["Standard","ASTM-F1989-2005"]], faq:[],
-  tags:[{t:"In stock",m:"Ships in 1-2 business days",on:"both"}], customFilters:[["Certification","ASTM-F1989-2005"]], availableUS:true, hideListing:false,
-  combined:{name:"Size",items:[
-   {v:"1 m x 1 m",label:"Standard (1 m x 1 m)",price:8.99,handle:"fire-blanket-1-m-x-1-m-72hrs",title:"72HRS Fire Blanket, Standard, 1.0 m x 1.0 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,8.99,13.25],[4,8.64,12.74],[11,8.3,12.24]]},
-   {v:"1.2 m x 1.2 m",label:"Large (1.2 m x 1.2 m)",price:21.99,handle:"fire-blanket-1-2-m-x-1-2-m-72hrs",title:"72HRS Fire Blanket, Large, 1.2 m x 1.2 m - Meets ASTM-F1989-2005 Standards",tiers:[[1,21.99],[6,21.55],[16,21.12],[25,20.7],[51,20.29]]},
-   {v:"1.8 m x 1.8 m",label:"XXL (1.8 m x 1.8 m)",price:27,handle:"fire-blanket-1-8-m-x-1-8-m-72hrs"}],current:"1.8 m x 1.8 m"},
-  seoTitle:"72HRS Fire Blanket XXL 1.8 m x 1.8 m | ASTM-F1989-2005", seoDesc:"XXL fibreglass fire blanket with quick pull-down release. Meets ASTM-F1989-2005 standards.",
-  handle:"fire-blanket-1-8-m-x-1-8-m-72hrs", labels:{}, banner:"", collections:[["Best Sellers",0],["Safety and Security Gear",0]]
- }
+  filters:{}, features:["Sample feature one","Sample feature two","Sample feature three"],
+  included:[], specs:[["Sample specification","Sample value"]], faq:[],
+  tags:[{t:"In stock",m:"Ships in 1-2 business days",on:"both"}], customFilters:[["Certification","Sample"]], availableUS:true, hideListing:false,
+  combined:null, seoTitle:"Demo product | 72HRS Canada", seoDesc:"Sample search description for the demo product.",
+  handle:"demo-product", labels:{}, banner:"", collections:[["Best Sellers",0]]
+};
+
+/* Every option setup used by active products, with sample prices and stock.
+   o: [option name, values]; p: price parts per option, added together; tip: proposed clean setup (docs/product-structure.md 5). */
+const CASES=[
+ {g:0,n:614,t:'No options',o:[],p:[],base:24.99,tip:'Nothing to change. Shopify stores this as Title: Default Title, and shoppers see no picker.'},
+ {g:0,n:30,t:'Size: Small to Extra Large',o:[['Size',['Small','Medium','Large','Extra Large']]],p:[[12.99,12.99,13.99,14.99]],tip:'Keep Size, with short values: S, M, L, XL. Some products name it “Choose Size” or “size”, and some have only two or three sizes, or XX Large.'},
+ {g:0,n:2,t:'Size: 8\' x 10\' and up',o:[['Size',["8' x 10'","10' x 12'","12' x 16'","16' x 20'","20' x 20'","20' x 30'","20' x 40'"]]],p:[[14.99,21.99,34.99,54.99,64.99,94.99,124.99]],tip:'Keep Size, written as 8 ft x 10 ft. The other product uses “Choose Size”: 16 Feet, 6 Feet.'},
+ {g:0,n:10,t:'Color',o:[['Color',['Red','Black','Blue','Silver']]],p:[[49.99,49.99,49.99,54.99]],tip:'Keep Color. Five of these products spell it “Colour”. Names like Carbon or StayGlow stay, each with a base color for the filter.'},
+ {g:0,n:9,t:'Pack: Pack of 3 to 48',o:[['Pack',['Pack of 3','Pack of 6','Pack of 12','Pack of 24','Pack of 48']]],p:[[29.99,54.99,99.99,189.99,359.99]],tip:'Rename to Pack Size. Today the name is “Pack”, “Pack of” or “Choose Pack”, and some values read 12-PACK.'},
+ {g:0,n:2,t:'Title: Pack of 100 at $12.99',o:[['Title',['Pack of 100 at $12.99','Pack of 300 at $38.99','Pack of 500 at $63.99']]],p:[[12.99,38.99,63.99]],tip:'Rename to Pack Size: Pack of 100, Pack of 300, Pack of 500. The price belongs in the Price field only. The other product uses “Size” for this.'},
+ {g:0,n:1,t:'Pack: Individual, Case of 6',o:[['Pack',['Individual','Case of 6']]],p:[[9.99,54.99]],tip:'Rename to Pack Size: Single, Case of 6.'},
+ {g:0,n:1,t:'Pack: Vacuum Sealed',o:[['Pack',['Non-Vacuum Sealed','Vacuum Sealed']]],p:[[89.99,94.99]],tip:'Rename to Style. This is not a pack quantity.'},
+ {g:0,n:1,t:'Pack: Orange Folded',o:[['Pack',['Orange Folded','Charcoal Folded','Orange Rolled','Charcoal Rolled']]],p:[[17.99,17.99,17.99,17.99]],tip:'Split into Color (Orange, Charcoal) and Style (Folded, Rolled).'},
+ {g:0,n:1,t:'Title: With 2 Black Berkey Elements ($416.00)',o:[['Title',['With 2 Black Berkey Elements ($416.00)','With 4 Black Berkey Elements ($545.00)']]],p:[[416,545]],tip:'Rename to Filter Elements: 2 Black Berkey Elements, 4 Black Berkey Elements.'},
+ {g:0,n:1,t:'Title: Without Lights ($30.00)',o:[['Title',['Without Lights ($30.00)','With Bright White LED Lights ($85.00)','With Blue LED Lights ($85.00)']]],p:[[30,85,85]],tip:'Rename to Style: Without Lights, Bright White LED, Blue LED.'},
+ {g:0,n:5,t:'Only one value: Pack of 12',o:[['Pack',['Pack of 12']]],p:[[99.99]],tip:'Delete the option. There is nothing to choose, so the pack belongs in the title. One of these uses Size: Small.'},
+ {g:0,n:1,t:'1. Choose Color + 2. Choose Number of People',o:[['1. Choose Color',['Deluxe Red','Tactical Black']],['2. Choose Number of People',['1','2','3','4']]],p:[[0,10],[189.99,284.99,379.99,459.99]],tip:'Number of People first, then Color. No “1. Choose” in the names.'},
+ {g:0,n:1,t:'Title + Lifespan: + Filtration Rate:',o:[['Title',['2 Black Berkey Elements ($651.00)']],['Lifespan:',['6000 gal.']],['Filtration Rate:',['5.5 gal. per hour']]],p:[[651],[0],[0]],tip:'Keep no option here. Lifespan and filtration rate are facts, so they move to the variant’s own fields.'},
+ {g:1,n:12,t:'Size + Box of 100 / Case of 10',o:[['Size',['Small','Medium','Large','Extra Large']],['Pack Size',['Box of 100','Case of 10 x 100']]],p:[[0,0,1,2],[12.99,109.99]],tip:'Size is a real option today. Box and case are two separate products joined by “100 Pieces / Case of 10” buttons.'},
+ {g:1,n:4,t:'Size + Color + Box / Case',o:[['Size',['Small','Medium','Large','Extra Large']],['Color',['Orange','Black']],['Pack Size',['Box of 100','Case of 10 x 100']]],p:[[0,0,1,2],[1,0],[19.99,179.99]],tip:'Only Size is a real option today. Each color and each box or case is its own product.'},
+ {g:1,n:30,t:'Pack of 8 to 288',o:[['Pack Size',['Pack of 8','Pack of 24','Pack of 48','Pack of 144','Pack of 288']]],p:[[11.99,31.99,57.99,159.99,299.99]],tip:'Pack Size. Other products use Pack Of / Case Of, 200/box / Case of 20, or 1 pc / 3 pcs / 6 pcs.'},
+ {g:1,n:28,t:'Capacity + Bundle / Case',o:[['Capacity',['1 Quart','1/2 Gallon','1 Gallon','2 Gallon','5 Gallon']],['Pack Size',['Bundle of 50','Case of 500']]],p:[[0,4,9,18,36],[24.99,199.99]],tip:'Capacity, then Pack Size. Small pouches use 1 oz, 2 oz, 4 oz, 8 oz and 12 oz. Bundle and case quantities differ by bag.'},
+ {g:1,n:2,t:'Size in inches + Bundle / Case',o:[['Size',['8" x 10"','17.75" x 18.75"']],['Pack Size',['Bundle of 100','Case of 500']]],p:[[0,20],[29.99,129.99]],tip:'Size, then Pack Size.'},
+ {g:1,n:38,t:'Number of People: 5 to 100',o:[['Number of People',['5','10','20','30','40','50','60','70','80','90','100']]],p:[[249,449,849,1249,1649,2049,2449,2849,3249,3649,4049]],tip:'Number of People. Cabinet kits go up to 250, 500 and 1000 people. Food and water refills use 1 to 4.'},
+ {g:1,n:17,t:'People + Color + Backpack / Toilet',o:[['Number of People',['1','2','3','4']],['Color',['Red','Black']],['Style',['Backpack','Toilet']]],p:[[189.99,284.99,379.99,459.99],[0,0],[0,15]],tip:'Each combination is its own product today. One of the 17 also has the real Color and People options shown above.'},
+ {g:1,n:16,t:'Color: 7 colors',o:[['Color',['Green','Black','Blue','Orange','Red','White','Yellow']]],p:[[9.99,9.99,9.99,9.99,9.99,9.99,9.99]],tip:'Color. Each color has its own product page today.'},
+ {g:1,n:4,t:'Color + Pack of 20 / 50',o:[['Color',['Black','White']],['Pack Size',['Pack of 20','Pack of 50']]],p:[[0,0],[19.99,39.99]],tip:'Color, then Pack Size.'},
+ {g:1,n:4,t:'Size + Color',o:[['Size',['Compact','Large']],['Color',['Camo','Black','Red']]],p:[[24.99,39.99],[0,0,0]],tip:'Size, then Color.'},
+ {g:1,n:13,t:'Size: Standard to XX Large',o:[['Size',['Standard','Large','X Large','XX Large']]],p:[[8.99,21.99,27.99,35.99]],tip:'Size. Others use inches (3" x 3"), or gauge (4, 6, 10 Gauge).'},
+ {g:1,n:6,t:'Capacity: 10 L to 50 L',o:[['Capacity',['10 L','20 L','30 L','40 L','50 L']]],p:[[19.99,27.99,34.99,42.99,49.99]],tip:'Capacity. Others use 500 ml / 1000 ml, 10 g / 30 g and 8.8 lb / 15 lb.'},
+ {g:1,n:11,t:'Supply: 30 to 360 Day',o:[['Supply',['200 servings','30 Day','90 Day','180 Day','270 Day','360 Day']]],p:[[199,299,799,1499,2199,2799]],tip:'Our option list has no name for this yet. “Supply” is a suggestion. Others use 120 / 240 servings and 3-Day / 1 Week.'},
+ {g:1,n:18,t:'Style: Plastic Box, Metal Cabinet',o:[['Style',['Plastic Box','Metal Cabinet','First Aid Bag']]],p:[[59.99,99.99,64.99]],tip:'Style. Others: With-Meat / Meat-Free, With / Without Filters, Metal / Plastic Rod.'},
+ {g:1,n:3,t:'Material: 50% to 90% Wool',o:[['Material',['50% Wool','80% Wool','90% Wool']]],p:[[24.99,39.99,49.99]],tip:'Material.'},
+ {g:1,n:1,t:'Age Group: Adult, Child',o:[['Age Group',['Adult','Child']]],p:[[4.99,3.99]],tip:'Age Group.'}
 ];
+const CASE_GROUPS=['Options on one product','Separate products joined by buttons (shown here as options)'];
 
 /* 72hrs Tools data, shared by every product */
 const SLOTS=25, PLANNED=22; /* Shopify's limit per store; filters already in the plan */
@@ -351,256 +346,37 @@ function section(id,title,body,foldable=true,action=''){
  const toggle=foldable?small(closed?'Edit':'Done','fold',`data-id="${id}" data-title="${esc(title)}" accessibilityLabel="${closed?'Edit':'Done editing'} ${esc(title)}"`):action;
  return `<section class="card" id="group-${id}"><div class="card-head">${icon(id)}<h2>${esc(title)}</h2>${toggle}</div><div class="inner" id="section-${id}" ${closed?'hidden':''}>${stack(body)}</div></section>`;
 }
-let products=DEMO.map((d,pi)=>{
- const p=clone(d);p.type=pi===0?"Gloves":pi===2?"Tools & Gear":p.type;p.template=TYPE_TEMPLATE[p.type]||"product";
- p.title=pi===0?"72HRS Black Nitrile Gloves – 6 mil":p.title;
- if(pi===0)p.options[0].values=["S","M","L","XL"];
- p.category=pi===2?"Fire Blanket":p.category;p.media=Array.from({length:5},(_,i)=>({name:p.id+'-'+i+'.jpg',alt:p.title+' — '+['Product','Contents','Features','Detail','In use'][i]}));
- p.attrs=Object.fromEntries(Object.entries(p.filters).filter(([k])=>!['custom.glove_material','custom.powder_free'].includes(k)).map(([k,v])=>[k.replace('custom.',''),v]));
- if(pi===0)delete p.attrs.kit_use;
- if(pi===1)Object.assign(p.attrs,{kit_container:"Backpack",kit_use:["Home","Car"]});
- p.seoTitle=p.seoTitle.slice(0,60);p.shortTitle="";p.hideQty=false;p.requestQuote=false;p.isGift=false;p.condition="New";p.promo="";
- p.included=p.included.map(s=>{const m=s.match(/^(\d+) × (.*)$/);return {qty:m?+m[1]:1,name:m?m[2]:s,product:""};});
- p.specs=p.specs.map(s=>({label:s[0],value:s[1],unit:""}));p.faq=p.faq.map(q=>({question:q[0],answer:q[1]}));p.downloads=[];p.video="";
- p.story=pi===0?[{heading:"Built for demanding work",text:"",image:"gloves-story-desktop.jpg",mobile:"gloves-story-mobile.jpg",alt:"Glove thickness, grip and fit guide",layout:"full"}]:[{heading:"What makes this product different",text:"",image:"product-features.jpg",mobile:"product-features-mobile.jpg",alt:"Product features illustrated",layout:"full"},{heading:"Ready when you need it",text:"Learn how each part works together.",image:"product-in-use.jpg",mobile:"",alt:"Product in use",layout:"image-left"}];
- const combos=p.options.reduce((a,o)=>a.flatMap(c=>o.values.map(v=>[...c,v])),[[]]);
- p.variants=combos.map((combo,i)=>{const pack=combo[p.options.findIndex(o=>o.name==="Pack Size")]||"*",b=p.base[pack]||p.base['*'];return {id:`demo-${pi}-${i}`,combo,price:b.price,compare:b.compare,sku:`DEMO-${pi+1}-${i+1}`,qty:[120,64,0,35,18,9,40,22][i%8],pack_quantity:pack==="Case of 1000"?1000:pack==="Box of 100"?100:1,filter_lifespan_gal:"",filtration_rate_gph:"",tiers:(p.tiersByPack[pack]||p.tiersByPack['*']).map(t=>({min:t[0],price:t[1],regular:t[2]||""}))};});
- if(p.combined&&p.combined.name==="Number of People"){p.combined.items.forEach((it,i)=>{it.label=it.v;it.v=String(i+1);});p.combined.current="2";}
- p.categoryMaterial=pi===0?"Nitrile":"";p.powderFree=pi===0?"Yes":"";return p;
-});
-
-function initFields(pr){
- const kit=pr.id==='kit',gloves=pr.id==='gloves';
- pr.internalTags=kit?'holiday-gift-guide, google-shopping':gloves?'b2b':'';
- pr.channels={'Online Store':pr.status==='Active',Shop:kit||gloves,'Point of Sale':gloves};
- pr.tabs='';pr.further='';pr.related=[];pr.contentList='';
- pr.colorBase=Object.fromEntries((pr.options.find(o=>o.name==='Color')?.values||[]).map(x=>[x,x]));
- pr.videoTitle='';pr.thumbnail='';
- pr.legacyDays='';pr.dietary='';pr.insights=gloves?['9,105','5.4%','$61,900']:['—','—','—'];
- pr.variants.forEach((v,i)=>Object.assign(v,{barcode:kit&&!i?'0628451200017':'',tracked:true,taxable:true,physical:true,hs:'',cost:'',unitPrice:'',taxCode:'',length:'',width:'',height:'',package:'Store default',google:{age:'',condition:'',gender:'',mpn:''},weight:'',unit:'kg',origin:'',cont:false,image:''}));
+const packQty=x=>{const t=x.split(' at ')[0];return /\b(pack|box|case|bundle) of \d/i.test(t)||/^\d+-pack/i.test(t)?t.match(/\d+/g).reduce((a,b)=>a*b,1):1;};
+const isColor=n=>/colou?r$/i.test(n);
+/* Sample options and variants for one case. Switching case replaces only these fields of the demo product. */
+function caseData(ci){
+ const c=CASES[ci],combos=c.o.reduce((a,[,vals])=>a.flatMap(x=>vals.map((_,i)=>[...x,i])),[[]]);
+ return {options:c.o.map(([name,values])=>({name,values:[...values]})),labels:{},
+ colorBase:Object.fromEntries(c.o.filter(([n])=>isColor(n)).flatMap(([,v])=>v.map(x=>[x,baseColors.find(b=>x.includes(b))||'']))),
+ variants:combos.map((x,i)=>{const combo=x.map((j,k)=>c.o[k][1][j]),price=Math.round((c.base||x.reduce((a,j,k)=>a+c.p[k][j],0))*100)/100,sku=`DEMO-${String(ci+1).padStart(2,'0')}-${i+1}`;
+  return {id:sku.toLowerCase(),combo,price,compare:'',sku,qty:[120,64,0,35,18,9,40,22][i%8],pack_quantity:combo.reduce((a,v)=>a*packQty(v),1),filter_lifespan_gal:'',filtration_rate_gph:'',tiers:[],
+  barcode:'',tracked:true,taxable:true,physical:true,hs:'',cost:'',unitPrice:'',taxCode:'',length:'',width:'',height:'',package:'Store default',google:{age:'',condition:'',gender:'',mpn:''},weight:Math.max(0.1,Math.round(price/4)/10),unit:'kg',origin:'',cont:false,image:''};})};
 }
+let caseNo=1;
+{const m=/^#case-(\d+)$/.exec(location.hash);if(m&&CASES[m[1]-1])caseNo=m[1]-1;}
+const demoProduct=clone(DEMO);
+Object.assign(demoProduct,{template:'product',categoryMaterial:'',powderFree:'',attrs:{},shortTitle:'',hideQty:false,requestQuote:false,isGift:false,condition:'New',promo:'',downloads:[],video:'',
+ media:['Product','Contents','Features','Detail','In use'].map((x,i)=>({name:`demo-product-${i}.svg`,alt:'Demo product — '+x})),
+ specs:DEMO.specs.map(([label,value])=>({label,value,unit:''})),
+ story:[{heading:'What makes this product different',text:'',image:'product-features.jpg',mobile:'product-features-mobile.jpg',alt:'Product features illustrated',layout:'full'},{heading:'Ready when you need it',text:'Learn how each part works together.',image:'product-in-use.jpg',mobile:'',alt:'Product in use',layout:'image-left'}],
+ internalTags:'',channels:{'Online Store':true,Shop:true,'Point of Sale':false},tabs:'',further:'',related:[],contentList:'',videoTitle:'',thumbnail:'',legacyDays:'',dietary:'',insights:['—','—','—']},caseData(caseNo));
+let products=[demoProduct];
 
-const storySizes={
- "kit-overview_image.jpg": "2920/2365",
- "kit-overview_image_mobile.jpg": "1000/1504",
- "kit-specs_image_mobile.jpg": "1000/8268",
- "kit-specs_image.jpg": "2000/9516",
- "kit-included_image_mobile.jpg": "1800/1350",
- "kit-included_image.jpg": "2928/1200"
-};
-const adminKit={
- "title": "2 Person 72HRS Deluxe Backpack - Emergency Survival Kit",
- "shortTitle": "DELUXE EMERGENCY BACKPACK KIT",
- "internalTags": "deluxe, backpack",
- "collections": [
-  [
-   "Emergency Kits",
-   1
-  ],
-  [
-   "Best Sellers",
-   0
-  ]
- ],
- "seoTitle": "72HRS Deluxe  Emergency Survival Kit - 2 Person",
- "seoDesc": "2 Person Backpack Emergency kit containing comprehensive survival items such as a 3-day supply of Datrex Food and Water, Hand Crank Radio, Flashlight, and more.",
- "specs": [
-  {
-   "label": "Dimensions",
-   "value": "45cm x 34cm x 19cm",
-   "unit": ""
-  },
-  {
-   "label": "Weight",
-   "value": "8lb (3.6kg)",
-   "unit": ""
-  },
-  {
-   "label": "No. of Backpacks",
-   "value": "1",
-   "unit": ""
-  },
-  {
-   "label": "Colour",
-   "value": "Deluxe Red/Tactical Black (backpack and radio colour matches)",
-   "unit": ""
-  },
-  {
-   "label": "No. of people accommodated",
-   "value": "2",
-   "unit": ""
-  },
-  {
-   "label": "Food and Water Shelf Life",
-   "value": "Up to 5-year shelf life (delivered within 1-6 months after the manufacturing date)",
-   "unit": ""
-  },
-  {
-   "label": "Duration",
-   "value": "Supplies for 72 hours of sustenance",
-   "unit": ""
-  },
-  {
-   "label": "Total number of items included",
-   "value": "57",
-   "unit": ""
-  },
-  {
-   "label": "Product use(s)",
-   "value": "Home| office | camping/outdoors | boating | school",
-   "unit": ""
-  },
-  {
-   "label": "Batteries",
-   "value": "Lithium-Ion Battery included 5 year shelf life (check every 6 months)3x AAA batteries not included",
-   "unit": ""
-  },
-  {
-   "label": "Radio bands supported",
-   "value": "NOAA | AM | FM",
-   "unit": ""
-  },
-  {
-   "label": "Radio bandwidth",
-   "value": "AM 520 - 1710 KHz|FM 87 - 208 MHz|NOAA 162.400MHz-162.550MHz",
-   "unit": ""
-  },
-  {
-   "label": "Food nutritional",
-   "value": "3600 Calorie 72HOURS Emergency Food Ration Ingredients and Nutrition Facts",
-   "unit": ""
-  }
- ],
- "faq": [
-  {
-   "question": "What is the shelf-life of the food and water?",
-   "answer": "All our Food and water have up to a 5-year shelf life (delivered within 1-6 months after the manufacturing date). The food & water will need to be replenished after the expiration date. We have our own food & water refill kits, so it saves you the convenience of having to find the items yourselves! Food and Water Refill Kit  "
-  },
-  {
-   "question": "What is the weight & dimensions of the backpack?",
-   "answer": "Each bag is different. It depends how many people you are preparing for, which Emergency Kit you pick, and whether you choose 1-4 Person. You can find the weight, dimensions, and specs of each product iteration on its product page. "
-  },
-  {
-   "question": "What is the difference between the red deluxe kit and black deluxe kit?",
-   "answer": "The difference is that specifications between both backpacks in the kits are slightly different. The radios also come in the colours of red for the Red Deluxe Kit and the colour of black for the Black Deluxe kit. Our black backpack has some extra smaller storage components within the bag as the red backpack does not have as many. "
-  },
-  {
-   "question": "Can the kit be customized to meet specific needs or requirements?",
-   "answer": "Yes, our emergency kits can be customized to meet your specific needs. Please contact us directly, and we'll work with you to create a personalized kit tailored to your requirements "
-  },
-  {
-   "question": "Are there any warranty or satisfaction guarantee policies in place?",
-   "answer": "We want you to be happy with our products. That’s why we offer a 30-DAY 100% SATISFACTION GUARANTEE. If anything you purchase from us fails to meet your expectations, please call us. We’ll make it right. We’re confident you won’t find a better deal anywhere else. But if you find the same product anywhere else for less within 30 days of your purchase, let us know. We’ll match the price. "
-  },
-  {
-   "question": "How many days of supplies does the kit provide?",
-   "answer": "The kit is designed to provide supplies for a range of 3 to 5 days. This duration is based on the general guideline for emergency preparedness, considering the average time it might take for help or resources to arrive during common disaster scenarios. While individual needs may vary, the kit is carefully curated to include essentials like food, water, shelter, first aid, and tools to sustain you and your family during this critical window. Keep in mind that it's essential to periodically check and replenish items to ensure you're adequately prepared for unexpected situations. "
-  },
-  {
-   "question": "What are the major differences between the essential and deluxe kit?",
-   "answer": "The biggest difference between the two kits is that the Deluxe Kit has more shelter items included like the \"Emergency Tube Tent\" and \"Sleeping Bag\" while the Essential only has an \"Extra Large Thermal Blanket\" & the “Hooded Poncho”. There are of course additional items that are also added to the Deluxe Kits which Essential Kits does not have. "
-  },
-  {
-   "question": "Please see below for the additional items included in the Deluxe Kit:",
-   "answer": "Crusader One Radio (upgraded from the Crusader Mini), Sleeping Bag, Waterproof Matches, Multi-Function Army Knife, 50ft Nylon Utility Cord, Leather Palm Working Gloves, Water Purification Tablets, & Three Wick Emergency Candles "
-  },
-  {
-   "question": "How can we store the kit properly to maintain its integrity over time?",
-   "answer": "In short, somewhere quickly accessible, centrally located, and close to the door. Emergency agencies generally recommend under the bed (where you spend a third of each day), by the door, or in your garage. Experts also recommend having one in the trunk of your car, as well as one at work. "
-  },
-  {
-   "question": "Are the food rations gluten-free?",
-   "answer": "The standard food ration bars in our Emergency Kits are all nut-free and vegetarian friendly but are not gluten free. If you have a gluten allergy, please reach out to us and we'll happily work with you to make sure you've got a solution. "
-  },
-  {
-   "question": "Is there room to add other items to the bag?",
-   "answer": "Our bags have room to add personal items as well. Many people add clothes, a pair of shoes, copies of documents, cash, an extra blanket, meaningful items, or anything they want to have ready-to-go. It also means there is room for other important supplies you might want to add. "
-  },
-  {
-   "question": "Can I see a full list of what is in each bag or kit?",
-   "answer": "Please find the following links below to see the full content list of our Deluxe and Essential kits. Deluxe Emergency Survival Kit  Essential Emergency Survival Kit "
-  },
-  {
-   "question": "Do you do custom Emergency Kit orders for large groups?",
-   "answer": "Yes, we do accept custom orders for large groups. For inquiries regarding custom orders, please email us directly at orders@72hours.ca. We'll be happy to discuss your specific requirements and provide you with a tailored solution to meet the needs of your group. "
-  },
-  {
-   "question": "Can we do a fundraiser with the Emergency Kits?",
-   "answer": "Yes, we do accept fundraisers! We have done many fundraisers within the local community & for many local schools. If you are interested in setting up a fundraiser to us, please reach out to us directly at orders@72hours.ca we are happy to set up a fundraiser and assist you on the process. "
-  },
-  {
-   "question": "Can I use 72hours kits for camping and outdoor recreational activities?",
-   "answer": "Yes, our 72hours kits can be used for camping and outdoor recreational activities. These kits typically include essentials like food, water, shelter, and tools, which can certainly serve the immediate needs of campers or outdoor enthusiasts. However, it's important to note that while they are suitable for short-term use, they are primarily designed for emergency preparedness in unforeseen situations. If you plan to use our kits for extended camping trips, it's a good idea to supplement them with additional camping-specific gear and supplies to ensure a more comfortable and enjoyable experience in the great outdoors. "
-  }
- ],
- "features": [
-  "Well-equipped with vital survival tools and advanced emergency preparedness items.",
-  "Stored in a premium backpack with multiple compartments and MOLLE straps for versatility.",
-  "Includes our Crusader One multifunctional NOAA Weather Band Emergency Radio for weather alerts with rechargeable power bank.",
-  "Components are individually compartmentalized for each person",
-  "Food and water have up to a 5-year shelf life (delivered within 1-6 months after the manufacturing date)"
- ],
- "desc": "Features: The top-selling emergency kit in Canada. This kit is well-equipped with vital survival tools and advanced emergency preparedness items. Including an NOAA weather band radio with several other features Stored in a premium backpack with multiple compartments and MOLLE straps for versatility Emergency food and water have up to a 5-year shelf life (delivered within 1-6 months after the manufacturing date) . Emergency food and water provided can last 2 people 3 to 5 days during an emergency. The 2 Person 72HRS Deluxe Backpack - Emergency Survival Kit is well-equipped with vital survival gear and advanced emergency preparedness items, such as a 3 day supply of U.S. Coast Guard Approved Food and Water Rations, Aquatabs Water Purification Tablets, 108 piece First Aid Kit, 72HRS Emergency Sleeping Bag, 72HRS Three Wick 36 HR Emergency Candle and much more. Exclusive to the 72HRS Tactical Deluxe Emergency Survival Kit is the Red Crusader One NOAA weather band radio with several more features. Specifications: No. of Backpacks: 1 Total weight: 18.5LBS (8.4 kg) Product Weight and Dimension of each Backpack: Length : 18\" (45cm) Width : 14\" (35cm) Height : 8\" (20cm) Weight : 18.5 LBS (8.4 kg) !!!!!tabs!!!!! Food [2] 3600 Calorie 72HOURS Emergency Food Ration (NON-GMO) 1 pack of emergency food ration per person. Non-GMO, vegetarian and nut-free Tested to withstand temperatures from -30°C to 65°C Each vacuum sealed pouch contains 9 individually wrapped bars which contain 400 calories each. Non-thirst Provoking Up to a 5-year shelf life (delivered within 1-6 months after the manufacturing date) . US Coast Guard approved Resealable for ease of dispersing and to keep unfinished rations stored without being exposed to contaminants. Water [24] 125ml 72HOURS Emergency Water Ration 12 packs of emergency water per person. Able to withstand repeated freeze-thaw cycle. Up to a 5-year shelf life (delivered within 1-6 months after the manufacturing date) . Lightweight and extremely compact. [10] Aquatabs Water Purification Tablets for 1 L Extra Strength 10 tablets treat up to 10L, fast acting, great taste, iodine free. Each tablet treats 1L of water Prevent Travellers’ Diarrhea, Giardia, e. Coli, fecal coliforms, Cholera, Typhoid and other waterborne disease and illness. Shelter [2] 72HRS Emergency Sleeping Bag Aluminized non-stretch metallic fabric provides up to 90% heat retention ensuring optimal warmth. Water and wind resistant and can be used as a shelter or tarp. Reflective metallic fabric can also be used as a reflector or signal in case of an emergency. Dimensions: 213.0 cm x 91.5 cm (83.0 in. x 36.0 in.) [2] 72HRS Hooded Rain Poncho Hooded Rain Poncho. Made of Polyethylene. Ultra-Lightweight, compact and reusable. Dimensions: 127.0 cm x 132.1 cm x 203.2 cm (50.0 in. x 52.0 in. x 80 in.) [1] 72HRS Tube Tent Water-resistant and durable. Fire Retardant. Can Fit up to 2 to 3 people. Includes a 25 ft. Nylon Rope Dimensions (assembled): 8.0 ft. x 6.0 ft. [1] 72HRS Roll Duct Tape Rubber adhesive sticks well to a variety of surfaces. Variety of uses – sealing, holding, labeling, temporary repairs requiring durability. Strong and long-lasting. Dimension:5.0 cm x 10 yds (2.0 in. x 10 yds) Lighting and Communication [1] 72HRS CRUSADER ONE NOAA Flashlight Analog Radio - RED Compact and lightweight 4 power options - hand-crank, solar panel, DC 5V input, batteries AM/FM/NOAA Weather band channels 3 modes of LED flashlight, portable charger Compliant with FCC part 15 rules and Proposition 65 [1] LED Rechargeable Flashlight 100hrs Built-In. Ultra Bright LED Light. Lightweight with Wrist Strap for easy carrying. [1] 72HRS Three Wick 36HR Emergency Candles Three wicks allow variable light and heat. Burns up to 36 hours, 12 hours per wick (total of 3 wicks). The well-sized base provided optimal stability. Strong metal casingPerfect item for camping or emergency preparedness kits [40] 72HRS Waterproof Matches A great addition to your emergency survival kit Waterproof. 40 matches/box First Aid [1] 108 Pcs First Aid Kit [36] 3/4'' X 3'' Band-Aids, [30] 3/8'' x 1 1/2'', [2] 4'' x 4'' Gauze Pads, [2] 3'' x 3'' Gauze Pads, [2] 2'' x 2'' Gauze Pads, [1] 2'' Rolled Gauze, [15] Alcohol Pads, [10] Cotton Swabs, [1] Adhesive Tape Roll, [1] Tweezer, [1] First Aid Guide, [1] 5'' x 6'' Cold Pack, [1] Scissors, [3] Tongue Depressor, [1] Plastic Carry Case (7'' x 5 1/2'' x 2 1/2) [2] Vinyl Glove (Included in the 108 Pcs First Aid Kit) Latex-free and powder free Ambidextrous 2 Pieces (1 pair) Exceptional fit with rolled cuff Search and Rescue [1] Aluminum Alloy Emergency Whistle Heavy aluminum whistle. Super loud clear tone. Can be used as a key ring Bead-less [2] 72HRS Dust Masks Prevention for the inhalation of airborne particles. Prevent inhalation of contaminants released into the air. Pleated face mask with earloops [1] 72HRS Leather Palm Work Gloves Cowhide leather provides great comfort. Used in construction and masonry work. Heavyweight cotton back. Washable. [1] 72HRS Multi-Function Army Knife (7 Stainless steel Tools) Knife. Bottle Opener. Corkscrew. Philips screwdriver. Scissors. Nail File. Can Opener. [1] 72HRS 50ft Nylon Utility Cord 50 Foot Nylon Utility Rope. Polypropylene material. Braided Synthetic Cord. Durable and Lightweight Sanitation [2] 72HRS Tissue Pack Individually packaged. 2 Ply. Lightweight, compact and slim. Helps maintain a sanitary condition Storage [1] 72HRS Deluxe Red Backpack Made with durable and water-resistant fabric Mesh side pockets for bottles or small items Reflector Strips for high visibility. Small zipper pocket outside of the bag to store important documents (passports or cash) and emergency plan. MOLLE straps to add your own gear and additional bottom straps to strap up oversized items. [2] Clear Reclosable Bags (10\" x 13\") Print Spec. Sheet - Click Here !!!!!tabs!!!!! 72HRS CRUSADER ONE NOAA Flashlight Analog Radio With the increase in the frequency of natural disasters due to climate change, solely relying on your phone for important updates or weather alerts will be futile if it is out of power or lacking reception. That’s why the CRUSADER One NOAA Weather Band Emergency Radio is the perfect solution for keeping yourself informed with any alerts or weather warnings. Its 4-way built-in power options ensure you receive important radio broadcasts wherever you go! Tune in to your favourite AM/FM channels or listen to 1 of 7 pre-set NOAA emergency broadcast channels to get the latest updates and information. It also comes with other useful built-in features such as a flashlight, power bank, and SOS siren so that you have an all in one device. We’ve tested similar products in the market and we are proud to say that the CRUSADER One provides one of the crispest sounding radios on the market. Immerse yourself in the CRUSADER One’s premium audio experience the next time you are preparing for an emergency, camping, backpacking, and other outdoorsy stuff.",
- "overview": "Natural disasters, evacuations, or emergencies can happen anywhere and anytime. Start preparing now with the 72HRS Deluxe Backpack Emergency Kit. This comprehensive earthquake and survival kit exceeds the fundamentals of emergency preparedness and is well-equipped with food and water with a 5 year shelf life to fulfill your dietary needs, a flashlight per person, weather band radio, blanket, vital survival tools, and many other earthquake preparedness items. Everything is stored conveniently in a premium backpack, so that you can grab and go at any time.\n",
- "tabs": "overview,what's included,features,specifications,further details,FAQ,reviews & questions",
- "further": "Further Details Food  [1]  3600 Calorie 72HOURS Emergency Food Ration (NON-GMO) Non-GMO, vegetarian and nut-free Tested to withstand temperatures from  -30°C to 65°C Each vacuum sealed pouch contains 9 individually wrapped bars which contain 400 calories each.  Non-thirst Provoking. Up to a 5 years shelf life (delivered within 1-6 months after the manufacturing date) US Coast Guard approved Resealable for ease of dispersing and to keep unfinished rations stored without being exposed to contaminants. Water  [12]  125ml 72HOURS Emergency Water Ration Able to withstand increased external applied pressure. Up to  a 5 years shelf life   (delivered within 1-6 months after the manufacturing date) Lightweight and extremely compact. [10]  Aquatabs Water Purification Tablets for 1 L Extra Strength 10 tablets treat up to 10L, fast acting, great taste, iodine free. Each tablet treats 1L of water Prevent Travellers’ Diarrhea, Giardia, e. Coli, fecal coliforms, Cholera, Typhoid and other waterborne disease and illness. Shelter  [1]   72HRS Emergency Sleeping Bag Aluminized non-stretch metallic fabric provides up to 90% heat retention ensuring optimal warmth. Water and wind resistant and can be used as a shelter or tarp. Reflective metallic fabric can also be used as a reflector or signal in case of an emergency. Dimensions: 213.0 cm x 91.5 cm (83.0 in. x 36.0 in.) [1]  72HRS Hooded Rain Poncho Hooded Rain Poncho. Made of Polyethylene. Ultra-Lightweight, compact and reusable. Dimensions: 127.0 cm x 132.1 cm x 203.2 cm (50.0 in. x 52.0 in. x 80 in.) [1]  72HRS Tube Tent Water-resistant and durable. Fire Retardant. Can Fit up to 2 to 3 people. Includes a 25 ft. Nylon Rope Dimensions (assembled): 8.0 ft. x 6.0 ft. [1]  72HRS Roll Duct Tape Rubber adhesive sticks well to a variety of surfaces. Variety of uses – sealing, holding, labeling, temporary repairs requiring durability. Strong and long-lasting. Dimension:5.0 cm x 10 yds (2.0 in. x 10 yds) Lighting & Communication  [1]  72HRS CRUSADER ONE NOAA Flashlight Analog Radio - Red Compact and lightweight. 4 power options - hand-crank, solar panel, DC 5V input, batteries. AM/FM/NOAA Weather band channels. 3 modes of LED flashlight, portable charger. Comes with all necessary adapters to charge a cell phone. Compliant with FCC part 15 rules and Proposition 65. [1]  72HRS Hand-Crank Flashlight, LED Dynamo Flashlight 100hrs Built In. Ultra Bright LED Light. Lightweight. Convenient Wrist Strap for easy carrying. A great addition for camping, backpacking, hiking and to an emergency kit. [1]  72HRS Three Wick 36HR Emergency Candles Three wicks allow variable light and heat.  Burns up to 36 hours, 12 hours per wick (total of 3 wicks). The well-sized base provided optimal stability. Strong metal casingPerfect item for camping or emergency preparedness kits [40]  72HRS Waterproof Matches A great addition to your emergency survival kit Waterproof. 40 matches/box First Aid  [1]  108 Pcs First Aid Kit [36]  3/4'' X 3'' Band-Aids,  [30]  3/8'' x 1 1/2'',  [2]  4'' x 4'' Gauze Pads,  [2]  3'' x 3'' Gauze Pads,  [2]  2'' x 2'' Gauze Pads,  [1]  2'' Rolled Gauze,  [15]  Alcohol Pads,  [10]  Cotton Swabs,  [1]  Adhesive Tape Roll,  [1]  Tweezer,  [1]  First Aid Guide,  [1]  5'' x 6'' Cold Pack,  [1]  Scissors,  [3]  Tongue Depressor,  [1]  Plastic Carry Case (7'' x 5 1/2'' x 2 1/2) [2]   Vinyl Glove  (Included in the 108 Pcs First Aid Kit) Latex-free and powder free Ambidextrous 2 Pieces (1 pair) Exceptional fit with rolled cuff  Search & Rescue  [1]  Aluminum Alloy Emergency Whistle Heavy aluminum whistle. Super loud clear tone. Can be used as a key ring Bead-less [1]   72HRS Dust Masks Prevention for the inhalation of airborne particles. Prevent inhalation of contaminants released into the air. Pleated face mask with earloops [1]  72HRS Leather Palm Work Gloves Cowhide leather provides great comfort. Used in construction and masonry work. Heavyweight cotton back. Washable. [1]   72HRS Multi-Function Army Knife (7 Stainless steel Tools) Knife. Bottle Opener. Corkscrew. Philips screwdriver. Scissors. Nail File. Can Opener. [1]   72HRS 50ft Nylon Utility Cord 50 Foot Nylon Utility Rope. Polypropylene material. Braided Synthetic Cord. Durable and Lightweight Sanitation  [1]  72HRS Tissue Pack Individually packaged. 2 Ply. Lightweight, compact and slim. Helps maintain a sanitary condition Storage  [1]   72HRS Deluxe Backpack   Ideal storage space for 1-2 people. Mesh side pockets for bottles or small items. Reflector Strips on for high visibility. Small zipper pocket inside of the bag to store important documents (passports or cash) and emergency plan. Water resistant. [2]  Clear Reclosable Bags (10\" x 13\")",
- "related": [
-  "1 Person 72HRS Deluxe Backpack - Emergency Survival Kit",
-  "1 Person 72HRS Deluxe Toilet - Emergency Survival Kit"
- ],
- "downloads": [
-  "Deluxe_Backpack_Specs_Sheet.pdf",
-  "Food_Nutrition_facts.pdf"
- ],
- "contentList": "https://cdn.shopify.com/s/files/1/0077/1092/files/Deluxe_Backpack_Specs_Sheet.pdf?v=1633636778",
- "video": "https://www.youtube.com/watch?v=PTWMycjpjws",
- "videoTitle": "",
- "thumbnail": "",
- "options": [],
- "tags": [],
- "combined": null,
- "insights": [
-  "—",
-  "—",
-  "—"
- ],
- "colorBase": {},
- "channels": {
-  "Online Store": true,
-  "Shop": true,
-  "Point of Sale": false
- }
-};
 let mobileStory=false;
 function storyImage(b){
  const name=mobileStory&&b.mobile?b.mobile:b.image;
- if(!name)return note('No image selected');
- return storySizes[name]?`<s-image src="assets/${esc(name)}" alt="${esc(b.alt)}" aspectRatio="${storySizes[name]}" inlineSize="fill" objectFit="contain" loading="lazy"></s-image>`:demoImage(b.layout==='full',b.alt);
-}
-products.forEach(initFields);
-{
- const kit=products.find(x=>x.id==='kit');
- Object.assign(kit,clone(adminKit));
- kit.media=Array.from({length:8},(_,i)=>({name:'kit-'+i+'.jpg',alt:'72HRS Deluxe Backpack — '+['Kit contents','Included items','Overview','First aid','Food and water','Warmth','Kit details','Backpack'][i]}));
- kit.story=['overview','included','specs'].map((id,i)=>({heading:['Overview','What’s included','Specifications'][i],layout:'full',image:'kit-'+id+'_image.jpg',mobile:'kit-'+id+'_image_mobile.jpg',text:i?'':kit.overview,alt:kit.title+' — '+id}));
- kit.variants=[{...kit.variants[0],id:'demo-kit-1',combo:[],sku:'DEMO-KIT-2',barcode:'000000000000',price:284.99,compare:356.99,qty:24,cont:false,weight:8,unit:'lb',tiers:[],image:''}];
- kit.features=kit.features.map(x=>x.replace('Includes our Crusader One','Includes Crusader One'));
- kit.attrs={people_capacity:2,kit_line:'Deluxe',kit_container:'Backpack',supply_days:3,kit_use:['Home','Car'],shelf_life_years:5};
- kit.included=[[1,'3600 Calorie Emergency Food Ration'],[12,'125 ml Emergency Water Ration'],[10,'Water purification tablets'],[1,'Emergency sleeping bag'],[1,'Hooded rain poncho'],[1,'Tube tent'],[1,'Roll of duct tape'],[1,'CRUSADER ONE radio'],[1,'Hand-crank flashlight'],[1,'Three-wick emergency candle'],[40,'Waterproof matches'],[1,'108-piece first aid kit'],[1,'Emergency whistle'],[1,'Dust mask'],[1,'Work gloves'],[1,'Multi-tool'],[1,'Utility cord'],[1,'Tissue pack'],[1,'Deluxe backpack'],[2,'Clear reclosable bags']].map(([qty,name])=>({qty,name,product:''}));
- kit.banner='';kit.short='Three days of emergency supplies for two people in one backpack.';
-}
-{
- const b=products.find(x=>x.id==='blanket'),base=b.variants[0];
- Object.assign(b,{title:'72HRS Fire Blanket, Meets ASTM-F1989-2005 Standards',options:[{name:'Size',values:['Medium','Large','X Large','XX Large']}],combined:null,handle:'fire-blanket-72hrs',
-  seoTitle:'72HRS Fire Blanket | Meets ASTM-F1989-2005',seoDesc:'Fibreglass fire blanket with quick pull-down release, in four sizes. Meets ASTM-F1989-2005 standards.',specs:b.specs.filter(x=>x.label!=='Size')});
- b.variants=[['Medium',13.25,120,0.5],['Large',21.99,85,0.8],['X Large',35.99,0,1.2],['XX Large',53.99,40,1.6]].map(([size,price,qty,weight],i)=>({...clone(base),id:'demo-blanket-'+i,combo:[size],price,compare:'',qty,weight,sku:'DEMO-FB-'+(i+1),barcode:'00000000000'+(i+1),cont:i===3,tiers:[],image:''}));
+ return name?demoImage(b.layout==='full',b.alt):note('No image selected');
 }
 
 const saved=new Map(products.map(p=>[p.id,JSON.stringify(p)]));
 let shared={labels:clone(LIB),banners:clone(BANNERS),keys:clone(FKEYS).map(k=>({...k,confirmed:k.on}))};
 let sharedSaved=JSON.stringify(shared);
-let current="blanket",view="editor",panel="pricing",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false,optEdit=false,optError='';
-{const id=location.hash.slice(1);if(products.some(x=>x.id===id)){current=id;panel="pricing";}}
+let current="demo",view="editor",panel="pricing",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false,optEdit=true,optError='';
 const p=()=>products.find(p=>p.id===current);
 const isDirty=()=>view==="editor"?JSON.stringify(p())!==saved.get(current):JSON.stringify(shared)!==sharedSaved;
 const titleOf=v=>v.combo.join(" / ")||"Default Title";
@@ -633,20 +409,20 @@ function errors(pr){const e=[];if(!pr.title.trim())e.push("Enter a product title
 const RESERVED=new Set(['brand','price','availability','category','color','size','pack_size','material','powder_free',...Object.values(ATTRS).flat().map(a=>key(a[1]))]);
 /* ---------- layout: only official Polaris controls; no recreated Shopify shell ---------- */
 
-const pages={products:'Products',labels:'Labels',banners:'Banners',keys:'Filter keys',bulk:'Bulk prices',gifts:'Free gifts'};
+const pages={labels:'Labels',banners:'Banners',keys:'Filter keys',bulk:'Bulk prices',gifts:'Free gifts'};
 const panels={overview:'Overview',pricing:'Variants & pricing',filters:'Filters',story:'Visual story',content:'Content & SEO',meta:'Metafields'};
 
 function nav(){
  const editing=view==='editor';
- const entries=editing?(p().id==='kit'?{...panels,admin:'Shopify Admin'}:panels):pages;
- return `<nav class="tabs" aria-label="${editing?'Product editor':'Catalogue'}">${Object.entries(entries).map(([id,label])=>`<a href="#${id}" data-action="${editing?'panel':'navigate'}" data-view="${id}" class="${id==='meta'?'ref':''}" ${(editing?panel:view)===id?'aria-current="page"':''}>${icon(id)}${esc(label)}</a>`).join('')}</nav>`;
+ const entries=editing?(panels):pages;
+ return `<nav class="tabs" aria-label="${editing?'Product editor':'Shared settings'}">${Object.entries(entries).map(([id,label])=>`<a href="#${id}" data-action="${editing?'panel':'navigate'}" data-view="${id}" class="${id==='meta'?'ref':''}" ${(editing?panel:view)===id?'aria-current="page"':''}>${icon(id)}${esc(label)}</a>`).join('')}</nav>`;
 }
 function render(){
  const editor=view==='editor',title=editor?p().title:pages[view],editable=editor||['labels','keys','banners'].includes(view);
- const actions=(editor?btn('Preview','preview','icon="view"'):'')+(editable?btn('Discard','discard','id="discard"')+btn('Save','save','id="save" variant="primary"'):'')+(view==='products'?btn('Add product','new-product','variant="primary"'):'');
+ const actions=(editor?btn('Preview','preview','icon="view"'):'')+(editable?btn('Discard','discard','id="discard"')+btn('Save','save','id="save" variant="primary"'):'');
  const markup=`<div class="top"><div class="rail wrap">
  <div class="brand"><span class="mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="white" d="M5.5 0h5v5.5H16v5h-5.5V16h-5v-5.5H0v-5h5.5z"/></svg></span>72HRS</div>
- <div class="trail"><a href="#products" data-action="navigate" data-view="products">Products</a><span> / </span><strong>${editor?'Product editor':'Catalogue'}</strong></div>
+ <div class="trail">${editor?'<strong>Demo product</strong><span> / </span><a href="#labels" data-action="navigate" data-view="labels">Shared settings</a>':'<a href="#demo" data-action="edit" data-id="demo">← Demo product</a><span> / </span><strong>Shared settings</strong>'}</div>
  <span class="demo" id="demo-state">Demo only</span></div></div>
  <header class="head"><div class="wrap"><div class="titleline"><h1>${esc(title)}</h1>${editor?statusBadge(p()):''}<div class="tools">${actions}</div></div>${nav()}</div></header>
  <div class="wrap"><s-box id="message" ${notice?'':'hidden'}>${notice?banner(notice,noticeTone):''}</s-box>
@@ -657,7 +433,6 @@ function render(){
 }
 function home(){
 
- if(view==='products')return section('products','Products',field('search','Search products','','text','id="search" placeholder="Search by name or type" labelAccessibilityVisibility="exclusive"')+`<s-box id="productRows">${productRows('')}</s-box>`,false);
  if(view==='labels')return section('labels','Shared labels',note('Changes apply to all linked products.')+table(['Tag','Message','Show on','Products'],shared.labels.map((l,i)=>[field(`shared.labels.${i}.t`,'Tag',l.t,'text',hiddenLabel),field(`shared.labels.${i}.m`,'Message',l.m,'text',hiddenLabel),select(`shared.labels.${i}.on`,'Show on',l.on,Object.entries(SHOW),hiddenLabel),String(products.filter(p=>p.tags.some(t=>t.ref===i)).length)]))+btn('Add label','add-label'),false);
  if(view==='banners')return section('banners','Campaign banner library',stack(note('Optional proposal. This shared campaign banner is separate from product storytelling images.')+shared.banners.map(b=>section('banner-'+b.id,b.name,text(`${b.start||'No start date'} → ${b.end||'No end date'} · ${bannerState(b)}`)+btn('Edit campaign banner ↗','banner-edit',`data-id="${b.id}"`),false)).join('')+btn('New campaign banner ↗','banner-new')),false);
  if(view==='keys')return section('keys','Filter keys',stack(banner(`Proposed budget: 20 core + Material + Powder Free = 22. ${shared.keys.filter(k=>k.confirmed).length} demo custom keys confirmed; ${Math.max(0,3-shared.keys.filter(k=>k.confirmed).length)} remaining. This is not a live Shopify count.`)+note('Checking a box below only records staff confirmation in the demo. Enable each new key manually in Search & Discovery first.')+shared.keys.map((k,i)=>section('key-'+i,k.k,text(`filter.${key(k.k)} · list.single_line_text_field`)+check(`shared.keys.${i}.confirmed`,'Staff confirmed enabled in Search & Discovery',k.confirmed),false)).join('')+btn('Add filter key','new-key')),false);
@@ -666,10 +441,6 @@ function home(){
 }
 
 const hiddenLabel='labelAccessibilityVisibility="exclusive"';
-function productRows(search){
- const results=products.filter(p=>norm(p.title+' '+p.type).includes(norm(search)));
- return results.length?table(['Product','Status','Variants','Price',''],results.map(pr=>[grid('52px 1fr',photo(pr.media[0])+esc(pr.title)),statusBadge(pr),String(pr.variants.length),cash(Math.min(...pr.variants.map(v=>v.price))),btn('Edit','edit',`data-id="${pr.id}"`)])):note('No matching products.');
-}
 function gallery(pr){
  const [main,...rest]=pr.media;
  if(!main)return btn('Select images','media-add');
@@ -681,12 +452,11 @@ function shortcuts(groups){
 }
 function editorMain(){
  const pr=p(),v=pr.variants[vi];
- if(panel==='admin'&&pr.id==='kit')return adminCompare(pr);
  if(panel==='meta')return metadata(pr);
  if(panel==='overview')return section('main','Product information',
  field('title','Title',pr.title,'text','required maxLength="255"')+
  grid('1fr auto',heading('Media ('+pr.media.length+')')+small(folded.has('media')?'Manage media':'Done','fold','data-id="media" data-title="media"'))+
- gallery(pr)+(pr.media.length>5?grid('1fr 1fr 1fr 1fr',pr.media.slice(5).map(photo).join('')):'')+(pr.id==='kit'?note('Gallery video in Shopify · Image alt text suggested for review'):'')+`<s-stack gap="base" id="section-media" ${folded.has('media')?'hidden':''}>${mediaEditor()}</s-stack>`+
+ gallery(pr)+(pr.media.length>5?grid('1fr 1fr 1fr 1fr',pr.media.slice(5).map(photo).join('')):'')+`<s-stack gap="base" id="section-media" ${folded.has('media')?'hidden':''}>${mediaEditor()}</s-stack>`+
 
  field('shortTitle','Feature heading (optional)',pr.shortTitle,'text','maxLength="80"')+
  field('short','Short feature',pr.short,'area','maxLength="300" rows="2"')+
@@ -696,7 +466,7 @@ function editorMain(){
  if(panel==='filters')return section('discovery','Product filters',attributesEditor(),false);
  if(panel==='story')return section('story','Visual story',storyEditor(),false)+section('campaign','Campaign banner',campaignEditor());
  if(panel==='content')return shortcuts({seo:'SEO','legacy-content':'Additional content',features:'Features',specs:'Specifications',included:'What’s included',faq:'FAQ',downloads:'Downloads & video',promo:'Promotions'})+seoEditor(pr)+detailsEditor();
- return shortcuts({variants:'Sizes & stock','bulk-pricing':'Volume pricing',options:'Options',combined:'Combined listing',labels:'Labels & shipping'})+variantEditor(pr)
+ return casePicker()+shortcuts({variants:'Sizes & stock','bulk-pricing':'Volume pricing',options:'Options',combined:'Combined listing',labels:'Labels & shipping'})+variantEditor(pr)
  +bulkSection(pr)
  +optionsSection()
  +section('combined','Combined listing',(pr.combined?pr.combined.items.map((it,i)=>field(`combined.items.${i}.label`,it.v,it.label||it.v)+note('/products/'+it.handle)).join(''):'')+btn('Manage in Shopify ↗','native-combined'))
@@ -718,8 +488,7 @@ function editorAside(){
  return (panel==='pricing'||panel==='overview'?'':panel==='filters'?sideCard('filters-summary','Filter preview',`<s-stack id="filter-preview" gap="small">${filterPreview(pr)}</s-stack>`,false):summary)
 
  +sideCard('status','Publishing',select('status','Product status',pr.status,['Active','Draft','Unlisted','Archived'])+
- (panel==='admin'?'':row(Object.entries(pr.channels).slice(0,3).map(([k,v])=>check('channels.'+segment(k),k,v)).join('')))+
- (pr.id==='kit'&&panel!=='admin'?grid('1fr auto','<s-badge tone="warning">Demo channels</s-badge>'+small('All channels','panel','data-view="admin"')):''),false)
+ row(Object.entries(pr.channels).slice(0,3).map(([k,v])=>check('channels.'+segment(k),k,v)).join('')),false)
  +sideCard('breadcrumb','Breadcrumb',select('bcParent','Main collection',pr.bcParent,[['','Select a collection'],...Object.keys(TREE)])+select('bcChild','Subcollection',pr.bcChild,[['','None'],...(TREE[pr.bcParent]||[])]),false)
  +sideCard('organization','Product organization',
  select('type','Product type',pr.type,TYPES)+select('category','Shopify category',pr.category,Object.keys(CATS))+field('vendor','Vendor / Brand',pr.vendor)+
@@ -735,22 +504,6 @@ function mediaEditor(){
  return pr.media.map((m,i)=>grid('64px 1fr',photo(m)+stack(field(`media.${i}.alt`,i?'Alt text':'Main image alt text',m.alt)+row(small('Up','media-up',`data-i="${i}" ${i?'':'disabled'}`)+small('Down','media-down',`data-i="${i}" ${i===pr.media.length-1?'disabled':''}`)+small('Remove','media-remove',`data-i="${i}" tone="critical"`))))).join('')+btn('Select image','media-add');
 }
 
-function adminCompare(pr){
- const v=pr.variants[vi];
- const rows=[
- ['Type','Emergency Kit',pr.type],['Category','Uncategorized',pr.category],['Template','product.kit',pr.template],
- ['Variants','1 · Default Title',String(pr.variants.length)+' · '+titleOf(v)],['SKU','DEMO-KIT-2',v.sku],['Barcode','000000000000',v.barcode],
- ['Price / compare-at','$284.99 / $356.99',cash(v.price)+' / '+cash(v.compare)],
- ['Available / continue selling','24 / No',v.qty+' / '+(v.cont?'Yes':'No')],['Weight','8 lb',v.weight+' '+v.unit],
- ['Volume pricing','No tiers',v.tiers.length+' tiers'],['Collections','2',String(pr.collections.length)],
- ['Media','8 images',pr.media.length+' images · review alt text'],
- ['SEO title','See Content & SEO',pr.seoTitle===adminKit.seoTitle?'Unchanged':'Edited'],['Publishing','2 channels',Object.values(pr.channels).filter(Boolean).length+' selected']];
- return section('compare','Shopify Admin · Example',note('Sample product · Read-only reference. Draft edits stay in this demo.')+
- table(['Field','Sample data','Proposed draft'],rows.map(r=>r.map(esc)))+
- note('Example product only. This preview never writes to Shopify.'),false)
- +section('pub','Publishing · demo selection',row(Object.keys(pr.channels).map(k=>check('channels.'+segment(k),k,pr.channels[k])).join(''))+note('Example channels only.'),false)
-;
-}
 const destinations={
  short_feature_title:['overview','shortTitle'],short_feature:['overview','short'],key_features:['content','features'],specifications:['content','specs'],whats_included:['content','included'],faq:['content','faq'],downloads:['content','downloads'],media_blocks:['story','story'],overview_video:['content','video'],
  breadcrumb_parent:['overview','bcParent'],breadcrumb_child:['overview','bcChild'],bulk_discount:['pricing','tiers'],option_display_text:['pricing','labels'],hide_bulk_qty:['overview','hideQty'],additional_discount_text:['content','promo'],hide_in_listing:['overview','hideListing'],is_gift:['overview','isGift'],product_tags:['pricing','tags'],available_in_us:['overview','availableUS'],condition:['overview','condition'],request_pricing:['overview','requestQuote']
@@ -765,9 +518,8 @@ function metadata(pr){
  }));
  return section('meta','Product metafields · 38',check('showKeys','Show namespace, key and type',showKeys)+note('Proposed schema · * required for active products in this family. Select a field destination to edit.')+list('PRODUCT'),false)+section('vmeta','Variant metafields · 3',select('selectedVariant','Variant',vi,pr.variants.map((v,i)=>[String(i),titleOf(v)]))+list('PRODUCTVARIANT'),false);
 }
-function optionsEditor(){const pr=p();return stack(pr.options.length?pr.options.map((o,oi)=>section('option-'+oi,o.name,table(['Option value','Button text on site'],o.values.map((val,i)=>[esc(val)+(o.name==='Color'?select('colorBase.'+segment(val),'Base color',pr.colorBase[val]||'',[['','Select color'],...baseColors]):''),field(`labels.${segment(o.name)}.${segment(val)}`,'Display text',pr.labels[o.name]?.[val]||'','text',`placeholder="${esc(val)}"`)])),false)).join(''):text('Single variant — no option picker shown to shoppers.'))+note('Display text is shared by variants with the same option value. Add/remove options and rename source values through Shopify’s product form; reload from Shopify in the real app.')+btn('Manage option values','option-edit');}
-function pricingEmptyMessage(){return p().id==='kit'?'No tiers. Add tiers to try volume pricing.':'No bulk pricing.';}
-function bulkEditor(v){return stack(note('Prices apply to this variant only. The first tier must match the selling price.')+(v.tiers.length?table(['From quantity','Range','Regular Price','Your Price',''],v.tiers.map((t,i)=>[field(`variants.${vi}.tiers.${i}.min`,'Minimum quantity',t.min,'number',`labelAccessibilityVisibility="exclusive" min="1" ${i===0?'disabled':''}`),esc(range(v.tiers,i)),field(`variants.${vi}.tiers.${i}.regular`,'Regular Price',t.regular,'money',hiddenLabel),field(`variants.${vi}.tiers.${i}.price`,'Your Price',t.price,'money',hiddenLabel),btn('Remove','tier-remove',`data-i="${i}"`)])):text(pricingEmptyMessage()))+row(btn('Add tier','tier-add')+btn('Remove bulk pricing','tiers-clear'))+note('The storefront hides Regular Price when every tier is blank. Hide Quantity hides only that column.')+tierErrors(v).map(e=>banner(e,'warning')).join(''));}
+function optionsEditor(){const pr=p();return stack(pr.options.length?pr.options.map((o,oi)=>section('option-'+oi,o.name,table(['Option value','Button text on site'],o.values.map((val,i)=>[esc(val)+(isColor(o.name)?select('colorBase.'+segment(val),'Base color',pr.colorBase[val]||'',[['','Select color'],...baseColors]):''),field(`labels.${segment(o.name)}.${segment(val)}`,'Display text',pr.labels[o.name]?.[val]||'','text',`placeholder="${esc(val)}"`)])),false)).join(''):text('Single variant — no option picker shown to shoppers.'))+note('Display text is shared by variants with the same option value. Add/remove options and rename source values through Shopify’s product form; reload from Shopify in the real app.')+btn('Manage option values','option-edit');}
+function bulkEditor(v){return stack(note('Prices apply to this variant only. The first tier must match the selling price.')+(v.tiers.length?table(['From quantity','Range','Regular Price','Your Price',''],v.tiers.map((t,i)=>[field(`variants.${vi}.tiers.${i}.min`,'Minimum quantity',t.min,'number',`labelAccessibilityVisibility="exclusive" min="1" ${i===0?'disabled':''}`),esc(range(v.tiers,i)),field(`variants.${vi}.tiers.${i}.regular`,'Regular Price',t.regular,'money',hiddenLabel),field(`variants.${vi}.tiers.${i}.price`,'Your Price',t.price,'money',hiddenLabel),btn('Remove','tier-remove',`data-i="${i}"`)])):text('No tiers. Add tiers to try volume pricing.'))+row(btn('Add tier','tier-add')+btn('Remove bulk pricing','tiers-clear'))+note('The storefront hides Regular Price when every tier is blank. Hide Quantity hides only that column.')+tierErrors(v).map(e=>banner(e,'warning')).join(''));}
 function labelsEditor(){const pr=p();return stack(table(['Tag','Message','Show on',''],pr.tags.map((t,i)=>[esc(t.t),esc(t.m||'—'),esc(SHOW[t.on]),btn('Remove','tag-remove',`data-i="${i}"`)]))+select('labelPick','Add a shared label','',[['','Choose a label'],...shared.labels.map((t,i)=>[String(i),`${t.t}${t.m?' — '+t.m:''} (${SHOW[t.on]})`])])+note('Message is optional. Lists show only Tag; when out of stock, the product page suppresses “In stock”. Shipping-message checkout properties are not implemented in the demo.'));}
 
 function specEditor(pr){
@@ -811,7 +563,7 @@ function inventoryEditor(pr,v){
  return pair(field(prefix+'cost','Cost per item',v.cost,'money')+field(prefix+'unitPrice','Unit price',v.unitPrice,'money'))+
  pair(check(prefix+'taxable','Charge tax',v.taxable)+field(prefix+'taxCode','Tax code',v.taxCode))+
  heading('Inventory & shipping')+check(prefix+'tracked','Track quantity',v.tracked)+
- pair(field(prefix+'barcode','Barcode',v.barcode)+field(prefix+'qty',pr.id==='kit'?'Available · Main warehouse':'Quantity (Main warehouse)',v.qty,'number','step="1"'))+
+ pair(field(prefix+'barcode','Barcode',v.barcode)+field(prefix+'qty','Quantity (Main warehouse)',v.qty,'number','step="1"'))+
  check(prefix+'cont','Continue selling when out of stock',v.cont)+
  check(prefix+'physical','Physical product',v.physical)+
  pair(grid('1fr 90px',field(prefix+'weight','Weight',v.weight,'number','min="0" step="0.01"')+select(prefix+'unit','Unit',v.unit,['kg','g','lb','oz']))+
@@ -839,7 +591,7 @@ function vxField(path,label,val,pre='',extra='',err=''){const k=path.split('.').
 function vxDetail(pr){
  const v=pr.variants[vi],P='variants.'+vi+'.',multi=pr.variants.length>1;
  const dup=v.barcode?pr.variants.filter((x,i)=>i!==vi&&x.barcode===v.barcode).length:0;
- const pack=pr.options.some(o=>o.name==='Pack Size');
+ const pack=pr.options.some(o=>o.name==='Pack Size')||v.pack_quantity>1;
  return (multi?`<div class="vx-head"><button class="vx-pic" data-action="vimg" aria-label="Change picture for ${esc(titleOf(v))}"><img src="${vxPic(pr,v)}" alt="${esc(titleOf(v))}"><i>Change</i></button><div><b>${esc(titleOf(v))}</b><p>These values are only for this one. Select another on the left to edit it.</p></div></div>`:'')+
  `<div class="vx-two">`+
  vxField(P+'price','Price',v.price,'$','inputmode="decimal"','Enter a price such as 21.99')+
@@ -861,6 +613,7 @@ const optionDraft=pr=>pr.options.map((o,from)=>({name:o.name,from,values:o.value
 function applyOptions(pr,opts){
  optError='';
  if(opts.some(o=>new Set(o.values.map(x=>norm(x.v))).size!==o.values.length))optError='This value is already there.';
+ else if(opts.some(o=>!o.name.trim())||new Set(opts.map(o=>norm(o.name))).size!==opts.length)optError='Each option needs its own name.';
  else if(opts.some(o=>o.values.some(x=>!x.v.trim())))optError='Enter a value, or use Remove.';
  else if(opts.reduce((n,o)=>n*o.values.length,1)>250)optError='This demo shows up to 250 variants.';
  if(optError){refreshVariants();return false;}
@@ -878,15 +631,28 @@ function applyOptions(pr,opts){
  pr.labels=labels;pr.options=opts.map(o=>({name:o.name,values:o.values.map(x=>x.v)}));
  vi=Math.max(0,pr.variants.findIndex(v=>v.id===keep));refreshVariants();return true;
 }
+const moveBtns=(i,j,n,what)=>[[-1,'↑','up'],[1,'↓','down']].map(([d,x,w])=>`<button type="button" data-action="opt-move" data-i="${i}" ${j==null?'':`data-val="${j}"`} data-d="${d}" aria-label="Move ${esc(what)} ${w}" ${(j??i)+d<0||(j??i)+d>=n?'disabled':''}>${x}</button>`).join('');
 function optionPanel(pr){
- const names=i=>[...new Set([pr.options[i].name,...OPTION_NAMES])].filter(n=>!pr.options.some((o,j)=>j!==i&&o.name===n));
- return `<div class="ox" id="option-panel">${pr.options.map((o,i)=>`<div class="ox-o"><label for="ox-name-${i}">Option name</label><div class="vx-in" style="margin-bottom:12px"><select class="wide" id="ox-name-${i}" data-opt="${i}">${names(i).map(n=>`<option${n===o.name?' selected':''}>${esc(n)}</option>`).join('')}</select></div><div><label>Option values</label>${o.values.map((v,j)=>`<div class="ox-v"><div class="vx-in"><input data-opt="${i}" data-val="${j}" aria-label="${esc(o.name)} value ${j+1}" value="${esc(v)}"></div><button type="button" class="del" data-action="opt-val-remove" data-i="${i}" data-val="${j}" aria-label="Remove ${esc(v)}" ${o.values.length<2?'hidden':''}>Remove</button></div>`).join('')}<div class="ox-v"><div class="vx-in"><input data-opt="${i}" data-val="new" aria-label="Add another ${esc(o.name)} value" placeholder="Add another value"></div></div></div><div class="ox-b"><button type="button" class="del" data-action="opt-remove" data-i="${i}">Delete ${esc(o.name)}</button></div></div>`).join('')}
- ${optError?`<p class="vx-err" role="alert">${esc(optError)}</p>`:''}<div class="ox-b">${pr.options.length<3?`<button type="button" data-action="opt-add">+ Add another option</button>`:'<span></span>'}<button type="button" data-action="option-edit">Done</button></div></div>`;
+ const many=pr.options.length>1;
+ return `<div class="ox" id="option-panel"><datalist id="ox-names">${OPTION_NAMES.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist><div class="ox-cols">${pr.options.map((o,i)=>`<div class="ox-o"><div class="ox-h"><label for="ox-name-${i}">Option name</label>${many?`<span>${moveBtns(i,null,pr.options.length,o.name)}</span>`:''}</div><div class="vx-in"><input id="ox-name-${i}" data-opt="${i}" list="ox-names" autocomplete="off" value="${esc(o.name)}"></div><div class="ox-h"><span>Option values</span></div><div class="ox-vals">${o.values.map((v,j)=>`<div class="ox-v"><div class="vx-in"><input data-opt="${i}" data-val="${j}" aria-label="${esc(o.name)} value ${j+1}" title="${esc(v)}" value="${esc(v)}"></div>${o.values.length>1?moveBtns(i,j,o.values.length,v):''}<button type="button" class="del" data-action="opt-val-remove" data-i="${i}" data-val="${j}" aria-label="Remove ${esc(v)}" ${o.values.length<2?'hidden':''}>✕</button></div>`).join('')}<div class="ox-v"><div class="vx-in"><input data-opt="${i}" data-val="new" aria-label="Add another ${esc(o.name)} value" placeholder="Add another value"></div></div></div><div class="ox-b"><button type="button" class="del" data-action="opt-remove" data-i="${i}">Delete ${esc(o.name)}</button></div></div>`).join('')}</div>
+ ${optError?`<p class="vx-err" role="alert">${esc(optError)}</p>`:''}<div class="ox-b">${pr.options.length<3?`<button type="button" data-action="opt-add">+ Add another option</button>`:'<span>Shopify allows up to 3 options.</span>'}<button type="button" data-action="option-edit">Done</button></div></div>`;
 }
 const vxTable=pr=>table(['Variant','Price','In stock'],pr.variants.map((v,i)=>[esc(titleOf(v)),field(`variants.${i}.price`,'Price, '+titleOf(v),v.price,'money',hiddenLabel),field(`variants.${i}.qty`,'In stock, '+titleOf(v),v.qty,'number',hiddenLabel+' step="1"')]));
+const caseNote=()=>{const c=CASES[caseNo];return `<b>Case ${caseNo+1} of ${CASES.length} · ${c.n} ${c.n===1?'product':'products'}</b> ${esc(c.tip)}`;};
+function casePicker(){
+ return `<section class="cs" id="group-cases"><h2>Option setups on the store</h2><p>Pick one to load sample sizes, packs or colors below. Demo prices and stock only.</p>${CASE_GROUPS.map((g,gi)=>`<h3 id="cs-${gi}">${esc(g)}</h3><div class="cs-row" role="group" aria-labelledby="cs-${gi}">${CASES.map((c,i)=>c.g!==gi?'':`<button type="button" data-action="case" data-i="${i}" aria-pressed="${i===caseNo}">${esc(c.t)}<small aria-label="${c.n} products">${c.n}</small></button>`).join('')}</div>`).join('')}<p class="cs-note" id="case-note" aria-live="polite">${caseNote()}</p></section>`;
+}
+function loadCase(i){
+ caseNo=i;vi=0;optError='';optEdit=true;variantTable=false;bulkSelected.clear();
+ const before=JSON.parse(saved.get(current)),d=caseData(i);
+ Object.assign(p(),d);saved.set(current,JSON.stringify(Object.assign(before,clone(d))));
+ history.replaceState(null,'','#case-'+(i+1));
+ document.querySelectorAll('.cs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ document.querySelector('#case-note').innerHTML=caseNote();refreshVariants();
+}
 function variantEditor(pr){
  const multi=pr.variants.length>1;
- const opts=`<h2>Variants</h2>`+pr.options.map(o=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name==='Size'?'Choose Size':o.name==='Color'?'Choose Color':o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join('')+(pr.options.length?btn(optEdit?'Done':'Edit options','option-edit'):btn('+ Add options like size or color','opt-add'));
+ const opts=`<h2>Variants</h2>`+pr.options.map(o=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join('')+(pr.options.length?btn(optEdit?'Done':'Edit options','option-edit'):btn('+ Add options like size or color','opt-add'));
  return `<section class="vx" id="group-variants"><div class="vx-opts">${opts}</div>${optEdit&&pr.options.length?optionPanel(pr):''}<div class="vx-card ${multi&&!variantTable?'':'one'}">${multi&&variantTable?`<div class="vx-det"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('One by one','vview')}</div>${vxTable(pr)}</div></div></section>`:`${multi?`<div class="vx-list"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('Table','vview')}</div><div id="vx-rows">${vxRows(pr)}</div></div>`:''}<div class="vx-det" id="vx-det">${vxDetail(pr)}</div></div></section>`}`;
 }
 function vxLive(t){const m=/^variants\.(\d+)\.(\w+)$/.exec(t.dataset.path||'');if(!m)return;const pr=p(),i=+m[1],k=m[2],v=pr.variants[i];
@@ -908,7 +674,7 @@ const bannerState=b=>b.end&&b.end<TODAY?'Expired':b.start&&b.start>TODAY?'Schedu
 function campaignEditor(){const pr=p(),b=shared.banners.find(b=>b.id===pr.banner);return stack(select('banner','Shared campaign banner',pr.banner,[['','No campaign banner'],...shared.banners.map(b=>[b.id,b.name])])+(b?text(`${b.head} · ${bannerState(b)}`)+note(`Shared by ${products.filter(p=>p.banner===b.id).length} product(s). Edit in the campaign library after saving product changes.`):'')+note('Campaign timing/link/desktop-mobile images belong to product_banner, a schema proposal still awaiting approval.'));}
 function detailsEditor(){const pr=p();return stack(section('legacy-content','Additional content',field('tabs','Description tabs',pr.tabs)+field('further','Further details',pr.further,'area')+heading('Buy it with')+pr.related.map((title,i)=>grid('1fr auto',field('related.'+i,'Related product '+(i+1),title)+small('Remove','remove-related',`data-i=${i}`))).join('')+btn('Add related product','add-related'),false)+section('features','Key features',pr.features.map((f,i)=>grid('1fr auto',field(`features.${i}`,`Feature ${i+1}`,f,'text','maxLength="120"')+small('Remove feature','feature-remove',`data-i="${i}"`))).join('')+btn('Add feature','feature-add',pr.features.length>=10?'disabled':''),false)
  +section('specs','Specifications',pr.specs.map((s,i)=>row(field(`specs.${i}.label`,'Label',s.label)+field(`specs.${i}.value`,'Value',s.value)+field(`specs.${i}.unit`,'Unit',s.unit)+btn('Remove','spec-remove',`data-i="${i}"`))).join('')+btn('Add specification','spec-add'),false)
- +section('included','What’s included',(pr.id==='kit'?note('Draft extraction from Further details · verify quantities against the packing list.'):'')+table(['Qty','Item','Product',''],pr.included.map((s,i)=>[field('included.'+i+'.qty','Quantity',s.qty,'number',hiddenLabel+' min="1"'),field('included.'+i+'.name','Item name',s.name,'text',hiddenLabel),small(s.product||'Link','included-product','data-i='+i),small('Remove','included-remove','data-i='+i)]))+btn('Add included item','included-add'),false)
+ +section('included','What’s included',table(['Qty','Item','Product',''],pr.included.map((s,i)=>[field('included.'+i+'.qty','Quantity',s.qty,'number',hiddenLabel+' min="1"'),field('included.'+i+'.name','Item name',s.name,'text',hiddenLabel),small(s.product||'Link','included-product','data-i='+i),small('Remove','included-remove','data-i='+i)]))+btn('Add included item','included-add'),false)
  +section('faq','FAQ',pr.faq.map((q,i)=>'<div class="entry">'+stack(field(`faq.${i}.question`,'Question',q.question)+text(q.answer)+row(btn('Edit answer ↗','faq-answer',`data-i="${i}"`)+small('Remove question','faq-remove',`tone="critical" data-i="${i}"`)))+'</div>').join('')+btn('Add question','faq-add'),false)
  +section('downloads','Downloads and video',pr.downloads.map((d,i)=>text(d)+btn('Remove file','download-remove',`data-i="${i}"`)).join('')+btn('Choose document — Shopify file picker ↗','download-add')+field('video','Overview video URL',pr.video)+pair(field('videoTitle','Video title',pr.videoTitle)+field('thumbnail','Thumbnail',pr.thumbnail))+field('contentList','Download content list URL',pr.contentList),false)
  +section('promo','Additional promotional text',text(pr.promo||'No additional text')+btn('Edit rich text in Shopify ↗','native-promo'),false));}
@@ -916,7 +682,7 @@ function detailsEditor(){const pr=p();return stack(section('legacy-content','Add
 function dialog(title,body,onSave){modalSave=onSave;document.querySelector('#dialog').setAttribute('heading',title);document.querySelector('#dialogBody').innerHTML=banner('Demo handoff only. In the real app this action opens Shopify’s native form or picker. No native form is embedded here.')+body+`<s-box id="dialogError"></s-box>`;document.querySelector('#dialogSave').hidden=!onSave;document.querySelector('#dialog').showOverlay();}
 const read=id=>document.querySelector('#'+id)?.value||'';
 function mockText(title,value,apply){dialog(title,`<s-text-area id="mockText" label="Plain-text sample for demo only — Shopify handles rich formatting" value="${esc(value)}"></s-text-area>`,()=>apply(read('mockText')));}
-function mockFile(title,apply,documentFile=false){const list=documentFile?['product-guide.pdf','certification.pdf']:Object.keys(storySizes).concat(FILES,['gloves-story-desktop.jpg','gloves-story-mobile.jpg','product-features.jpg','product-features-mobile.jpg']);dialog(title,`<s-select id="mockFile" label="Sample file">${list.map(f=>`<s-option value="${esc(f)}">${esc(f)}</s-option>`).join('')}</s-select>`,()=>apply(read('mockFile')||list[0]));}
+function mockFile(title,apply,documentFile=false){const list=documentFile?['product-guide.pdf','certification.pdf']:FILES.concat(['gloves-story-desktop.jpg','gloves-story-mobile.jpg','product-features.jpg','product-features-mobile.jpg']);dialog(title,`<s-select id="mockFile" label="Sample file">${list.map(f=>`<s-option value="${esc(f)}">${esc(f)}</s-option>`).join('')}</s-select>`,()=>apply(read('mockFile')||list[0]));}
 /* ---------- previews: a content review, not a theme/checkout implementation ---------- */
 function preview(){previewVariant=Math.min(previewVariant,p().variants.length-1);const pr=p(),v=pr.variants[previewVariant];let idx=0;v.tiers.forEach((t,i)=>{if(previewQty>=+t.min)idx=i;});const unit=v.tiers.length?v.tiers[idx].price:v.price,hasReg=v.tiers.some(t=>t.regular!=='');
  document.querySelector('#previewBody').innerHTML=stack(row(btn('Product content','preview-product')+btn('Collection card','preview-list'))+note(['Home',pr.bcParent,pr.bcChild].filter(Boolean).join(' / '))+`<s-heading>${esc(pr.title)}</s-heading>`+text(pr.shortTitle)+text(pr.short)+(pr.media.length?gallery(pr):'')+select('previewVariant','Variant',previewVariant,pr.variants.map((v,i)=>[String(i),v.combo.map((c,j)=>pr.labels[pr.options[j].name]?.[c]||c).join(' / ')||titleOf(v)]))+text(pr.requestQuote?'Request a quote':`${cash(unit)} / unit`)+pr.tags.filter(t=>t.on!=='list'&&!(+v.qty<=0&&norm(t.t)==='in stock')).map(t=>text(t.t+(t.m?' — '+t.m:''))).join('')+(+v.qty<=0?banner(v.cont?'Backorder · selling continues':'Out of stock','warning'):'')+(v.tiers.length&&!pr.requestQuote?table([...(pr.hideQty?[]:['Quantity']),...(hasReg?['Regular Price']:[]),'Your Price'],v.tiers.map((t,i)=>[...(pr.hideQty?[]:[btn(range(v.tiers,i),'preview-tier',`data-i="${i}"`)]),...(hasReg?[t.regular===''?'—':`<s-text type="redundant">${esc(cash(t.regular))}</s-text>`]:[]),`${i===idx?'✓ ':''}<s-text ${i===v.tiers.length-1?'tone="critical"':''}>${esc(cash(t.price))}</s-text>`])):'')+`<s-number-field id="previewQty" label="Quantity" min="1" value="${previewQty}"></s-number-field>`+text(`Illustrative total: ${cash(unit*previewQty)}${pr.requestQuote?' · quote workflow selected':''}`)+(pr.features.length?section('preview-features','Key features',pr.features.map(text).join(''),false):'')+
@@ -939,7 +705,6 @@ function updateField(t,commit){const path=t.dataset.path,value=controlValue(t);
  if(['showAll','showKeys','groupBy','mobileStory'].includes(path)){
   if(commit){if(path==='showAll')showAll=value;if(path==='showKeys')showKeys=value;if(path==='groupBy')groupBy=value;if(path==='mobileStory')mobileStory=value;render();}return;
  }
- if(path==='search'){document.querySelector('#productRows').innerHTML=productRows(value);return;}
  if(path==='previewVariant'){previewVariant=+value;if(commit)preview();return;}
  if(path==='selectedVariant'){vi=+value;if(commit)render();return;}
  if(path==='bulkPct'){bulkPct=value;if(commit)render();return;}
@@ -947,7 +712,7 @@ function updateField(t,commit){const path=t.dataset.path,value=controlValue(t);
  if(path==='labelPick'){if(commit&&value!==''){const i=+value;if(!p().tags.some(t=>t.ref===i))p().tags.push({...shared.labels[i],ref:i});render();}return;}
  if(!path)return;
  if(path.startsWith('shared.')){const target=path.slice(7);if(target.endsWith('.confirmed')&&value&&shared.keys.filter(k=>k.confirmed).length>=3&&!pathGet(shared,target)){t.checked=false;msg('All three proposed custom-filter slots are used.','warning');return;}pathSet(shared,target,value);}else{pathSet(p(),path,value);if(path==='bcParent')p().bcChild='';if(path==='type'&&commit)p().template=TYPE_TEMPLATE[value]||'product';}
- updateSave();if(commit)refreshPreview();if(commit&&path.startsWith('channels.')&&panel==='admin')render();if(commit&&['status','bcParent','type','banner','hideQty','requestQuote'].includes(path))render();
+ updateSave();if(commit)refreshPreview();if(commit&&['status','bcParent','type','banner','hideQty','requestQuote'].includes(path))render();
 }
 document.addEventListener('input',e=>{const t=source(e);if(t){updateField(t,false);vxLive(t);}});
 document.addEventListener('change',e=>{const t=source(e);if(t){updateField(t,true);vxLive(t);}});
@@ -972,30 +737,32 @@ document.addEventListener('click',e=>{
  }
  if(a==='panel'||a==='pick'){if(a==='pick')vi=i;panel=t.dataset.view||'pricing';notice='';render();if(a==='pick')document.querySelector('#group-variants')?.scrollIntoView({block:'start'});else window.scrollTo(0,0);return;}
  if(a==='fold'){const id=t.dataset.id;folded.has(id)?folded.delete(id):folded.add(id);if(folded.has(id)){render();return;}const s=document.querySelector('#section-'+id);if(s)s.hidden=folded.has(id);t.textContent=folded.has(id)?(id==='media'?'Manage media':'Edit'):'Done';t.setAttribute('accessibilityLabel',t.textContent+' '+t.dataset.title);return;}
- if(a==='edit'){window.scrollTo(0,0);if(isDirty()){msg('Save or discard library changes first.','warning');return;}current=t.dataset.id;vi=0;optEdit=false;optError='';panel='overview';view='editor';notice='';render();return;}
+ if(a==='edit'){window.scrollTo(0,0);if(isDirty()){msg('Save or discard library changes first.','warning');return;}current=t.dataset.id;vi=0;optError='';panel='pricing';view='editor';notice='';render();return;}
  if(a==='save'){
   if(view==='editor'){const err=errors(pr);if(err.length){msg(err.join(' '),'critical');return;}pr.customFilters.forEach(([k])=>{if(!shared.keys.some(f=>key(f.k)===key(k)))shared.keys.push({k,confirmed:false});});saved.set(current,JSON.stringify(pr));sharedSaved=JSON.stringify(shared);}
   else{if(shared.labels.some(l=>!l.t.trim())){msg('Every shared label needs a Tag.','critical');return;}products.forEach(pr=>{const clean=JSON.stringify(pr)===saved.get(pr.id);pr.tags=pr.tags.map(t=>t.ref!=null?{...shared.labels[t.ref],ref:t.ref}:t);if(clean)saved.set(pr.id,JSON.stringify(pr));});sharedSaved=JSON.stringify(shared);}
   render();msg('Saved in this demo until reload.','success');return;
  }
- if(a==='discard'){vi=0;optEdit=false;optError='';groupBy='';if(view==='editor')products[products.findIndex(x=>x.id===current)]=JSON.parse(saved.get(current));else shared=JSON.parse(sharedSaved);notice='';render();return;}
+ if(a==='discard'){vi=0;optError='';groupBy='';if(view==='editor')products[products.findIndex(x=>x.id===current)]=JSON.parse(saved.get(current));else shared=JSON.parse(sharedSaved);notice='';render();return;}
  if(a==='preview'||a==='preview-product'){if(a==='preview'){previewVariant=vi;previewQty=1;}preview();return;}if(a==='preview-list'){previewList();return;}if(a==='preview-tier'){previewQty=+pr.variants[previewVariant].tiers[i].min;preview();return;}
- if(a==='new-product'){dialog('Create product — Shopify handoff',`<s-text-field id="newTitle" label="Demo product title" required></s-text-field>`,()=>{if(!read('newTitle').trim())throw Error('Enter a title.');const n=clone(DEMO[2]);n.variants=[clone(products[2].variants[0])];n.type='Tools & Gear';n.template='product';n.shortTitle='';n.condition='New';n.downloads=[];n.video='';n.promo='';n.hideQty=false;n.requestQuote=false;n.isGift=false;n.id='demo-new-'+Date.now();n.title=read('newTitle').trim();n.status='Draft';n.short='';n.desc='';n.media=[];n.story=[];n.tags=[];n.customFilters=[];n.bcParent='';n.bcChild='';n.combined=null;n.banner='';n.collections=[];n.variants=[{...n.variants[0],combo:[],id:n.id+'-v1',sku:'',price:0,compare:'',qty:0,tiers:[]}];n.features=[];n.specs=[];n.faq=[];n.seoTitle=n.title.slice(0,60);n.seoDesc='';n.handle=key(n.title).replace(/_/g,'-');n.attrs={};initFields(n);products.push(n);saved.set(n.id,JSON.stringify(n));current=n.id;vi=0;panel='overview';view='editor';});return;}
  if(a==='collection-remove')pr.collections.splice(i,1);
  if(a==='collection-add'){
   const choices=[...new Set(['Best Sellers','Sale','Ready to Ship',...Object.keys(TREE),...Object.values(TREE).flat()])].filter(x=>!pr.collections.some(([n])=>n===x));
   dialog('Select collection',`<s-select id="collectionPicker" label="Demo collection">${choices.map(c=>`<s-option value="${esc(c)}">${esc(c)}</s-option>`).join('')}</s-select>`,()=>pr.collections.push([read('collectionPicker')||choices[0],0]));return;
  }
+ if(a==='case'){loadCase(i);return;}
  if(a==='option-edit'){optEdit=t.closest('#group-options')?true:!optEdit;optError='';refreshVariants();document.querySelector('#group-variants').scrollIntoView({block:'nearest'});return;}
  if(a==='opt-add'){const d=optionDraft(pr),name=OPTION_NAMES.find(n=>!pr.options.some(o=>o.name===n));optEdit=true;if(applyOptions(pr,[...d,{name,values:[{v:{Size:'Medium',Color:'Black'}[name]||'Value 1'}]}]))document.querySelector(`#ox-name-${d.length}`).focus();return;}
  if(a==='opt-remove'){const d=optionDraft(pr);d.splice(i,1);applyOptions(pr,d);return;}
  if(a==='opt-val-remove'){const d=optionDraft(pr);d[i].values.splice(+t.dataset.val,1);applyOptions(pr,d);return;}
+ if(a==='opt-move'){const d=optionDraft(pr),j=t.dataset.val==null?null:+t.dataset.val,by=+t.dataset.d,list=j==null?d:d[i].values,k=j??i;[list[k],list[k+by]]=[list[k+by],list[k]];applyOptions(pr,d);
+  const q=`.ox [data-action="opt-move"]`+(j==null?`[data-i="${k+by}"]:not([data-val])`:`[data-i="${i}"][data-val="${k+by}"]`);(document.querySelector(q+`[data-d="${by}"]:not(:disabled)`)||document.querySelector(q+':not(:disabled)'))?.focus();return;}
  if(a==='vpick'){vi=i;document.querySelectorAll('#vx-rows .vx-row').forEach(r=>r.setAttribute('aria-current',String(+r.dataset.i===vi)));document.querySelector('#vx-det').innerHTML=vxDetail(pr);refreshBulk();return;}
  if(a==='vview'){variantTable=!variantTable;document.querySelector('#group-variants').outerHTML=variantEditor(pr);return;}
  if(a==='vimg'){const v=pr.variants[vi],names=pr.media.map(m=>m.name),k=names.indexOf(v.image);v.image=names[(k+1)%names.length]||'';updateSave();document.querySelector('#vx-det').innerHTML=vxDetail(pr);const r=document.querySelector(`#vx-rows [data-i="${vi}"] img`);if(r)r.src=vxPic(pr,v);return;}
  if(a==='media-remove')pr.variants.forEach(v=>{if(v.image===pr.media[i].name)v.image='';});
  if(a==='media-add'){
- const options=['kit','gloves','blanket'].flatMap(id=>Array.from({length:id==='kit'?8:5},(_,i)=>id+'-'+i+'.jpg'));
+ const options=Array.from({length:5},(_,i)=>`demo-product-${i}.svg`);
  dialog('Select product image',`<s-select id="addImage" label="Demo library">${options.map(x=>`<s-option value="${x}">${x}</s-option>`).join('')}</s-select>`,()=>{pr.media.push({name:read('addImage')||options[0],alt:''});folded.delete('media');});return;}
  if(a==='story-image'||a==='story-mobile'){mockFile('Select storytelling image',name=>pr.story[i][a==='story-mobile'?'mobile':'image']=name);return;}
  if(a==='download-add'){mockFile('Select document',name=>pr.downloads.push(name),true);return;}
