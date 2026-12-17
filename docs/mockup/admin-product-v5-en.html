@@ -593,7 +593,7 @@ products.forEach(initFields);
 const saved=new Map(products.map(p=>[p.id,JSON.stringify(p)]));
 let shared={labels:clone(LIB),banners:clone(BANNERS),keys:clone(FKEYS).map(k=>({...k,confirmed:k.on}))};
 let sharedSaved=JSON.stringify(shared);
-let current="kit",view="editor",panel="overview",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false;
+let current="blanket",view="editor",panel="pricing",vi=0,notice="",noticeTone="info",modalSave=null,previewQty=1,previewVariant=0,bulkPct="",bulkColumn="price",bulkSelected=new Set(),variantTable=false;
 {const id=location.hash.slice(1);if(products.some(x=>x.id===id)){current=id;panel="pricing";}}
 const p=()=>products.find(p=>p.id===current);
 const isDirty=()=>view==="editor"?JSON.stringify(p())!==saved.get(current):JSON.stringify(shared)!==sharedSaved;
@@ -867,7 +867,7 @@ const refreshBulk=()=>{document.querySelector('#group-bulk-pricing').outerHTML=b
 const vxTable=pr=>table(['Variant','Price','In stock'],pr.variants.map((v,i)=>[esc(titleOf(v)),field(`variants.${i}.price`,'Price, '+titleOf(v),v.price,'money',hiddenLabel),field(`variants.${i}.qty`,'In stock, '+titleOf(v),v.qty,'number',hiddenLabel+' step="1"')]));
 function variantEditor(pr){
  const multi=pr.variants.length>1;
- const opts=pr.options.length?pr.options.map((o,i)=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name==='Size'?'Choose Size':o.name==='Color'?'Choose Color':o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join(''):`<strong style="font-size:15px">Price and stock</strong>`;
+ const opts=pr.options.length?pr.options.map((o,i)=>`<button class="vx-opt" data-action="option-edit" aria-label="Edit ${esc(o.name)}: ${esc(o.values.join(', '))}">${esc(o.name==='Size'?'Choose Size':o.name==='Color'?'Choose Color':o.name)}<span>${o.values.map(x=>`<em>${esc(x)}</em>`).join('')}</span></button>`).join(''):`<button class="vx-opt" data-action="option-edit" style="padding:6px 14px">+ Add options like size or color</button>`;
  return `<section class="vx" id="group-variants"><div class="vx-opts">${opts}</div><div class="vx-card ${multi&&!variantTable?'':'one'}">${multi&&variantTable?`<div class="vx-det"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('One by one','vview')}</div>${vxTable(pr)}</div></div></section>`:`${multi?`<div class="vx-list"><div class="vx-count"><span>${pr.variants.length} variants</span>${small('Table','vview')}</div><div id="vx-rows">${vxRows(pr)}</div></div>`:''}<div class="vx-det" id="vx-det">${vxDetail(pr)}</div></div></section>`}`;
 }
 function vxLive(t){const m=/^variants\.(\d+)\.(\w+)$/.exec(t.dataset.path||'');if(!m)return;const pr=p(),i=+m[1],k=m[2],v=pr.variants[i];
