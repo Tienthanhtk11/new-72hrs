@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>72hrs Product Editor · mock v6</title>
+<!-- Shopify admin default font (Inter), as Polaris loads it -->
+<link rel="preconnect" href="https://cdn.shopify.com/">
+<link rel="stylesheet" href="https://cdn.shopify.com/static/fonts/inter/v4/styles.css">
 <style>
 :root{--bg:#f1f1f1;--card:#fff;--tx:#303030;--mu:#616161;--sub:#8a8a8a;--bd:#e3e3e3;--bd2:#cfcfcf;--blue:#005bd3;--blue-bg:#eaf4ff;--green:#047b5d;--green-bg:#cdfee1;--red:#c70a24;--red-bg:#fee9e8;--amber:#8a6116;--amber-bg:#fff1e3;--violet:#8051ff;--sh:0 1px 0 rgba(26,26,26,.07),0 1px 2px rgba(26,26,26,.15);--r:12px}
 *{box-sizing:border-box}
-body{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"San Francisco","Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--tx);background:var(--bg)}
+body{margin:0;font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"San Francisco","Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-feature-settings:"calt" 0;color:var(--tx);background:var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--blue)}
 /* top bar */
@@ -152,6 +155,12 @@ textarea.inp{min-height:64px;resize:vertical}
 .banner-e{border:1px dashed #8a8a8a;border-radius:10px;padding:14px;text-align:center;color:var(--mu)}
 .bnr{border-radius:10px;min-height:84px;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:14px 18px;margin-bottom:10px}
 .bnr b{font-size:17px}
+.bn2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:start}
+.bn2 h4{margin:0 0 6px;font-size:13px;font-weight:600}.bn2 h4 small{font-weight:400;color:var(--mu)}
+.bnr.m{min-height:150px;padding:14px;justify-content:flex-end}.bnr.m b{font-size:14px;line-height:1.25}.bnr.m span{font-size:11.5px}
+.bnr.none{background:#f1f1f1;color:var(--mu);border:1px dashed #8a8a8a;align-items:center;text-align:center;font-size:12px}
+.bn2 .inp{width:100%}
+@media(max-width:620px){.bn2{grid-template-columns:minmax(0,1fr)}}
 .fltr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fltr span{font-size:12px;border:1px solid var(--bd2);border-radius:99px;padding:1px 9px}
 /* preview pane */
 .pv{display:none;position:sticky;top:76px;height:calc(100vh - 96px);background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;flex-direction:column}
@@ -268,7 +277,7 @@ const DEMO=[
  shown:{"Pack Size":{"Case of 1000":"Case of 1000 (10 boxes)"}},
  vbase:{"Box of 100":[21.99,24.99],"Case of 1000":[189.99,219.9]},vsteps:{"Box of 100":[[1,0],[5,.09],[10,.18],[20,.27]],"Case of 1000":[[1,0],[3,.05],[5,.1]]},
  attrs:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.kit_use":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
- custom:[["Texture","Textured fingertips"]],labels:["l1","l4"],banner:"b1",
+ custom:[["Texture","Textured fingertips"]],labels:["l1","l4"],banner:"b1",bannerM:"b1",
  features:["6 mil thickness for puncture resistance","Textured fingertips for wet and oily grip","Powder free and latex free","Ambidextrous, 9.5\" length"],
  included:[],specs:[["Material","Nitrile"],["Thickness","6 mil"],["Length","9.5 in"],["Certifications","ASTM D6319"]],faq:[["Are they food safe?","Yes, they meet FDA 21 CFR 177 for food contact."]],
  seoT:"Black Nitrile Gloves 6 mil | Industrial Grade | 72HRS",seoD:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 1000. Bulk pricing available.",
@@ -281,7 +290,7 @@ const DEMO=[
  options:[{n:"Color",v:["Red","Black"]}],shown:{},
  vbase:{"*":[259.99,324.99]},vsteps:{"*":[[1,0],[5,.08],[10,.15]]},
  attrs:{"custom.kit_line":"Deluxe","custom.people_capacity":"2","custom.supply_days":"3","custom.kit_use":["Home","Car"]},
- custom:[],labels:["l2"],banner:"b3",combined:{n:"Number of People",items:[["1 Person",189.99],["2 Person",259.99],["3 Person",339.99],["4 Person",409.99]],cur:"2 Person"},
+ custom:[],labels:["l2"],banner:"b3",bannerM:"b3",combined:{n:"Number of People",items:[["1 Person",189.99],["2 Person",259.99],["3 Person",339.99],["4 Person",409.99]],cur:"2 Person"},
  features:["3-day food and water for 2 people","Crank radio with NOAA weather band","Emergency blankets and tube tent","108-piece first aid kit"],
  included:["2 × Food ration bar 2400 cal","12 × Water pouch 125 ml","1 × Crank radio / flashlight","2 × Emergency blanket","1 × Tube tent","1 × First aid kit"],
  specs:[["People","2"],["Supply","3 days"],["Shelf life","5 years"],["Weight","11.2 lb"]],faq:[["How long does the food last?","5 years from production."]],
@@ -292,7 +301,7 @@ const DEMO=[
  media:[0,1,2].map(i=>A+"blanket-"+i+".jpg"),type:"First Aid Supply",category:"Uncategorized",vendor:"72HRS",
  bc:["",""],cols:["Safety and Security Gear"],tags:[],template:"product",
  options:[],shown:{},vbase:{"*":[27,53.99]},vsteps:{"*":[[1,0],[6,.02],[16,.04],[25,.06],[51,.08]]},
- attrs:{},custom:[],labels:[],banner:"",
+ attrs:{},custom:[],labels:[],banner:"",bannerM:"",
  features:["100% fibreglass cloth","Works up to 550°C (1022°F)"],included:[],specs:[["Size","1.8 m x 1.8 m"]],faq:[],
  seoT:"72HRS Fire Blanket XXL 1.8 m x 1.8 m",seoD:"",us:true,hide:false}
 ];
@@ -406,9 +415,10 @@ function cAttrs(){
 }
 function filterChips(){const f={Brand:P.vendor};(ATTRS[P.type]||[]).forEach(a=>{const v=P.attrs[a.k];if([].concat(v||[]).length)f[a.n]=v;});P.custom.forEach(r=>{if(r[0].trim()&&r[1].trim())f[r[0].trim()]=r[1].split(",").map(s=>s.trim()).filter(Boolean);});P.options.forEach(o=>f[o.n]=o.v);return f;}
 function cBanner(){
-  const b=BANNERS.find(x=>x.id===P.banner);
-  return card("c-banner","Product banner",b?`<div class="bnr" style="background:${b.bg}"><b>${esc(b.h)}</b><span>${esc(b.s)}</span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select class="inp" id="bnPick" style="flex:1;min-width:180px">${BANNERS.map(x=>`<option value="${x.id}" ${x.id===P.banner?"selected":""}>${esc(x.name)}${x.end?" · until "+x.end:""}</option>`).join("")}<option value="">No banner</option></select><button class="btn sm" data-native="banner">Edit banner ↗</button></div><div class="hint">Shared banner. Editing it changes every product that uses it. It hides itself after its end date.</div>`
-   :`<div class="banner-e">No banner on this product.<br><select class="inp" id="bnPick" style="max-width:260px;margin-top:8px"><option value="">Choose a banner…</option>${BANNERS.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>`,"",true);
+  const opt=(cur)=>BANNERS.map(x=>`<option value="${x.id}" ${x.id===cur?"selected":""}>${esc(x.name)}${x.end?" · until "+x.end:""}</option>`).join("")+`<option value="" ${cur?"":"selected"}>No banner</option>`;
+  const box=(b,m)=>b?`<div class="bnr${m?" m":""}" style="background:${b.bg}"><b>${esc(b.h)}</b><span>${esc(b.s)}</span></div>`:`<div class="bnr none${m?" m":""}" style="justify-content:center">No ${m?"mobile":"desktop"} banner</div>`;
+  const d=BANNERS.find(x=>x.id===P.banner),m=BANNERS.find(x=>x.id===P.bannerM);
+  return card("c-banner","Product banner",`<div class="bn2"><div><h4>Desktop <small>· 1920 × 300</small></h4>${box(d,0)}<select class="inp" id="bnPick" aria-label="Desktop banner">${opt(P.banner)}</select></div><div><h4>Mobile <small>· 750 × 750</small></h4>${box(m,1)}<select class="inp" id="bnPickM" aria-label="Mobile banner">${opt(P.bannerM)}</select></div></div><div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><span class="hint" style="flex:1;margin:0">Desktop shows on computers, Mobile on phones. If Mobile is empty, phones show the desktop banner. Shared banners hide after their end date.</span><button class="btn sm" data-native="banner">Edit banners ↗</button></div>`,"",true);
 }
 function cContent(){
   const T={features:"Key features",included:"What's included",specs:"Specifications",faq:"FAQ"},t=ui.tab;
@@ -484,7 +494,7 @@ function renderPv(){
   const v=P.variants.find(x=>P.options.every((o,k)=>x.combo[k]===ui.pvSel[o.n]))||P.variants[0];
   const t=v.tiers;let ti=0;t.forEach((x,i)=>{if(ui.qty>=x.min)ti=i;});
   const unit=t.length?t[ti].price:v.price,cmp=t.length&&t[ti].regular?t[ti].regular:v.compare,hasReg=t.some(x=>x.regular);
-  const bn=BANNERS.find(x=>x.id===P.banner);
+  const bn=BANNERS.find(x=>x.id===(ui.dev==="m"&&P.bannerM?P.bannerM:P.banner));
   const lbls=P.labels.map(lab).filter(l=>l.on!=="list"&&(v.qty>0||!/in stock/i.test(l.t)));
   $("#site").innerHTML=`<div class="s-bc"><a href="#">Home</a> / ${P.bc[0]?`<a href="#">${esc(P.bc[0])}</a> / `:""}${P.bc[1]?`<a href="#">${esc(P.bc[1])}</a> / `:""}${esc(P.title)}</div>
    <div class="s-img" style="background-image:url('${P.media[0]||""}')"></div><div class="s-th">${P.media.slice(1,6).map(m=>`<i style="background-image:url('${m}')"></i>`).join("")}</div>
@@ -553,6 +563,7 @@ document.addEventListener("change",e=>{
   if(t.id==="bc1"){P.bc=[t.value,""];render();return;}
   if(t.id==="bc2"){P.bc[1]=t.value;soft();return;}
   if(t.id==="bnPick"){P.banner=t.value;render();return;}
+  if(t.id==="bnPickM"){P.bannerM=t.value;render();return;}
   if(t.id==="addOpt"&&t.value){P.options.push({n:t.value,v:[]});render();const i=$$("[data-addval]");i[i.length-1].focus();return;}
   if(t.id==="selAll"){ui.sel=t.checked?new Set(P.variants.map((v,i)=>i)):new Set();render();return;}
   if(t.dataset.sel){const i=+t.dataset.sel;t.checked?ui.sel.add(i):ui.sel.delete(i);render();return;}
