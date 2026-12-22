@@ -114,6 +114,7 @@ textarea.inp{min-height:64px;resize:vertical}
 .cell:focus{box-shadow:inset 0 0 0 2px #005bd3;background:#fff}
 .cell.err{box-shadow:inset 0 0 0 2px var(--red);background:var(--red-bg)}
 .sheet tr.sel td{background:#f2f7fe}
+.sheet tr.grp td{background:#fafafa;padding:6px 8px;height:auto;font-weight:650;font-size:12px;color:var(--tx)}
 .sheet td.ck{width:34px;text-align:center}
 .tierbtn{border:0;background:#f1f1f1;border-radius:8px;padding:3px 8px;cursor:pointer;font-size:12px;white-space:nowrap;margin:0 6px}
 .tierbtn.bad{background:var(--red-bg);color:#8e0b21}.tierbtn.open{background:#303030;color:#fff}
@@ -232,9 +233,7 @@ textarea.inp{min-height:64px;resize:vertical}
         <h1 id="ttl"></h1><span class="badge" id="st"></span>
         <button class="ib" id="prev" title="Previous product (Alt+↑)">↑</button><button class="ib" id="next" title="Next product (Alt+↓)">↓</button>
         <button class="btn" id="dup">Duplicate</button>
-        <button class="btn" id="pvBtn" title="Live preview (⌘P)">◧ Live preview</button>
       </div>
-      <div class="health" id="health"></div>
       <div class="work">
         <div class="grid"><div class="col" id="main"></div><div class="col" id="side"></div></div>
         <aside class="pv" id="pv"><div class="pvh"><b>Storefront preview</b><div class="seg"><button data-dev="d" class="on">Desktop</button><button data-dev="m">Mobile</button></div><button class="ib" id="pvClose" title="Close">×</button></div><div class="pvb" id="pvb"><div class="site" id="site"></div></div></aside>
@@ -244,7 +243,7 @@ textarea.inp{min-height:64px;resize:vertical}
 </div>
 <div class="ov" id="ov"><div class="cmd" role="dialog" aria-label="Command palette"><input id="q" placeholder="Jump to a field, switch product or run an action…" autocomplete="off"><ul id="ql"></ul></div></div>
 <div class="toast" id="toast"></div>
-<div class="kb"><kbd>⌘K</kbd> search · <kbd>⌘S</kbd> save · <kbd>⌘P</kbd> preview · <kbd>Alt</kbd>+<kbd>↑↓</kbd> product</div>
+<div class="kb"><kbd>⌘K</kbd> search · <kbd>⌘S</kbd> save · <kbd>Alt</kbd>+<kbd>↑↓</kbd> product</div>
 
 <script>
 "use strict";
@@ -357,7 +356,7 @@ function checks(){
 function renderHealth(){
   const c=checks(),ok=c.filter(x=>x.ok).length,pct=Math.round(ok/c.length*100),bad=c.filter(x=>!x.ok),errs=bad.filter(x=>x.sev==="err").length;
   const col=errs?"#c70a24":pct<100?"#b28400":"#047b5d";
-  $("#health").innerHTML=`<div class="ring" style="--p:${pct};--c:${col}"><b>${pct}%</b></div><div><div class="ht">${errs?"Not ready to publish":pct<100?"Almost there":"Ready to publish"}</div><div class="hs">${ok} of ${c.length} checks pass${errs?` · ${errs} must be fixed before saving`:""}</div></div>
+  if($("#health"))$("#health").innerHTML=`<div class="ring" style="--p:${pct};--c:${col}"><b>${pct}%</b></div><div><div class="ht">${errs?"Not ready to publish":pct<100?"Almost there":"Ready to publish"}</div><div class="hs">${ok} of ${c.length} checks pass${errs?` · ${errs} must be fixed before saving`:""}</div></div>
   <div class="issues">${bad.map(x=>`<button class="issue ${x.sev==="err"?"err":""}" data-go="${x.go}">${x.sev==="err"?"✕":"!"} ${esc(x.text)}</button>`).join("")||'<span class="badge g">✓ All checks pass</span>'}</div>`;
 }
 
@@ -378,8 +377,10 @@ function cVariants(){
   const optRows=os.map((o,oi)=>`<div class="opt"><b>${esc(o.n)}</b><div class="chips" style="flex:1">${o.v.map((v,vi)=>`<span class="chip">${o.n==="Color"&&COLORS[v]?`<span class="sw" style="background:${COLORS[v]}"></span>`:""}${esc(v)}${shown(o.n,v)?` <span class="badge v" title="Shown on site">→ ${esc(shown(o.n,v))}</span>`:""}<button data-delval="${oi}:${vi}" aria-label="Remove ${esc(v)}">×</button></span>`).join("")}<input class="ti" data-addval="${oi}" placeholder="Add value ↵"></div><button class="xb" data-delopt="${oi}" title="Remove option">🗑</button></div>`).join("");
   const addOpt=os.length<3?`<div class="opt"><select class="inp" id="addOpt" style="max-width:220px"><option value="">＋ Add option…</option>${["Size","Color","Pack Size","Number of People","Capacity","Material","Style"].filter(n=>!os.some(o=>o.n===n)).map(n=>`<option>${n}</option>`).join("")}</select><span class="hint" style="margin:0">Standard names only, so filters stay clean.</span></div>`:"";
   const head=`<tr><th class="ck"><input type="checkbox" id="selAll" ${sel.size&&sel.size===vs.length?"checked":""} aria-label="Select all"></th><th>Variant</th><th>Price</th><th>Compare-at</th><th>Available</th><th>SKU</th><th>Bulk pricing</th></tr>`;
+  const si=os.length>1?os.findIndex(o=>o.n==="Size"):-1,rest=(v,f)=>v.combo.map((c,k)=>[c,k]).filter(([c,k])=>k!==si).map(([c,k])=>f(c,k)).join(" / ");
   const rows=vs.map((v,i)=>{const e=tierErr(v),op=ui.tier===i;
-    return `<tr class="${sel.has(i)?"sel":""}"><td class="ck"><input type="checkbox" data-sel="${i}" ${sel.has(i)?"checked":""} aria-label="Select ${esc(vname(v))}"></td><td class="v">${esc(vname(v))}${v.combo.some((c,k)=>shown(os[k].n,c))?`<small>Site: ${esc(v.combo.map((c,k)=>shown(os[k].n,c)||c).join(" / "))}</small>`:""}</td>
+    const grp=si>=0&&(i===0||vs[i-1].combo[si]!==v.combo[si])?`<tr class="grp"><td colspan="7">${esc(os[si].n)}: ${esc(v.combo[si])}</td></tr>`:"";
+    return grp+`<tr class="${sel.has(i)?"sel":""}"><td class="ck"><input type="checkbox" data-sel="${i}" ${sel.has(i)?"checked":""} aria-label="Select ${esc(vname(v))}"></td><td class="v">${esc(si>=0?rest(v,c=>c):vname(v))}${v.combo.some((c,k)=>k!==si&&shown(os[k].n,c))?`<small>Site: ${esc(si>=0?rest(v,(c,k)=>shown(os[k].n,c)||c):v.combo.map((c,k)=>shown(os[k].n,c)||c).join(" / "))}</small>`:""}</td>
      <td><input class="cell" data-k="variants.${i}.price" data-num data-row="${i}" data-col="0" value="${v.price.toFixed(2)}" aria-label="Price"></td>
      <td><input class="cell" data-k="variants.${i}.compare" data-num data-row="${i}" data-col="1" value="${v.compare?v.compare.toFixed(2):""}" placeholder="—" aria-label="Compare-at"></td>
      <td><input class="cell" data-k="variants.${i}.qty" data-num data-int data-row="${i}" data-col="2" value="${v.qty}" aria-label="Available" style="max-width:80px"></td>
@@ -508,7 +509,7 @@ function renderPv(){
    ${bn&&!(bn.end&&bn.end<"2026-12-17")?`<div class="s-bn" style="background:${bn.bg}"><b>${esc(bn.h)}</b><span style="font-size:12px">${esc(bn.s)}</span></div>`:""}
    <div class="s-tabs">${P.features.filter(Boolean).length?`<details open><summary>Key features</summary><ul>${P.features.filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}${P.included.length?`<details><summary>What's included</summary><ul>${P.included.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}<details><summary>Description</summary><div style="font-size:12.5px;margin-top:6px">${P.desc}</div></details>${P.specs.length?`<details><summary>Specifications</summary><table>${P.specs.map(s=>`<tr><td style="color:#777;padding-right:12px">${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table></details>`:""}${P.faq.length?`<details><summary>FAQ</summary>${P.faq.map(q=>`<p style="font-size:12.5px;margin:6px 0"><b>${esc(q[0])}</b><br>${esc(q[1])}</p>`).join("")}</details>`:""}</div>`;
 }
-function togglePv(on){ui.pv=on??!ui.pv;document.body.classList.toggle("pv-on",ui.pv);$("#pvBtn").classList.toggle("on",ui.pv);renderPv();}
+function togglePv(on){ui.pv=on??!ui.pv;document.body.classList.toggle("pv-on",ui.pv);$("#pvBtn")?.classList.toggle("on",ui.pv);renderPv();}
 
 /* ================= navigation & palette ================= */
 function go(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),900);const f=el.querySelector("input:not([type=checkbox]),select,textarea,[contenteditable]");if(f)setTimeout(()=>f.focus({preventScroll:true}),350);}
@@ -516,7 +517,6 @@ function switchTo(p){if(dirty()){toast("Save or discard changes first");return f
 const CMDS=()=>[
  ...[["c-title","Title & description"],["c-media","Media"],["c-var","Variants & bulk pricing"],["c-attr","Filters & attributes"],["c-banner","Product banner"],["c-content","Product details"],["c-seo","Search engine listing"],["c-status","Status"],["c-bc","Breadcrumb"],["c-lbl","Labels & shipping"],["c-org","Product organization"]].map(x=>({g:"Jump to",n:x[1],run:()=>go(x[0])})),
  ...DEMO.filter(p=>p!==P).map(p=>({g:"Products",n:p.title,run:()=>switchTo(p)})),
- {g:"Actions",n:"Toggle live preview",k:"⌘P",run:()=>togglePv()},
  {g:"Actions",n:"Save",k:"⌘S",run:()=>save()},
  {g:"Actions",n:"Add bulk tier to first variant",run:()=>{addTier(0);go("c-var");}},
  ...LABELS.filter(l=>!P.labels.includes(l.id)).map(l=>({g:"Add label",n:l.t+(l.m?" · "+l.m:""),run:()=>{P.labels.push(l.id);render();go("c-lbl");}})),
@@ -619,7 +619,7 @@ document.addEventListener("keydown",e=>{
   const t=e.target,m=e.metaKey||e.ctrlKey;
   if(m&&e.key.toLowerCase()==="k"){e.preventDefault();$("#ov").classList.contains("on")?closeCmd():openCmd();return;}
   if(m&&e.key.toLowerCase()==="s"){e.preventDefault();save();return;}
-  if(m&&e.key.toLowerCase()==="p"){e.preventDefault();togglePv();return;}
+  
   if($("#ov").classList.contains("on")){
     if(e.key==="Escape")closeCmd();
     if(e.key==="ArrowDown"){ci=Math.min(cl.length-1,ci+1);drawCmd();e.preventDefault();}
@@ -650,7 +650,7 @@ document.addEventListener("drop",e=>{const m=e.target.closest&&e.target.closest(
 document.addEventListener("dragend",()=>{dragI=null;$$(".m").forEach(x=>x.classList.remove("drag","over"));});
 window.addEventListener("beforeunload",e=>{if(dirty()){e.preventDefault();e.returnValue="";}});
 render();
-if(innerWidth>=1700)togglePv(true);
+
 </script>
 </body>
 </html>
