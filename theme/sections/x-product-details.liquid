@@ -16,6 +16,11 @@
     <div class="x-rte rte">{{ description }}</div>
     {% render 'x-legacy-image', desktop: mf.overview_image.value, mobile: mf.overview_image_mobile.value %}
     {% render 'x-legacy-image', desktop: mf.features_image.value, mobile: mf.features_image_mobile.value %}
+    {%- assign parts = ',1,2' | split: ',' -%}
+    {%- for n in parts -%}
+      {%- assign ki = 'features_imgtxt_image' | append: n -%}{%- assign kt = 'features_imgtxt_text' | append: n -%}
+      {%- if mf[kt] != blank -%}<div class="x-imgtxt"><div>{% render 'x-legacy-image', desktop: mf[ki].value %}</div><div class="rte">{{ mf[kt].value }}</div></div>{%- endif -%}
+    {%- endfor -%}
     {%- if video_url != blank -%}<p><a class="btn" href="{{ video_url }}">{{ 'x.pdp.watch_video' | t }}</a></p>{%- endif -%}
   {%- endcapture -%}
   {%- if description != blank or mf.overview_image != blank -%}{%- assign h = 'x.pdp.overview' | t -%}{% render 'element.accordion', title: h, slot: overview, open: true %}{%- endif -%}
@@ -38,6 +43,15 @@
   {%- if spec != blank -%}{%- assign h = 'x.pdp.specifications' | t -%}{% render 'element.accordion', title: h, slot: spec %}{%- endif -%}
   {%- if mf.further_details != blank -%}{%- capture more -%}{% render 'x-old-text', text: mf.further_details.value %}{%- endcapture -%}{%- assign h = 'x.pdp.further_details' | t -%}{% render 'element.accordion', title: h, slot: more %}{%- endif -%}
 </div>
+{%- assign with = product.metafields.custom.buy_it_with.value -%}
+{%- if with != blank -%}
+  <div class="page-width">
+    <h2 class="heading-md">{{ 'x.pdp.buy_it_with' | t }}</h2>
+    <div class="new-grid product-grid scrollable-grid--small" data-view="medium">
+      {%- for item in with -%}{%- if item.available -%}{% render 'list.product-card', product: item, sizeVariable: '4', fallback: '45vw' %}{%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
 
 {% schema %}
 {

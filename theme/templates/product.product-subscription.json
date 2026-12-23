@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "sku_enable": true
+          }
+        },
+        "x_rating": {
+          "type": "x_rating",
+          "settings": {}
+        },
+        "x_tags": {
+          "type": "x_tags",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "x_short_feature": {
+          "type": "x_short_feature",
+          "settings": {}
+        },
+        "x_siblings": {
+          "type": "x_siblings",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "color_swatches": true
+          }
+        },
+        "x_promo_text": {
+          "type": "x_promo_text",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "x_key_features": {
+          "type": "x_key_features",
+          "settings": {}
+        },
+        "subscription": {
+          "type": "shopify://apps/bulk-subscription-jasmine/blocks/bulk_pricing_table/019dd3fc-fe3f-7b28-bbff-d5d4493991c0",
+          "settings": {
+            "table_title": "Buy more, save more",
+            "title_color": "#d73630",
+            "show_comparison_price": false,
+            "margin_top": 20,
+            "margin_bottom": 20,
+            "cell_padding": 12,
+            "header_background": "#f8f9fa",
+            "header_text_color": "#333333",
+            "row_background": "#ffffff",
+            "active_row_background": "#e3f2fd",
+            "border_color": "#AAAAAA",
+            "input_border_radius": 6,
+            "table_border_radius": 0,
+            "subscription_terms_label": "I accept the terms and conditions of the subscription policy",
+            "subscription_terms_error_message": "Please accept the subscription terms and conditions to continue.",
+            "subscription_terms_atc_tooltip": "Please accept the terms & conditions"
+          }
+        },
+        "points": {
+          "type": "custom",
+          "settings": {
+            "code": "{% render 'x-points', product: product %}"
+          }
+        },
+        "warranty": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "package",
+            "text": "1-year warranty on defects. <a href=\"/pages/warranty\">Warranty policy</a>"
+          }
+        },
+        "free_shipping": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "gift",
+            "text": "Free shipping on orders over $99.99"
+          }
+        },
+        "returns": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "shield",
+            "text": "14-day returns. <a href=\"/pages/privacy-policy\">View policy</a>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "x_rating",
+        "x_tags",
+        "price",
+        "x_short_feature",
+        "x_siblings",
+        "variant_picker",
+        "subscription",
+        "x_promo_text",
+        "buy_buttons",
+        "points",
+        "warranty",
+        "free_shipping",
+        "returns",
+        "x_key_features"
+      ],
+      "settings": {
+        "image_position": "left",
+        "image_container_size": "medium",
+        "product_image_size": "natural",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below"
+      }
+    },
+    "details": {
+      "type": "x-product-details",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5,
+        "products_per_row": 5
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "details",
+    "reviews",
+    "recommendations"
+  ]
+}

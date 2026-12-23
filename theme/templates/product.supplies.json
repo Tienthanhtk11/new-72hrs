@@ -4,7 +4,10 @@
       "type": "main-product",
       "blocks": {
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {
+            "sku_enable": true
+          }
         },
         "x_rating": {
           "type": "x_rating"
@@ -48,6 +51,33 @@
         },
         "x_key_features": {
           "type": "x_key_features"
+        },
+        "points": {
+          "type": "custom",
+          "settings": {
+            "code": "{% render 'x-points', product: product %}"
+          }
+        },
+        "warranty": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "package",
+            "text": "1-year warranty on defects. <a href=\"/pages/warranty\">Warranty policy</a>"
+          }
+        },
+        "free_shipping": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "gift",
+            "text": "Free shipping on orders over $99.99"
+          }
+        },
+        "returns": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "shield",
+            "text": "14-day returns. <a href=\"/pages/privacy-policy\">View policy</a>"
+          }
         }
       },
       "block_order": [
@@ -61,6 +91,10 @@
         "x_promo_text",
         "quantity_selector",
         "buy_buttons",
+        "points",
+        "warranty",
+        "free_shipping",
+        "returns",
         "x_short_feature",
         "x_key_features"
       ],
@@ -82,11 +116,28 @@
         "related_count": 5,
         "products_per_row": 5
       }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main",
     "details",
+    "reviews",
     "recommendations"
   ]
 }

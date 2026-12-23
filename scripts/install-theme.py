@@ -4,7 +4,8 @@
 Usage: shopify theme pull --theme <id> --path <dir>
        python3 scripts/install-theme.py <dir>
 On clean Expanse it installs everything. On a theme that already has our code it updates only our own
-sections, snippets, assets and texts, and leaves templates and header alone: they hold theme editor changes.
+sections, snippets, assets, texts and code hooks, and leaves templates, header and theme settings alone:
+they hold theme editor changes.
 Always pull right before you run it, and push only the files that changed.
 Tested on Expanse 10.0.1. It stops when a place to edit is not found, for example after a theme update.
 """
@@ -49,6 +50,30 @@ if not update:
          ("{% render 'element.text', text: product.title, variant: 'body-md', style: title_style %}\n",
           "{% render 'element.text', text: product.title, variant: 'body-md', style: title_style %}\n              {% render 'x-tags', product: product, place: 'list' %}\n"))
     edit('sections/header-group.json', ('"main_menu_link_list": "main-menu"', '"main_menu_link_list": "new-menu-gloves"'))
+
+# Old-theme features hooked into Expanse. Safe to repeat: a place that already has the line is skipped.
+def before(name, anchor, line):
+    path = dst / name
+    if line not in path.read_text():
+        edit(name, (anchor, line + anchor))
+
+
+ship = lambda kind: "{%- render 'shipping-delay', type: '" + kind + "' -%}\n"
+before('snippets/block.product-buy-buttons.liquid', '      <input\n        type="hidden"\n        name="id"\n',
+       "      {%- render 'shipping-delay', type: 'form', product: product -%}\n      {%- render 'production-date', product: product -%}\n\n")
+before('snippets/section.cart-ajax.liquid', '  {% for item in cart.items %}\n', '  ' + ship('cart'))
+before('snippets/section.main-cart.liquid', '              {% for item in cart.items %}\n', '              ' + ship('cart'))
+before('snippets/section.main-cart.liquid', '            <div class="cart__item-row cart__checkout-wrapper">\n', '            ' + ship('foot'))
+before('snippets/header.cart-drawer.liquid', '      <div class="cart__item-row cart__checkout-wrapper payment-buttons">\n', '      ' + ship('foot'))
+before('snippets/cart.line-item.liquid', '    {%- unless item.product.has_only_default_variant -%}\n', "    {%- render 'shipping-delay', type: 'line', item: item -%}\n")
+before('layout/theme.liquid', '  </head>\n', "    {%- render 'shipping-delay-styles' -%}\n")
+before('layout/theme.liquid', '  </body>\n', "    {%- render 'shipping-delay-script' -%}\n")
+
+schema_path = dst / 'config/settings_schema.json'
+schema = json.loads(schema_path.read_text())
+if not any(group['name'] == 'Shipping notice' for group in schema):
+    schema.append(json.loads((src / 'shipping-notice-settings.json').read_text()))
+    schema_path.write_text(json.dumps(schema, indent=2, ensure_ascii=False) + '\n')
 
 locale = dst / 'locales/en.default.json'
 head, body = re.match(r'(\s*/\*.*?\*/\s*)?(.*)', locale.read_text(), re.S).groups()
