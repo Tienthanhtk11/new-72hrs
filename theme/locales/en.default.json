@@ -24,10 +24,10 @@
       "made_in": "Made in {{ date }}",
       "best_before": "Best before {{ date }}",
       "people": "Number of people",
-      "color": "Color",
+      "color": "Colour",
       "size": "Size",
       "options": "Options",
-      "kit_type": "Kit type",
+      "kit_type": "Kit type", "pack": "Pack", "supply": "Supply", "case_type": "Case type", "meal_type": "Meal type", "rod_type": "Rod type", "style": "Style",
       "best_seller": "Best Seller",
       "rating": "{{ value }} out of {{ max }} ({{ count }} reviews)"
     }

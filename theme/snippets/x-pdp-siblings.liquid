@@ -44,15 +44,13 @@
   {%- render 'x-peer-links', list: product.metafields.kits.type.value, title_key: 'x.pdp.kit_type', product: product -%}
   {%- render 'x-peer-links', list: product.metafields.kits.people.value, title_key: 'x.pdp.people', product: product -%}
 {%- endif -%}{%- endcapture -%}
-{%- assign t_people = 'x.pdp.people' | t -%}{%- assign t_color = 'x.pdp.color' | t -%}{%- assign t_size = 'x.pdp.size' | t -%}
-{%- assign mc_t1 = mc.title_1.value | default: t_size -%}
-{%- assign mc_t2 = mc.title_2.value | default: mc.title_1.value | default: t_size -%}
-{%- assign cb_t = cb.title.value | default: t_size -%}
-{%- assign ms_t = ms.block_title.value | default: t_size -%}
-{%- if g1 != blank %}<div class="x-opts" role="group" aria-label="{{ cb_t | escape }}"><p>{{ cb_t | escape }}</p>{{ g1 }}</div>{% endif -%}
-{%- if g2 != blank %}<div class="x-opts" role="group" aria-label="{{ mc_t1 | escape }}"><p>{{ mc_t1 | escape }}</p>{{ g2 }}</div>{% endif -%}
-{%- if g3 != blank %}<div class="x-opts" role="group" aria-label="{{ mc_t2 | escape }}"><p>{{ mc_t2 | escape }}</p>{{ g3 }}</div>{% endif -%}
-{%- if g4 != blank %}<div class="x-opts" role="group" aria-label="{{ t_color }}"><p>{{ t_color }}</p>{{ g4 }}</div>{% endif -%}
-{%- if g5 != blank %}<div class="x-opts" role="group" aria-label="{{ t_people }}"><p>{{ t_people }}</p>{{ g5 }}</div>{% endif -%}
-{%- if g6 != blank %}<div class="x-opts" role="group" aria-label="{{ ms_t | escape }}"><p>{{ ms_t | escape }}</p>{{ g6 }}</div>{% endif -%}
+{%- comment -%} Some products hold the same row in both metaobjects. {%- endcomment -%}
+{%- if g3 == g1 -%}{%- assign g3 = '' -%}{%- endif -%}
+{%- assign t_people = 'x.pdp.people' | t -%}
+{%- render 'x-sibling-row', links: g1, title: cb.title.value -%}
+{%- render 'x-sibling-row', links: g2, title: mc.title_1.value -%}
+{%- render 'x-sibling-row', links: g3, title: mc.title_2.value -%}
+{%- render 'x-sibling-row', links: g4, title: '' -%}
+{%- render 'x-sibling-row', links: g5, title: t_people -%}
+{%- render 'x-sibling-row', links: g6, title: ms.block_title.value -%}
 {{ g7 }}

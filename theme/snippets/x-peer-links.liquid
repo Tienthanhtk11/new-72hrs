@@ -13,4 +13,4 @@
     {%- render 'x-sibling-link', label: label, target: target, current: product -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- if count > 1 -%}{%- assign title = title_key | t -%}<div class="x-opts" role="group" aria-label="{{ title }}"><p>{{ title }}</p>{{ links }}</div>{%- endif -%}
+{%- if count > 1 -%}{%- assign title = title_key | t -%}{% render 'x-sibling-row', links: links, title: title %}{%- endif -%}
