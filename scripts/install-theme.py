@@ -66,6 +66,7 @@ before('snippets/section.main-cart.liquid', '              {% for item in cart.i
 before('snippets/section.main-cart.liquid', '            <div class="cart__item-row cart__checkout-wrapper">\n', '            ' + ship('foot'))
 before('snippets/header.cart-drawer.liquid', '      <div class="cart__item-row cart__checkout-wrapper payment-buttons">\n', '      ' + ship('foot'))
 before('snippets/cart.line-item.liquid', '    {%- unless item.product.has_only_default_variant -%}\n', "    {%- render 'shipping-delay', type: 'line', item: item -%}\n")
+before('snippets/list.filter-grid.liquid', "            {%- render 'list.filter-grid.filters'", "            {%- render 'x-brand-links' -%}\n")
 before('layout/theme.liquid', '  </head>\n', "    {%- render 'shipping-delay-styles' -%}\n")
 before('layout/theme.liquid', '  </body>\n', "    {%- render 'shipping-delay-script' -%}\n")
 

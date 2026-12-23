@@ -4,6 +4,7 @@
       "home": "Home",
       "breadcrumb": "Breadcrumb"
     },
+    "collection": { "brand": "Brand", "category": "Category" },
     "pdp": {
       "quantity": "Quantity",
       "regular_price": "Regular Price",
