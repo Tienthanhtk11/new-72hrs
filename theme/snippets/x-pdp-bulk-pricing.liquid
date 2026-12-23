@@ -8,8 +8,8 @@
       assign has_regular = true
     endif
   endfor
-  assign hide_qty = product.metafields.custom.hide_bulk_qty.value
-  if hide_qty == nil and product.tags contains 'bulk_qty_hide'
+  assign hide_qty = false
+  if product.tags contains 'bulk_qty_hide'
     assign hide_qty = true
   endif
 -%}

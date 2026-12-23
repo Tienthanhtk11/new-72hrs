@@ -1,79 +1,73 @@
-# 14 — Metafield definitions chờ duyệt
+# Metafields for the new theme: old fields first
 
-Ngày 2026-12-23. 47 definition dưới đây **chưa** được tạo trên store. Tạo definition chỉ thêm ô trống trong Admin, không đổi dữ liệu và không đổi trang đang chạy. Field cũ giữ nguyên.
+Updated 2026-12-23. This replaces the earlier list of 47 new definitions, which is withdrawn.
 
-## Sản phẩm (33)
+Rule (kriz, 2026-12-23): do not create new metafields unless there is no other way. If an old field cannot do the job, bring kriz the options and a recommendation first.
 
-| Field | Ý nghĩa | Kiểu | Giới hạn |
-|---|---|---|---|
-| `custom.short_feature_title` | Short feature – tiêu đề | single_line_text_field | max 80 |
-| `custom.short_feature` | Short feature | multi_line_text_field | max 300 |
-| `custom.key_features` | Key features | list.single_line_text_field | max 120; list.max 10 |
-| `custom.specifications` | Thông số | list.metaobject_reference | metaobject spec_item |
-| `custom.whats_included` | Thành phần trong bộ | list.metaobject_reference | metaobject included_item |
-| `custom.downloads` | Tài liệu tải về | list.file_reference | file: GenericFile |
-| `custom.media_blocks` | Khối ảnh/text | list.metaobject_reference | metaobject product_block |
-| `custom.overview_video` | Video | metaobject_reference | metaobject video |
-| `custom.people_capacity` | Số người | number_integer | min 1; max 1000 |
-| `custom.supply_days` | Số ngày | number_integer | min 1; max 30 |
-| `custom.kit_line` | Dòng kit | single_line_text_field | chọn: Essential, Deluxe, Tactical, Real Meal, Basic |
-| `custom.kit_container` | Kiểu đựng | single_line_text_field | chọn: Backpack, Toilet Bucket, Duffle Bag, Cabinet, Bin, Pouch |
-| `custom.kit_use` | Mục đích | list.single_line_text_field | chọn: Home, Car, School, Workplace, Office, Pet, Travel |
-| `custom.servings` | Số khẩu phần | number_integer | min 1 |
-| `custom.calories_total` | Tổng calo | number_integer | min 0 |
-| `custom.provinces` | Tỉnh / quy định (danh sách) | list.single_line_text_field | chọn: AB, BC, MB, NB, NL, NS, NT, NU, ON, PE, QC, SK, YT, Federal |
-| `custom.workplace_size` | Quy mô nơi làm việc | single_line_text_field | chọn: 1 worker, 2-5, 2-15, 6-25, 16-50, 26-50, 51-100, 100+ |
-| `custom.thickness_mil` | Độ dày (mil) | number_decimal | min 1; max 20 |
-| `custom.capacity` | Dung tích | single_line_text_field | chọn: 1 oz, 2 oz, 4 oz, 8 oz, 12 oz, 1 Quart, 1/2 Gallon, 1 Gallon, 2 Gallon, 5 Gallon |
-| `custom.bag_style` | Kiểu túi | single_line_text_field | chọn: Open End, Ziplock, Stand-up, One Side Clear, Double Sided Clear |
-| `custom.certifications` | Chứng nhận | list.single_line_text_field | chọn: CSA Z1220-17, WorkSafeBC, US Coast Guard, ASTM F1989, FDA, Health Canada |
-| `custom.breadcrumb_parent` | Breadcrumb cấp 1 (cha) | collection_reference |  |
-| `custom.breadcrumb_child` | Breadcrumb cấp 2 (không bắt buộc) | collection_reference |  |
-| `custom.option_display_text` | Chữ hiển thị của option trên site | json |  |
-| `custom.hide_bulk_qty` | Ẩn cột số lượng bảng sỉ | boolean |  |
-| `custom.hide_in_listing` | Ẩn khỏi danh sách | boolean |  |
-| `custom.is_gift` | Là quà tặng | boolean |  |
-| `custom.product_tags` | Tag - Message | list.metaobject_reference | metaobject product_tag |
-| `custom.available_in_us` | Bán sang Mỹ | boolean |  |
-| `custom.condition` | Tình trạng | single_line_text_field | chọn: New, Open Box, Factory Blemished, Slightly Dented |
-| `custom.request_pricing` | Liên hệ báo giá | boolean |  |
-| `custom.product_banner` | Banner sản phẩm (desktop) | metaobject_reference | metaobject product_banner |
-| `custom.product_banner_mobile` | Banner sản phẩm (mobile) | metaobject_reference | metaobject product_banner |
+Counts are products (or collections) with data in the 2026-12-11 crawl, drafts included.
 
-## Variant (3)
+## Result
 
-| Field | Ý nghĩa | Kiểu | Giới hạn |
-|---|---|---|---|
-| `custom.pack_quantity` | Số đơn vị trong variant | number_integer | min 1 |
-| `custom.filter_lifespan_gal` | Tuổi thọ lõi lọc (gal) | number_integer | min 1 |
-| `custom.filtration_rate_gph` | Tốc độ lọc (gal/h) | number_decimal | min 0 |
+| Group | Number | New definitions needed |
+|---|---|---|
+| Covered by an old metafield | 18 | 0 |
+| Covered by an existing tag | 7 | 0 |
+| No old equivalent, not needed for launch | 18 | 0 |
+| Breadcrumb (parent, child) | 2 | 0, see below |
+| Product banner (desktop, mobile) | 2 | 0 if option A is chosen |
 
-## Collection (11)
+## Covered by an old metafield
 
-| Field | Ý nghĩa | Kiểu | Giới hạn |
-|---|---|---|---|
-| `custom.parent_collection` | Collection cha | collection_reference |  |
-| `custom.breadcrumb_label` | Tên ngắn trên breadcrumb | single_line_text_field | max 30 |
-| `custom.collection_type` | Loại collection | single_line_text_field | chọn: category, promotion, brand, feed |
-| `custom.filter_group` | Nhóm filter | single_line_text_field | chọn: kits, food_water, first_aid, ppe, packaging, outdoor, supplies, none |
-| `custom.show_subcollections` | Hiện collection con | boolean |  |
-| `custom.subcollections` | Collection con (thẻ danh mục) | list.collection_reference | list.max 24 |
-| `custom.icon` | Icon danh mục | file_reference | file: Image |
-| `custom.banner` | Banner | file_reference | file: Image |
-| `custom.banner_mobile` | Banner mobile | file_reference | file: Image |
-| `custom.intro` | Đoạn giới thiệu ngắn | rich_text_field |  |
-| `custom.faq` | FAQ | list.metaobject_reference | metaobject faq_item |
+| Proposed field | Old field | Has data |
+|---|---|---|
+| short_feature_title | `my_fields.brief_title` | 93 |
+| short_feature | `my_fields.overview_text` | 229 |
+| key_features | `my_fields.key_features` | 1356 |
+| specifications | `my_fields.spec_table`, `product.specifications` | 83, 119 |
+| whats_included | `my_fields.included_image` | 132 |
+| downloads | `custom.download_content_list`, `my_fields.print_spec`, `my_fields.food_specs` | 12, 33, 41 |
+| media_blocks | `my_fields.overview_image`, `my_fields.features_image` | 554, 75 |
+| overview_video | `my_fields.overview_video` | 82 |
+| people_capacity | `people_tag.people` | 79 |
+| kit_line | `my_fields.type_of_kit` | 35 |
+| provinces | `custom.province` | 74 |
+| workplace_size | `custom.size` | 96 |
+| thickness_mil | `custom.thickness` | 32 |
+| collection banner, banner_mobile | `my_fields.banner`, `my_fields.banner_mobile` | 184, 183 |
+| collection icon | `collection.icon` | 25 |
+| collection show_subcollections | `displaysubcategories` | 19 |
+| collection intro | `description.short`, or the collection description | 2 |
 
-## Đã có trên store, dùng lại (7)
+Limit: some old fields hold images of text (included, specs, features). They display, but the text cannot be searched or filtered.
 
-`custom.csa_type`, `custom.shelf_life_years`, `custom.production_date`, `custom.best_before`, `custom.additional_discount_text`, `pricing.bulk_discount`, và `custom.request_pricing` của collection.
+## Covered by an existing tag
 
-## Metaobject đã tạo ngày 2026-12-23, đang trống (7)
+hide_bulk_qty (`bulk_qty_hide`), hide_in_listing (`hideproduct`), is_gift (`gift_products_hide`), product_tags (`Ships in…`, `Shelf life…`), available_in_us, certifications, condition.
 
-`spec_item`, `included_item`, `product_tag`, `faq_item`, `product_block`, `video`, `product_banner`. Đề xuất: giữ cả 7, vì khớp kế hoạch và các metafield ở trên trỏ vào chúng. `product_banner` có thừa ô `image_mobile`: banner mobile đã chọn riêng bằng `custom.product_banner_mobile`, nên theme không đọc ô này.
+## No old equivalent, not needed for launch
 
-## Khác với tài liệu cũ
+- Product: supply_days, kit_container, kit_use, servings, calories_total, capacity, bag_style, option_display_text, request_pricing.
+- Variant: pack_quantity, filter_lifespan_gal, filtration_rate_gph.
+- Collection: parent_collection, breadcrumb_label, collection_type, filter_group, subcollections, faq.
 
-- `custom.provinces` là field mới. `custom.province` đang có dữ liệu ở 74 sản phẩm, kiểu một giá trị, và không đổi kiểu tại chỗ được.
-- Bỏ `custom.faq` của sản phẩm. FAQ chỉ còn ở collection.
-- Thêm 2 field banner theo mock v6.
+They would only add filters or labels that the current site does not have.
+
+## Breadcrumb: no new field
+
+- The collection level uses the old field `custom.default_breadcrumb_collection` (collection reference). Only 1 product has a value today.
+- The parent level is the closest collection above it in the header menu `new-menu-gloves`. If a collection appears twice in the menu, the first place wins.
+- Collection pages already work this way on the draft. Product pages show Home and the product name until the field is filled.
+- Filling the field is a write to live products. It needs a dry-run list, a backup and kriz's yes first.
+
+## Product banner: kriz decides
+
+- A (recommended): no new field. The product page shows the old banner (`my_fields.banner`, `my_fields.banner_mobile`) of its breadcrumb collection.
+- B: two new product fields. Only needed if single products must have their own banner.
+
+## Color filter
+
+The existing filter reads `colour_tag.colour` (84 products). No sync is planned. Ask kriz before any.
+
+## Metaobject definitions
+
+The 7 empty definitions created on 2026-12-23 stay (kriz's decision). The theme does not use them now.

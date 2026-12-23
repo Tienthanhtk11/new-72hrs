@@ -1,14 +1,12 @@
 {%- unless product.has_only_default_variant -%}
-{%- assign display = product.metafields.custom.option_display_text.value -%}
 {%- for option in product.options_with_values -%}
 <fieldset class="x-opts">
   <legend>{{ option.name | escape }}</legend>
   {%- for value in option.values -%}
-    {%- assign text = display[option.name][value.name] | default: value.name -%}
     <label class="x-opt{% unless value.available %} is-out{% endunless %}">
       <input type="radio" name="x-{{ section.id }}-{{ option.position }}" value="{{ value.name | escape }}"
         data-position="{{ option.position }}"{% if value.product_url and value.product_url != product.url %} data-url="{{ value.product_url }}"{% endif %}{% if value.selected %} checked{% endif %}>
-      {{ text | escape }}
+      {{ value.name | escape }}
     </label>
   {%- endfor -%}
 </fieldset>

@@ -1,19 +1,7 @@
-{%- comment -%}
-  Labels "Tag - Message". place: 'page' or 'list'.
-  Tag fallback is transitional: it goes away once custom.product_tags is filled.
-{%- endcomment -%}
-{%- assign labels = product.metafields.custom.product_tags.value -%}
+{%- comment -%} Labels from the product tags "Ships in ...", "Best_Seller" and "Shelf life N years". place: 'page' or 'list'. {%- endcomment -%}
 {%- assign years = product.metafields.custom.shelf_life_years.value -%}
 {%- assign made = product.metafields.custom.production_date.value -%}
-{%- assign condition = product.metafields.custom.condition.value -%}
 {%- capture out -%}
-  {%- if labels != blank -%}
-    {%- for l in labels -%}
-      {%- if l.show_on.value == 'both' or l.show_on.value == place -%}
-        <li class="x-tag">{{ l.tag.value | escape }}{% if l.message.value != blank and place == 'page' %} - {{ l.message.value | escape }}{% endif %}</li>
-      {%- endif -%}
-    {%- endfor -%}
-  {%- else -%}
     {%- for t in product.tags -%}
       {%- assign lc = t | downcase | strip -%}
       {%- assign start = lc | slice: 0, 9 -%}
@@ -22,7 +10,6 @@
       {%- elsif lc == 'best_seller' -%}<li class="x-tag">{{ 'x.pdp.best_seller' | t }}</li>
       {%- endif -%}
     {%- endfor -%}
-  {%- endif -%}
   {%- if years == blank -%}
     {%- for t in product.tags -%}
       {%- assign lc = t | downcase | strip -%}
@@ -33,7 +20,5 @@
   {%- if years != blank %}<li class="x-tag x-tag--green">{{ 'x.pdp.shelf_life' | t: years: years }}</li>{% endif -%}
   {%- if place == 'page' and made != blank -%}{%- assign d = made | date: '%B %Y' %}<li class="x-tag">{{ 'x.pdp.made_in' | t: date: d }}</li>{%- endif -%}
   {%- if place == 'page' and product.metafields.custom.best_before.value != blank -%}{%- assign d = product.metafields.custom.best_before.value | date: '%B %Y' %}<li class="x-tag">{{ 'x.pdp.best_before' | t: date: d }}</li>{%- endif -%}
-  {%- if condition != blank and condition != 'New' %}<li class="x-tag x-tag--amber">{{ condition | escape }}</li>{% endif -%}
-  {%- if place == 'page' -%}{%- for c in product.metafields.custom.certifications.value %}<li class="x-tag">{{ c | escape }}</li>{% endfor -%}{%- endif -%}
 {%- endcapture -%}
 {%- if out != blank %}<ul class="x-tags">{{ out }}</ul>{% endif -%}

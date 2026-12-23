@@ -1,3 +1,0 @@
-{%- if banner.link.value != blank %}<a class="{{ class }}" href="{{ banner.link.value }}">{% else %}<div class="{{ class }}">{% endif -%}
-{{ banner.image.value | image_url: width: width | image_tag: loading: 'lazy', alt: banner.heading.value }}
-{%- if banner.link.value != blank %}</a>{% else %}</div>{% endif -%}

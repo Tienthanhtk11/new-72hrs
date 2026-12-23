@@ -1,6 +1,6 @@
 {%- comment -%}
   Links between sibling products. New way: Combined Listings (handled by the variant picker).
-  Until a family is moved, read the old link metaobjects, then peers.size.
+  Until a family is moved, read the old link metaobjects, then the peers and kits strings.
 {%- endcomment -%}
 {%- liquid
   assign cb = product.metafields.custom.choose_button.value
@@ -38,14 +38,11 @@
   {%- render 'x-sibling-link', label: label, target: ms[pk].value, current: product -%}
 {%- endfor -%}{%- endif -%}{%- endcapture -%}
 {%- capture g7 -%}{%- if cb == blank and mc == blank and dm == blank and ms == blank -%}
-  {%- assign peers = product.metafields.peers.size.value | split: ',' -%}
-  {%- for p in peers -%}
-    {%- assign parts = p | split: '~' -%}{%- assign handle = parts[1] | strip -%}
-    {%- if handle != blank -%}
-      {%- assign label = parts[0] | remove_first: 'lbl-' | replace: '+sub-', ' ' | strip -%}
-      <a class="x-opt" href="{{ routes.root_url | append: '/products/' | replace: '//', '/' | append: handle }}"{% if handle == product.handle %} aria-current="true"{% endif %}>{{ label | escape }}</a>
-    {%- endif -%}
-  {%- endfor -%}
+  {%- render 'x-peer-links', list: product.metafields.peers.size.value, title_key: 'x.pdp.options', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.peers.colours.value, title_key: 'x.pdp.options', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.peers.colour.value, title_key: 'x.pdp.color', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.kits.type.value, title_key: 'x.pdp.kit_type', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.kits.people.value, title_key: 'x.pdp.people', product: product -%}
 {%- endif -%}{%- endcapture -%}
 {%- assign t_people = 'x.pdp.people' | t -%}{%- assign t_color = 'x.pdp.color' | t -%}{%- assign t_size = 'x.pdp.size' | t -%}
 {%- assign mc_t1 = mc.title_1.value | default: t_size -%}
@@ -58,4 +55,4 @@
 {%- if g4 != blank %}<div class="x-opts" role="group" aria-label="{{ t_color }}"><p>{{ t_color }}</p>{{ g4 }}</div>{% endif -%}
 {%- if g5 != blank %}<div class="x-opts" role="group" aria-label="{{ t_people }}"><p>{{ t_people }}</p>{{ g5 }}</div>{% endif -%}
 {%- if g6 != blank %}<div class="x-opts" role="group" aria-label="{{ ms_t | escape }}"><p>{{ ms_t | escape }}</p>{{ g6 }}</div>{% endif -%}
-{%- if g7 != blank %}<div class="x-opts" role="group" aria-label="{{ t_size }}"><p>{{ t_size }}</p>{{ g7 }}</div>{% endif -%}
+{{ g7 }}
