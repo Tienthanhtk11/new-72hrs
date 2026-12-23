@@ -1,6 +1,6 @@
 {%- comment -%}
-  Home / parent / collection / product. The collection is the old field custom.default_breadcrumb_collection, then the old tag bc-<collection handle> when the product is in that collection.
-  The parent is the closest collection above it in the header menu, shown with its menu label because some labels link to a child collection. Never guessed from the product's collections.
+  Home / parent / collection / product. The collection is the old field custom.default_breadcrumb_collection.
+  The parent is the closest collection above it in the header menu, shown with its menu label because some labels link to a child collection. Never guessed from tags or from the product's collections.
   shortcut: menu handle is fixed here and the first match wins, change it when the header menu changes or a collection must sit under another parent.
 {%- endcomment -%}
 {%- liquid
@@ -8,18 +8,6 @@
   assign c2 = nil
   if request.page_type == 'product'
     assign c2 = product.metafields.custom.default_breadcrumb_collection.value
-    if c2 == blank
-      for tag in product.tags
-        assign prefix = tag | slice: 0, 3 | downcase
-        if prefix == 'bc-'
-          assign bc = tag | slice: 3, 255 | handleize | replace: 'hygiene', 'hand-sanitizer'
-          assign c2 = product.collections | where: 'handle', bc | first
-          if c2 != blank
-            break
-          endif
-        endif
-      endfor
-    endif
     assign child = c2.handle
     assign current = product.title
     assign current_url = product.url
