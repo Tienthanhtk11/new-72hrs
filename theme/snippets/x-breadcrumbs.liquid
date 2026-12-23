@@ -52,11 +52,13 @@
   assign origin = request.origin
 -%}
 {%- if current -%}
-<nav class="x-crumbs" aria-label="{{ 'x.general.breadcrumb' | t }}">
-  <a href="{{ routes.root_url }}">{{ 'x.general.home' | t }}</a>
-  {%- if c1 != blank %} / <a href="{{ c1.url }}">{{ c1.title | escape }}</a>{% endif -%}
-  {%- if c2 != blank %} / <a href="{{ c2.url }}">{{ c2.title | escape }}</a>{% endif %}
-  / <span aria-current="page">{{ current | escape }}</span>
+<nav aria-label="{{ 'x.general.breadcrumb' | t }}">
+  <ol class="element-breadcrumbs">
+    <li><a href="{{ routes.root_url }}">{{ 'x.general.home' | t }}</a></li>
+    {%- if c1 != blank %}<li><a href="{{ c1.url }}">{{ c1.title | escape }}</a></li>{% endif -%}
+    {%- if c2 != blank %}<li><a href="{{ c2.url }}">{{ c2.title | escape }}</a></li>{% endif %}
+    <li><span aria-current="page">{{ current | escape }}</span></li>
+  </ol>
 </nav>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[

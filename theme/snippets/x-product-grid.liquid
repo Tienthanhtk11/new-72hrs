@@ -1,7 +1,0 @@
-<ul class="x-grid">
-{%- for item in items -%}
-  {%- if item.object_type and item.object_type != 'product' -%}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- continue -%}{%- endif -%}
-  {%- if item.tags contains 'hideproduct' or item.tags contains 'gift_products_hide' -%}{%- continue -%}{%- endif -%}
-  <li>{% render 'x-product-card', product: item %}</li>
-{%- endfor -%}
-</ul>

@@ -1,21 +1,10 @@
 {
   "x": {
     "general": {
-      "skip": "Skip to content",
-      "page": "Page {{ number }}",
       "home": "Home",
-      "menu": "Menu",
-      "search": "Search",
-      "cart": "Cart ({{ count }})",
-      "breadcrumb": "Breadcrumb",
-      "not_found": "Page not found",
-      "previous": "Previous",
-      "next": "Next"
+      "breadcrumb": "Breadcrumb"
     },
     "pdp": {
-      "add_to_cart": "Add to cart",
-      "sold_out": "Out of stock",
-      "unavailable": "Unavailable",
       "quantity": "Quantity",
       "regular_price": "Regular Price",
       "your_price": "Your Price",
@@ -39,25 +28,7 @@
       "options": "Options",
       "kit_type": "Kit type",
       "best_seller": "Best Seller",
-      "rating": "{{ value }} out of {{ max }} ({{ count }} reviews)",
-      "from": "From {{ price }}"
-    },
-    "collection": {
-      "filters": "Filters",
-      "apply": "Apply",
-      "clear": "Clear all",
-      "sort": "Sort by",
-      "min": "Min",
-      "max": "Max",
-      "empty": "No products found"
-    },
-    "cart": {
-      "title": "Cart",
-      "empty": "Your cart is empty",
-      "update": "Update",
-      "checkout": "Checkout",
-      "remove": "Remove",
-      "subtotal": "Subtotal"
+      "rating": "{{ value }} out of {{ max }} ({{ count }} reviews)"
     }
   }
 }

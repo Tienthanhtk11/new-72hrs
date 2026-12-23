@@ -1,62 +1,92 @@
 {
   "sections": {
     "main": {
-      "type": "x-main-product",
+      "type": "main-product",
       "blocks": {
         "title": {
           "type": "title"
         },
-        "rating": {
-          "type": "rating"
+        "x_rating": {
+          "type": "x_rating"
         },
-        "tags": {
-          "type": "tags"
+        "x_tags": {
+          "type": "x_tags"
         },
         "price": {
           "type": "price"
         },
-        "siblings": {
-          "type": "siblings"
+        "x_siblings": {
+          "type": "x_siblings"
         },
-        "variants": {
-          "type": "variants"
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "color_swatches": true
+          }
         },
-        "bulk_pricing": {
-          "type": "bulk_pricing"
+        "x_bulk_pricing": {
+          "type": "x_bulk_pricing"
         },
-        "promo_text": {
-          "type": "promo_text"
+        "x_promo_text": {
+          "type": "x_promo_text"
         },
-        "buy": {
-          "type": "buy"
+        "quantity_selector": {
+          "type": "quantity_selector"
         },
-        "short_feature": {
-          "type": "short_feature"
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": true,
+            "show_gift_card_recipient": false
+          }
         },
-        "key_features": {
-          "type": "key_features"
+        "x_short_feature": {
+          "type": "x_short_feature"
+        },
+        "x_key_features": {
+          "type": "x_key_features"
         }
       },
       "block_order": [
         "title",
-        "rating",
-        "tags",
+        "x_rating",
+        "x_tags",
         "price",
-        "siblings",
-        "variants",
-        "bulk_pricing",
-        "promo_text",
-        "buy",
-        "short_feature",
-        "key_features"
-      ]
+        "x_siblings",
+        "variant_picker",
+        "x_bulk_pricing",
+        "x_promo_text",
+        "quantity_selector",
+        "buy_buttons",
+        "x_short_feature",
+        "x_key_features"
+      ],
+      "settings": {
+        "image_position": "left",
+        "image_container_size": "medium",
+        "product_image_size": "natural",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below"
+      }
     },
     "details": {
       "type": "x-product-details"
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5,
+        "products_per_row": 5
+      }
     }
   },
   "order": [
     "main",
-    "details"
+    "details",
+    "recommendations"
   ]
 }

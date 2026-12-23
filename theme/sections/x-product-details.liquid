@@ -11,20 +11,20 @@
     assign video_url = 'https://www.youtube.com/watch?v=' | append: product.metafields.video.videoid.value
   endif
 -%}
-<div class="x-details">
-  {%- if description != blank or mf.overview_image != blank -%}
-  <details open><summary>{{ 'x.pdp.overview' | t }}</summary><div class="x-rte">{{ description }}</div>
+<div class="page-width page-width--narrow">
+  {%- capture overview -%}
+    <div class="x-rte rte">{{ description }}</div>
     {% render 'x-legacy-image', desktop: mf.overview_image.value, mobile: mf.overview_image_mobile.value %}
     {% render 'x-legacy-image', desktop: mf.features_image.value, mobile: mf.features_image_mobile.value %}
-    {%- if video_url != blank -%}<p><a class="x-btn" href="{{ video_url }}">{{ 'x.pdp.watch_video' | t }}</a></p>{%- endif -%}
-  </details>
-  {%- endif -%}
+    {%- if video_url != blank -%}<p><a class="btn" href="{{ video_url }}">{{ 'x.pdp.watch_video' | t }}</a></p>{%- endif -%}
+  {%- endcapture -%}
+  {%- if description != blank or mf.overview_image != blank -%}{%- assign h = 'x.pdp.overview' | t -%}{% render 'element.accordion', title: h, slot: overview, open: true %}{%- endif -%}
   {%- capture inc -%}
     {% render 'x-legacy-image', desktop: mf.included_image.value, mobile: mf.included_image_mobile.value %}
     {%- for n in (2..8) -%}{%- assign k = 'included_image_' | append: n -%}{%- assign km = k | append: '_mobile' -%}{% render 'x-legacy-image', desktop: mf[k].value, mobile: mf[km].value %}{%- endfor -%}
   {%- endcapture -%}
   {%- assign inc = inc | strip -%}
-  {%- if inc != blank -%}<details><summary>{{ 'x.pdp.whats_included' | t }}</summary>{{ inc }}</details>{%- endif -%}
+  {%- if inc != blank -%}{%- assign h = 'x.pdp.whats_included' | t -%}{% render 'element.accordion', title: h, slot: inc %}{%- endif -%}
   {%- capture spec -%}
     {%- if spec_table != blank -%}<table class="x-specs">{%- for pair in spec_table -%}<tr><th scope="row">{{ pair[0] | escape }}</th><td>{{ pair[1] | escape | replace: '|', '<br>' }}</td></tr>{%- endfor -%}</table>
     {%- elsif old_specs != blank -%}<div class="x-rte">{{ old_specs }}</div>{%- endif -%}
@@ -35,8 +35,8 @@
     {%- if spec_sheet != blank -%}<p><a href="{{ spec_sheet }}">{{ 'x.pdp.downloads' | t }}</a></p>{%- endif -%}
   {%- endcapture -%}
   {%- assign spec = spec | strip -%}
-  {%- if spec != blank -%}<details><summary>{{ 'x.pdp.specifications' | t }}</summary>{{ spec }}</details>{%- endif -%}
-  {%- if mf.further_details != blank -%}<details><summary>{{ 'x.pdp.further_details' | t }}</summary>{% render 'x-old-text', text: mf.further_details.value %}</details>{%- endif -%}
+  {%- if spec != blank -%}{%- assign h = 'x.pdp.specifications' | t -%}{% render 'element.accordion', title: h, slot: spec %}{%- endif -%}
+  {%- if mf.further_details != blank -%}{%- capture more -%}{% render 'x-old-text', text: mf.further_details.value %}{%- endcapture -%}{%- assign h = 'x.pdp.further_details' | t -%}{% render 'element.accordion', title: h, slot: more %}{%- endif -%}
 </div>
 
 {% schema %}
