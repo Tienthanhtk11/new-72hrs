@@ -8,6 +8,7 @@
       "quantity": "Quantity",
       "regular_price": "Regular Price",
       "your_price": "Your Price",
+      "unit_savings": "Unit Price & Savings",
       "bulk_title": "Buy more, save more",
       "ships_in": "Ships in {{ time }}",
       "overview": "Overview",
