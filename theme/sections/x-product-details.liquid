@@ -1,0 +1,50 @@
+{%- liquid
+  assign mf = product.metafields.my_fields
+  assign included = product.metafields.custom.whats_included.value
+  assign specs = product.metafields.custom.specifications.value
+  assign spec_table = mf.spec_table.value
+  assign downloads = product.metafields.custom.downloads.value
+  assign description = product.description | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!' | replace: '<h1', '<h2' | replace: '</h1>', '</h2>'
+-%}
+<div class="x-details">
+  {%- if description != blank or mf.overview_image != blank -%}
+  <details open><summary>{{ 'x.pdp.overview' | t }}</summary><div class="x-rte">{{ description }}</div>
+    {%- unless product.metafields.custom.media_blocks.value != blank -%}{% render 'x-legacy-image', desktop: mf.overview_image.value, mobile: mf.overview_image_mobile.value %}{% render 'x-legacy-image', desktop: mf.features_image.value, mobile: mf.features_image_mobile.value %}{%- endunless -%}
+  </details>
+  {%- endif -%}
+  {%- capture inc -%}
+    {%- if included != blank -%}<ul>{%- for i in included -%}<li>{{ i.qty.value }} x {% if i.product.value %}<a href="{{ i.product.value.url }}">{{ i.name.value | escape }}</a>{% else %}{{ i.name.value | escape }}{% endif %}</li>{%- endfor -%}</ul>
+    {%- else -%}
+      {% render 'x-legacy-image', desktop: mf.included_image.value, mobile: mf.included_image_mobile.value %}
+      {%- for n in (2..8) -%}{%- assign k = 'included_image_' | append: n -%}{%- assign km = k | append: '_mobile' -%}{% render 'x-legacy-image', desktop: mf[k].value, mobile: mf[km].value %}{%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign inc = inc | strip -%}
+  {%- if inc != blank -%}<details><summary>{{ 'x.pdp.whats_included' | t }}</summary>{{ inc }}</details>{%- endif -%}
+  {%- capture spec -%}
+    {%- if specs != blank -%}<table class="x-specs">{%- for s in specs -%}<tr><th scope="row">{{ s.label.value | escape }}</th><td>{{ s.value.value | escape }}{% if s.unit.value != blank %} {{ s.unit.value | escape }}{% endif %}</td></tr>{%- endfor -%}</table>
+    {%- else -%}
+      {%- if spec_table != blank -%}<table class="x-specs">{%- for pair in spec_table -%}<tr><th scope="row">{{ pair[0] | escape }}</th><td>{{ pair[1] | escape | replace: '|', '<br>' }}</td></tr>{%- endfor -%}</table>{%- endif -%}
+      {% render 'x-legacy-image', desktop: mf.specs_image.value, mobile: mf.specs_image_mobile.value %}
+      {% render 'x-legacy-image', desktop: mf.specs_image_2.value, mobile: mf.specs_image_2_mobile.value %}
+      {% render 'x-legacy-image', desktop: mf.food_specs.value, mobile: nil %}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign spec = spec | strip -%}
+  {%- if spec != blank -%}<details><summary>{{ 'x.pdp.specifications' | t }}</summary>{{ spec }}</details>{%- endif -%}
+  {%- if downloads != blank -%}<details><summary>{{ 'x.pdp.downloads' | t }}</summary><ul>{%- for f in downloads -%}<li><a href="{{ f.url }}">{{ f.alt | default: f.url | split: '/' | last | split: '?' | first | escape }}</a></li>{%- endfor -%}</ul></details>
+  {%- elsif product.metafields.custom.download_content_list.value != blank -%}<p><a href="{{ product.metafields.custom.download_content_list.value }}">{{ 'x.pdp.downloads' | t }}</a></p>{%- endif -%}
+</div>
+{%- for b in product.metafields.custom.media_blocks.value -%}
+  <div class="x-block x-block--{{ b.layout.value | default: 'full' }}">{% render 'x-legacy-image', desktop: b.image.value, mobile: b.image_mobile.value %}<div>{% if b.heading.value != blank %}<h2>{{ b.heading.value | escape }}</h2>{% endif %}{% if b.text != blank %}{{ b.text | metafield_tag }}{% endif %}</div></div>
+{%- endfor -%}
+{%- assign video = product.metafields.custom.overview_video.value -%}
+{%- assign video_url = video.url.value | default: mf.overview_video.value -%}
+{%- if video_url != blank -%}<p><a class="x-btn" href="{{ video_url }}">{{ video.title.value | default: 'Video' | escape }}</a></p>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product details",
+  "settings": []
+}
+{% endschema %}

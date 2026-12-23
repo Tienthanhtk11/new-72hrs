@@ -1,0 +1,61 @@
+{%- comment -%}
+  Links between sibling products. New way: Combined Listings (handled by the variant picker).
+  Until a family is moved, read the old link metaobjects, then peers.size.
+{%- endcomment -%}
+{%- liquid
+  assign cb = product.metafields.custom.choose_button.value
+  assign mc = product.metafields.custom.multiple_choice_button.value
+  assign dm = product.metafields.custom.deluxe_multi_choices.value
+  assign ms = product.metafields.custom.multiple_size.value
+-%}
+{%- capture g1 -%}{%- if cb -%}{%- for i in (1..3) -%}
+  {%- assign tk = 'button_title_' | append: i -%}{%- assign pk = 'product_' | append: i -%}
+  {%- render 'x-sibling-link', label: cb[tk].value, target: cb[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g2 -%}{%- if mc -%}{%- for i in (1..5) -%}
+  {%- assign tk = 'button_title_' | append: i -%}{%- assign tk2 = 'product_title_' | append: i -%}{%- assign pk = 'product_' | append: i -%}
+  {%- assign label = mc[tk].value | default: mc[tk2].value -%}
+  {%- render 'x-sibling-link', label: label, target: mc[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g3 -%}{%- if mc -%}{%- for i in (1..6) -%}
+  {%- assign tk = '2nd_button_title_' | append: i -%}{%- assign tk2 = '2nd_product_title_' | append: i -%}
+  {%- assign pk = '2nd_button_product_' | append: i -%}{%- assign pk2 = '2nd_product_' | append: i -%}
+  {%- if i == 6 -%}{%- assign pk2 = '6th_product_6' -%}{%- endif -%}
+  {%- assign label = mc[tk].value | default: mc[tk2].value -%}{%- assign target = mc[pk].value | default: mc[pk2].value -%}
+  {%- render 'x-sibling-link', label: label, target: target, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g4 -%}{%- if dm -%}{%- for i in (1..2) -%}
+  {%- assign tk = 'color_' | append: i -%}{%- assign pk = 'product_color_' | append: i -%}
+  {%- render 'x-sibling-link', label: dm[tk].value, target: dm[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g5 -%}{%- if dm -%}{%- for i in (1..4) -%}
+  {%- assign tk = 'size_' | append: i -%}{%- assign pk = 'product_size_' | append: i -%}
+  {%- render 'x-sibling-link', label: dm[tk].value, target: dm[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g6 -%}{%- if ms -%}{%- for i in (1..4) -%}
+  {%- assign tk = 'size_title_' | append: i -%}{%- assign pk = 'size_product_' | append: i -%}
+  {%- capture label -%}{%- if ms[tk] != blank -%}{{ ms[tk] | metafield_tag | replace: '</p>', ' ' | strip_html | strip }}{%- endif -%}{%- endcapture -%}
+  {%- render 'x-sibling-link', label: label, target: ms[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g7 -%}{%- if cb == blank and mc == blank and dm == blank and ms == blank -%}
+  {%- assign peers = product.metafields.peers.size.value | split: ',' -%}
+  {%- for p in peers -%}
+    {%- assign parts = p | split: '~' -%}{%- assign handle = parts[1] | strip -%}
+    {%- if handle != blank -%}
+      {%- assign label = parts[0] | remove_first: 'lbl-' | replace: '+sub-', ' ' | strip -%}
+      <a class="x-opt" href="{{ routes.root_url | append: '/products/' | replace: '//', '/' | append: handle }}"{% if handle == product.handle %} aria-current="true"{% endif %}>{{ label | escape }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}{%- endcapture -%}
+{%- assign t_people = 'x.pdp.people' | t -%}{%- assign t_color = 'x.pdp.color' | t -%}{%- assign t_size = 'x.pdp.size' | t -%}
+{%- assign mc_t1 = mc.title_1.value | default: t_size -%}
+{%- assign mc_t2 = mc.title_2.value | default: mc.title_1.value | default: t_size -%}
+{%- assign cb_t = cb.title.value | default: t_size -%}
+{%- assign ms_t = ms.block_title.value | default: t_size -%}
+{%- if g1 != blank %}<div class="x-opts" role="group" aria-label="{{ cb_t | escape }}"><p>{{ cb_t | escape }}</p>{{ g1 }}</div>{% endif -%}
+{%- if g2 != blank %}<div class="x-opts" role="group" aria-label="{{ mc_t1 | escape }}"><p>{{ mc_t1 | escape }}</p>{{ g2 }}</div>{% endif -%}
+{%- if g3 != blank %}<div class="x-opts" role="group" aria-label="{{ mc_t2 | escape }}"><p>{{ mc_t2 | escape }}</p>{{ g3 }}</div>{% endif -%}
+{%- if g4 != blank %}<div class="x-opts" role="group" aria-label="{{ t_color }}"><p>{{ t_color }}</p>{{ g4 }}</div>{% endif -%}
+{%- if g5 != blank %}<div class="x-opts" role="group" aria-label="{{ t_people }}"><p>{{ t_people }}</p>{{ g5 }}</div>{% endif -%}
+{%- if g6 != blank %}<div class="x-opts" role="group" aria-label="{{ ms_t | escape }}"><p>{{ ms_t | escape }}</p>{{ g6 }}</div>{% endif -%}
+{%- if g7 != blank %}<div class="x-opts" role="group" aria-label="{{ t_size }}"><p>{{ t_size }}</p>{{ g7 }}</div>{% endif -%}

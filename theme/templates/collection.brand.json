@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "x-main-collection"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

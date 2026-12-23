@@ -1,0 +1,32 @@
+{%- comment -%} Fixed at two collection levels. Never guessed from tags or from the product's collections. {%- endcomment -%}
+{%- liquid
+  assign c1 = nil
+  assign c2 = nil
+  if request.page_type == 'product'
+    assign c1 = product.metafields.custom.breadcrumb_parent.value | default: product.metafields.custom.default_breadcrumb_collection.value
+    assign c2 = product.metafields.custom.breadcrumb_child.value
+    assign current = product.title
+    assign current_url = product.url
+  elsif request.page_type == 'collection'
+    assign c1 = collection.metafields.custom.parent_collection.value
+    assign current = collection.metafields.custom.breadcrumb_label.value | default: collection.title
+    assign current_url = collection.url
+  endif
+  assign pos = 2
+  assign origin = request.origin
+-%}
+{%- if current -%}
+<nav class="x-crumbs" aria-label="{{ 'x.general.breadcrumb' | t }}">
+  <a href="{{ routes.root_url }}">{{ 'x.general.home' | t }}</a>
+  {%- if c1 != blank %} / <a href="{{ c1.url }}">{{ c1.metafields.custom.breadcrumb_label.value | default: c1.title | escape }}</a>{% endif -%}
+  {%- if c2 != blank %} / <a href="{{ c2.url }}">{{ c2.metafields.custom.breadcrumb_label.value | default: c2.title | escape }}</a>{% endif %}
+  / <span aria-current="page">{{ current | escape }}</span>
+</nav>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ 'x.general.home' | t | json }},"item":{{ origin | append: routes.root_url | json }}}
+{%- if c1 != blank -%},{"@type":"ListItem","position":{{ pos }},"name":{{ c1.metafields.custom.breadcrumb_label.value | default: c1.title | json }},"item":{{ origin | append: c1.url | json }}}{%- assign pos = pos | plus: 1 -%}{%- endif -%}
+{%- if c2 != blank -%},{"@type":"ListItem","position":{{ pos }},"name":{{ c2.metafields.custom.breadcrumb_label.value | default: c2.title | json }},"item":{{ origin | append: c2.url | json }}}{%- assign pos = pos | plus: 1 -%}{%- endif -%}
+,{"@type":"ListItem","position":{{ pos }},"name":{{ current | json }},"item":{{ origin | append: current_url | json }}}]}
+</script>
+{%- endif -%}

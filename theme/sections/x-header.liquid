@@ -1,0 +1,25 @@
+<header class="x-head"><div class="x-wrap">
+  <a href="{{ routes.root_url }}"><strong>{{ shop.name }}</strong></a>
+  <nav class="x-nav" aria-label="{{ 'x.general.menu' | t }}"><ul>
+  {%- for link in section.settings.menu.links -%}
+    <li>{%- if link.links.size > 0 -%}<details><summary>{{ link.title | escape }}</summary><ul><li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% for c in link.links %}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{% endfor %}</ul></details>
+    {%- else -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endif -%}</li>
+  {%- endfor -%}
+  </ul></nav>
+  <form action="{{ routes.search_url }}" role="search"><input type="search" name="q" aria-label="{{ 'x.general.search' | t }}" placeholder="{{ 'x.general.search' | t }}"></form>
+  <a href="{{ routes.cart_url }}">{{ 'x.general.cart' | t: count: cart.item_count }}</a>
+</div></header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+{% render 'x-breadcrumbs' %}
+{%- liquid
+  assign cm = collection.metafields.custom
+  assign desk = cm.banner.value | default: collection.metafields.my_fields.banner.value
+  assign mob = cm.banner_mobile.value | default: collection.metafields.my_fields.banner_mobile.value
+  assign subs = cm.subcollections.value
+-%}
+{% render 'x-legacy-image', desktop: desk, mobile: mob %}
+<h1>{{ collection.title | escape }}</h1>
+{%- if cm.intro != blank -%}{{ cm.intro | metafield_tag }}{%- endif -%}
+{%- if subs != blank and cm.show_subcollections.value != false -%}<nav class="x-subs">{%- for c in subs -%}<a class="x-opt" href="{{ c.url }}">{{ c.metafields.custom.breadcrumb_label.value | default: c.title | escape }}</a>{%- endfor -%}</nav>{%- endif -%}
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="x-cols">
+  {% render 'x-facets', results: collection, sort_by: collection.sort_by, base_url: collection.url %}
+  <div>{%- if collection.products.size == 0 -%}<p>{{ 'x.collection.empty' | t }}</p>{%- else -%}{% render 'x-product-grid', items: collection.products %}{%- endif -%}{% render 'x-pagination', paginate: paginate %}</div>
+</div>
+{%- endpaginate -%}
+{%- if collection.description != blank -%}<div class="x-rte">{{ collection.description | remove: '!!!!!-----!!!!!' | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}</div>{%- endif -%}
+{%- assign faq = cm.faq.value -%}
+{%- if faq != blank -%}<section class="x-details"><h2>{{ 'x.collection.faq' | t }}</h2>{%- for q in faq -%}<details><summary>{{ q.question.value | escape }}</summary>{{ q.answer | metafield_tag }}</details>{%- endfor -%}</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for q in faq -%}{"@type":"Question","name":{{ q.question.value | json }},"acceptedAnswer":{"@type":"Answer","text":{{ q.answer | metafield_tag | strip_html | strip | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

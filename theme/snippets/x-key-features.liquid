@@ -1,0 +1,9 @@
+{%- assign features = product.metafields.custom.key_features.value -%}
+{%- assign legacy = product.metafields.my_fields.key_features.value -%}
+{%- if features != blank -%}
+  <h2 class="x-h3">{{ 'x.pdp.key_features' | t }}</h2>
+  <ul>{% for f in features %}<li>{{ f | escape }}</li>{% endfor %}</ul>
+{%- elsif legacy != blank -%}
+  <h2 class="x-h3">{{ 'x.pdp.key_features' | t }}</h2>
+  {%- if legacy contains '<' %}<div class="x-rte">{{ legacy }}</div>{% else %}<div>{{ legacy | newline_to_br }}</div>{% endif -%}
+{%- endif -%}

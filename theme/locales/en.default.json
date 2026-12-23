@@ -1,0 +1,14 @@
+{
+  "x": {
+    "general": { "skip": "Skip to content", "page": "Page {{ number }}", "home": "Home", "menu": "Menu", "search": "Search", "cart": "Cart ({{ count }})", "breadcrumb": "Breadcrumb", "not_found": "Page not found", "previous": "Previous", "next": "Next" },
+    "pdp": {
+      "add_to_cart": "Add to cart", "sold_out": "Out of stock", "unavailable": "Unavailable", "quantity": "Quantity", "request_quote": "Request a quote",
+      "regular_price": "Regular Price", "your_price": "Your Price", "bulk_title": "Buy more, save more", "ships_in": "Ships in {{ time }}",
+      "overview": "Overview", "key_features": "Key features", "whats_included": "What's included", "specifications": "Specifications", "downloads": "Downloads",
+      "shelf_life": "{{ years }}-Year Shelf Life", "made_in": "Made in {{ date }}", "best_before": "Best before {{ date }}", "unit_price": "{{ price }} per unit",
+      "people": "Number of people", "color": "Color", "size": "Size", "best_seller": "Best Seller", "rating": "{{ value }} out of {{ max }} ({{ count }} reviews)", "from": "From {{ price }}"
+    },
+    "collection": { "filters": "Filters", "apply": "Apply", "clear": "Clear all", "sort": "Sort by", "min": "Min", "max": "Max", "empty": "No products found", "faq": "Frequently asked questions" },
+    "cart": { "title": "Cart", "empty": "Your cart is empty", "update": "Update", "checkout": "Checkout", "remove": "Remove", "subtotal": "Subtotal" }
+  }
+}

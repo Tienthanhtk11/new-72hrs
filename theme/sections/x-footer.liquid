@@ -1,0 +1,16 @@
+<footer class="x-foot"><div class="x-wrap"><ul>{% for link in section.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}</ul>
+<p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p></div></footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

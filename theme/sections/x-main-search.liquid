@@ -1,0 +1,12 @@
+<h1>{{ 'x.general.search' | t }}</h1>
+<form action="{{ routes.search_url }}" role="search"><input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'x.general.search' | t }}"> <button class="x-btn">{{ 'x.general.search' | t }}</button></form>
+{%- if search.performed -%}{%- paginate search.results by 24 -%}
+<div class="x-cols">{% render 'x-facets', results: search, sort_by: search.sort_by, base_url: routes.search_url, terms: search.terms %}
+<div>{%- if search.results_count == 0 -%}<p>{{ 'x.collection.empty' | t }}</p>{%- else -%}{% render 'x-product-grid', items: search.results %}{%- endif -%}{% render 'x-pagination', paginate: paginate %}</div></div>
+{%- endpaginate -%}{%- endif -%}
+
+{% schema %}
+{
+  "name": "Search"
+}
+{% endschema %}

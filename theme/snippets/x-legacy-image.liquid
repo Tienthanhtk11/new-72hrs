@@ -1,0 +1,8 @@
+{%- if desktop != blank or mobile != blank -%}
+{%- assign d = desktop | default: mobile -%}
+{%- assign m = mobile | default: desktop -%}
+<picture>
+  <source media="(max-width: 749px)" srcset="{{ m | image_url: width: 750 }}">
+  {{ d | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '750,1100,1600', sizes: '(min-width: 1200px) 1200px, 100vw', class: 'x-full' }}
+</picture>
+{%- endif -%}

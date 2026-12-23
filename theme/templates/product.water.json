@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "main": {
+      "type": "x-main-product",
+      "blocks": {
+        "title": {
+          "type": "title"
+        },
+        "rating": {
+          "type": "rating"
+        },
+        "tags": {
+          "type": "tags"
+        },
+        "price": {
+          "type": "price"
+        },
+        "short_feature": {
+          "type": "short_feature"
+        },
+        "siblings": {
+          "type": "siblings"
+        },
+        "variants": {
+          "type": "variants"
+        },
+        "promo_text": {
+          "type": "promo_text"
+        },
+        "buy": {
+          "type": "buy"
+        },
+        "bulk_pricing": {
+          "type": "bulk_pricing"
+        },
+        "key_features": {
+          "type": "key_features"
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "tags",
+        "price",
+        "short_feature",
+        "siblings",
+        "variants",
+        "promo_text",
+        "buy",
+        "bulk_pricing",
+        "key_features"
+      ]
+    },
+    "details": {
+      "type": "x-product-details"
+    }
+  },
+  "order": [
+    "main",
+    "details"
+  ]
+}

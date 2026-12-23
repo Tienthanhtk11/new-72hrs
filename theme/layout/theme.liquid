@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <title>{{ page_title }}{% if current_page > 1 %} – {{ 'x.general.page' | t: number: current_page }}{% endif %}</title>
+    {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    {{ 'x-base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'x-product.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <a class="x-skip" href="#main">{{ 'x.general.skip' | t }}</a>
+    {% section 'x-header' %}
+    <main id="main" class="x-wrap">{{ content_for_layout }}</main>
+    {% section 'x-footer' %}
+    {%- render 'x-json-ld' -%}
+  </body>
+</html>

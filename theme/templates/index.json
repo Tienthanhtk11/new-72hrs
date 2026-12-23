@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "kits": {
+      "type": "x-featured-collection",
+      "settings": {
+        "collection": "emergency-kits"
+      }
+    },
+    "gloves": {
+      "type": "x-featured-collection",
+      "settings": {
+        "collection": "nitrile-gloves"
+      }
+    }
+  },
+  "order": [
+    "kits",
+    "gloves"
+  ]
+}

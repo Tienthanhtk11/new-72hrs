@@ -1,0 +1,14 @@
+<h1>{{ 'x.cart.title' | t }}</h1>
+{%- if cart.item_count == 0 -%}<p>{{ 'x.cart.empty' | t }}</p>{%- else -%}
+<form action="{{ routes.cart_url }}" method="post">
+<table class="x-specs">{%- for item in cart.items -%}<tr><td>{% if item.image %}{{ item.image | image_url: width: 120 | image_tag: loading: 'lazy' }}{% endif %}</td><td><a href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<br>{{ item.variant.title | escape }}{% endunless %}{% for d in item.line_level_discount_allocations %}<br>{{ d.discount_application.title | escape }} (-{{ d.amount | money }}){% endfor %}</td>
+<td><input class="x-qty" type="number" min="0" name="updates[]" value="{{ item.quantity }}" aria-label="{{ 'x.pdp.quantity' | t }}"> <a href="{{ item.url_to_remove }}">{{ 'x.cart.remove' | t }}</a></td><td>{% if item.original_line_price != item.final_line_price %}<s>{{ item.original_line_price | money }}</s> {% endif %}{{ item.final_line_price | money }}</td></tr>{%- endfor -%}</table>
+<p><strong>{{ 'x.cart.subtotal' | t }}: {{ cart.total_price | money }}</strong></p>
+<button class="x-btn" name="update">{{ 'x.cart.update' | t }}</button> <button class="x-btn" name="checkout">{{ 'x.cart.checkout' | t }}</button></form>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart"
+}
+{% endschema %}

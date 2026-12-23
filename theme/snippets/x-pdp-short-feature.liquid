@@ -1,0 +1,4 @@
+{%- assign heading = product.metafields.custom.short_feature_title.value | default: product.metafields.my_fields.brief_title.value -%}
+{%- assign text = product.metafields.custom.short_feature.value | default: product.metafields.my_fields.overview_text.value -%}
+{%- if heading != blank %}<p class="x-short-title">{{ heading | strip_html }}</p>{% endif -%}
+{%- if text != blank %}<div class="x-short">{{ text | strip_html | newline_to_br }}</div>{% endif -%}

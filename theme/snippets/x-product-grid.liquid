@@ -1,0 +1,8 @@
+{%- comment -%} hide_in_listing and is_gift replace the hideproduct and gift_products_hide tags. {%- endcomment -%}
+<ul class="x-grid">
+{%- for item in items -%}
+  {%- if item.object_type and item.object_type != 'product' -%}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- continue -%}{%- endif -%}
+  {%- if item.metafields.custom.hide_in_listing.value or item.metafields.custom.is_gift.value or item.tags contains 'hideproduct' or item.tags contains 'gift_products_hide' -%}{%- continue -%}{%- endif -%}
+  <li>{% render 'x-product-card', product: item %}</li>
+{%- endfor -%}
+</ul>
