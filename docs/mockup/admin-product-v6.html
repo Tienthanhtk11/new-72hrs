@@ -267,29 +267,29 @@ const BANNERS=[{id:"b1",name:"Gloves bulk deal",bg:"linear-gradient(90deg,#123a5
 /* ================= demo products ================= */
 function tiersFrom(base,reg,steps){return steps.map((s,i)=>({min:s[0],price:+(base*(1-s[1])).toFixed(2),regular:reg?+(reg).toFixed(2):0}));}
 const DEMO=[
-{id:"gloves",title:"Black Nitrile Gloves 6 mil – Industrial Grade",status:"Active",handle:"black-nitrile-gloves-6mil",
+{id:"gloves",title:"Industrial Grade Nitrile Gloves, Black, Box of 100, 6 Mil - 72HRS",status:"Active",handle:"black-industrial-nitrile-gloves-100pcs-6mil-72hrs",
  short:"Heavy-duty 6 mil nitrile with textured grip. Powder and latex free.",
  desc:"<p>Industrial-grade black nitrile gloves for automotive, cleaning and food handling.</p><p>6 mil thickness gives extra puncture resistance while keeping dexterity.</p>",
  media:[0,1,2,3,4].map(i=>A+"gloves-"+i+".jpg"),type:"Gloves",category:"Disposable Gloves",vendor:"72HRS",
  bc:["Nitrile Gloves","Black Nitrile Gloves"],cols:["Buy In Bulk","Industrial Gloves","6 MIL Nitrile Gloves"],tags:["winter-promo"],template:"product.bulk",
- options:[{n:"Size",v:["S","M","L","XL"]},{n:"Pack Size",v:["Box of 100","Case of 1000"]}],
- shown:{"Pack Size":{"Case of 1000":"Case of 1000 (10 boxes)"}},
- vbase:{"Box of 100":[21.99,24.99],"Case of 1000":[189.99,219.9]},vsteps:{"Box of 100":[[1,0],[5,.09],[10,.18],[20,.27]],"Case of 1000":[[1,0],[3,.05],[5,.1]]},
+ options:[{n:"Size",v:["Small","Medium","Large","Extra Large"]}],shown:{},skus:["FAS-179","FAS-180","FAS-181","FAS-182"],
+ vbase:{"*":[12.99,0]},vsteps:{"*":[[1,0],[5,.09],[10,.18],[20,.27]]},
+ combined:{n:"Pack Size",items:[["Box of 100",12.99],["Case of 10 packs x 100 gloves",119.99]],cur:"Box of 100",note:"Box of 100 and Case of 10 are separate products, shown as one listing."},
  attrs:{"custom.glove_material":"Nitrile","custom.thickness_mil":"6","custom.kit_use":["Industrial","Mechanic","Cleaning"],"custom.powder_free":"Yes"},
  custom:[["Texture","Textured fingertips"]],labels:["l1","l4"],banner:"b1",bannerM:"b1",
  features:["6 mil thickness for puncture resistance","Textured fingertips for wet and oily grip","Powder free and latex free","Ambidextrous, 9.5\" length"],
  included:[],specs:[["Material","Nitrile"],["Thickness","6 mil"],["Length","9.5 in"],["Certifications","ASTM D6319"]],faq:[["Are they food safe?","Yes, they meet FDA 21 CFR 177 for food contact."]],
- seoT:"Black Nitrile Gloves 6 mil | Industrial Grade | 72HRS",seoD:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 1000. Bulk pricing available.",
+ seoT:"Black Nitrile Gloves 6 mil | Industrial Grade | 72HRS",seoD:"Shop 6 mil black nitrile gloves in Canada. Powder free, textured grip, box of 100 or case of 10 boxes. Bulk pricing available.",
  us:true,hide:false},
 {id:"kit",title:"2 Person 72HRS Deluxe Backpack – Emergency Survival Kit",status:"Active",handle:"2-person-72hrs-deluxe-backpack-emergency-survival-kit",
  short:"Everything two people need for 72 hours: food, water, shelter, light and first aid.",
  desc:"<p>Our best-selling deluxe kit packed in a durable backpack.</p><p>Includes 3-day food and water rations, emergency radio, first aid, shelter and sanitation supplies.</p>",
  media:[0,1,2,3,4,5,6,7].map(i=>A+"kit-"+i+".jpg"),type:"Emergency Kit",category:"Emergency Kit",vendor:"72HRS",
  bc:["Emergency Kits","Deluxe Emergency Kits"],cols:["Best Sellers","Earthquake Kits"],tags:["deluxe"],template:"product.kit",
- options:[{n:"Color",v:["Red","Black"]}],shown:{},
- vbase:{"*":[259.99,324.99]},vsteps:{"*":[[1,0],[5,.08],[10,.15]]},
+ options:[],shown:{},skus:["72DK-002B"],
+ vbase:{"*":[299.99,374.99]},vsteps:{"*":[[1,0],[5,.08],[10,.15]]},
  attrs:{"custom.kit_line":"Deluxe","custom.people_capacity":"2","custom.supply_days":"3","custom.kit_use":["Home","Car"]},
- custom:[],labels:["l2"],banner:"b3",bannerM:"b3",combined:{n:"Number of People",items:[["1 Person",189.99],["2 Person",259.99],["3 Person",339.99],["4 Person",409.99]],cur:"2 Person"},
+ custom:[],labels:["l2"],banner:"b3",bannerM:"b3",combined:{n:"Number of People",items:[["1 Person",259.99],["2 Person",299.99],["3 Person",389.99],["4 Person",419.99]],cur:"2 Person",note:"Each people count is its own product, shown as one listing."},
  features:["3-day food and water for 2 people","Crank radio with NOAA weather band","Emergency blankets and tube tent","108-piece first aid kit"],
  included:["2 × Food ration bar 2400 cal","12 × Water pouch 125 ml","1 × Crank radio / flashlight","2 × Emergency blanket","1 × Tube tent","1 × First aid kit"],
  specs:[["People","2"],["Supply","3 days"],["Shelf life","5 years"],["Weight","11.2 lb"]],faq:[["How long does the food last?","5 years from production."]],
@@ -299,7 +299,7 @@ const DEMO=[
  short:"",desc:"<p>Used to extinguish small fires.</p>",
  media:[0,1,2].map(i=>A+"blanket-"+i+".jpg"),type:"First Aid Supply",category:"Uncategorized",vendor:"72HRS",
  bc:["",""],cols:["Safety and Security Gear"],tags:[],template:"product",
- options:[],shown:{},vbase:{"*":[27,53.99]},vsteps:{"*":[[1,0],[6,.02],[16,.04],[25,.06],[51,.08]]},
+ options:[],shown:{},skus:["EMS-036"],vbase:{"*":[27,53.99]},vsteps:{"*":[[1,0],[6,.02],[16,.04],[25,.06],[51,.08]]},
  attrs:{},custom:[],labels:[],banner:"",bannerM:"",
  features:["100% fibreglass cloth","Works up to 550°C (1022°F)"],included:[],specs:[["Size","1.8 m x 1.8 m"]],faq:[],
  seoT:"72HRS Fire Blanket XXL 1.8 m x 1.8 m",seoD:"",us:true,hide:false}
@@ -310,7 +310,7 @@ let VID=40100;
 function build(p){
   const pi=p.options.findIndex(o=>o.n==="Pack Size");
   return cart(p.options).map((c,i)=>{const k=pi>=0?c[pi]:"*",b=p.vbase[k],reg=b[1];
-    return {id:VID++,combo:c,price:b[0],compare:b[1],sku:(p.id==="gloves"&&i===5)?"":(p.id.slice(0,3).toUpperCase()+"-"+(c.join("-").replace(/[^A-Za-z0-9-]/g,"").toUpperCase()||"STD")),qty:p.id==="blanket"?899:[120,64,0,35,18,9,40,22][i%8],
+    return {id:VID++,combo:c,price:b[0],compare:b[1],sku:(p.skus&&p.skus[i])||"",qty:p.id==="blanket"?60:[120,64,0,35,18,9,40,22][i%8],
       tiers:p.vsteps[k].map(s=>({min:s[0],price:+(b[0]*(1-s[1])).toFixed(2),regular:+(reg*(1-s[1]*.4)).toFixed(2)}))};});
 }
 DEMO.forEach(p=>p.variants=build(p));
@@ -467,7 +467,7 @@ function sOrg(){
 }
 function sCombined(){
   if(!P.combined)return"";
-  return card("c-comb","Combined listing",`${P.combined.items.map(it=>`<div class="kv"><span>${esc(it[0])}${it[0]===P.combined.cur?' <span class="badge">this product</span>':""}</span><span>${money(it[1])}</span></div>`).join("")}<div class="hint">Each size is its own product, shown as one listing.</div>`);
+  return card("c-comb","Combined listing",`${P.combined.items.map(it=>`<div class="kv"><span>${esc(it[0])}${it[0]===P.combined.cur?' <span class="badge">this product</span>':""}</span><span>${money(it[1])}</span></div>`).join("")}<div class="hint">${esc(P.combined.note||"Each item is its own product, shown as one listing.")}</div>`);
 }
 
 /* ================= render ================= */
