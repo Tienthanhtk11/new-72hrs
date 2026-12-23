@@ -1,0 +1,74 @@
+{% doc %}
+Renders a product card for the kit family picker section.
+
+@param {product} product - Product to render
+@param {string} title - Display title
+@param {string} subtitle - Display subtitle
+@param {string} features - Newline-separated features
+@param {boolean} highlighted - Whether to use highlighted card styling
+@param {string} [badge] - Optional badge text
+{% enddoc %}
+
+{% liquid
+  assign card_product = product
+  assign current_variant = card_product.selected_or_first_available_variant
+  assign feature_list = features | newline_to_br | split: '<br />'
+%}
+
+{% if card_product != blank %}
+  <article class="pkfp-card{% if highlighted %} pkfp-card--featured{% endif %}">
+    <a class="pkfp-card__image" href="{{ card_product.url }}" aria-label="{{ title | escape }}">
+      {% if card_product.featured_image != blank %}
+        {{ card_product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', alt: title }}
+      {% endif %}
+    </a>
+
+    <div class="pkfp-card__content">
+      <div class="pkfp-card__copy">
+        <div class="pkfp-card__title-row">
+          <h3 class="pkfp-card__title">{{ title }}</h3>
+          {% if badge != blank %}
+            <span class="pkfp-card__badge">{{ badge }}</span>
+          {% endif %}
+        </div>
+        <p class="pkfp-card__subtitle">{{ subtitle }}</p>
+      </div>
+
+      <ul class="pkfp-card__features">
+        {% for feature in feature_list %}
+          {% assign feature_text = feature | strip %}
+          {% if feature_text != blank %}
+            <li>{{ feature_text }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="pkfp-card__price">
+      <div>
+        <span class="pkfp-card__current-price">{{ current_variant.price | money }}</span>
+        {% if highlighted and current_variant.compare_at_price > current_variant.price %}
+          <span class="pkfp-card__compare-price">{{ current_variant.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+      {% if highlighted and current_variant.compare_at_price > current_variant.price %}
+        {% liquid
+          assign savings = current_variant.compare_at_price | minus: current_variant.price
+          assign savings_percent = savings | times: 100 | divided_by: current_variant.compare_at_price
+        %}
+        <span class="pkfp-card__saving">Save {{ savings | money_without_trailing_zeros }} ({{ savings_percent }}%)</span>
+      {% endif %}
+    </div>
+
+    {% form 'product', card_product, class: 'pkfp-card__form' %}
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+      <button class="pkfp-card__button" type="submit" {% unless current_variant.available %}disabled{% endunless %}>
+        {% if current_variant.available %}
+          Add to cart
+        {% else %}
+          Sold out
+        {% endif %}
+      </button>
+    {% endform %}
+  </article>
+{% endif %}

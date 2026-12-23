@@ -1,0 +1,627 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-section {
+    padding: 64px 80px;
+    background: #fff;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 24px;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-title {
+    margin: 0 !important;
+    color: #000;
+    font-family: Inter, var(--typeHeaderPrimary), var(--typeBasePrimary), sans-serif;
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    white-space: nowrap !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .title-highlight {
+    display: inline !important;
+    color: #d73630 !important;
+    font: inherit !important;
+    margin: 0 !important;
+    text-transform: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rating-container {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    color: #333;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .stars {
+    display: flex;
+    gap: 1px;
+  }
+
+  #shopify-section-{{ section.id }} .star {
+    color: #d73630;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  #shopify-section-{{ section.id }} .rating-number {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  #shopify-section-{{ section.id }} .rating-text {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.25;
+    font-weight: 400;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-item {
+    min-width: 0;
+    background: transparent;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-image-container,
+  #shopify-section-{{ section.id }} .custom_influencer-video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #f4f4f4;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-video-container {
+    cursor: pointer;
+    background: #000;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-video-container.auto-play {
+    cursor: default;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-image,
+  #shopify-section-{{ section.id }} .video-thumbnail,
+  #shopify-section-{{ section.id }} .custom_influencer-image-container svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-video-container .video-thumbnail {
+    position: absolute;
+    inset: 0;
+  }
+
+  #shopify-section-{{ section.id }} .placeholder-thumbnail {
+    width: 100%;
+    height: 100%;
+    background: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-size: 14px;
+    font-weight: 500;
+    position: absolute;
+    inset: 0;
+  }
+
+  #shopify-section-{{ section.id }} .image-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    width: 80%;
+    color: #fff;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .65);
+    z-index: 3;
+  }
+
+  #shopify-section-{{ section.id }} .play-button {
+    transition: transform .2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .play-button:hover {
+    transform: scale(1.05);
+  }
+
+  #shopify-section-{{ section.id }} .video-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #000;
+  }
+
+  #shopify-section-{{ section.id }} .video-iframe.active {
+    display: block;
+    pointer-events: auto;
+  }
+
+  #shopify-section-{{ section.id }} .video-thumbnail.hidden {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-content {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .custom_influencer-dots {
+    display: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .custom_influencer-section {
+      padding: 48px 24px;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-header {
+      align-items: center !important;
+      flex-direction: row !important;
+      flex-wrap: wrap;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media screen and (max-width: 589px) {
+    #shopify-section-{{ section.id }} .custom_influencer-section {
+      padding: 64px 16px;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-container {
+      gap: 40px;
+      overflow: hidden;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-header {
+      align-items: center !important;
+      justify-content: center;
+      flex-direction: column !important;
+      flex-wrap: nowrap !important;
+      gap: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-title {
+      font-size: 28px !important;
+      line-height: 1.3 !important;
+      text-align: center;
+      white-space: normal !important;
+      flex: 0 1 auto;
+    }
+
+    #shopify-section-{{ section.id }} .title-highlight {
+      display: block !important;
+    }
+
+    #shopify-section-{{ section.id }} .rating-container {
+      justify-content: center;
+      flex-wrap: nowrap;
+      padding: 3px 0;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-grid {
+      display: flex;
+      width: 100%;
+      grid-template-columns: none;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-item {
+      width: 148px;
+      flex: 0 0 148px;
+      scroll-snap-align: start;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-image-container,
+    #shopify-section-{{ section.id }} .custom_influencer-video-container {
+      width: 148px;
+      height: 195px;
+      aspect-ratio: auto;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d9d9d9;
+    }
+
+    #shopify-section-{{ section.id }} .custom_influencer-dot.is-active {
+      background: #d73630;
+    }
+  }
+</style>
+
+{% liquid
+  assign influencer_title = section.settings.title | default: 'Loved By Families'
+  assign influencer_subtitle = section.settings.subtitle | default: 'Across Canada'
+
+  if influencer_title == 'LOVED BY FAMILIES'
+    assign influencer_title = 'Loved By Families'
+  endif
+
+  if influencer_subtitle == 'ACROSS CANADA' or influencer_subtitle == 'ACROSS CANADA & USA'
+    assign influencer_subtitle = 'Across Canada'
+  endif
+%}
+
+<div class="custom_influencer-section">
+  <div class="custom_influencer-container">
+    
+    <div class="custom_influencer-header">
+      <h2 class="custom_influencer-title">
+        {{ influencer_title }}
+        <span class="title-highlight">
+          {{ influencer_subtitle }}
+        </span>
+      </h2>
+      
+      <div class="rating-container">
+        <span class="rating-number">{{ section.settings.rating_number | default: '4.8' }}</span>
+        <div class="stars">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+        <span class="rating-text">{{ section.settings.rating_text | default: '983 Reviews' }}</span>
+      </div>
+    </div>
+
+    <div class="custom_influencer-grid">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'custom_influencer_image' %}
+            <div class="custom_influencer-item" {{ block.shopify_attributes }}>
+              <div class="custom_influencer-image-container">
+                {% if block.settings.image %}
+                  <img 
+                    src="{{ block.settings.image | image_url: width: 400 }}"
+                    alt="{{ block.settings.customer_name | default: 'Customer custom_influencer' }}"
+                    class="custom_influencer-image"
+                    width="400"
+                    height="400"
+                    loading="lazy"
+                  >
+                {% else %}
+                  {{ 'image' | placeholder_svg_tag: 'custom_influencer-image' }}
+                {% endif %}
+                
+                {% if block.settings.overlay_text %}
+                  <div class="image-overlay">
+                    {{ block.settings.overlay_text }}
+                  </div>
+                {% endif %}
+              </div>
+              
+              {% if block.settings.customer_name %}
+                <div class="custom_influencer-content">
+                  <h4 class="customer-name">{{ block.settings.customer_name }}</h4>
+                </div>
+              {% endif %}
+            </div>
+
+          {% when 'custom_influencer_video' %}
+            <div class="custom_influencer-item" {{ block.shopify_attributes }}>
+              {% if block.settings.video_thumbnail %}
+                <div class="custom_influencer-video-container" data-influencer-video-url="{{ block.settings.video_url | escape }}">
+                  <img 
+                    src="{{ block.settings.video_thumbnail | image_url: width: 400 }}"
+                    alt="Video custom_influencer"
+                    class="video-thumbnail"
+                    width="400"
+                    height="400"
+                    loading="lazy"
+                  >
+                  <iframe class="video-iframe" frameborder="0" allowfullscreen allow="fullscreen; autoplay"></iframe>
+                </div>
+              {% else %}
+                {% assign video_id = '' %}
+                {% if block.settings.video_url contains '/e/' %}
+                  {% assign video_id = block.settings.video_url | split: '/e/' | last | split: '?' | first %}
+                {% elsif block.settings.video_url contains 'streamable.com/' %}
+                  {% assign video_id = block.settings.video_url | split: 'streamable.com/' | last | split: '?' | first %}
+                {% endif %}
+                
+                <div class="custom_influencer-video-container" data-influencer-video-url="{{ block.settings.video_url | escape }}">
+                  {% if video_id != '' %}
+                    <div class="video-thumbnail placeholder-thumbnail">
+                      <div class="play-button">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                          <circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.9)"/>
+                          <polygon points="25,20 25,40 40,30" fill="#333"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <iframe 
+                      class="video-iframe" 
+                      frameborder="0" 
+                      allowfullscreen 
+                      allow="fullscreen; autoplay">
+                    </iframe>
+                  {% else %}
+                    <div class="video-thumbnail placeholder-thumbnail">
+                      <span>Invalid Video URL</span>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <div class="custom_influencer-dots" data-influencer-dots aria-hidden="true">
+        {% for block in section.blocks limit: 3 %}
+          <span class="custom_influencer-dot{% if forloop.first %} is-active{% endif %}" data-influencer-dot></span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+(() => {
+  const section = document.querySelector('#shopify-section-{{ section.id }} .custom_influencer-section');
+  if (!section) return;
+
+  const grid = section.querySelector('.custom_influencer-grid');
+  const dots = [...section.querySelectorAll('[data-influencer-dot]')];
+  const videoContainers = [...section.querySelectorAll('[data-influencer-video-url]')];
+  if (!grid) return;
+
+  let ticking = false;
+
+  const pauseAllVideos = (exceptContainer = null) => {
+    videoContainers.forEach((container) => {
+      if (container === exceptContainer) return;
+
+      const iframe = container.querySelector('.video-iframe');
+      const thumbnail = container.querySelector('.video-thumbnail');
+      if (!iframe) return;
+
+      iframe.src = '';
+      iframe.classList.remove('active');
+
+      if (thumbnail) {
+        thumbnail.classList.remove('hidden');
+      }
+    });
+  };
+
+  const playInlineVideo = (container) => {
+    const videoUrl = container.dataset.influencerVideoUrl || '';
+    const iframe = container.querySelector('.video-iframe');
+    const thumbnail = container.querySelector('.video-thumbnail');
+    if (!iframe || !videoUrl.includes('streamable.com')) return;
+
+    pauseAllVideos(container);
+
+    let videoId = '';
+    if (videoUrl.includes('/e/')) {
+      videoId = videoUrl.split('/e/')[1].split('?')[0];
+    } else {
+      videoId = videoUrl.split('streamable.com/')[1].split('?')[0];
+    }
+
+    iframe.src = `https://streamable.com/e/${videoId}?autoplay=1&muted=1&loop=0&nocontrols=1&quality=highest`;
+    iframe.classList.add('active');
+
+    if (thumbnail) {
+      thumbnail.classList.add('hidden');
+    }
+  };
+
+  const updateDots = () => {
+    if (dots.length === 0) return;
+
+    const firstItem = grid.querySelector('.custom_influencer-item');
+    if (!firstItem) return;
+
+    const styles = window.getComputedStyle(grid);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || 0) || 0;
+    const itemStep = firstItem.offsetWidth + gap;
+    const activeIndex = itemStep > 0 ? Math.round(grid.scrollLeft / itemStep) : 0;
+    const cappedIndex = Math.min(Math.max(activeIndex, 0), dots.length - 1);
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('is-active', index === cappedIndex);
+    });
+  };
+
+  grid.addEventListener('scroll', () => {
+    if (dots.length === 0) return;
+
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      updateDots();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  videoContainers.forEach((container) => {
+    container.addEventListener('click', () => {
+      playInlineVideo(container);
+    });
+  });
+
+  updateDots();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Influencer Video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "LOVED BY FAMILIES"
+    },
+    {
+      "type": "text",
+      "id": "subtitle", 
+      "label": "Subtitle",
+      "default": "Across Canada"
+    },
+    {
+      "type": "text",
+      "id": "rating_number",
+      "label": "Rating number",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text",
+      "default": "983 Reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_influencer_image",
+      "name": "custom_influencer Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer Image"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer Name"
+        },
+        {
+          "type": "text",
+          "id": "overlay_text",
+          "label": "Overlay Text",
+          "info": "Text hiển thị trên hình ảnh"
+        }
+      ]
+    },
+    {
+      "type": "custom_influencer_video",
+      "name": "custom_influencer Video",
+      "settings": [
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Streamable Video URL",
+          "info": "Paste Streamable link (e.g., https://streamable.com/VIDEO_ID). Video format: 720x1280 vertical"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_thumbnail",
+          "label": "Video Thumbnail",
+          "info": "Thumbnail image to show before playing video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Influencer Video",
+      "blocks": [
+        {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/14q6dm"
+          }
+        },
+        {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/evu1f8"
+          }
+        },
+        {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/rdv28t"
+          }
+        },
+        {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/1r1ko1"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

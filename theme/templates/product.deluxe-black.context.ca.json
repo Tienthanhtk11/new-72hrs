@@ -1,0 +1,101 @@
+{
+  "parent": "product.deluxe-black.json",
+  "context": {
+    "market": "ca"
+  },
+  "sections": {
+    "poster_img_RKgXiN": {
+      "settings": {},
+      "blocks": {
+        "image": {
+          "settings": {
+            "image": "shopify://shop_images/Deluxe_Black_A__1_no_verified.jpg",
+            "image_mobile": "shopify://shop_images/Deluxe_Black_A__1_mobile_no_verified.jpg"
+          }
+        }
+      }
+    },
+    "product_thought_everything_hWXHtQ": {
+      "settings": {},
+      "blocks": {
+        "image": {
+          "settings": {
+            "image": "shopify://shop_images/Deluxe_feature_banner_black_no_matches.jpg",
+            "image_mobile": "shopify://shop_images/Deluxe_feature_banner_black_mobile_no_matches.jpg"
+          }
+        }
+      }
+    },
+    "customize_video_gallery_deFfnL": {
+      "settings": {},
+      "blocks": {
+        "custom_influencer_video_Mih4Dx": {
+          "settings": {
+            "video_url": "https://streamable.com/evu1f8",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.05.44.png"
+          }
+        },
+        "custom_influencer_video_Y8RwWk": {
+          "settings": {
+            "video_url": "https://streamable.com/rdv28t",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.06.55.png"
+          }
+        },
+        "custom_influencer_video_nGE7YV": {
+          "settings": {
+            "video_url": "https://streamable.com/1r1ko1",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.08.17.png"
+          }
+        },
+        "custom_influencer_video_kHhjQz": {
+          "settings": {
+            "video_url": "https://streamable.com/bmduij",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2026-02-14_at_03.05.59.png"
+          }
+        }
+      },
+      "block_order": [
+        "custom_influencer_video_Mih4Dx",
+        "custom_influencer_video_Y8RwWk",
+        "custom_influencer_video_nGE7YV",
+        "custom_influencer_video_kHhjQz"
+      ]
+    },
+    "product_kit_family_picker_7xT7cC": {
+      "settings": {
+        "image_essential_backpack_red": "shopify://shop_images/Essential_backpack_74aefb89-1b41-4b84-9ec8-5449f6c33a7e.png",
+        "image_deluxe_backpack_red": "shopify://shop_images/deluxe_1.png",
+        "image_deluxe_backpack_black": "shopify://shop_images/deluxe_2.png",
+        "image_tactical_backpack": "shopify://shop_images/tatic.png",
+        "image_vinyl_gloves": "shopify://shop_images/Tourniquet_Windlass.png",
+        "image_mountain_house_meals": "shopify://shop_images/moutain_house.png",
+        "image_aquatabs": "shopify://shop_images/aquatab_36c45e66-8c44-46dc-9b81-713ed11a555c.png",
+        "image_water_container": "shopify://shop_images/water_9e24bd4b-d5fe-460d-ad62-2391c10a21d3.png",
+        "image_emergency_blanket": "shopify://shop_images/Large_Thermal_Blanket.png",
+        "image_sleeping_bag": "shopify://shop_images/emergence_sleeping_bag.png",
+        "image_rain_poncho": "shopify://shop_images/rain_poncho_0d4663e2-f8ea-4a9c-9860-127fc6d2f21d.png",
+        "image_tube_tent": "shopify://shop_images/tube_tent_5dbea42a-00ae-4afc-bba9-fd79231380c0.png",
+        "image_duct_tape": "shopify://shop_images/duct_tape_33c4ac4c-7c89-41c3-b89d-df21ec0bf59b.png",
+        "image_hand_crank_flashlight": "shopify://shop_images/hand_crank_flashlight.png",
+        "image_crusader_mini_noaa_radio": "shopify://shop_images/3-Wick_Candle_58d920cf-0975-4efd-a21b-bc78441f878f.png",
+        "image_noaa_weatherband_radio": "shopify://shop_images/First_Aid_Kit_108_Pcs_5ab5da35-aab5-4f19-b0be-70017545eb8d.png",
+        "image_three_wick_candle": "shopify://shop_images/3-Wick_Candle_d907587b-08f5-4ad1-be22-34df8f577ce3.png",
+        "image_fire_starter_flint": "shopify://shop_images/fire_starter_flint_95881e61-685f-434c-b908-5d39db421032.png",
+        "image_first_aid_kit": "shopify://shop_images/first_aiid_kit_108.png",
+        "image_tourniquet_windlass": "shopify://shop_images/Emergency_Whistle_f7d7fb4e-8cc9-415f-80de-b305ce1d8e57.png",
+        "image_emergency_whistle": "shopify://shop_images/Emergency_Whistle_e1a3dd04-00a3-4e7a-9c43-d431abc84897.png",
+        "image_dust_masks": "shopify://shop_images/dust_mask.png",
+        "image_tissue_pack": "shopify://shop_images/72hours_tisssue.png",
+        "image_multi_function_knife": "shopify://shop_images/multi_func_knife.png",
+        "image_leather_gloves": "shopify://shop_images/leather_palm.png",
+        "image_utility_cord": "shopify://shop_images/utility_cord_73405efe-0810-439e-b5db-1a294a6e2b18.png",
+        "image_piezo_ignition_stove": "shopify://shop_images/gnition_Stov.png",
+        "image_isobutane_fuel": "shopify://shop_images/etboil_100g_Isobutane_Fuel.png",
+        "image_travel_mug": "shopify://shop_images/Travel_Mug_99d4daac-292b-4b32-b499-a9e023eeb8c5.png",
+        "image_six_in_one_tool_kit": "shopify://shop_images/6-in-1_Tool_Kit_e9b968f4-4d0d-4ba0-9101-df5a31df2b95.png",
+        "deluxe_product": "1-person-72hrs-tactical-deluxe-backpack-kit-with-noaa-weatherband-radio"
+      },
+      "blocks": {}
+    }
+  }
+}
