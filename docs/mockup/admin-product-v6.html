@@ -375,7 +375,7 @@ function cMedia(){
 function cVariants(){
   const os=P.options,vs=P.variants,sel=ui.sel;
   const optRows=os.map((o,oi)=>`<div class="opt"><b>${esc(o.n)}</b><div class="chips" style="flex:1">${o.v.map((v,vi)=>`<span class="chip">${o.n==="Color"&&COLORS[v]?`<span class="sw" style="background:${COLORS[v]}"></span>`:""}${esc(v)}${shown(o.n,v)?` <span class="badge v" title="Shown on site">→ ${esc(shown(o.n,v))}</span>`:""}<button data-delval="${oi}:${vi}" aria-label="Remove ${esc(v)}">×</button></span>`).join("")}<input class="ti" data-addval="${oi}" placeholder="Add value ↵"></div><button class="xb" data-delopt="${oi}" title="Remove option">🗑</button></div>`).join("");
-  const addOpt=os.length<3?`<div class="opt"><select class="inp" id="addOpt" style="max-width:220px"><option value="">＋ Add option…</option>${["Size","Color","Pack Size","Number of People","Capacity","Material","Style"].filter(n=>!os.some(o=>o.n===n)).map(n=>`<option>${n}</option>`).join("")}</select><span class="hint" style="margin:0">Standard names only, so filters stay clean.</span></div>`:"";
+  const addOpt=os.length<3?`<div class="opt"><select class="inp" id="addOpt" style="max-width:220px"><option value="">＋ Add option…</option>${["Size","Color","Pack Size","Number of People","Capacity","Material","Style"].filter(n=>!os.some(o=>o.n===n)).map(n=>`<option>${n}</option>`).join("")}<option value="__other">Other name…</option></select><input class="inp" id="addOptName" placeholder="New option name ↵" style="max-width:200px;display:none"><span class="hint" style="margin:0">Up to 3 options (Shopify limit). Pick a standard name when one fits, so filters stay clean.</span></div>`:"";
   const head=`<tr><th class="ck"><input type="checkbox" id="selAll" ${sel.size&&sel.size===vs.length?"checked":""} aria-label="Select all"></th><th>Variant</th><th>Price</th><th>Compare-at</th><th>Available</th><th>SKU</th><th>Bulk pricing</th></tr>`;
   const si=os.length>1?os.findIndex(o=>o.n==="Size"):-1,rest=(v,f)=>v.combo.map((c,k)=>[c,k]).filter(([c,k])=>k!==si).map(([c,k])=>f(c,k)).join(" / ");
   const rows=vs.map((v,i)=>{const e=tierErr(v),op=ui.tier===i;
@@ -391,6 +391,7 @@ function cVariants(){
    `${os.length?`<div class="opts">${optRows}${addOpt}</div>`:`<div class="opts">${addOpt}</div>`}
    <div class="bulkbar ${sel.size?"on":""}" id="bb"><b>${sel.size} selected</b><input class="inp" id="bbPrice" placeholder="Price"><button class="btn sm" id="bbSet">Set price</button><input class="inp" id="bbPct" placeholder="± %"><button class="btn sm" id="bbAdj">Adjust price + tiers</button><button class="btn sm" id="bbTiers" ${ui.tier==null?"disabled":""} title="Open one variant's tiers first">Copy open tiers here</button><button class="btn sm plain" style="color:#fff" id="bbClr">Clear</button></div>
    <div class="sheet"><table>${head}${rows}</table></div>
+   ${os.length?(ui.addVar?`<div class="opt" style="margin-top:10px;flex-wrap:wrap;gap:8px"><b>New variant</b>${os.map((o,oi)=>`<input class="inp" list="nv${oi}" data-newv="${oi}" placeholder="${esc(o.n)}" style="max-width:170px"><datalist id="nv${oi}">${o.v.map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`).join("")}<button class="btn sm" id="addVarGo">Add</button><button class="btn sm" id="addVarX">Cancel</button><span class="hint" style="margin:0;flex-basis:100%">Pick an existing value or type a new one. A new value is added to the option, and every combination with it is created.</span></div>`:`<button class="btn sm" id="addVar" style="margin-top:10px">＋ Add variant</button>`):""}
    <div class="fill">Works like a spreadsheet: ↑ ↓ ← → move, Enter goes down, <kbd style="background:#f1f1f1;color:#303030">⌘D</kbd> fills the value down to selected rows.</div>
    ${os.length?`<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Text shown on the site <span class="ours">72hrs</span></summary><div class="hint">Optional. Leave blank to show the value itself. The variant and its link do not change.</div>${os.map(o=>o.v.map(v=>`<div class="li"><span style="min-width:140px">${esc(o.n)}: <b>${esc(v)}</b></span><input class="inp" data-shown="${esc(o.n)}|${esc(v)}" value="${esc(shown(o.n,v))}" placeholder="${esc(v)}"></div>`).join("")).join("")}</details>`:""}`,
    `<button class="btn sm" data-native="variants">Edit in Shopify ↗</button>`);
@@ -407,7 +408,8 @@ function cAttrs(){
   const at=ATTRS[P.type]||[];
   const pv=Object.entries(filterChips());
   return card("c-attr","Filters &amp; attributes",
-   `${at.length?at.map(a=>{const v=P.attrs[a.k];return `<div class="f"><div class="lab">${esc(a.n)}</div><div class="chips">${a.c.map(c=>`<span class="chip pick ${[].concat(v||[]).includes(c)?"on":""}" data-attr="${a.k}" data-val="${esc(c)}" role="button" tabindex="0">${esc(c)}</span>`).join("")}</div></div>`;}).join(""):`<div class="hint" style="margin-bottom:10px">No standard attributes for type "${esc(P.type)}".</div>`}
+   `${at.length?at.map(a=>{const v=P.attrs[a.k];return `<div class="f"><div class="lab">${esc(a.n)}</div><div class="chips">${a.c.map(c=>`<span class="chip pick ${[].concat(v||[]).includes(c)?"on":""}" data-attr="${a.k}" data-val="${esc(c)}" role="button" tabindex="0">${esc(c)}</span>`).join("")}<input class="ti" data-addattr="${a.k}" placeholder="Add value ↵" style="width:110px">${a.isNew?` <span class="badge v">New filter</span>`:""}</div></div>`;}).join(""):`<div class="hint" style="margin-bottom:10px">No standard attributes for type "${esc(P.type)}".</div>`}
+   <div class="f"><input class="inp" id="newFk" placeholder="＋ New filter for all ${esc(P.type)} products, e.g. Cuff length ↵" style="max-width:420px"><div class="hint">Creates a new shared filter for this product type. Then add its values above.</div></div>
    <div class="lab" style="margin-top:6px">Custom filters <span class="hint" style="margin:0">key → value, commas for several values</span></div>
    ${P.custom.map((r,i)=>`<div class="li"><input class="inp" list="fkeys" data-k="custom.${i}.0" value="${esc(r[0])}" placeholder="Key, e.g. Texture" style="flex:1"><input class="inp" data-k="custom.${i}.1" value="${esc(r[1])}" placeholder="Value" style="flex:1.4"><button class="x" data-delcf="${i}" aria-label="Remove">×</button></div>`).join("")}
    <datalist id="fkeys"><option value="Texture"><option value="Certification"><option value="Cuff length"></datalist>
@@ -422,11 +424,10 @@ function cBanner(){
   return card("c-banner","Product banner",`<div class="bn2"><div><h4>Desktop <small>· 1920 × 300</small></h4>${box(d,0)}<select class="inp" id="bnPick" aria-label="Desktop banner">${opt(P.banner)}</select></div><div><h4>Mobile <small>· 750 × 750</small></h4>${box(m,1)}<select class="inp" id="bnPickM" aria-label="Mobile banner">${opt(P.bannerM)}</select></div></div><div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><span class="hint" style="flex:1;margin:0">Desktop shows on computers, Mobile on phones. If Mobile is empty, phones show the desktop banner. Shared banners hide after their end date.</span><button class="btn sm" data-native="banner">Edit banners ↗</button></div>`,"",true);
 }
 function cContent(){
-  const T={features:"Key features",included:"What's included",specs:"Specifications",faq:"FAQ"},t=ui.tab;
+  const T={features:"Key features",included:"What's included",specs:"Specifications"},t=ui.tab;
   let b="";
   if(t==="features"||t==="included") b=P[t].map((x,i)=>`<div class="li"><span style="color:var(--sub)">•</span><input class="inp" data-k="${t}.${i}" data-list="${t}" value="${esc(x)}" placeholder="Type and press Enter for the next line"><button class="x" data-dellist="${t}:${i}" aria-label="Remove">×</button></div>`).join("")+`<button class="btn sm" data-addlist="${t}">＋ Add line</button>`;
   if(t==="specs") b=P.specs.map((x,i)=>`<div class="li"><input class="inp" data-k="specs.${i}.0" value="${esc(x[0])}" placeholder="Label" style="flex:1"><input class="inp" data-k="specs.${i}.1" value="${esc(x[1])}" placeholder="Value" style="flex:1.4"><button class="x" data-dellist="specs:${i}" aria-label="Remove">×</button></div>`).join("")+`<button class="btn sm" data-addlist="specs">＋ Add row</button>`;
-  if(t==="faq") b=P.faq.map((x,i)=>`<div style="margin-bottom:8px"><div class="li"><input class="inp" data-k="faq.${i}.0" value="${esc(x[0])}" placeholder="Question"><button class="x" data-dellist="faq:${i}" aria-label="Remove">×</button></div><textarea class="inp" data-k="faq.${i}.1" placeholder="Answer">${esc(x[1])}</textarea></div>`).join("")+`<button class="btn sm" data-addlist="faq">＋ Add question</button>`;
   return card("c-content","Product details",`<div class="tabs">${Object.entries(T).map(([k,n])=>`<button data-tab="${k}" class="${k===t?"on":""}">${n} <span class="badge" style="padding:0 6px">${P[k].length}</span></button>`).join("")}</div>${b}`,"",true);
 }
 function cSeo(){
@@ -507,7 +508,7 @@ function renderPv(){
    ${t.length>1?`<div class="s-bulk"><h4>Buy More, Save More</h4><table><tr><th>Quantity</th>${hasReg?"<th>Regular Price</th>":""}<th>Your Price</th></tr>${t.map((x,i)=>`<tr class="${i===ti?"on":""}" data-pvq="${x.min}"><td>${range(t,i).replace("–"," - ")}</td>${hasReg?`<td class="reg">${x.regular?money(x.regular):"–"}</td>`:""}<td class="${i===t.length-1?"best":""}">${money(x.price)}</td></tr>`).join("")}</table></div>`:""}
    <div class="s-atc"><div class="s-q"><button data-pvd="-1">−</button><input value="${ui.qty}" id="pvq" aria-label="Quantity"><button data-pvd="1">+</button></div><button class="go">Add to cart · ${money(unit*ui.qty)}</button></div>
    ${bn&&!(bn.end&&bn.end<"2026-12-17")?`<div class="s-bn" style="background:${bn.bg}"><b>${esc(bn.h)}</b><span style="font-size:12px">${esc(bn.s)}</span></div>`:""}
-   <div class="s-tabs">${P.features.filter(Boolean).length?`<details open><summary>Key features</summary><ul>${P.features.filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}${P.included.length?`<details><summary>What's included</summary><ul>${P.included.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}<details><summary>Description</summary><div style="font-size:12.5px;margin-top:6px">${P.desc}</div></details>${P.specs.length?`<details><summary>Specifications</summary><table>${P.specs.map(s=>`<tr><td style="color:#777;padding-right:12px">${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table></details>`:""}${P.faq.length?`<details><summary>FAQ</summary>${P.faq.map(q=>`<p style="font-size:12.5px;margin:6px 0"><b>${esc(q[0])}</b><br>${esc(q[1])}</p>`).join("")}</details>`:""}</div>`;
+   <div class="s-tabs">${P.features.filter(Boolean).length?`<details open><summary>Key features</summary><ul>${P.features.filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}${P.included.length?`<details><summary>What's included</summary><ul>${P.included.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}<details><summary>Description</summary><div style="font-size:12.5px;margin-top:6px">${P.desc}</div></details>${P.specs.length?`<details><summary>Specifications</summary><table>${P.specs.map(s=>`<tr><td style="color:#777;padding-right:12px">${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table></details>`:""}</div>`;
 }
 function togglePv(on){ui.pv=on??!ui.pv;document.body.classList.toggle("pv-on",ui.pv);$("#pvBtn")?.classList.toggle("on",ui.pv);renderPv();}
 
@@ -564,6 +565,7 @@ document.addEventListener("change",e=>{
   if(t.id==="bc2"){P.bc[1]=t.value;soft();return;}
   if(t.id==="bnPick"){P.banner=t.value;render();return;}
   if(t.id==="bnPickM"){P.bannerM=t.value;render();return;}
+  if(t.id==="addOpt"&&t.value==="__other"){const n=$("#addOptName");n.style.display="";n.focus();return;}
   if(t.id==="addOpt"&&t.value){P.options.push({n:t.value,v:[]});render();const i=$$("[data-addval]");i[i.length-1].focus();return;}
   if(t.id==="selAll"){ui.sel=t.checked?new Set(P.variants.map((v,i)=>i)):new Set();render();return;}
   if(t.dataset.sel){const i=+t.dataset.sel;t.checked?ui.sel.add(i):ui.sel.delete(i);render();return;}
@@ -599,6 +601,9 @@ document.addEventListener("click",e=>{
   if(t.id==="bbTiers"){const src=P.variants[ui.tier];ui.sel.forEach(i=>{const v=P.variants[i];if(v!==src){const r=v.price/src.price;v.tiers=src.tiers.map(x=>({min:x.min,price:+(x.price*r).toFixed(2),regular:x.regular?+(x.regular*r).toFixed(2):0}));}});render();toast("Tiers copied");return;}
   if(t.id==="bbClr"){ui.sel=new Set();render();return;}
   const ap=c("[data-attr]");if(ap){const k=ap.dataset.attr,v=ap.dataset.val,a=(ATTRS[P.type]||[]).find(x=>x.k===k);if(a.multi){const s=new Set(P.attrs[k]||[]);s.has(v)?s.delete(v):s.add(v);P.attrs[k]=[...s];}else P.attrs[k]=P.attrs[k]===v?"":v;render();return;}
+  if(t.id==="addVar"){ui.addVar=true;render();$("[data-newv]")?.focus();return;}
+  if(t.id==="addVarX"){ui.addVar=false;render();return;}
+  if(t.id==="addVarGo"){const vals=$$("[data-newv]").map(i=>i.value.trim());if(vals.some(v=>!v)){toast("Fill a value for every option");return;}const key=vals.join("|");if(P.variants.some(v=>v.combo.join("|")===key)){toast("That variant already exists");return;}vals.forEach((v,k)=>{if(!P.options[k].v.includes(v))P.options[k].v.push(v);});rebuild();ui.addVar=false;render();toast("Variant added. Fill in its SKU and price.");return;}
   if(t.id==="addCf"){P.custom.push(["",""]);render();const i=$$("[data-k^='custom.']");i[i.length-2].focus();return;}
   if(t.dataset.delcf){P.custom.splice(+t.dataset.delcf,1);render();return;}
   if(t.dataset.tab){ui.tab=t.dataset.tab;render();return;}
@@ -629,6 +634,10 @@ document.addEventListener("keydown",e=>{
   }
   if(e.altKey&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();const i=DEMO.indexOf(P)+(e.key==="ArrowUp"?-1:1);if(DEMO[i])switchTo(DEMO[i]);return;}
   if(t.id==="colIn"&&e.key==="Enter"){const v=t.value.trim();if(ALLCOLS.includes(v)&&!P.cols.includes(v)){P.cols.push(v);render();$("#colIn").focus();}return;}
+  if(t.id==="addOptName"&&e.key==="Enter"&&t.value.trim()){const n=t.value.trim();if(P.options.some(o=>o.n.toLowerCase()===n.toLowerCase())){toast("That option already exists");return;}P.options.push({n,v:[]});render();const i=$$("[data-addval]");i[i.length-1].focus();return;}
+  if(t.dataset.addattr&&e.key==="Enter"&&t.value.trim()){const a=(ATTRS[P.type]||[]).find(x=>x.k===t.dataset.addattr),v=t.value.trim();if(!a.c.includes(v))a.c.push(v);if(a.multi)P.attrs[a.k]=[...new Set([...(P.attrs[a.k]||[]),v])];else P.attrs[a.k]=v;render();const n=$(`[data-addattr="${a.k}"]`);if(n)n.focus();return;}
+  if(t.id==="newFk"&&e.key==="Enter"&&t.value.trim()){const n=t.value.trim();ATTRS[P.type]=ATTRS[P.type]||[];const k="custom."+n.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(!ATTRS[P.type].some(a=>a.k===k))ATTRS[P.type].push({k,n,c:[],multi:true,isNew:true});render();const i=$(`[data-addattr="${k}"]`);if(i)i.focus();return;}
+  if(t.dataset.newv!=null&&e.key==="Enter"){$("#addVarGo")?.click();return;}
   if(t.dataset.addval!=null&&e.key==="Enter"&&t.value.trim()){const o=P.options[+t.dataset.addval],v=t.value.trim();if(!o.v.includes(v)){o.v.push(v);rebuild();render();const n=$(`[data-addval="${t.dataset.addval}"]`);if(n)n.focus();}return;}
   if(t.dataset.list&&e.key==="Enter"){e.preventDefault();const k=t.dataset.list,i=+t.dataset.k.split(".")[1];P[k].splice(i+1,0,"");render();const n=$(`[data-k="${k}.${i+1}"]`);if(n)n.focus();return;}
   if(t.classList.contains("cell")){
