@@ -34,6 +34,7 @@ Nội dung được chuyển bằng script từ code hiện tại sang template,
 | 3 | 6 trang riêng: Survival Kits, Food, First Aid Kits, Workplace, Gloves, Emergency Preparedness | Xong 24/12 |
 | 4 | Xoá code fix cứng không còn dùng | Chưa làm |
 | 5 | Trang sản phẩm: chữ, khung ưu đãi, Frequently bought together, nội dung trang kit, FAQ theo loại sản phẩm | Xong 24/12, section `nd-product` và `nd-product-kit` |
+| 6 | Widget của app và theme thành section riêng trên mọi template sản phẩm và collection | Xong 24/12 |
 
  `nd-cmap` và `nd-faqset` còn được trang sản phẩm dùng cho FAQ, nên giữ lại đến lúc đó.
 
@@ -42,3 +43,12 @@ Nội dung được chuyển bằng script từ code hiện tại sang template,
 Trước khi sửa, lưu HTML của toàn bộ 149 collection. Sau mỗi đợt, tải lại và so: tiêu đề, breadcrumb, danh mục, bộ lọc, sản phẩm, FAQ, link và ảnh phải giống bản cũ.
 
 Ngoài HTML, chụp ảnh toàn trang của 36 collection đại diện ở khổ máy tính (1440 px) và điện thoại (390 px), trước và sau mỗi đợt, rồi so từng ảnh.
+
+## Widget của app (đợt 6)
+
+- Mỗi widget là một section riêng trong template: quảng cáo Adrelate, Frequently bought together (`product-frequently-bought`), đánh giá Okendo, sản phẩm tương tự (Adrelate hoặc Trio Commerce), hàng gợi ý của theme (`nd-product-recs`). Cấu hình và trạng thái bật/tắt chép từ live.
+- Frequently bought together đọc `custom.buy_it_with`, nếu trống thì dùng danh sách chọn trong section. Không có sản phẩm nào thì tự ẩn.
+- Hai app cần file của theme: Trio Commerce cần section `gullfoss-section-rendering` và biến `Ajaxinate` (trong `nd.js`); Adrelate cần `adrelate-recommendations` và template `collection.adrelate-ajax`. Không xoá các file này.
+- App chỉ hiện khối tương tự cho khách đến từ quảng cáo ở một số template (nhóm `adrelate-*`, `food`, `first-aid-kit`). Live cũng vậy. Các template đó giữ hàng gợi ý của theme.
+- Lưới thẻ đánh giá Okendo chép lại từ `custom-2.css` của live.
+- Còn vẽ bằng code của theme: bảng so sánh và khung đánh giá của trang kit (đọc dữ liệu Okendo).

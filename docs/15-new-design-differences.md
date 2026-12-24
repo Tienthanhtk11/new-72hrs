@@ -20,7 +20,7 @@ Trạng thái: **Chưa làm**, **Chờ quyết định**, **Đang làm**, **Xong
 | 10 | Template riêng không còn | 163 collection và 299 sản phẩm | File template không có trong NEW DESIGN, Shopify dùng template mặc định | Đang làm: collection đã có đủ template theo tên cũ (24/12), còn so nội dung riêng của template cũ và làm product template |
 | 11 | Nội dung collection nằm trong code | Tiêu đề, menu nhóm, FAQ, landing page theo handle | `nd-cmap`, `nd-land`, `nd-faqset`, `nd-cat-prep`, `nd-gloves-hub` | Xong 24/12 cho trang collection, xem `docs/16-collection-templates-plan.md` |
 | 12 | Breadcrumb sản phẩm lấy từ danh sách trong code | Mọi sản phẩm | `nd-ptrail` chỉ dùng metafield khi có trong `nd-pnav` | Xong 24/12: theo `custom.default_breadcrumb_collection`, cấp cha lấy từ menu. Sản phẩm chưa có giá trị vẫn dùng cách cũ |
-| 13 | Widget của app bị vẽ lại trong code | Gợi ý sản phẩm, đánh giá, app chạy chung | Live: Adrelate `product-recommendations`, Trio Commerce `gullfoss-col`, Okendo `reviews-widget`; embed Klaviyo, Inbox, Adrelate, Seal, dịch ngôn ngữ. NEW DESIGN: `nd-pdp.js` tự vẽ, chỉ bật embed Okendo | Chờ kriz quyết định (hỏi ngày 24/12) |
+| 13 | Widget của app bị vẽ lại trong code | Gợi ý sản phẩm, đánh giá, app chạy chung | Live: Adrelate `product-recommendations`, Trio Commerce `gullfoss-col`, Okendo `reviews-widget`; embed Klaviyo, Inbox, Adrelate, Seal, dịch ngôn ngữ. NEW DESIGN: `nd-pdp.js` tự vẽ, chỉ bật embed Okendo | Widget: xong 24/12, mỗi widget là một section riêng (đợt 6 trong docs/16). Embed: mới bật Adrelate; Klaviyo, Inbox, Seal, dịch ngôn ngữ chờ kriz |
 
 Chi tiết từng sản phẩm: `audit/so-sanh-live-new-design-2026-12-24.xlsx`.
 
