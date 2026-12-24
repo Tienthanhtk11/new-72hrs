@@ -35,6 +35,7 @@ Nội dung được chuyển bằng script từ code hiện tại sang template,
 | 4 | Xoá code fix cứng không còn dùng | Chưa làm |
 | 5 | Trang sản phẩm: chữ, khung ưu đãi, Frequently bought together, nội dung trang kit, FAQ theo loại sản phẩm | Xong 24/12, section `nd-product` và `nd-product-kit` |
 | 6 | Widget của app và theme thành section riêng trên mọi template sản phẩm và collection | Xong 24/12 |
+| 7 | Nội dung dưới sản phẩm (specification, description, bảng so sánh, các khối trang kit) thành section riêng | Xong 24/12 |
 
  `nd-cmap` và `nd-faqset` còn được trang sản phẩm dùng cho FAQ, nên giữ lại đến lúc đó.
 
@@ -52,3 +53,13 @@ Ngoài HTML, chụp ảnh toàn trang của 36 collection đại diện ở kh�
 - App chỉ hiện khối tương tự cho khách đến từ quảng cáo ở một số template (nhóm `adrelate-*`, `food`, `first-aid-kit`). Live cũng vậy. Các template đó giữ hàng gợi ý của theme.
 - Lưới thẻ đánh giá Okendo chép lại từ `custom-2.css` của live.
 - Còn vẽ bằng code của theme: bảng so sánh và khung đánh giá của trang kit (đọc dữ liệu Okendo).
+
+## Nội dung dưới sản phẩm (đợt 7)
+
+- `nd-product` chỉ còn ảnh, tên, giá, lựa chọn, tính năng và khung mua hàng.
+- Mọi template sản phẩm: `nd-product-spec` (Product specification), `nd-product-desc` (Description). Template găng tay và mặc định: `nd-product-compare`.
+- Template có sản phẩm kit (mặc định, `essential-line`, `deluxe-red`, `deluxe-black`, `real-meal-black`, `emergency-kits`): 8 section `nd-kit-*` (menu trang, khách hàng, vì sao 72 giờ, trong bộ kit có gì, giờ đầu tiên, tính năng, khung đánh giá, chọn kit). Section tự ẩn trên sản phẩm không phải kit.
+- Chữ và ảnh của các khối kit giờ nằm trong từng template, không còn một bản chung (`nd-product-kit` đã xoá).
+- Menu của trang kit theo thứ tự section trên trang; section tắt thì link cũng mất.
+- Kit có danh sách đồ thì khối "What's inside" thay cho specification và description. Tắt khối đó thì hai phần kia hiện lại.
+- Khung mua hàng chạy theo các section có class `nd-part` nằm liền sau sản phẩm (`stickSpan` trong `nd-pdp.js`).
