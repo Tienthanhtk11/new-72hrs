@@ -1,0 +1,43 @@
+# Kế hoạch: đưa nội dung fix cứng của trang collection vào theme editor
+
+Theme: NEW DESIGN (chưa publish). Giao diện, bố cục và CSS giữ nguyên tuyệt đối (yêu cầu của kriz, 24/12/2026): không sửa file CSS/JS, giữ nguyên markup và class. Chỉ đổi nơi lưu nội dung: từ code sang template, để team sửa trong Customize như theme live.
+
+## Hiện trạng
+
+Mọi collection dùng chung một template. Nội dung riêng nằm trong code theo handle của 149 collection:
+
+| File | Nội dung fix cứng |
+|---|---|
+| `nd-cmap` | Tiêu đề (20 collection), breadcrumb, bộ lọc, mô tả dự phòng (12 collection) |
+| `nd-tilerow`, `nd-gsel` | Hàng "Shop by category" và hàng chọn găng |
+| `nd-faqset` | 25 bộ câu hỏi FAQ |
+| `nd-land` | 4 landing: Emergency Survival Kits, Survival Food, First Aid Kits, Workplace First Aid Kit |
+| `nd-cat-prep`, `nd-gloves-hub` | Trang Emergency Preparedness và trang Gloves |
+
+## Cách làm
+
+1. **Tách thành section.** Mỗi phần của trang là một section có ô nhập trong Customize: đầu trang, hàng danh mục, danh sách sản phẩm và bộ lọc, FAQ, banner landing, thẻ collection, guides.
+2. **Tạo lại template theo tên của live.** 34 tên template mà collection đang gán (như `food`, `ppe`, `first-aid-supplies`) sẽ có file riêng trong NEW DESIGN. Collection tự nhận đúng template, không phải gán lại và không đụng live.
+3. **Ô "Chỉ hiện ở collection".** Vài template dùng chung cho nhiều nhóm collection. Mỗi section có ô chọn collection được hiện; để trống là hiện ở tất cả.
+4. **Dữ liệu động lấy từ Shopify.** Tên, mô tả, số sản phẩm, giá, tồn kho, rating và bộ lọc lấy từ store. Chữ nhập trong editor chỉ dùng để ghi đè.
+5. **Hình ảnh.** Có ô chọn ảnh. Khi chưa chọn, trang dùng ảnh có sẵn trong theme.
+6. **Không tạo metafield mới và không ghi vào store.**
+
+Nội dung được chuyển bằng script từ code hiện tại sang template, không gõ lại bằng tay.
+
+## Các đợt
+
+| Đợt | Phạm vi | Trạng thái |
+|---|---|---|
+| 1 | Section dùng chung, thử với nhóm First Aid Supplies (12 collection) | Đang làm |
+| 2 | Các collection thường còn lại, gồm template mặc định | Chưa làm |
+| 3 | 6 trang riêng: Survival Kits, Food, First Aid Kits, Workplace, Gloves, Emergency Preparedness | Chưa làm |
+| 4 | Xoá code fix cứng không còn dùng | Chưa làm |
+
+Product template làm sau khi xong collection. `nd-cmap` và `nd-faqset` còn được trang sản phẩm dùng cho FAQ, nên giữ lại đến lúc đó.
+
+## Kiểm tra
+
+Trước khi sửa, lưu HTML của toàn bộ 149 collection. Sau mỗi đợt, tải lại và so: tiêu đề, breadcrumb, danh mục, bộ lọc, sản phẩm, FAQ, link và ảnh phải giống bản cũ.
+
+Ngoài HTML, chụp ảnh toàn trang của 36 collection đại diện ở khổ máy tính (1440 px) và điện thoại (390 px), trước và sau mỗi đợt, rồi so từng ảnh.

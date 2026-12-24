@@ -8,17 +8,18 @@ Trạng thái: **Chưa làm**, **Chờ quyết định**, **Đang làm**, **Xong
 
 | # | Điểm khác | Phạm vi | Nguyên nhân | Trạng thái |
 |---|---|---|---|---|
-| 1 | Mất nút chọn màu | 7 thùng 5 Gallon Bucket with Ready Seal Lid | Code mới không đọc field cũ `my_fields.colour_variants` | Chờ quyết định |
-| 2 | Nút màu link sang nắp thường thay vì nắp open box | 3 nắp Ready Seal Lid open box | Như số 1 | Chờ quyết định |
-| 3 | Hiện chọn số người 2 lần | 72HRS Deluxe Backpack (trang gộp) | `nd-sibmap` thêm hàng link trong khi sản phẩm đã có option này | Chờ quyết định |
+| 1 | Mất nút chọn màu | 7 thùng 5 Gallon Bucket with Ready Seal Lid | Code mới không đọc field cũ `my_fields.colour_variants` | Xong 24/12: đọc `my_fields.colour_variants` |
+| 2 | Nút màu link sang nắp thường thay vì nắp open box | 3 nắp Ready Seal Lid open box | Như số 1 | Xong 24/12: như số 1 |
+| 3 | Hiện chọn số người 2 lần | 72HRS Deluxe Backpack (trang gộp) | `nd-sibmap` thêm hàng link trong khi sản phẩm đã có option này | Xong 24/12: ẩn hàng link khi sản phẩm đã có option số người |
 | 4 | Mất hàng Size và Colors | Molle Pouch Red (Compact) | Trang Compact Camo và Black đang 404, code mới ẩn hàng chỉ còn 1 nút | Chờ quyết định |
 | 5 | Có thêm Subscribe & Save | 19 sản phẩm găng | Code mới hiện gói subscription có sẵn trên sản phẩm, live không hiện | Chờ quyết định |
-| 6 | Hàng nút ghi tên "Options" | 104 sản phẩm chỉ khác tên hàng, gồm cả hàng màu | Tên hàng ghi cứng trong `nd-sibdata` và `nd-pdp-siblings` | Chưa làm |
+| 6 | Hàng nút ghi tên "Options" | 104 sản phẩm chỉ khác tên hàng, gồm cả hàng màu | Tên hàng ghi cứng trong `nd-sibdata` và `nd-pdp-siblings` | Xong 24/12: tên hàng theo nhãn và field `peers.*`; nhóm không phải size hay màu vẫn ghi "Options" |
 | 7 | Hiện 3 option chỉ có một giá trị | Imperial Berkey | Live ẩn, code mới hiện | Chưa làm |
 | 8 | Thêm nút link sản phẩm cùng nhóm | 31 sản phẩm (Safety Vest, Flagging Tape, găng, MRE...) | Danh sách nhóm ghi cứng trong `nd-sibmap` | Chờ quyết định |
 | 9 | Hai hàng "Number of Pieces" trùng nhau, nút không đánh dấu trang đang xem | 4 trang găng Blue Nitrile 4.0 mil | Dữ liệu link cũ, live cũng bị | Chưa làm |
 | 10 | Template riêng không còn | 163 collection và 299 sản phẩm | File template không có trong NEW DESIGN, Shopify dùng template mặc định | Chưa làm: cần so nội dung riêng của từng template cũ |
-| 11 | Nội dung collection nằm trong code | Tiêu đề, menu nhóm, FAQ, landing page theo handle | `nd-cmap`, `nd-land`, `nd-faqset`, `nd-cat-prep`, `nd-gloves-hub` | Chờ quyết định |
+| 11 | Nội dung collection nằm trong code | Tiêu đề, menu nhóm, FAQ, landing page theo handle | `nd-cmap`, `nd-land`, `nd-faqset`, `nd-cat-prep`, `nd-gloves-hub` | Đang làm: xem `docs/16-collection-templates-plan.md` |
+| 12 | Breadcrumb sản phẩm lấy từ danh sách trong code | Mọi sản phẩm | `nd-ptrail` chỉ dùng metafield khi có trong `nd-pnav` | Xong 24/12: theo `custom.default_breadcrumb_collection`, cấp cha lấy từ menu. Sản phẩm chưa có giá trị vẫn dùng cách cũ |
 
 Chi tiết từng sản phẩm: `audit/so-sanh-live-new-design-2026-12-24.xlsx`.
 
