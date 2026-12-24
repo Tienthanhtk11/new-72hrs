@@ -29,12 +29,13 @@ Nội dung được chuyển bằng script từ code hiện tại sang template,
 
 | Đợt | Phạm vi | Trạng thái |
 |---|---|---|
-| 1 | Section dùng chung, thử với nhóm First Aid Supplies (12 collection) | Đang làm |
-| 2 | Các collection thường còn lại, gồm template mặc định | Chưa làm |
-| 3 | 6 trang riêng: Survival Kits, Food, First Aid Kits, Workplace, Gloves, Emergency Preparedness | Chưa làm |
+| 1 | Section dùng chung, thử với nhóm First Aid Supplies (12 collection) | Xong 24/12: 12/12 trang giống bản cũ |
+| 2 | Các collection thường còn lại, gồm template mặc định | Xong 24/12 |
+| 3 | 6 trang riêng: Survival Kits, Food, First Aid Kits, Workplace, Gloves, Emergency Preparedness | Xong 24/12 |
 | 4 | Xoá code fix cứng không còn dùng | Chưa làm |
+| 5 | Trang sản phẩm: chữ, khung ưu đãi, Frequently bought together, nội dung trang kit, FAQ theo loại sản phẩm | Xong 24/12, section `nd-product` và `nd-product-kit` |
 
-Product template làm sau khi xong collection. `nd-cmap` và `nd-faqset` còn được trang sản phẩm dùng cho FAQ, nên giữ lại đến lúc đó.
+ `nd-cmap` và `nd-faqset` còn được trang sản phẩm dùng cho FAQ, nên giữ lại đến lúc đó.
 
 ## Kiểm tra
 

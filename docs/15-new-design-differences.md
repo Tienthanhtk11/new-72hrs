@@ -17,8 +17,8 @@ Trạng thái: **Chưa làm**, **Chờ quyết định**, **Đang làm**, **Xong
 | 7 | Hiện 3 option chỉ có một giá trị | Imperial Berkey | Live ẩn, code mới hiện | Chưa làm |
 | 8 | Thêm nút link sản phẩm cùng nhóm | 31 sản phẩm (Safety Vest, Flagging Tape, găng, MRE...) | Danh sách nhóm ghi cứng trong `nd-sibmap` | Chờ quyết định |
 | 9 | Hai hàng "Number of Pieces" trùng nhau, nút không đánh dấu trang đang xem | 4 trang găng Blue Nitrile 4.0 mil | Dữ liệu link cũ, live cũng bị | Chưa làm |
-| 10 | Template riêng không còn | 163 collection và 299 sản phẩm | File template không có trong NEW DESIGN, Shopify dùng template mặc định | Chưa làm: cần so nội dung riêng của từng template cũ |
-| 11 | Nội dung collection nằm trong code | Tiêu đề, menu nhóm, FAQ, landing page theo handle | `nd-cmap`, `nd-land`, `nd-faqset`, `nd-cat-prep`, `nd-gloves-hub` | Đang làm: xem `docs/16-collection-templates-plan.md` |
+| 10 | Template riêng không còn | 163 collection và 299 sản phẩm | File template không có trong NEW DESIGN, Shopify dùng template mặc định | Đang làm: collection đã có đủ template theo tên cũ (24/12), còn so nội dung riêng của template cũ và làm product template |
+| 11 | Nội dung collection nằm trong code | Tiêu đề, menu nhóm, FAQ, landing page theo handle | `nd-cmap`, `nd-land`, `nd-faqset`, `nd-cat-prep`, `nd-gloves-hub` | Xong 24/12 cho trang collection, xem `docs/16-collection-templates-plan.md` |
 | 12 | Breadcrumb sản phẩm lấy từ danh sách trong code | Mọi sản phẩm | `nd-ptrail` chỉ dùng metafield khi có trong `nd-pnav` | Xong 24/12: theo `custom.default_breadcrumb_collection`, cấp cha lấy từ menu. Sản phẩm chưa có giá trị vẫn dùng cách cũ |
 
 Chi tiết từng sản phẩm: `audit/so-sanh-live-new-design-2026-12-24.xlsx`.
