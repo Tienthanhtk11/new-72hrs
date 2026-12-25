@@ -1,0 +1,7 @@
+{%- comment -%} Loyalty points line of the old theme: 2 points per dollar, 100 points = $1. Placed by the custom block in the product templates. {%- endcomment -%}
+{%- assign points = product.price | times: 0.02 | ceil -%}
+<p>
+  <strong>EARN at least {{ points | money }} ({{ points }} Points)</strong> with this item.
+  {% unless customer %}<a href="/account/login">Sign in</a> / <a href="/account/register">Create an account</a> to earn loyalty points for your purchases.{% endunless %}
+  <a href="/pages/loyalty-points">Learn more</a>
+</p>

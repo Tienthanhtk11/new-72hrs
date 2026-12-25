@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "header": {
+      "type": "collection-header",
+      "settings": {
+        "enable": true,
+        "collection_image_enable": false
+      }
+    },
+    "banner": {
+      "type": "x-collection-banner"
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "subcollections": {
+          "type": "subcollections"
+        },
+        "product_grid": {
+          "type": "product_grid",
+          "settings": {
+            "grid_style": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "subcollections",
+        "product_grid"
+      ],
+      "settings": {
+        "enable_sidebar": true,
+        "collapse_filters": false,
+        "enable_color_swatches": false,
+        "enable_sort": true
+      }
+    },
+    "description": {
+      "type": "x-collection-description"
+    }
+  },
+  "order": [
+    "header",
+    "banner",
+    "main",
+    "description"
+  ]
+}

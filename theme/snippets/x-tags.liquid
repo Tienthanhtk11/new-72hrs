@@ -1,0 +1,33 @@
+{%- comment -%} Labels: shipping time (snippets/shipping-delay), and the product tags "Best_Seller" and "Shelf life N years". place: 'page' or 'list'. {%- endcomment -%}
+{%- assign years = product.metafields.custom.shelf_life_years.value -%}
+{%- assign made = product.metafields.custom.production_date.value -%}
+{%- capture out -%}
+    {%- liquid
+      assign ship_type = 'product'
+      if place == 'list'
+        assign ship_type = 'grid'
+        if request.path contains '/collections/ready-to-ship'
+          assign ship_type = 'badge'
+        endif
+      endif
+    -%}
+    {%- capture ship %}{% render 'shipping-delay', type: ship_type, product: product %}{% endcapture -%}
+    {%- assign ship = ship | strip -%}
+    {%- if ship != blank %}<li>{{ ship }}</li>{% endif -%}
+    {%- for t in product.tags -%}
+      {%- assign lc = t | downcase | strip -%}
+      {%- if lc == 'best_seller' -%}<li class="x-tag">{{ 'x.pdp.best_seller' | t }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- if years == blank -%}
+    {%- for t in product.tags -%}
+      {%- assign lc = t | downcase | strip -%}
+      {%- assign start = lc | slice: 0, 11 -%}
+      {%- if start == 'shelf life ' -%}{%- assign years = lc | remove_first: 'shelf life ' | split: ' ' | first -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if years != blank %}<li class="x-tag x-tag--green">{{ 'x.pdp.shelf_life' | t: years: years }}</li>{% endif -%}
+  {%- if place == 'page' and made != blank -%}{%- assign d = made | date: '%B %Y' %}<li class="x-tag">{{ 'x.pdp.made_in' | t: date: d }}</li>{%- endif -%}
+  {%- if place == 'page' and product.metafields.custom.best_before.value != blank -%}{%- assign d = product.metafields.custom.best_before.value | date: '%B %Y' %}<li class="x-tag">{{ 'x.pdp.best_before' | t: date: d }}</li>{%- endif -%}
+{%- endcapture -%}
+{%- if out != blank %}<ul class="x-tags">{{ out }}</ul>{% endif -%}

@@ -1,0 +1,34 @@
+{%- comment -%}
+  One name per kind of choice, worked out from the button texts, so "Choose Size: 100 Pieces / Case of 10" reads "Pack".
+  shortcut: English button texts only, set the name in the link metaobject when the store sells in another language.
+{%- endcomment -%}
+{%- liquid
+  assign t = links | strip_html | downcase | strip_newlines | prepend: ' '
+  assign old = title | downcase
+  assign key = 'size'
+  if old contains 'people'
+    assign key = 'people'
+  elsif old contains 'kit type'
+    assign key = 'kit_type'
+  elsif t contains ' ply'
+    assign key = 'style'
+  elsif t contains 'pack' or t contains 'case of' or t contains 'bundle' or t contains 'pieces' or t contains '/ box' or t contains '/box'
+    assign key = 'pack'
+  elsif t contains 'person'
+    assign key = 'people'
+  elsif t contains 'serving' or t contains ' day' or t contains 'week' or t contains 'month'
+    assign key = 'supply'
+  elsif t contains 'cabinet' or t contains 'first aid bag' or t contains 'plastic box'
+    assign key = 'case_type'
+  elsif t contains 'meat'
+    assign key = 'meal_type'
+  elsif t contains ' rod'
+    assign key = 'rod_type'
+  elsif t contains 'small' or t contains 'large' or t contains 'standard' or t contains 'litre' or t contains 'gallon' or t contains 'gauge' or t contains 'wool' or t contains '&quot;'
+    assign key = 'size'
+  elsif t contains 'black' or t contains 'white' or t contains 'red' or t contains 'blue' or t contains 'green' or t contains 'orange' or t contains 'yellow' or t contains 'pink' or t contains 'camo' or t contains 'grey' or t contains 'gray'
+    assign key = 'color'
+  endif
+  assign key = 'x.pdp.' | append: key
+  echo key | t
+-%}

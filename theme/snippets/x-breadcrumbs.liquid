@@ -1,0 +1,73 @@
+{%- comment -%}
+  Home / parent / collection / product. The collection is the old field custom.default_breadcrumb_collection.
+  The parent is the closest collection above it in the header menu, shown with its menu label because some labels link to a child collection. Never guessed from tags or from the product's collections.
+  shortcut: menu handle is fixed here and the first match wins, change it when the header menu changes or a collection must sit under another parent.
+{%- endcomment -%}
+{%- liquid
+  assign c1 = nil
+  assign c2 = nil
+  if request.page_type == 'product'
+    assign c2 = product.metafields.custom.default_breadcrumb_collection.value
+    assign child = c2.handle
+    assign current = product.title
+    assign current_url = product.url
+  elsif request.page_type == 'collection'
+    assign child = collection.handle
+    assign current = collection.title
+    assign current_url = collection.url
+  endif
+  assign parent = ''
+  if child != blank
+    for l1 in linklists['new-menu-gloves'].links
+      assign h1 = l1.url | split: '/collections/' | slice: 1, 1 | first | split: '?' | first
+      for l2 in l1.links
+        assign h2 = l2.url | split: '/collections/' | slice: 1, 1 | first | split: '?' | first
+        if h2 == child and h1 != child
+          assign parent = h1
+          assign parent_title = l1.title
+        else
+          for l3 in l2.links
+            assign h3 = l3.url | split: '/collections/' | slice: 1, 1 | first | split: '?' | first
+            if h3 == child
+              assign parent = h2
+              assign parent_title = l2.title
+              if h2 == blank or h2 == child
+                assign parent = h1
+                assign parent_title = l1.title
+              endif
+              break
+            endif
+          endfor
+        endif
+        if parent != blank
+          break
+        endif
+      endfor
+      if parent != blank
+        break
+      endif
+    endfor
+  endif
+  if parent != blank and parent != child
+    assign c1 = collections[parent]
+  endif
+  assign pos = 2
+  assign origin = request.origin
+-%}
+{%- if current -%}
+<nav aria-label="{{ 'x.general.breadcrumb' | t }}">
+  <ol class="element-breadcrumbs">
+    <li><a href="{{ routes.root_url }}">{{ 'x.general.home' | t }}</a></li>
+    {%- if c1 != blank %}<li><a href="{{ c1.url }}">{{ parent_title | escape }}</a></li>{% endif -%}
+    {%- if c2 != blank %}<li><a href="{{ c2.url }}">{{ c2.title | escape }}</a></li>{% endif %}
+    <li><span aria-current="page">{{ current | escape }}</span></li>
+  </ol>
+</nav>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ 'x.general.home' | t | json }},"item":{{ origin | append: routes.root_url | json }}}
+{%- if c1 != blank -%},{"@type":"ListItem","position":{{ pos }},"name":{{ parent_title | json }},"item":{{ origin | append: c1.url | json }}}{%- assign pos = pos | plus: 1 -%}{%- endif -%}
+{%- if c2 != blank -%},{"@type":"ListItem","position":{{ pos }},"name":{{ c2.title | json }},"item":{{ origin | append: c2.url | json }}}{%- assign pos = pos | plus: 1 -%}{%- endif -%}
+,{"@type":"ListItem","position":{{ pos }},"name":{{ current | json }},"item":{{ origin | append: current_url | json }}}]}
+</script>
+{%- endif -%}

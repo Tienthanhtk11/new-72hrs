@@ -1,0 +1,61 @@
+{%- liquid
+  assign mf = product.metafields.my_fields
+  assign spec_table = mf.spec_table.value
+  assign old_specs = product.metafields.product.specifications.value | default: product.metafields.Product.specifications.value
+  assign description = product.description | remove: '!!!!!tabs!!!!!' | remove: '!!!!!-----!!!!!' | replace: '<h1', '<h2' | replace: '</h1>', '</h2>'
+  assign spec_sheet = product.metafields.custom.download_content_list.value
+  assign food_specs = mf.food_specs.value
+  assign print_spec = mf.print_spec.value
+  assign video_url = mf.overview_video.value
+  if video_url == blank and product.metafields.video.videoid.value != blank
+    assign video_url = 'https://www.youtube.com/watch?v=' | append: product.metafields.video.videoid.value
+  endif
+-%}
+<div class="page-width page-width--narrow">
+  {%- capture overview -%}
+    <div class="x-rte rte">{{ description }}</div>
+    {% render 'x-legacy-image', desktop: mf.overview_image.value, mobile: mf.overview_image_mobile.value %}
+    {% render 'x-legacy-image', desktop: mf.features_image.value, mobile: mf.features_image_mobile.value %}
+    {%- assign parts = ',1,2' | split: ',' -%}
+    {%- for n in parts -%}
+      {%- assign ki = 'features_imgtxt_image' | append: n -%}{%- assign kt = 'features_imgtxt_text' | append: n -%}
+      {%- if mf[kt] != blank -%}<div class="x-imgtxt"><div>{% render 'x-legacy-image', desktop: mf[ki].value %}</div><div class="rte">{{ mf[kt].value }}</div></div>{%- endif -%}
+    {%- endfor -%}
+    {%- if video_url != blank -%}<p><a class="btn" href="{{ video_url }}">{{ 'x.pdp.watch_video' | t }}</a></p>{%- endif -%}
+  {%- endcapture -%}
+  {%- if description != blank or mf.overview_image != blank -%}{%- assign h = 'x.pdp.overview' | t -%}{% render 'element.accordion', title: h, slot: overview, open: true %}{%- endif -%}
+  {%- capture inc -%}
+    {% render 'x-legacy-image', desktop: mf.included_image.value, mobile: mf.included_image_mobile.value %}
+    {%- for n in (2..8) -%}{%- assign k = 'included_image_' | append: n -%}{%- assign km = k | append: '_mobile' -%}{% render 'x-legacy-image', desktop: mf[k].value, mobile: mf[km].value %}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign inc = inc | strip -%}
+  {%- if inc != blank -%}{%- assign h = 'x.pdp.whats_included' | t -%}{% render 'element.accordion', title: h, slot: inc %}{%- endif -%}
+  {%- capture spec -%}
+    {%- if spec_table != blank -%}<table class="x-specs">{%- for pair in spec_table -%}<tr><th scope="row">{{ pair[0] | escape }}</th><td>{{ pair[1] | escape | replace: '|', '<br>' }}</td></tr>{%- endfor -%}</table>
+    {%- elsif old_specs != blank -%}<div class="x-rte">{{ old_specs }}</div>{%- endif -%}
+    {% render 'x-legacy-image', desktop: mf.specs_image.value, mobile: mf.specs_image_mobile.value %}
+    {% render 'x-legacy-image', desktop: mf.specs_image_2.value, mobile: mf.specs_image_2_mobile.value %}
+    {%- if food_specs != blank -%}<p><a href="{{ food_specs | file_url }}">{{ 'x.pdp.food_specs' | t }}</a></p>{%- endif -%}
+    {%- if print_spec != blank -%}<p><a href="{{ print_spec | file_url }}">{{ 'x.pdp.print_spec' | t }}</a></p>{%- endif -%}
+    {%- if spec_sheet != blank -%}<p><a href="{{ spec_sheet }}">{{ 'x.pdp.downloads' | t }}</a></p>{%- endif -%}
+  {%- endcapture -%}
+  {%- assign spec = spec | strip -%}
+  {%- if spec != blank -%}{%- assign h = 'x.pdp.specifications' | t -%}{% render 'element.accordion', title: h, slot: spec %}{%- endif -%}
+  {%- if mf.further_details != blank -%}{%- capture more -%}{% render 'x-old-text', text: mf.further_details.value %}{%- endcapture -%}{%- assign h = 'x.pdp.further_details' | t -%}{% render 'element.accordion', title: h, slot: more %}{%- endif -%}
+</div>
+{%- assign with = product.metafields.custom.buy_it_with.value -%}
+{%- if with != blank -%}
+  <div class="page-width">
+    <h2 class="heading-md">{{ 'x.pdp.buy_it_with' | t }}</h2>
+    <div class="new-grid product-grid scrollable-grid--small" data-view="medium">
+      {%- for item in with -%}{%- if item.available -%}{% render 'list.product-card', product: item, sizeVariable: '4', fallback: '45vw' %}{%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product details",
+  "settings": []
+}
+{% endschema %}

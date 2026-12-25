@@ -1,0 +1,48 @@
+{%- comment -%} One table per product. Quantity counts per variant (each variant is its own cart line). {%- endcomment -%}
+{%- assign tiers = product.metafields.pricing.bulk_discount.value -%}
+{%- if tiers.size > 1 -%}
+{%- liquid
+  assign has_regular = false
+  assign has_savings = false
+  for t in tiers
+    if t.bulkPrice
+      assign has_regular = true
+    endif
+    if t['unit price & savings'] != blank
+      assign has_savings = true
+    endif
+  endfor
+  assign hide_qty = false
+  if product.tags contains 'bulk_qty_hide'
+    assign hide_qty = true
+  endif
+-%}
+<table class="x-bulk" data-x-bulk>
+  <caption>{{ 'x.pdp.bulk_title' | t }}</caption>
+  <thead><tr>
+    {%- unless hide_qty %}<th scope="col">{{ 'x.pdp.quantity' | t }}</th>{% endunless -%}
+    {%- if has_regular %}<th scope="col">{{ 'x.pdp.regular_price' | t }}</th>{% endif -%}
+    <th scope="col">{{ 'x.pdp.your_price' | t }}</th>
+    {%- if has_savings %}<th scope="col">{{ 'x.pdp.unit_savings' | t }}</th>{% endif -%}
+  </tr></thead>
+  <tbody>
+  {%- for t in tiers -%}
+    {%- assign from = t.qtyBreakpoint | plus: 0 -%}
+    {%- assign range = from | append: ' +' -%}
+    {%- unless forloop.last -%}
+      {%- assign to = tiers[forloop.index].qtyBreakpoint | minus: 1 -%}
+      {%- assign range = from -%}
+      {%- if to > from -%}{%- assign range = from | append: ' - ' | append: to -%}{%- endif -%}
+    {%- endunless -%}
+    <tr data-qty="{{ from }}"{% if forloop.first %} class="is-active"{% endif %}>
+      {%- unless hide_qty %}<td>{{ range }}</td>{% endunless -%}
+      {%- if has_regular %}<td>{% if t.bulkPrice %}<s>{{ t.bulkPrice | times: 100 | round | money }}</s>{% endif %}</td>{% endif -%}
+      <td{% if forloop.last %} class="x-best"{% endif %}>{{ t.priceAfterDiscount | times: 100 | round | money }}</td>
+      {%- if has_savings %}<td>{{ t['unit price & savings'] | escape }}</td>{% endif -%}
+    </tr>
+  {%- endfor -%}
+  </tbody>
+</table>
+{%- comment -%} An import, not src: Expanse's quick shop only re-runs inline module code. {%- endcomment -%}
+<script type="module">import {{ 'x-bulk.js' | asset_url | prepend: 'https:' | json }}</script>
+{%- endif -%}

@@ -1,0 +1,5 @@
+{%- assign features = product.metafields.my_fields.key_features.value -%}
+{%- if features != blank -%}
+  <h2 class="x-h3">{{ 'x.pdp.key_features' | t }}</h2>
+  {% render 'x-old-text', text: features %}
+{%- endif -%}

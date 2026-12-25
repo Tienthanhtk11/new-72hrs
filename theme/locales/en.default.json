@@ -1,0 +1,36 @@
+{
+  "x": {
+    "general": {
+      "home": "Home",
+      "breadcrumb": "Breadcrumb"
+    },
+    "collection": { "brand": "Brand", "category": "Category" },
+    "pdp": {
+      "quantity": "Quantity",
+      "regular_price": "Regular Price",
+      "your_price": "Your Price",
+      "unit_savings": "Unit Price & Savings",
+      "bulk_title": "Buy more, save more",
+      "overview": "Overview",
+      "key_features": "Key features",
+      "whats_included": "What's included",
+      "specifications": "Specifications",
+      "downloads": "Downloads",
+      "further_details": "Further details",
+      "food_specs": "Food nutrition facts",
+      "print_spec": "Printable specifications",
+      "buy_it_with": "Buy it with",
+      "watch_video": "Watch video",
+      "shelf_life": "{{ years }}-Year Shelf Life",
+      "made_in": "Made in {{ date }}",
+      "best_before": "Best before {{ date }}",
+      "people": "Number of people",
+      "color": "Colour",
+      "size": "Size",
+      "options": "Options",
+      "kit_type": "Kit type", "pack": "Pack", "supply": "Supply", "case_type": "Case type", "meal_type": "Meal type", "rod_type": "Rod type", "style": "Style",
+      "best_seller": "Best Seller",
+      "rating": "{{ value }} out of {{ max }} ({{ count }} reviews)"
+    }
+  }
+}

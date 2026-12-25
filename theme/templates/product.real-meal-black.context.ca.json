@@ -1,0 +1,29 @@
+{
+  "parent": "product.real-meal-black.json",
+  "context": {
+    "market": "ca"
+  },
+  "sections": {
+    "poster_img_GM6VUd_text": {
+      "settings": {},
+      "blocks": {
+        "text": {
+          "settings": {
+            "text": "<h2>COMES WITH <a href=\"https://72hours.ca/products/72hrs-molle-bag-first-aid-kit-black-compact\" target=\"_blank\" title=\"https://72hours.ca/products/72hrs-molle-bag-first-aid-kit-black-compact\">MOLLE FIRST AID KIT</a></h2>"
+          }
+        }
+      }
+    },
+    "poster_img_GM6VUd": {
+      "settings": {},
+      "blocks": {
+        "image": {
+          "settings": {
+            "image": "shopify://shop_images/black_small_A__2_a58edfe6-e713-4a40-85ce-0aaac8bee650.jpg",
+            "image_mobile": "shopify://shop_images/black_small_A__2_mobile_53455ab4-4284-41dd-a42e-8a279559f263.jpg"
+          }
+        }
+      }
+    }
+  }
+}
