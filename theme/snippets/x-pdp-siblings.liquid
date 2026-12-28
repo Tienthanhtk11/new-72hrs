@@ -1,0 +1,56 @@
+{%- comment -%}
+  Links between sibling products. New way: Combined Listings (handled by the variant picker).
+  Until a family is moved, read the old link metaobjects, then the peers and kits strings.
+{%- endcomment -%}
+{%- liquid
+  assign cb = product.metafields.custom.choose_button.value
+  assign mc = product.metafields.custom.multiple_choice_button.value
+  assign dm = product.metafields.custom.deluxe_multi_choices.value
+  assign ms = product.metafields.custom.multiple_size.value
+-%}
+{%- capture g1 -%}{%- if cb -%}{%- for i in (1..3) -%}
+  {%- assign tk = 'button_title_' | append: i -%}{%- assign pk = 'product_' | append: i -%}
+  {%- render 'x-sibling-link', label: cb[tk].value, target: cb[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g2 -%}{%- if mc -%}{%- for i in (1..5) -%}
+  {%- assign tk = 'button_title_' | append: i -%}{%- assign tk2 = 'product_title_' | append: i -%}{%- assign pk = 'product_' | append: i -%}
+  {%- assign label = mc[tk].value | default: mc[tk2].value -%}
+  {%- render 'x-sibling-link', label: label, target: mc[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g3 -%}{%- if mc -%}{%- for i in (1..6) -%}
+  {%- assign tk = '2nd_button_title_' | append: i -%}{%- assign tk2 = '2nd_product_title_' | append: i -%}
+  {%- assign pk = '2nd_button_product_' | append: i -%}{%- assign pk2 = '2nd_product_' | append: i -%}
+  {%- if i == 6 -%}{%- assign pk2 = '6th_product_6' -%}{%- endif -%}
+  {%- assign label = mc[tk].value | default: mc[tk2].value -%}{%- assign target = mc[pk].value | default: mc[pk2].value -%}
+  {%- render 'x-sibling-link', label: label, target: target, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g4 -%}{%- if dm -%}{%- for i in (1..2) -%}
+  {%- assign tk = 'color_' | append: i -%}{%- assign pk = 'product_color_' | append: i -%}
+  {%- render 'x-sibling-link', label: dm[tk].value, target: dm[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g5 -%}{%- if dm -%}{%- for i in (1..4) -%}
+  {%- assign tk = 'size_' | append: i -%}{%- assign pk = 'product_size_' | append: i -%}
+  {%- render 'x-sibling-link', label: dm[tk].value, target: dm[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g6 -%}{%- if ms -%}{%- for i in (1..4) -%}
+  {%- assign tk = 'size_title_' | append: i -%}{%- assign pk = 'size_product_' | append: i -%}
+  {%- capture label -%}{%- if ms[tk] != blank -%}{{ ms[tk] | metafield_tag | replace: '</p>', ' ' | strip_html | strip }}{%- endif -%}{%- endcapture -%}
+  {%- render 'x-sibling-link', label: label, target: ms[pk].value, current: product -%}
+{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- capture g7 -%}{%- if cb == blank and mc == blank and dm == blank and ms == blank -%}
+  {%- render 'x-peer-links', list: product.metafields.peers.size.value, title_key: 'x.pdp.options', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.peers.colours.value, title_key: 'x.pdp.options', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.peers.colour.value, title_key: 'x.pdp.color', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.kits.type.value, title_key: 'x.pdp.kit_type', product: product -%}
+  {%- render 'x-peer-links', list: product.metafields.kits.people.value, title_key: 'x.pdp.people', product: product -%}
+{%- endif -%}{%- endcapture -%}
+{%- comment -%} Some products hold the same row in both metaobjects. {%- endcomment -%}
+{%- if g3 == g1 -%}{%- assign g3 = '' -%}{%- endif -%}
+{%- assign t_people = 'x.pdp.people' | t -%}
+{%- render 'x-sibling-row', links: g1, title: cb.title.value -%}
+{%- render 'x-sibling-row', links: g2, title: mc.title_1.value -%}
+{%- render 'x-sibling-row', links: g3, title: mc.title_2.value -%}
+{%- render 'x-sibling-row', links: g4, title: '' -%}
+{%- render 'x-sibling-row', links: g5, title: t_people -%}
+{%- render 'x-sibling-row', links: g6, title: ms.block_title.value -%}
+{{ g7 }}

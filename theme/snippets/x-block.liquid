@@ -1,0 +1,45 @@
+{%- comment -%} All own blocks of the product section. scripts/install-theme.py adds them to Expanse's main-product. {%- endcomment -%}
+<div class="x-block" {{ block.shopify_attributes }}>
+{%- case block.type -%}
+  {%- when 'x_rating' -%}
+    {%- assign r = product.metafields.reviews.rating.value -%}{%- assign rc = product.metafields.reviews.rating_count.value -%}
+    {%- if r and rc > 0 -%}<p>{{ 'x.pdp.rating' | t: value: r.rating, max: r.scale_max, count: rc }}</p>{%- endif -%}
+  {%- when 'x_tags' -%}{% render 'x-tags', product: product, place: 'page' %}
+  {%- when 'x_short_feature' -%}{% render 'x-pdp-short-feature', product: product %}
+  {%- when 'x_siblings' -%}{% render 'x-pdp-siblings', product: product %}
+  {%- when 'x_bulk_pricing' -%}{% render 'x-pdp-bulk-pricing', product: product %}
+  {%- when 'x_promo_text' -%}{%- if product.metafields.custom.additional_discount_text != blank -%}{{ product.metafields.custom.additional_discount_text | metafield_tag }}{%- endif -%}
+  {%- when 'x_key_features' -%}{% render 'x-key-features', product: product %}
+{%- endcase -%}
+</div>
+
+{% stylesheet %}
+  .x-block:empty { display: none; }
+  .x-short-title { font-weight: 700; margin-bottom: 4px; }
+  .x-opts { margin-bottom: 12px; }
+  .x-opts p { font-weight: 600; margin: 0 0 6px; }
+  .x-opt { display: inline-block; border: 1px solid #888; border-radius: 6px; padding: 8px 14px; margin: 0 6px 6px 0; }
+  .x-opt[aria-current] { border: 2px solid currentColor; padding: 7px 13px; }
+  .x-bulk, .x-specs { border-collapse: collapse; width: 100%; }
+  .x-bulk caption { text-align: left; font-weight: 600; margin-bottom: 6px; }
+  .x-bulk th, .x-bulk td, .x-specs th, .x-specs td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  .x-bulk .is-active { background: #fdf0f2; font-weight: 700; }
+  .x-best { color: #c8102e; }
+  .x-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .x-tag { font-size: 13px; border-radius: 99px; padding: 3px 10px; background: #eee; color: #1a1a1a; }
+  .x-tag--amber { background: #fff0cc; }
+  .x-tag--green { background: #e6f4e8; color: #14611f; }
+  .x-full { width: 100%; height: auto; display: block; }
+  .x-rte { overflow-x: auto; }
+  .made-notice{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;padding:14px 16px;border-radius:8px;
+    background:#EFF6FF;border:1px solid #BFDBFE;border-left:5px solid #1D4ED8;text-align:left}
+  .made-notice > svg{flex:0 0 auto;margin-top:2px}
+  .made-notice__body{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .made-notice__title{display:block;color:#1E3A8A;font-size:17px;font-weight:800;line-height:1.3}
+  .made-notice__shelf{white-space:nowrap}
+  .made-notice__text{display:block;color:#1E3A5F;font-size:14px;line-height:1.5}
+  .made-notice__best{display:inline-flex;align-self:flex-start;align-items:center;margin-top:4px;padding:2px 10px;border-radius:12px;
+    background:#DBEAFE;color:#1E3A8A;font-size:13px;font-weight:700;line-height:20px}
+  .x-imgtxt { display: grid; gap: 20px; align-items: center; margin-top: 30px; }
+  @media (min-width: 769px) { .x-imgtxt { grid-template-columns: 1fr 1fr; } }
+{% endstylesheet %}

@@ -1,0 +1,3 @@
+{%- if target != blank -%}
+<a class="x-opt" href="{{ target.url }}"{% if target.handle == current.handle %} aria-current="true"{% endif %}>{{ label | default: target.title | escape }}</a>
+{%- endif -%}

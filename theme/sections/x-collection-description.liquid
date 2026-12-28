@@ -1,0 +1,7 @@
+{%- if collection.description != blank -%}<div class="page-width x-rte rte">{{ collection.description | remove: '!!!!!-----!!!!!' | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}</div>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection description"
+}
+{% endschema %}

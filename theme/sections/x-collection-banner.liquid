@@ -1,0 +1,9 @@
+{%- assign desk = collection.metafields.my_fields.banner.value -%}
+{%- assign mob = collection.metafields.my_fields.banner_mobile.value -%}
+{%- if desk != blank or mob != blank -%}<div class="page-width">{% render 'x-legacy-image', desktop: desk, mobile: mob, loading: 'eager' %}</div>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection banner"
+}
+{% endschema %}

@@ -1,0 +1,2 @@
+{%- comment -%} The old text fields hold either HTML or plain text. {%- endcomment -%}
+{%- if text contains '<' %}<div class="x-rte">{{ text }}</div>{% else %}<div>{{ text | newline_to_br }}</div>{% endif -%}

@@ -1,0 +1,28 @@
+{
+  "name": "Shipping notice",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Store-wide processing-time notice shown on every product page: a status pill above the price and a notice above Add to cart. Products tagged with a longer lead time (e.g. \"Ships in 2 weeks\") keep their own message. Gift cards, non-shipping items, sold-out items and preorders are skipped. Collection cards and the cart are not affected."
+    },
+    {
+      "type": "checkbox",
+      "id": "shipping_notice_enable",
+      "label": "Show store-wide shipping notice on product pages",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_notice_lead",
+      "label": "Processing time",
+      "default": "7–10 business days",
+      "info": "Shown as \"Ships in …\" above the price and as the notice title."
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_notice_text",
+      "label": "Notice text",
+      "default": "Due to exceptionally high demand, orders will ship within 7–10 business days."
+    }
+  ]
+}

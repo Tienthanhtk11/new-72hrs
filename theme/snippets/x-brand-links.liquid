@@ -1,0 +1,33 @@
+{%- comment -%} Brand and category links beside the filters on brand collections, same lists as the old site. shortcut: the lists are fixed here, move them to a menu when brands change often. {%- endcomment -%}
+{%- if collection.template_suffix == 'by-brand' -%}
+  {%- liquid
+    assign brands = '72hours-1,mre-star,wise-food-storage,mountain-house,datrex,s-o-s,lifestraw,berkey-water-filter-system' | split: ','
+    assign wise = 'wise-food-storage,wise-grab-and-go-kits,wise-long-term-food-kits,wise-freeze-dried-fruits,wise-freeze-dried-vegetables,wise-freeze-dried-meat,readywise-10-can' | split: ','
+    assign mountain = 'mountain-house,mountain-house-pouches-1,mountain-house-long-term-food-pouches,mountain-house-10-cans,mountain-house-10-cans-lunch-dinner-entrees' | split: ','
+    assign groups = 'brand' | split: ','
+    if wise contains collection.handle
+      assign cats = wise
+      assign groups = 'brand,category' | split: ','
+    elsif mountain contains collection.handle
+      assign cats = mountain
+      assign groups = 'brand,category' | split: ','
+    endif
+  -%}
+  {%- for group in groups -%}
+    {%- assign key = 'x.collection.' | append: group -%}
+    {%- assign handles = brands -%}
+    {%- if group == 'category' -%}{%- assign handles = cats -%}{%- endif -%}
+    <nav class="collection-sidebar__group x-brand-links" aria-label="{{ key | t }}">
+      <p><strong>{{ key | t }}</strong></p>
+      <ul class="tag-list">
+        {%- for handle in handles -%}
+          {%- if group == 'category' and forloop.first -%}{%- continue -%}{%- endif -%}
+          {%- assign item = collections[handle] -%}
+          {%- if item != blank -%}
+            <li class="tag{% if handle == collection.handle %} tag--active{% endif %}"><a href="{{ item.url }}"{% if handle == collection.handle %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endfor -%}
+{%- endif -%}

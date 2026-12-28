@@ -1,0 +1,121 @@
+{%- comment -%}
+  JS for snippets/shipping-delay.liquid (loaded once from layout/theme.liquid).
+  The cart drawer and cart page re-render their items from templates/cart.ajax.liquid, and
+  scripts inside that HTML never run, so this script watches the item list instead and:
+    - shows/hides the reminder above CHECKOUT (placement 5)
+    - keeps the cart attribute "Shipping lead time" in sync (used by Checkout Blocks at checkout
+      and visible on the order in admin). The wanted value is rendered by the snippet
+      (data-ship-cart-attr-want), so it follows the lead times in the cart (2 weeks / 3-4 weeks / 2-4 weeks)
+    - adds the line-item property "Ships in: 2 weeks" / "Ships in: 3–4 weeks" to delayed items that
+      were added without it (quick-add buttons, apps) and re-writes it when the product's lead time
+      has changed since the item was added (Nov 9), so checkout always shows the current lead time
+    - when the cart holds only in-stock items, shows the store-wide sentence under Subtotal instead
+    - refreshes the reminder text above CHECKOUT (data-ship-foot-text)
+    - copies the product-page notice into the AdRelate ad-view card
+{%- endcomment -%}
+<script>
+  (function () {
+    var PROP_KEY = 'Ships in';
+    var PROP_VAL = '3\u20134 weeks';
+    var ATTR_KEY = 'Shipping lead time';
+    var ATTR_VALUES = {
+      mixed: 'Mixed cart - contains items that ship in 3-4 weeks',
+      delayed: 'All items ship in 3-4 weeks',
+      none: ''
+    };
+    var tried = {};
+    var lastAttr = null;
+    var busy = false;
+
+    function post(url, body) {
+      return fetch(url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    }
+
+    function sync(container) {
+      var el = container.querySelector('[data-ship-cart-state]');
+      if (!el) return;
+      var state = el.getAttribute('data-ship-cart-state') || 'none';
+      var footText = el.getAttribute('data-ship-foot-text') || '';
+      var footKind = el.getAttribute('data-ship-foot-kind');
+      if (footKind === null) footKind = state === 'none' ? '' : 'delayed';
+      var footShow = footKind !== '' && footText !== '';
+
+      document.querySelectorAll('[data-ship-foot]').forEach(function (foot) {
+        foot.hidden = !footShow;
+        if (footShow) foot.textContent = footText;
+        foot.classList.toggle('cart-ship-foot--store', footKind === 'store');
+      });
+
+      var want = el.getAttribute('data-ship-cart-attr-want');
+      if (want === null) want = ATTR_VALUES[state] || '';
+      var have = el.getAttribute('data-ship-cart-attr') || '';
+      if (want !== have && lastAttr !== want) {
+        lastAttr = want;
+        var attrs = {};
+        attrs[ATTR_KEY] = want;
+        post('/cart/update.js', { attributes: attrs }).catch(function () {});
+      }
+
+      var pending = [];
+      try { pending = JSON.parse(el.getAttribute('data-ship-pending') || '[]'); } catch (e) { pending = []; }
+      pending = pending.filter(function (p) { return p && p.key && !tried[p.key]; });
+      if (!pending.length || busy) return;
+      busy = true;
+      var chain = Promise.resolve();
+      pending.forEach(function (p) {
+        tried[p.key] = true;
+        chain = chain.then(function () {
+          var props = {};
+          if (Array.isArray(p.properties)) {
+            // Liquid's "| json" renders line-item properties as [key, value] pairs
+            p.properties.forEach(function (pair) {
+              if (pair && pair.length === 2 && typeof pair[0] === 'string') props[pair[0]] = pair[1];
+            });
+          } else if (p.properties && typeof p.properties === 'object') {
+            Object.keys(p.properties).forEach(function (k) { props[k] = p.properties[k]; });
+          }
+          props[PROP_KEY] = p.value || PROP_VAL;
+          return post('/cart/change.js', { id: p.key, quantity: p.quantity, properties: props }).catch(function () {});
+        });
+      });
+      chain.then(function () {
+        busy = false;
+        document.dispatchEvent(new CustomEvent('cart:build'));
+      });
+    }
+
+    function placeProductNotice() {
+      var source = document.querySelector('[data-ship-delay-notice]');
+      if (!source) return;
+      document.querySelectorAll('.streamline-price-container').forEach(function (price) {
+        var next = price.nextElementSibling;
+        if (next && next.hasAttribute('data-ship-delay-clone')) return;
+        var clone = source.cloneNode(true);
+        clone.removeAttribute('data-ship-delay-notice');
+        clone.setAttribute('data-ship-delay-clone', '');
+        clone.classList.add('ship-notice--card');
+        price.insertAdjacentElement('afterend', clone);
+      });
+    }
+
+    function init() {
+      document.querySelectorAll('[data-products]').forEach(function (container) {
+        sync(container);
+        new MutationObserver(function () { sync(container); }).observe(container, { childList: true, subtree: true });
+      });
+      placeProductNotice();
+      setTimeout(placeProductNotice, 1500);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>

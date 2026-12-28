@@ -1,0 +1,505 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "sku_enable": true
+          }
+        },
+        "x_rating": {
+          "type": "x_rating"
+        },
+        "x_tags": {
+          "type": "x_tags"
+        },
+        "price": {
+          "type": "price"
+        },
+        "x_short_feature": {
+          "type": "x_short_feature"
+        },
+        "x_siblings": {
+          "type": "x_siblings"
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "color_swatches": true
+          }
+        },
+        "x_promo_text": {
+          "type": "x_promo_text"
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "x_bulk_pricing": {
+          "type": "x_bulk_pricing"
+        },
+        "x_key_features": {
+          "type": "x_key_features"
+        },
+        "points": {
+          "type": "custom",
+          "settings": {
+            "code": "{% render 'x-points', product: product %}"
+          }
+        },
+        "warranty": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "package",
+            "text": "1-year warranty on defects. <a href=\"/pages/warranty\">Warranty policy</a>"
+          }
+        },
+        "free_shipping": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "gift",
+            "text": "Free shipping on orders over $99.99"
+          }
+        },
+        "returns": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "shield",
+            "text": "14-day returns. <a href=\"/pages/privacy-policy\">View policy</a>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "x_rating",
+        "x_tags",
+        "price",
+        "x_short_feature",
+        "x_siblings",
+        "variant_picker",
+        "x_promo_text",
+        "quantity_selector",
+        "buy_buttons",
+        "points",
+        "warranty",
+        "free_shipping",
+        "returns",
+        "x_bulk_pricing",
+        "x_key_features"
+      ],
+      "settings": {
+        "image_position": "left",
+        "image_container_size": "medium",
+        "product_image_size": "natural",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below"
+      }
+    },
+    "details": {
+      "type": "x-product-details"
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5,
+        "products_per_row": 5
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo"
+      ],
+      "settings": {}
+    },
+    "poster_img_RKgXiN": {
+      "type": "slideshow-image",
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/32b2ff03-e2bf-47f5-9c4b-c8b394b571a0.jpg",
+            "image_mobile": "shopify://shop_images/Deluxe_Red_A__1_mobile.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": false
+      }
+    },
+    "product_thought_everything_hWXHtQ_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "title": "WE'VE THOUGHT OF EVERYTHING",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "product_thought_everything_hWXHtQ": {
+      "type": "slideshow-image",
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Deluxe_feature_banner_black.jpg",
+            "image_mobile": "shopify://shop_images/Deluxe_feature_banner_black_mobile.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": false
+      }
+    },
+    "product_thought_everything_hWXHtQ_icons": {
+      "type": "text-with-icons",
+      "blocks": {
+        "f1": {
+          "type": "text_block",
+          "settings": {
+            "icon": "shield",
+            "title": "WARM AND PROTECTED",
+            "text": "<p>The kit includes high-quality thermal blankets, rain ponchos and a tube tent to keep you warm and dry in harsh weather conditions, ensuring your comfort and safety during emergencies.</p>"
+          }
+        },
+        "f2": {
+          "type": "text_block",
+          "settings": {
+            "icon": "package",
+            "title": "PORTABLE AND RELIABLE",
+            "text": "<p>The durable, water-resistant backpack has cushioned backing for comfort and built-in Molle straps for easy customization and expansion.</p>"
+          }
+        },
+        "f3": {
+          "type": "text_block",
+          "settings": {
+            "icon": "phone",
+            "title": "STAY INFORMED",
+            "text": "<p>The NOAA AM/FM radio provides critical updates during emergencies. The LED flashlight offers bright light with an emergency siren.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "align_text": "center",
+        "desktop_columns_per_row": 3
+      }
+    },
+    "customize_video_gallery_deFfnL": {
+      "type": "customize-video-gallery",
+      "blocks": {
+        "custom_influencer_video_Mih4Dx": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/14q6dm",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.05.44.png"
+          }
+        },
+        "custom_influencer_video_Y8RwWk": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/evu1f8",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.08.17.png"
+          }
+        },
+        "custom_influencer_video_nGE7YV": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/rdv28t",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2025-09-30_at_05.06.55.png"
+          }
+        },
+        "custom_influencer_video_kHhjQz": {
+          "type": "custom_influencer_video",
+          "settings": {
+            "video_url": "https://streamable.com/1r1ko1",
+            "video_thumbnail": "shopify://shop_images/Screenshot_2026-02-14_at_03.05.59.png"
+          }
+        }
+      },
+      "block_order": [
+        "custom_influencer_video_Mih4Dx",
+        "custom_influencer_video_Y8RwWk",
+        "custom_influencer_video_nGE7YV",
+        "custom_influencer_video_kHhjQz"
+      ],
+      "settings": {
+        "title": "LOVED BY FAMILIES",
+        "subtitle": "Across Canada",
+        "rating_number": "4.8",
+        "rating_text": "983 Reviews"
+      }
+    },
+    "product_kit_family_picker_7xT7cC": {
+      "type": "product-kit-family-picker",
+      "settings": {
+        "image_essential_backpack_red": "shopify://shop_images/red.png",
+        "image_deluxe_backpack_red": "shopify://shop_images/red.png",
+        "image_deluxe_backpack_black": "shopify://shop_images/black.png",
+        "image_food_ration": "shopify://shop_images/3600cal_food.png",
+        "image_mountain_house_meals": "shopify://shop_images/Mountain_House_Meals.png",
+        "image_water_pouches": "shopify://shop_images/125ml_walter.png",
+        "image_aquatabs": "shopify://shop_images/aquatab.png",
+        "image_emergency_blanket": "shopify://shop_images/Emergency_Blanket.png",
+        "image_sleeping_bag": "shopify://shop_images/Sleeping_Bag.png",
+        "image_rain_poncho": "shopify://shop_images/Rain_Poncho.png",
+        "image_tube_tent": "shopify://shop_images/Tube_Tent.png",
+        "image_duct_tape": "shopify://shop_images/Duct_Tape.png",
+        "image_hand_crank_flashlight": "shopify://shop_images/Hand-Crank_Flashlight.png",
+        "image_crusader_mini_noaa_radio": "shopify://shop_images/Crusader_Mini_NOAA_radio.png",
+        "image_noaa_weatherband_radio": "shopify://shop_images/NOAA_Weatherband_Radio.png",
+        "image_three_wick_candle": "shopify://shop_images/3-Wick_Candle.png",
+        "image_first_aid_kit": "shopify://shop_images/First_Aid_Kit_108_Pcs.png",
+        "image_emergency_whistle": "shopify://shop_images/Emergency_Whistle.png",
+        "image_dust_masks": "shopify://shop_images/Dust_Masks.png",
+        "image_multi_function_knife": "shopify://shop_images/Multi-Function_Army_Knife.png",
+        "image_leather_gloves": "shopify://shop_images/Leather_Palm_Gloves.png",
+        "image_utility_cord": "shopify://shop_images/Utility_Cord.png",
+        "image_piezo_ignition_stove": "shopify://shop_images/Piezo_Ignition_Stove.png",
+        "image_isobutane_fuel": "shopify://shop_images/Jetboil_100g_Isobutane_Fuel.png",
+        "image_six_in_one_tool_kit": "shopify://shop_images/6-in-1_Tool_Kit.png",
+        "heading": "Pick The Kit That Fits Your Family",
+        "compare_button_text": "Compare what’s inside each kit",
+        "essential_product": "1-person-72hrs-essential-backpack-emergency-survival-kit",
+        "essential_title": "Essential Kit",
+        "essential_subtitle": "Compact essentials for short-term emergencies",
+        "essential_features": "72-hour food & water\nFirst aid & emergency basics\nLightweight grab-and-go kit",
+        "deluxe_product": "1-person-72hrs-deluxe-backpack-emergency-survival-kit",
+        "deluxe_title": "Deluxe Kit",
+        "deluxe_badge": "Most popular",
+        "deluxe_subtitle": "Best-selling emergency kit for families",
+        "deluxe_features": "Expanded shelter & survival gear\nRadio, tools & emergency supplies\nBuilt for up to 4 people",
+        "real_meal_product": "1-person-72hrs-tactical-real-meal-emergency-survival-kit-with-noaa-weatherband-radio",
+        "real_meal_title": "Real Meal Kit",
+        "real_meal_subtitle": "Higher-capacity kit for extended emergencies",
+        "real_meal_features": "More food & emergency supplies\nTactical-style backpack\nLonger-term emergency support"
+      }
+    },
+    "video_text_columns_HL4Ukm_text": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<h2>Feel Ready and Secure the Moment You Open Your Kit</h2><h4><strong>Confidently Face Any Emergency with Our Deluxe Emergency Solution</strong></h4>"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_HL4Ukm": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Deluxe_Red_A__4a_mobile_1.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Set Up Shelter and Connected",
+            "text": "<p>Quickly set up the tube tent and use the poncho/blanket to stay dry and warm. Turn on the <strong>NOAA radio for updates</strong>. Use the flashlight for visibility. </p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/3600_Emergency_Food_Rations.png",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Stay Nourished",
+            "text": "<p>Packed with <strong>3600 Calories Food</strong> Rations and packs of <strong>burst proof water</strong>. Be able to withstand the harshest environments.</p>"
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/treat_injuries_and_connect_2.png",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Treat Injuries and Connect",
+            "text": "<p>Treat injuries with the <strong>108-piece first aid kit</strong>. Use the power bank to keep your <strong>devices charged</strong> and stay connected. Ensure quick medical attention and maintain vital communication.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "color_scheme": "none"
+      }
+    },
+    "deluxe_emergency_overview_AUh6qg_top": {
+      "type": "text-and-image",
+      "settings": {
+        "image": "shopify://shop_images/Deluxe_393c264a-1821-44e8-92e7-25536f6cbf14.jpg",
+        "title": "Deluxe Emergency Backpack Kit",
+        "text": "<p>Natural disasters, evacuations, or emergencies can happen anywhere and anytime. Get prepared now with the 72HRS Deluxe Backpack Emergency Kit. This comprehensive earthquake and survival kit exceeds the fundamentals of emergency preparedness and is well-equipped with food and water with a 5 year shelf life to fulfill your dietary needs, a flashlight per person, weather band radio, blanket, vital survival tools, and many other earthquake preparedness items. Grab and go at any time.</p>",
+        "layout": "right",
+        "image_width": "50",
+        "color_scheme": "none"
+      }
+    },
+    "deluxe_emergency_overview_AUh6qg_icons": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Comprehensive.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "COMPREHENSIVE",
+            "text": "<p>Packed with all essentials, ready for any emergency.</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Durable_Icon_525bbee5-b202-4682-84e6-8c2114754a0c.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "DURABLE",
+            "text": "<p>Crafted with high-quality materials for lasting use.</p>"
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Compact_Icon_f804f67a-4e64-4d6b-9596-3b4816cb46a2.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "COMPACT",
+            "text": "<p>Designed for easy storage and portability.</p>"
+          }
+        },
+        "col_4": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Variety_Icon_45dffa54-78e1-4a51-9eda-64798a27fa6c.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "VARIETY",
+            "text": "<p>Diverse range of survival items for all situations.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "color_scheme": "none"
+      }
+    },
+    "deluxe_emergency_overview_AUh6qg_bottom": {
+      "type": "text-and-image",
+      "settings": {
+        "image": "shopify://shop_images/DSC04049_1.jpg",
+        "title": "Ready for Any Emergency, Anytime, Anywhere",
+        "text": "<p>Prepare yourself for any emergency with Search and Rescue supplies such as a safety whistle to call for help, dust masks to protect your face from dust, and a handy multi-function army containing seven stainless steel tools, and more.</p>",
+        "layout": "left",
+        "image_width": "50",
+        "color_scheme": "none"
+      }
+    },
+    "product_meta_description_y7bMVn": {
+      "type": "product-meta-description",
+      "settings": {
+        "scroll_id": "Included",
+        "download_button_text": "Download Free Content List"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "poster_img_RKgXiN",
+    "product_thought_everything_hWXHtQ_text",
+    "product_thought_everything_hWXHtQ",
+    "product_thought_everything_hWXHtQ_icons",
+    "customize_video_gallery_deFfnL",
+    "product_kit_family_picker_7xT7cC",
+    "video_text_columns_HL4Ukm_text",
+    "video_text_columns_HL4Ukm",
+    "deluxe_emergency_overview_AUh6qg_top",
+    "deluxe_emergency_overview_AUh6qg_icons",
+    "deluxe_emergency_overview_AUh6qg_bottom",
+    "product_meta_description_y7bMVn",
+    "details",
+    "reviews",
+    "recommendations"
+  ]
+}

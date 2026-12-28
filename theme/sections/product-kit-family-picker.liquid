@@ -1,0 +1,1805 @@
+{% liquid
+  assign essential_product = section.settings.essential_product
+  assign deluxe_product = section.settings.deluxe_product
+  assign real_meal_product = section.settings.real_meal_product
+
+  if essential_product == blank
+    assign essential_product = all_products['1-person-72hrs-essential-backpack-emergency-survival-kit']
+  endif
+
+  if deluxe_product == blank
+    assign deluxe_product = all_products['1-person-72hrs-deluxe-backpack-emergency-survival-kit']
+  endif
+
+  if real_meal_product == blank
+    assign real_meal_product = all_products['1-person-72hrs-real-meal-emergency-kit']
+  endif
+%}
+
+<section class="pkfp-section" data-kit-family-picker>
+  <div class="pkfp-inner">
+    <h2 class="pkfp-heading">{{ section.settings.heading }}</h2>
+
+    <div class="pkfp-content">
+      <div class="pkfp-cards">
+        {% render 'kit-family-card',
+          product: essential_product,
+          title: section.settings.essential_title,
+          subtitle: section.settings.essential_subtitle,
+          features: section.settings.essential_features,
+          highlighted: false,
+          badge: ''
+        %}
+
+        {% render 'kit-family-card',
+          product: deluxe_product,
+          title: section.settings.deluxe_title,
+          subtitle: section.settings.deluxe_subtitle,
+          features: section.settings.deluxe_features,
+          highlighted: true,
+          badge: section.settings.deluxe_badge
+        %}
+
+        {% render 'kit-family-card',
+          product: real_meal_product,
+          title: section.settings.real_meal_title,
+          subtitle: section.settings.real_meal_subtitle,
+          features: section.settings.real_meal_features,
+          highlighted: false,
+          badge: ''
+        %}
+      </div>
+
+      <div class="pkfp-details" id="kit-family-compare-{{ section.id }}" hidden data-kit-family-details>
+        <div class="pkfp-mobile-compare-panel" data-kit-family-panel>
+          <button
+            type="button"
+            class="pkfp-mobile-compare-close"
+            data-kit-family-close
+            aria-label="Close comparison"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <div class="pkfp-mobile-compare-header" aria-hidden="true">
+            <div class="pkfp-mobile-compare-heading-cell">
+              {% if essential_product.featured_image != blank %}
+                {{ essential_product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: section.settings.essential_title }}
+              {% endif %}
+              <span>{{ section.settings.essential_title }}</span>
+            </div>
+            <div class="pkfp-mobile-compare-heading-cell pkfp-mobile-compare-heading-cell--featured">
+              {% if deluxe_product.featured_image != blank %}
+                {{ deluxe_product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: section.settings.deluxe_title }}
+              {% endif %}
+              <span>{{ section.settings.deluxe_title }}</span>
+            </div>
+            <div class="pkfp-mobile-compare-heading-cell">
+              {% if real_meal_product.featured_image != blank %}
+                {{ real_meal_product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: section.settings.real_meal_title }}
+              {% endif %}
+              <span>{{ section.settings.real_meal_title }}</span>
+            </div>
+          </div>
+        <div class="pkfp-compare-table" role="table" aria-label="Kit contents comparison">
+  <div class="pkfp-compare-row" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_food_ration %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '3600 Cal Food Ration' }}
+          {% endif %}
+        </span>
+        <span>3600 Cal Food Ration</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_food_ration %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '3600 Cal Food Ration' }}
+          {% endif %}
+        </span>
+        <span>3600 Cal Food Ration</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_mountain_house_meals %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Mountain House Meals' }}
+          {% endif %}
+        </span>
+        <span>Mountain House Meals</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row pkfp-compare-row--muted" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_water_pouches %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '125ml Water Pouches' }}
+          {% endif %}
+        </span>
+        <span>125ml Water Pouches</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_water_pouches %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '125ml Water Pouches' }}
+          {% endif %}
+        </span>
+        <span>125ml Water Pouches</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_aquatabs %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Aquatabs' }}
+          {% endif %}
+        </span>
+        <span>Aquatabs</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_water_pouches %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '125ml Water Pouches' }}
+          {% endif %}
+        </span>
+        <span>125ml Water Pouches</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_aquatabs %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Aquatabs' }}
+          {% endif %}
+        </span>
+        <span>Aquatabs</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_water_container %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Water Container' }}
+          {% endif %}
+        </span>
+        <span>Water Container</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_emergency_blanket %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Large Thermal Blanket' }}
+          {% endif %}
+        </span>
+        <span>Large Thermal Blanket</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_rain_poncho %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Rain Poncho' }}
+          {% endif %}
+        </span>
+        <span>Rain Poncho</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_sleeping_bag %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Emergency Sleeping Bag' }}
+          {% endif %}
+        </span>
+        <span>Emergency Sleeping Bag</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_rain_poncho %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Rain Poncho' }}
+          {% endif %}
+        </span>
+        <span>Rain Poncho</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tube_tent %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Tube Tent' }}
+          {% endif %}
+        </span>
+        <span>Tube Tent</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_duct_tape %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Duct Tape' }}
+          {% endif %}
+        </span>
+        <span>Duct Tape</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_sleeping_bag %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Emergency Sleeping Bag' }}
+          {% endif %}
+        </span>
+        <span>Emergency Sleeping Bag</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_rain_poncho %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Rain Poncho' }}
+          {% endif %}
+        </span>
+        <span>Rain Poncho</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tube_tent %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Tube Tent' }}
+          {% endif %}
+        </span>
+        <span>Tube Tent</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_duct_tape %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Duct Tape' }}
+          {% endif %}
+        </span>
+        <span>Duct Tape</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row pkfp-compare-row--muted" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_hand_crank_flashlight %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Hand-Crank Flashlight' }}
+          {% endif %}
+        </span>
+        <span>Hand-Crank Flashlight,<br>AM/FM Radio</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_crusader_mini_noaa_radio %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Crusader mini NOAA' }}
+          {% endif %}
+        </span>
+        <span>Crusader mini NOAA</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_hand_crank_flashlight %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Hand-Crank Flashlight' }}
+          {% endif %}
+        </span>
+        <span>Hand-Crank Flashlight</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_three_wick_candle %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '3-Wick Candle' }}
+          {% endif %}
+        </span>
+        <span>3-Wick Candle</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_fire_starter_flint %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Fire Starter Flint' }}
+          {% endif %}
+        </span>
+        <span>Fire Starter Flint</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_noaa_weatherband_radio %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Crusader NOAA Flashlight' }}
+          {% endif %}
+        </span>
+        <span>Crusader NOAA Flashlight</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_three_wick_candle %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '3-Wick Candle' }}
+          {% endif %}
+        </span>
+        <span>3-Wick Candle</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_fire_starter_flint %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Fire Starter Flint' }}
+          {% endif %}
+        </span>
+        <span>Fire Starter Flint</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_first_aid_kit %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'First Aid Kit 108 Pcs' }}
+          {% endif %}
+        </span>
+        <span>First Aid Kit 108 Pcs</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_vinyl_gloves %}
+        <span class="pkfp-compare-thumb pkfp-compare-thumb--image">
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Vinyl Gloves' }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'pkfp-compare-thumb__placeholder' }}
+          {% endif %}
+        </span>
+        <span>Vinyl Gloves</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_first_aid_kit %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'First Aid Kit 108 Pcs' }}
+          {% endif %}
+        </span>
+        <span>First Aid Kit 108 Pcs</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_vinyl_gloves %}
+        <span class="pkfp-compare-thumb pkfp-compare-thumb--image">
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Vinyl Gloves' }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'pkfp-compare-thumb__placeholder' }}
+          {% endif %}
+        </span>
+        <span>Vinyl Gloves</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_first_aid_kit %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'First Aid Kit 108 Pcs' }}
+          {% endif %}
+        </span>
+        <span>First Aid Kit 108 Pcs</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_vinyl_gloves %}
+        <span class="pkfp-compare-thumb pkfp-compare-thumb--image">
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Vinyl Gloves' }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'pkfp-compare-thumb__placeholder' }}
+          {% endif %}
+        </span>
+        <span>Vinyl Gloves</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tourniquet_windlass %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Tourniquet Windlass' }}
+          {% endif %}
+        </span>
+        <span>Tourniquet Windlass</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row pkfp-compare-row--muted" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_emergency_whistle %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Emergency Whistle' }}
+          {% endif %}
+        </span>
+        <span>Emergency Whistle</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_dust_masks %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Dust Masks' }}
+          {% endif %}
+        </span>
+        <span>Dust Masks</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tissue_pack %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '72HRS Tissue Pack' }}
+          {% endif %}
+        </span>
+        <span>72HRS Tissue Pack</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_emergency_whistle %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Emergency Whistle' }}
+          {% endif %}
+        </span>
+        <span>Emergency Whistle</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_dust_masks %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Dust Masks' }}
+          {% endif %}
+        </span>
+        <span>Dust Masks</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_multi_function_knife %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Multi-Function Army Knife' }}
+          {% endif %}
+        </span>
+        <span>Multi-Function Army Knife</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_leather_gloves %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Leather Palm Gloves' }}
+          {% endif %}
+        </span>
+        <span>Leather Palm Gloves</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_utility_cord %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Utility Cord' }}
+          {% endif %}
+        </span>
+        <span>Utility Cord</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_emergency_whistle %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Emergency Whistle' }}
+          {% endif %}
+        </span>
+        <span>Emergency Whistle</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_dust_masks %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Dust Masks' }}
+          {% endif %}
+        </span>
+        <span>Dust Masks</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_multi_function_knife %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Multi-Function Army Knife' }}
+          {% endif %}
+        </span>
+        <span>Multi-Function Army Knife</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_leather_gloves %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Leather Palm Gloves' }}
+          {% endif %}
+        </span>
+        <span>Leather Palm Gloves</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_utility_cord %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Utility Cord' }}
+          {% endif %}
+        </span>
+        <span>Utility Cord</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row" role="row">
+    <div class="pkfp-compare-cell pkfp-compare-cell--empty" role="cell"></div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tissue_pack %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '72HRS Tissue Pack' }}
+          {% endif %}
+        </span>
+        <span>72HRS Tissue Pack</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tissue_pack %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '72HRS Tissue Pack' }}
+          {% endif %}
+        </span>
+        <span>72HRS Tissue Pack</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row pkfp-compare-row--muted" role="row">
+    <div class="pkfp-compare-cell pkfp-compare-cell--empty" role="cell"></div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured pkfp-compare-cell--empty" role="cell"></div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_piezo_ignition_stove %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '72HRS Piezo Ignition Stove' }}
+          {% endif %}
+        </span>
+        <span>72HRS Piezo Ignition Stove</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_isobutane_fuel %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Jetboil 100g Isobutane Fuel' }}
+          {% endif %}
+        </span>
+        <span>Jetboil 100g Isobutane Fuel</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_travel_mug %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Travel Mug' }}
+          {% endif %}
+        </span>
+        <span>Travel Mug</span>
+      </div>
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_six_in_one_tool_kit %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '6-in-1 Tool Kit' }}
+          {% endif %}
+        </span>
+        <span>6-in-1 Tool Kit</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pkfp-compare-row" role="row">
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_essential_backpack_red %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Essential backpack' }}
+          {% endif %}
+        </span>
+        <span>Essential backpack</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell pkfp-compare-cell--featured" role="cell">
+      <div class="pkfp-compare-item">
+        <span class="pkfp-compare-thumbs">
+          {% assign compare_image = section.settings.image_deluxe_backpack_red %}
+          <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+            {% if compare_image != blank %}
+              {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Deluxe backpack' }}
+            {% endif %}
+          </span>
+          {% assign compare_image = section.settings.image_deluxe_backpack_black %}
+          <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+            {% if compare_image != blank %}
+              {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Deluxe backpack' }}
+            {% endif %}
+          </span>
+        </span>
+        <span>Deluxe backpack</span>
+      </div>
+    </div>
+    <div class="pkfp-compare-cell" role="cell">
+      <div class="pkfp-compare-item">
+        {% assign compare_image = section.settings.image_tactical_backpack %}
+        <span class="pkfp-compare-thumb{% if compare_image != blank %} pkfp-compare-thumb--image{% endif %}"{% if compare_image == blank %} aria-hidden="true"{% endif %}>
+          {% if compare_image != blank %}
+            {{ compare_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: 'Tactical Black Backpack' }}
+          {% endif %}
+        </span>
+        <span>Tactical Black Backpack</span>
+      </div>
+    </div>
+  </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="pkfp-toggle"
+      aria-expanded="false"
+      aria-controls="kit-family-compare-{{ section.id }}"
+      data-kit-family-toggle
+    >
+      <span data-kit-family-toggle-text>{{ section.settings.compare_button_text }}</span>
+      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16">
+        <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pkfp-section {
+    background: #fff;
+    padding: 64px 80px;
+  }
+
+  .pkfp-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .pkfp-heading {
+    margin: 0;
+    font-family: Inter, var(--typeHeaderPrimary), var(--typeBasePrimary), sans-serif;
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 800;
+    text-align: center;
+    color: #000;
+  }
+
+  .pkfp-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pkfp-cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: center;
+    padding: 0;
+  }
+
+  @media screen and (min-width: 850px) {
+    .pkfp-card:not(.pkfp-card--featured) .pkfp-card__image {
+      width: 100%;
+      max-width: 320px;
+      margin-inline: auto;
+    }
+
+    .pkfp-card--featured .pkfp-card__image {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  .pkfp-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #d5d5d5;
+    background: #fff;
+  }
+
+  .pkfp-card--featured {
+    border-color: #d73630;
+    background: #f6ebeb;
+  }
+
+  .pkfp-compare-open .pkfp-cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .pkfp-compare-open .pkfp-card {
+    height: 100%;
+  }
+
+  .pkfp-compare-open .pkfp-card--featured {
+    border-bottom: 0;
+    transform: none;
+  }
+
+  .pkfp-card__image {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .pkfp-card__image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .pkfp-card__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pkfp-card__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pkfp-card__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pkfp-card__title {
+    margin: 0;
+    font-family: Roboto, Inter, var(--typeHeaderPrimary), sans-serif;
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .pkfp-card__badge {
+    border-radius: 999px;
+    background: #1db71d;
+    color: #fff;
+    padding: 4px 16px;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pkfp-card__subtitle {
+    margin: 0;
+    color: #2e2e2e;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 22.5px;
+  }
+
+  .pkfp-card__features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pkfp-card__features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #333;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .pkfp-card__features li::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M6.5 4L11.5 9L6.5 14' stroke='%23D73630' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+  }
+
+  .pkfp-card__price {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    color: #d73630;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-weight: 700;
+  }
+
+  .pkfp-card__current-price {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  .pkfp-card--featured .pkfp-card__current-price {
+    font-size: 32px;
+  }
+
+  .pkfp-card__compare-price {
+    color: #666;
+    font-size: 23px;
+    font-weight: 500;
+    text-decoration: line-through;
+  }
+
+  .pkfp-card__saving {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pkfp-card__button {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: #d73630;
+    color: #fff;
+    padding: 12px 24px;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .pkfp-card__form {
+    width: 100%;
+  }
+
+  .pkfp-details {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .pkfp-mobile-compare-panel {
+    display: contents;
+  }
+
+  .pkfp-mobile-compare-close {
+    display: none;
+  }
+
+  .pkfp-mobile-compare-header {
+    display: none;
+  }
+
+  .pkfp-compare-table {
+    min-width: 880px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pkfp-compare-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .pkfp-compare-row--muted {
+    background: #f5f5f5;
+  }
+
+  .pkfp-compare-cell {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    background: #fff;
+  }
+
+  .pkfp-compare-row--muted .pkfp-compare-cell {
+    background: #f5f5f5;
+  }
+
+  .pkfp-compare-cell--featured,
+  .pkfp-compare-row--muted .pkfp-compare-cell--featured {
+    border-left: 1px solid #d73630;
+    border-right: 1px solid #d73630;
+    background: #f6ebeb;
+  }
+
+  .pkfp-compare-row:last-child .pkfp-compare-cell--featured {
+    border-bottom: 1px solid #d73630;
+  }
+
+  .pkfp-compare-cell--empty {
+    min-height: 112px;
+  }
+
+  .pkfp-compare-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    color: #000;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+
+  .pkfp-compare-thumb {
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    display: block;
+    border: 1px solid #d4d4d4;
+    background: #fff;
+    position: relative;
+    padding: 4px;
+    overflow: hidden;
+  }
+
+  .pkfp-compare-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .pkfp-compare-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 3px solid #d73630;
+  }
+
+  .pkfp-compare-thumb::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    background: #d73630;
+    opacity: .12;
+  }
+
+  .pkfp-compare-thumb--image::before,
+  .pkfp-compare-thumb--image::after {
+    content: none;
+  }
+
+  .pkfp-compare-thumbs {
+    display: flex;
+    flex: 0 0 132px;
+    width: 132px;
+    min-width: 132px;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .pkfp-compare-thumbs .pkfp-compare-thumb {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    flex-shrink: 0;
+  }
+
+  .pkfp-compare-cell--featured .pkfp-compare-thumb {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    flex: 0 0 64px;
+    padding: 4px;
+  }
+
+  .pkfp-compare-cell--featured .pkfp-compare-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transform: none;
+  }
+
+  .pkfp-compare-cell--featured .pkfp-compare-thumbs {
+    flex: 0 0 132px;
+    width: 132px;
+    min-width: 132px;
+    gap: 4px;
+  }
+
+  .pkfp-compare-cell--featured .pkfp-compare-thumbs .pkfp-compare-thumb {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+  }
+
+  .pkfp-compare-thumb__placeholder {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .pkfp-bag-swatch {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 1px solid #d4d4d4;
+    background: #d73630;
+  }
+
+  .pkfp-bag-swatch--black {
+    background: #1f1f1f;
+  }
+
+  .pkfp-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #d73630;
+    background: #fff;
+    color: #d73630;
+    padding: 12px 24px;
+    font-family: Inter, var(--typeBasePrimary), sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pkfp-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  @media screen and (max-width: 1099px) {
+    .pkfp-section {
+      padding: 56px 24px;
+    }
+
+    .pkfp-cards {
+      gap: 25px;
+      padding: 0;
+    }
+
+    .pkfp-compare-open .pkfp-cards {
+      padding: 0;
+    }
+  }
+
+  @media screen and (max-width: 849px) {
+    .pkfp-cards {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+
+    .pkfp-card {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .pkfp-card--featured {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      transform: none;
+    }
+
+    .pkfp-compare-open .pkfp-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 589px) {
+    html.pkfp-modal-lock,
+    html.pkfp-modal-lock body {
+      overflow: hidden;
+    }
+
+    .pkfp-section {
+      padding: 64px 16px;
+    }
+
+    .pkfp-inner {
+      gap: 40px;
+    }
+
+    .pkfp-heading {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    .pkfp-content,
+    .pkfp-cards {
+      gap: 12px;
+    }
+
+    .pkfp-card {
+      max-width: none;
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 16px 12px;
+      align-items: start;
+      padding: 16px;
+    }
+
+    .pkfp-card__image {
+      width: 120px;
+      height: 120px;
+      aspect-ratio: auto;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .pkfp-card__content {
+      display: contents;
+    }
+
+    .pkfp-card__copy {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+    }
+
+    .pkfp-card__title-row {
+      align-items: center;
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .pkfp-card__title {
+      font-family: Inter, var(--typeHeaderPrimary), var(--typeBasePrimary), sans-serif;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .pkfp-card__badge {
+      padding: 4px 8px;
+      font-size: 8px;
+    }
+
+    .pkfp-card__subtitle {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .pkfp-card__features {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      gap: 8px;
+    }
+
+    .pkfp-card__features li {
+      align-items: flex-start;
+      gap: 6px;
+      color: #2e2e2e;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .pkfp-card__features li::before {
+      width: 14px;
+      height: 14px;
+      flex-basis: 14px;
+      background-size: 14px 14px;
+    }
+
+    .pkfp-card__price {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+      display: block;
+      margin: 0;
+    }
+
+    .pkfp-card__price > div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pkfp-card__current-price,
+    .pkfp-card--featured .pkfp-card__current-price {
+      font-size: 18px;
+    }
+
+    .pkfp-card__compare-price {
+      font-size: 14px;
+    }
+
+    .pkfp-card__saving {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .pkfp-card__form {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+
+    .pkfp-toggle {
+      width: 100%;
+      max-width: none;
+    }
+
+    .pkfp-details {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.78);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pkfp-details[hidden] {
+      display: none;
+    }
+
+    .pkfp-mobile-compare-panel {
+      position: relative;
+      display: flex;
+      width: min(327px, 100%);
+      min-height: 100%;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .pkfp-mobile-compare-close {
+      display: flex;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .pkfp-mobile-compare-close span {
+      display: block;
+      margin-top: -2px;
+    }
+
+    .pkfp-mobile-compare-header {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      background: #fff;
+    }
+
+    .pkfp-mobile-compare-heading-cell {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      padding: 8px;
+      color: #000;
+      font-family: Inter, var(--typeBasePrimary), sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .pkfp-mobile-compare-heading-cell--featured {
+      border-top: 1px solid #d73630;
+      border-left: 1px solid #d73630;
+      border-right: 1px solid #d73630;
+      background: #f6ebeb;
+    }
+
+    .pkfp-mobile-compare-heading-cell img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+      object-fit: contain;
+    }
+
+    .pkfp-mobile-compare-heading-cell--featured img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+      object-fit: contain;
+    }
+
+    .pkfp-mobile-compare-heading-cell span {
+      width: 100%;
+    }
+
+    .pkfp-details .pkfp-compare-table {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pkfp-details .pkfp-compare-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .pkfp-details .pkfp-compare-cell {
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 8px;
+    }
+
+    .pkfp-details .pkfp-compare-item {
+      min-height: 0;
+      height: auto;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .pkfp-details .pkfp-compare-thumb {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      padding: 3px;
+    }
+
+    .pkfp-details .pkfp-compare-thumbs,
+    .pkfp-details .pkfp-compare-cell--featured .pkfp-compare-thumbs {
+      display: flex;
+      flex-direction: row;
+      flex: 0 0 auto;
+      align-items: flex-start;
+      align-self: flex-start;
+      width: auto;
+      min-width: 0;
+      max-width: 100%;
+      height: auto;
+      gap: 2px;
+    }
+
+    .pkfp-details .pkfp-compare-thumbs .pkfp-compare-thumb,
+    .pkfp-details .pkfp-compare-cell--featured .pkfp-compare-thumb,
+    .pkfp-details .pkfp-compare-cell--featured .pkfp-compare-thumbs .pkfp-compare-thumb {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .pkfp-details .pkfp-compare-cell--empty:not(.pkfp-compare-cell--featured) {
+      min-height: 0;
+      opacity: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const initKitFamilyPicker = () => {
+      document.querySelectorAll('[data-kit-family-picker]').forEach((section) => {
+        const toggle = section.querySelector('[data-kit-family-toggle]');
+        const toggleText = section.querySelector('[data-kit-family-toggle-text]');
+        const details = section.querySelector('[data-kit-family-details]');
+        const panel = section.querySelector('[data-kit-family-panel]');
+        const closeBtn = section.querySelector('[data-kit-family-close]');
+        if (!toggle || !toggleText || !details || toggle.dataset.ready === 'true') return;
+
+        const collapsedText = toggleText.textContent;
+        const expandedText = 'Hide Details';
+        const mobileQuery = window.matchMedia('(max-width: 589px)');
+
+        const setCompareOpen = (isOpen) => {
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          details.hidden = !isOpen;
+          section.classList.toggle('pkfp-compare-open', isOpen);
+          document.documentElement.classList.toggle('pkfp-modal-lock', isOpen && mobileQuery.matches);
+          toggleText.textContent = isOpen ? expandedText : collapsedText;
+        };
+
+        toggle.addEventListener('click', () => {
+          const willExpand = toggle.getAttribute('aria-expanded') !== 'true';
+          setCompareOpen(willExpand);
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setCompareOpen(false);
+          });
+        }
+
+        details.addEventListener('click', (event) => {
+          if (mobileQuery.matches && event.target === details) {
+            setCompareOpen(false);
+          }
+        });
+
+        if (panel) {
+          panel.addEventListener('click', (event) => {
+            if (event.target.closest('[data-kit-family-close]')) return;
+            event.stopPropagation();
+          });
+        }
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setCompareOpen(false);
+          }
+        });
+
+        mobileQuery.addEventListener('change', () => {
+          document.documentElement.classList.toggle(
+            'pkfp-modal-lock',
+            toggle.getAttribute('aria-expanded') === 'true' && mobileQuery.matches
+          );
+        });
+
+        toggle.dataset.ready = 'true';
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initKitFamilyPicker);
+    } else {
+      initKitFamilyPicker();
+    }
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Pick family kit",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_essential_backpack_red",
+      "label": "Essential backpack",
+      "info": "Compare table images — assign product thumbnails for each kit item below."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_deluxe_backpack_red",
+      "label": "Deluxe backpack (red)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_deluxe_backpack_black",
+      "label": "Deluxe backpack (black)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_tactical_backpack",
+      "label": "Tactical Black Backpack"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_vinyl_gloves",
+      "label": "Vinyl Gloves"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_food_ration",
+      "label": "3600 Cal Food Ration"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mountain_house_meals",
+      "label": "Mountain House Meals"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_water_pouches",
+      "label": "125ml Water Pouches"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_aquatabs",
+      "label": "Aquatabs"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_water_container",
+      "label": "Water Container"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_emergency_blanket",
+      "label": "Large Thermal Blanket"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_sleeping_bag",
+      "label": "Emergency Sleeping Bag"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_rain_poncho",
+      "label": "Rain Poncho"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_tube_tent",
+      "label": "Tube Tent"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_duct_tape",
+      "label": "Duct Tape"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_hand_crank_flashlight",
+      "label": "Hand-Crank Flashlight"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_crusader_mini_noaa_radio",
+      "label": "Crusader mini NOAA"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_noaa_weatherband_radio",
+      "label": "Crusader NOAA Flashlight"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_three_wick_candle",
+      "label": "3-Wick Candle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_fire_starter_flint",
+      "label": "Fire Starter Flint"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_first_aid_kit",
+      "label": "First Aid Kit 108 Pcs"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_tourniquet_windlass",
+      "label": "Tourniquet Windlass"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_emergency_whistle",
+      "label": "Emergency Whistle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_dust_masks",
+      "label": "Dust Masks"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_tissue_pack",
+      "label": "72HRS Tissue Pack"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_multi_function_knife",
+      "label": "Multi-Function Army Knife"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_leather_gloves",
+      "label": "Leather Palm Gloves"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_utility_cord",
+      "label": "Utility Cord"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_piezo_ignition_stove",
+      "label": "72HRS Piezo Ignition Stove"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_isobutane_fuel",
+      "label": "Jetboil 100g Isobutane Fuel"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_travel_mug",
+      "label": "Travel Mug"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_six_in_one_tool_kit",
+      "label": "6-in-1 Tool Kit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick The Kit That Fits Your Family"
+    },
+    {
+      "type": "text",
+      "id": "compare_button_text",
+      "label": "Compare button text",
+      "default": "Compare what’s inside each kit"
+    },
+    {
+      "type": "product",
+      "id": "essential_product",
+      "label": "Essential kit product"
+    },
+    {
+      "type": "text",
+      "id": "essential_title",
+      "label": "Essential title",
+      "default": "Essential Kit"
+    },
+    {
+      "type": "text",
+      "id": "essential_subtitle",
+      "label": "Essential subtitle",
+      "default": "Compact essentials for short-term emergencies"
+    },
+    {
+      "type": "textarea",
+      "id": "essential_features",
+      "label": "Essential features",
+      "default": "72-hour food & water\nFirst aid & emergency basics\nLightweight grab-and-go kit"
+    },
+    {
+      "type": "product",
+      "id": "deluxe_product",
+      "label": "Deluxe kit product"
+    },
+    {
+      "type": "text",
+      "id": "deluxe_title",
+      "label": "Deluxe title",
+      "default": "Deluxe Kit"
+    },
+    {
+      "type": "text",
+      "id": "deluxe_badge",
+      "label": "Deluxe badge",
+      "default": "Most popular"
+    },
+    {
+      "type": "text",
+      "id": "deluxe_subtitle",
+      "label": "Deluxe subtitle",
+      "default": "Best-selling emergency kit for families"
+    },
+    {
+      "type": "textarea",
+      "id": "deluxe_features",
+      "label": "Deluxe features",
+      "default": "Expanded shelter & survival gear\nRadio, tools & emergency supplies\nBuilt for up to 4 people"
+    },
+    {
+      "type": "product",
+      "id": "real_meal_product",
+      "label": "Tactical Black Backpack kit product"
+    },
+    {
+      "type": "text",
+      "id": "real_meal_title",
+      "label": "Tactical kit title",
+      "default": "Tactical Black Backpack"
+    },
+    {
+      "type": "text",
+      "id": "real_meal_subtitle",
+      "label": "Tactical kit subtitle",
+      "default": "Premium kit with real meals and extended gear"
+    },
+    {
+      "type": "textarea",
+      "id": "real_meal_features",
+      "label": "Tactical kit features",
+      "default": "Mountain House real meals\nCooking & fuel included\nTactical black backpack"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pick family kit"
+    }
+  ]
+}
+{% endschema %}

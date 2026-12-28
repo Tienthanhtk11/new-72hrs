@@ -1,0 +1,9 @@
+{%- comment -%} Shopify's own product data, plus the review rating that it leaves out. {%- endcomment -%}
+{%- assign data = product | structured_data | strip -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign count = product.metafields.reviews.rating_count.value -%}
+{%- if rating and count > 0 -%}
+  {%- capture extra -%},"aggregateRating":{"@type":"AggregateRating","ratingValue":{{ rating.rating | json }},"bestRating":{{ rating.scale_max | json }},"ratingCount":{{ count }}}}{%- endcapture -%}
+  {%- assign data = data | replace_last: '}', extra -%}
+{%- endif -%}
+{{ data }}

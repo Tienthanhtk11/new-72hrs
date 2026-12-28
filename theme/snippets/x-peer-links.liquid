@@ -1,0 +1,16 @@
+{%- comment -%} list format: "lbl-Label+sub-Small text~handle,...". shortcut: all_products allows 20 products per page, move the family to Combined Listings when it needs more. {%- endcomment -%}
+{%- assign peers = list | split: ',' -%}
+{%- assign count = 0 -%}
+{%- capture links -%}
+  {%- for p in peers -%}
+    {%- assign parts = p | split: '~' -%}
+    {%- assign handle = parts[1] | strip -%}
+    {%- if handle == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign target = all_products[handle] -%}
+    {%- if target == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign count = count | plus: 1 -%}
+    {%- assign label = parts[0] | strip | remove_first: 'lbl-' | replace: '+sub-', ' ' | strip -%}
+    {%- render 'x-sibling-link', label: label, target: target, current: product -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if count > 1 -%}{%- assign title = title_key | t -%}{% render 'x-sibling-row', links: links, title: title %}{%- endif -%}

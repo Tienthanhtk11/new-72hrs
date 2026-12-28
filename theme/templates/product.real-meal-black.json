@@ -1,0 +1,738 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "sku_enable": true
+          }
+        },
+        "x_rating": {
+          "type": "x_rating"
+        },
+        "x_tags": {
+          "type": "x_tags"
+        },
+        "price": {
+          "type": "price"
+        },
+        "x_short_feature": {
+          "type": "x_short_feature"
+        },
+        "x_siblings": {
+          "type": "x_siblings"
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "color_swatches": true
+          }
+        },
+        "x_promo_text": {
+          "type": "x_promo_text"
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "x_bulk_pricing": {
+          "type": "x_bulk_pricing"
+        },
+        "x_key_features": {
+          "type": "x_key_features"
+        },
+        "points": {
+          "type": "custom",
+          "settings": {
+            "code": "{% render 'x-points', product: product %}"
+          }
+        },
+        "warranty": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "package",
+            "text": "1-year warranty on defects. <a href=\"/pages/warranty\">Warranty policy</a>"
+          }
+        },
+        "free_shipping": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "gift",
+            "text": "Free shipping on orders over $99.99"
+          }
+        },
+        "returns": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "shield",
+            "text": "14-day returns. <a href=\"/pages/privacy-policy\">View policy</a>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "x_rating",
+        "x_tags",
+        "price",
+        "x_short_feature",
+        "x_siblings",
+        "variant_picker",
+        "x_promo_text",
+        "quantity_selector",
+        "buy_buttons",
+        "points",
+        "warranty",
+        "free_shipping",
+        "returns",
+        "x_bulk_pricing",
+        "x_key_features"
+      ],
+      "settings": {
+        "image_position": "left",
+        "image_container_size": "medium",
+        "product_image_size": "natural",
+        "product_zoom_enable": true,
+        "thumbnail_position": "below"
+      }
+    },
+    "details": {
+      "type": "x-product-details"
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5,
+        "products_per_row": 5
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo"
+      ],
+      "settings": {}
+    },
+    "poster_img_7ad89p_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "title": "WE'VE THOUGHT OF EVERYTHING",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "poster_img_7ad89p": {
+      "type": "slideshow-image",
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/meal_kit_feature_banner_black_molle_1.png",
+            "image_mobile": "shopify://shop_images/meal_kit_feature_banner_black_molle_mobile_3_2.png"
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": false
+      }
+    },
+    "tt_icon_text_columns_UHHFr4": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_17_ea5be6f3-1686-42ce-ada7-1bebffa253a0.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "DELICIOUS",
+            "text": "<p>Taste fresh as if you just made it</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_18.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "NUTRITIOUS",
+            "text": "<p>Freeze dried process vitamins and enzymes in food</p>"
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_19_355ae620-ce6b-4808-83e8.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "EASY TO PREPARE",
+            "text": "<p>Rehydrates even in cold water</p>"
+          }
+        },
+        "col_4": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_20_f64f0135-4032-46b0-93ee.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "CONVENIENT",
+            "text": "<p>When you are done dispose of the pouch</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_LYW9Dt_text": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<h2>Feel Ready and Secure the Moment You Open Your Kit</h2><h4><em><strong>Confidently Face Any Emergency with Our All-In-One Solution</strong></em></h4>"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_LYW9Dt": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/shelfter_photo_black.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Set Up Shelter and Stay Warm",
+            "text": "<p>Quickly set up the tube tent and use the poncho and blanket to stay dry and warm. These items ensure immediate protection from harsh weather conditions.</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/stay_informed_black.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Stay Informed and Nourished",
+            "text": "<p>Turn on the NOAA radio for updates. Use the flashlight for visibility. Prepare easy, nutritious meals with provided water. Stay updated, see clearly, and maintain your energy with minimal effort.</p>"
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/treat_injuries_black.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Treat Injuries and Connect",
+            "text": "<p>Treat injuries with the 108-piece first aid kit. Use the power bank to keep your devices charged and stay connected. Ensure quick medical attention and maintain vital communication.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_NctYGy_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "title": "Store and Purify Water On-the-Go",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<p><strong>Portable 10-Litre Water Container with Aquatabs for Safe Drinking Water</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_NctYGy": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/10L_water_1_1.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "10 Litre Water Capacity",
+            "text": "<p><strong>Ample Storage:</strong> This container holds up to 10 litres of water, providing essential hydration for emergencies, camping, or daily use.</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/10L_water_2_1.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Aquatabs for Water Purification",
+            "text": "<p><strong>Safe Drinking Water Anywhere:</strong>  Purify water from streams or other sources with the included Aquatabs.  Simply add the tablet to your water, and within minutes, you’ll have  clean, drinkable water that’s safe to store.</p> "
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/10L_water_3_1.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Compact and Foldable Design",
+            "text": "<p><strong>Space-Saving and Portable:</strong> The container folds down flat when not in use, making it easy to pack and store in your emergency kit, backpack, or vehicle.</p> "
+          }
+        },
+        "col_4": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/10L_water_4_1.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Durable, Food-Grade Material",
+            "text": "<p><strong>Safe and Reusable:</strong> Made from  BPA-free, food-grade plastic, this container ensures your water remains  safe for drinking. It’s durable enough for repeated use in various  conditions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_9KwMJV_text": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<h2><strong>Reliable Cooking Power in Any Situation</strong></h2><p><strong>Compact, Portable, and Ready to Ignite with Just a Push</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_9KwMJV": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Piezo_and_Jetboil.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Ultra-Compact",
+            "text": "<p>Designed for ultimate portability. It folds down to fit easily into your emergency kit, making it the perfect companion for on-the-go readiness without adding unnecessary bulk.</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Piezo_Boiling_water.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Easy Ignition",
+            "text": "<p>With its built-in Piezo ignition, this stove lights up with just the push of a button—no need for matches or lighters. This quick and easy ignition system ensures you can start cooking immediately, even in challenging conditions.</p> "
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/image.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Efficient",
+            "text": "<p>Despite its small size, this stove delivers impressive power with adjustable flame control. Whether you need a gentle simmer or a rapid boil, it efficiently uses fuel to cook meals and boil water in minutes.</p> "
+          }
+        },
+        "col_4": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Piezo_Water_Boiling.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Reliability",
+            "text": "<p>Crafted from high-quality materials, the Piezo Ignition Compact Camping Stove is built to withstand the rigors of emergency use. Its robust construction ensures consistent performance, so you can rely on it when it matters most.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "left",
+        "color_scheme": "none"
+      }
+    },
+    "video_text_columns_wrpCGA": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/DSC01033_1.png",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Always Informed",
+            "text": "<p>Tune into the latest weather alerts and emergency broadcasts with the built-in NOAA Weather Band. Stay ahead of storms and disasters with up-to-the-minute updates.</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/DSC02103_1.png",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Never Run Out of Power",
+            "text": "<p>Equipped with a <strong>hand crank, solar panel</strong>, and <strong>rechargeable battery</strong>, this radio ensures you’re never left in the dark. It’s ready to go no matter the situation.</p>"
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/DSC01010_1.png",
+            "image_mask": "none",
+            "image_width": 650,
+            "button_label": "",
+            "title": "Signal for Help",
+            "text": "<p>The loud SOS alarm grabs attention when you need it most. Plus, the built-in USB port allows you to charge your phone, keeping you connected to the outside world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "title": "Crusader One NOAA Weather Radio",
+        "align_text": "left",
+        "color_scheme": "none"
+      }
+    },
+    "poster_img_GM6VUd_text": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": false,
+            "text": "<h2>COMES WITH <a href=\"/products/72hrs-molle-first-aid-kit-black-large\" target=\"_blank\" title=\"72HRS Molle Trauma Kit - IFAK (Black)\">MOLLE TRAUMA KIT</a></h2>"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "poster_img_GM6VUd": {
+      "type": "slideshow-image",
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/black_large_A__2__icepack.jpg",
+            "image_mobile": "shopify://shop_images/black_large_A__2_mobile__icepack.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": false
+      }
+    },
+    "tt_icon_text_columns_N36hp9": {
+      "type": "text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_20_787500e2-ef6f-454b-97a3.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "PREPARE MEALS EASILY",
+            "text": "<p>Mountain House food offers nutrient-rich meals that taste like real food, last for 30 years and are easy to prepare with included heating elements and water.</p>"
+          }
+        },
+        "col_2": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_21.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "PORTABLE AND RELIABLE",
+            "text": "<p>The durable, water-resistant backpack has cushioned backing for comfort and built-in Molle straps for easy customization and expansion.</p>"
+          }
+        },
+        "col_3": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/Group_22.png",
+            "image_mask": "none",
+            "image_width": 100,
+            "button_label": "",
+            "title": "STAY INFORMED",
+            "text": "<p>The NOAA AM/FM radio provides critical updates during emergencies. The LED flashlight offers bright light with an emergency siren.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "color_scheme": "none"
+      }
+    },
+    "video_with_text_slider_ijqJb4_1": {
+      "type": "text-and-image",
+      "settings": {
+        "image": "shopify://shop_images/backpack_timelaps_2-11_1.jpg",
+        "title": "Perfect for Outdoor Adventures or Emergencies",
+        "text": "<p>Perfect for outdoor adventures or emergencies, the Real Meal Emergency Survival Kit contains a comprehensive supply of 30-year shelf life gourmet freeze-dried food from Mountain House along with up to 5-year shelf life water rations. Use the 72HRS Piezo Ignition Cooking Stove's powerful flame to prepare hearty gourmet meals in a flash.</p>",
+        "layout": "left",
+        "image_width": "50",
+        "color_scheme": "none"
+      }
+    },
+    "video_with_text_slider_ijqJb4_2": {
+      "type": "text-and-image",
+      "settings": {
+        "image": "shopify://shop_images/DSC04049_1.jpg",
+        "title": "Ready for Any Emergency, Anytime, Anywhere",
+        "text": "<p>Prepare yourself for any emergency with Search and Rescue supplies such as a safety whistle to call for help, N95 dust masks to protect your face from dust, and a handy multi-function army containing seven stainless steel tools, and more. Exclusive to the Real Meal Emergency Survival Kit is the Crusader One NOAA weather band radio with several more features.</p>",
+        "layout": "left",
+        "image_width": "50",
+        "color_scheme": "none"
+      }
+    },
+    "poster_img_LVH38C_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "title": "HOW TO PREPARE",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "color_scheme": "none"
+      }
+    },
+    "poster_img_LVH38C": {
+      "type": "slideshow-image",
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/how_to_use_1_8cdadb0a-d855-459c.png"
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": false
+      }
+    },
+    "product_meta_description_8WGkVi": {
+      "type": "product-meta-description",
+      "settings": {
+        "scroll_id": "Included"
+      }
+    },
+    "poster_img_TCWbUG": {
+      "type": "slideshow-image",
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/32b2ff03-e2bf-47f5-9c4b-c8b394b571a0.jpg",
+            "image_mobile": "shopify://shop_images/Deluxe_Red_A__1_mobile.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "poster_img_7ad89p_text",
+    "poster_img_7ad89p",
+    "tt_icon_text_columns_UHHFr4",
+    "video_text_columns_LYW9Dt_text",
+    "video_text_columns_LYW9Dt",
+    "video_text_columns_NctYGy_text",
+    "video_text_columns_NctYGy",
+    "video_text_columns_9KwMJV_text",
+    "video_text_columns_9KwMJV",
+    "video_text_columns_wrpCGA",
+    "poster_img_GM6VUd_text",
+    "poster_img_GM6VUd",
+    "tt_icon_text_columns_N36hp9",
+    "video_with_text_slider_ijqJb4_1",
+    "video_with_text_slider_ijqJb4_2",
+    "poster_img_LVH38C_text",
+    "poster_img_LVH38C",
+    "product_meta_description_8WGkVi",
+    "poster_img_TCWbUG",
+    "details",
+    "reviews",
+    "recommendations"
+  ]
+}

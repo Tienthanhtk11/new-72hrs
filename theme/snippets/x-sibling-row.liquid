@@ -1,0 +1,9 @@
+{%- comment -%} One row of sibling buttons. A row whose only button is the product itself says nothing, so it is left out. {%- endcomment -%}
+{%- assign parts = links | split: '<a ' -%}
+{%- assign show = false -%}
+{%- if parts.size > 2 -%}{%- assign show = true -%}{%- elsif parts.size == 2 -%}{%- unless links contains 'aria-current' -%}{%- assign show = true -%}{%- endunless -%}{%- endif -%}
+{%- if show -%}
+  {%- capture name -%}{% render 'x-axis-title', links: links, title: title %}{%- endcapture -%}
+  {%- assign name = name | strip -%}
+  <div class="x-opts" role="group" aria-label="{{ name | escape }}"><p>{{ name | escape }}</p>{{ links }}</div>
+{%- endif -%}
